@@ -8,9 +8,22 @@ WORKDIR /srv
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 
+# Embeddings (multilingual-E5): PyTorch solo para CPU, sin las librerías CUDA (~4 GB menos).
+# Versiones alineadas con uv.lock (grupo "embeddings").
+ARG TORCH_VERSION=2.14.1
+ARG SENTENCE_TRANSFORMERS_VERSION=6.1.0
+RUN uv pip install --python /opt/venv/bin/python \
+        --index-url https://download.pytorch.org/whl/cpu "torch==${TORCH_VERSION}" \
+ && uv pip install --python /opt/venv/bin/python \
+        "sentence-transformers==${SENTENCE_TRANSFORMERS_VERSION}"
+# El modelo se descarga en el primer uso y se guarda en un volumen (no dentro de la imagen).
+ENV HF_HOME=/cache/huggingface VENDE_MEDIOS_DIR=/datos/medios
+
 COPY alembic.ini ./
 COPY migraciones ./migraciones
 COPY config ./config
+COPY datos_demo ./datos_demo
+COPY scripts ./scripts
 COPY app ./app
 
 EXPOSE 8000
