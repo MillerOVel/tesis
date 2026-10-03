@@ -1,0 +1,222 @@
+
+######## Avance Tesina Obispo Velasquez feedback.pdf (72 p)
+p1 [Highlight] 'Nota 13' || Miller Joaquin Obispo Velasquez
+p11 [Highlight] 'Revisar este párrafo, porque para una tesina se exige un producto mínimo viable funcional' || El prototipo no es funcional: simula la interfaz de configuración, pero no ejecuta los modelos de lenguaje ni el componente de visión por computador, cuyo comportamiento se evalúa sobre la especificación mediante escenar
+p18 [Highlight] 'Artefacto tecnológico' || Variable
+p18 [Highlight] 'Operacionalización y evaluación del artefacto tecnológico' || Operacionalización de la variable de estudio.
+p18 [Highlight] 'Quitar' || Variable de estudio:
+p18 [Highlight] 'Alinearlo con la matriz de consistencia' || estudio: Diseño de la plataforma para la creación de agentes conversacio- nales de ventas per- sonalizados con capacidades multimodales
+p18 [Highlight] 'Capacidad estimada ....' || respuesta estimado Capacidad de
+p20 [Highlight] 'Diseñar y validar, considerar en el problema, objetivo y' || Objetivo Diseñar la
+p20 [Highlight] 'Artefacto tecnológico/ componentes, Dimensiones' || Variable y dimensiones
+p20 [Highlight] 'Artefacto:Arquitectura de una plataforma para la creación de agentes conversacionales de ventas personalizados con capacidades multimodales' || Variable de estudio:
+p20 [Highlight] 'Quitar' || siguientes y en la Tabla 1.1). El objetivo general se considera alcanzado si se cumplen los criterios de validación de las cuatro dimensiones (sección 1.4.3).
+p21 [Highlight] 'Evaluación del artefacto:' || D4.
+p60 [Highlight] 'Incluir la temporalidad' || Población y muestra
+
+######## AvanceParcial-EP1-Sosa-Palacios feedback.pdf (52 p)
+
+######## Avance_PC1_Rupay feedback.pdf (43 p)
+p1 [Highlight] 'Nota 13' || Joshua Antonio Rupay Andreu
+p7 [Highlight] 'Falta Lista de figuras' || Lista de Tablas
+p15 [Highlight] 'Elaborar un párrafo de conclusión para justificar tu investigación' || Nota: Elaboración propia.
+p16 [Highlight] 'Incluir low-code, para alinear problema, objetivo e hipótesis' || ¿De qué manera mejorar el proceso de derivación de clientes del sector pequeña empresa en la entidad bancaria? Mejorar el desempeño del proceso de derivación de clientes del sector pequeña empresa en la entidad bancaria.
+p16 [Highlight] 'Igual al general' || VI: Centralización de información.
+p16 [Highlight] 'Dimensión, modificar en la matriz de operacionalización de variables' || VD: Eficiencia del registro de derivación de clientes.
+p16 [Highlight] 'Dimensión' || VD: Efectividad de la asignación de clientes.
+p17 [Highlight] 'Todas las tablas, figuras y ecuaciones deben de citarse' || Tabla 3
+p35 [Highlight] 'Los representantes no intervienen en tu investigación' || La unidad de análisis está constituida por cada representante financiero de las cinco agencias seleccionadas de la entidad bancaria, debido a que estos usuarios ejecutan el proceso de derivación y participan en las medic
+p35 [Highlight] 'Indicar ubicación de las agencias a nivel departamental' || trazabilidad.
+p36 [Highlight] 'Alinearlo a la unidad de análisis' || 28 sector pequeña empresa. La unidad de análisis para la evaluación con usuarios será cada representante financiero que utilice el sistema en dicho proceso. La muestra estará constituida por 25 representantes financieros
+p36 [Highlight] 'Presentarlo en un flujo' || 3.7 Procedimiento
+p43 [Highlight] 'Revisar que los autores de las referencias estén citados correctamente, así como los citados estén correctamente registrados en las referencias' || Siang, Y., & Megargel, A.
+
+######## ChingRivera_PC1 turnitin feedback.pdf (70 p)
+
+######## EP1_Ramirez_Villaverde feedback.pdf (126 p)
+p1 [Highlight] 'Nota 15' || Oscar Leonardo Ramirez Villaverde
+p8 [Highlight] 'No sería necesario, porque este párrafo es una conclusión, como indicas: "De acuerdo...."' || (Missi et al., 2005).
+p10 [Highlight] 'Precisar de que?' || La inclusión
+p12 [Highlight] '¿Cuál?' || la literatura
+p64 [Highlight] 'Juicio de expertos es para validar, diseño, funcionalidad, etc.y no el funcionamiento.' || un banco público de Perú, según juicio de expertos.
+p86 [Highlight] 'Considerar en trabajos futuros el uso de la metodología PRISMA u otro.' || Síntesis comparativa de antecedentes
+p102 [Text] 'G:' || 
+p116 [Highlight] 'En todos los casos usar un enlace público y estable.' || https://ieeexplore-ieee- org.uni.lookproxy.com/stamp/stamp.jsp?tp=&arnumber=9398613
+p117 [Highlight] 'Revisar que todos los artículo de las referencias estén citados y todos los que están citados deben estén en la referencia.' || Khan, M. R., Pervin, M. T., Arif, M. Z. U., & Hossain, S. M. K. (2024). The impact of technology service quality on Bangladeshi banking consumers’ satisfaction during the pandemic situation: Green development and innovat
+
+######## PIMENTEL_PIMENTEL_EP1 feedback.pdf (66 p)
+p1 [Highlight] 'No es necesario, es lo que brinda un bi' || BASADA EN LA METODOLOGÍA KIMBALL PARA DISPONER DE INFORMACIÓN PARA LA TOMA DE DECISIONES SOBRE EL FLUJO
+p1 [Highlight] 'Nota 14' || PIMENTEL PIMENTEL, ERICK IVER
+p15 [Highlight] 'Alinearlo al objetivo (incluir la solución)' || ¿Cómo lograr la disponibilidad de información para la toma de decisiones sobre el flujo de venta express de servicios de fibra óptica GPON en Entel Perú?
+p21 [Highlight] 'Considerar en trabajos futuros el uso de una metodología similar al de PRISMA' || Antecedentes
+p32 [Highlight] 'Diseño de la investigación y metodología de desarrollo de la solución' || Método de investigación
+p32 [Highlight] 'Citar la fuente primaria' || como se cita
+p34 [Highlight] 'no es un muestreo, porque indicas "órdenes gestionadas en un determinado periodo"' || que soportan el proceso. La muestra corresponde a las órdenes gestionadas bajo el nuevo modelo operativo entre el 14 de octubre y el 30 de noviembre de 2026, seleccionadas mediante un muestreo no probabilístico por conve
+p41 [Highlight] 'Nota. Elaboración propia basada ...' || Nota. Adaptado
+p60 [Highlight] 'Incluir una columna fuente' || MATRIZ DE OPERACIONALIZACIÓN DE VARIABLES
+
+######## Plan-de-Tesis-v11 feedback.pdf (33 p)
+p1 [Highlight] 'Nota 14, IA 76%' || AUTOR: Marcos Josue Hidalgo Flores
+p2 [Highlight] 'Incluir índice, índice de figuras, índice de tablas' || TESIS II FIIS -
+p3 [Highlight] 'Citar' || La gestión de infraestructura suele ejecutarse mediante prácticas manuales o parcialmente automatizadas, lo que genera inconsistencias entre entornos, baja trazabilidad de cambios y mayor exposición a errores operativos.
+p3 [Highlight] 'Citar' || Desde la dimensión tecnológica, el uso integrado de Infraestructura como Código (IaC) con Terraform y el enfoque GitOps permite transformar la operación de infraestructura en un proceso declarativo, versionado y reproduc
+p7 [Highlight] 'Usar formato APA' || Hassan, Salvador, Karmaker Santu y Rahman (2024),
+p8 [Highlight] 'Usar formato APA' || Ghosh, Mavromatis, Antonakoglou y Katsaros (2025)
+p9 [Highlight] '¿Cuáles? Indicar en trabajos futuros, el desarrollo de una metodología como PRISMA' || bases indexadas indicadas.
+p21 [Highlight] 'Citar las tablas, figuras en los párrafos' || Tabla 3. Comparación
+p23 [Highlight] 'de construcción' || metodológico
+p23 [Highlight] 'y 12 con el modelo ....' || y con
+p26 [Highlight] 'Quitar' || 6. ÍNDICE TENTATIVO DE LA TESIS Capítulo I. Planteamiento del problema Capítulo II. Estado del arte y fundamentos teóricos Capítulo III. Diseño del modelo Terraform + GitOps Capítulo IV. Implementación del prototipo en G
+p27 [Highlight] 'Ayúdate con el IA, para validar tus referencias, estos valores debes corregirlo' || 1304-1327.
+p31 [Highlight] 'Quitar' || 8. CRONOGRAMA DE ACTIVIDADES Para el desarrollo de la tesis se plantea el siguiente cronograma
+p32 [Highlight] 'Quitar' || 9. PRESUPUESTO
+p33 [Highlight] 'En las hipótesis plantear valores alcanzables, de acuerdo a la literatura' || HE1: El modelo reduce el porcentaje de drift.
+
+######## Plan_de_Tesis_Corregido_2026_v3 feedback.pdf (35 p)
+p1 [Highlight] 'Nota 14, IA 37%' || Juan Tomas Paxi Quispe
+p4 [Highlight] 'Falta la numeración' || CAPÍTULO I: INTRODUCCIÓN
+p4 [Highlight] 'Citar, todo lo que no es tu conclusión' || La exposición ocupacional a vibraciones de cuerpo entero (WBV) constituye un aspecto que debe ser evaluado en trabajadores que operan maquinaria pesada. En minería, su evaluación puede realizarse mediante mediciones de a
+p6 [Highlight] 'Falta definir' || Espacial Una operación minera del Perú. La unidad organizacional específica deberá precisarse antes de la versión final. Temporal Registros y actividades correspondientes al año 2026; se deberá definir el rango de meses 
+p7 [Highlight] 'Presentarlo en una tabla y luego realizar un análisis para sustentar la tesis, considerar el uso de una metodología para la tesis.' || 2.1. Antecedentes de investigación
+p8 [Highlight] 'Revisar que todos los autores estén en las referencias bibliográficas' || (Santos et al., 2024)
+p13 [Highlight] 'Citar' || Kimball plantea
+p20 [Highlight] 'Todas las tablas, figuras, ecuaciones deben numerarse' || Aspecto Método de validación Cálculos de exposición Verificación de fórmulas y comparación con cálculos de referencia. ETL Pruebas de completitud, duplicados, tipos de datos, unidades y trazabilidad. Dashboards Pruebas f
+p25 [Highlight] 'Todos los anexos deben citarse' || • A. Matriz de consistencia. • B. Matriz de operacionalización / indicadores. • C. Matriz de comparación de trabajos relacionados. • D. Instrumento o ficha de recolección de información. • E. Diccionario de datos y fuent
+p26 [Highlight] 'Alinear el problema, objetivo, hipótesis general' || GENERAL ¿De qué manera un sistema de reportería automatizado basado en Business Intelligence contribuye al monitoreo de la GENERAL Desarrollar un sistema de reportería automatizado basado en Business Intelligence que con
+p35 [Highlight] 'Todos los anexos deben citarse en los párrafos' || ANEXO C.
+
+######## Plan_de_Tesis_Ramirez_v4feedback.pdf (34 p)
+p1 [Highlight] 'Nota 14' || Ramirez Velasquez Briguitte Vanessa
+p5 [Highlight] 'Presentarlo en horizontal' || 1.4. Matriz de consistencia
+p5 [Highlight] 'Conocimiento sobre la segregación de residuos sólidos' || %Predec y %Preproc (pre-test)
+p5 [Highlight] 'Cuantificar' || encuentra en un nivel bajo
+p6 [Highlight] 'pertinentes (alinear el problema, objetivo e hipótesis)' || interactivo más efectivas para educar
+p6 [Highlight] 'Alinear pregunta e hipótesis al objetivo' || E3: ¿Qué requerimientos funcionales y de experiencia de usuario debe reunir un juego serio con IA para responder a las barreras de aprendizaje identificadas? E3: Diseñar y desarrollar el juego serio como artefacto tecnol
+p6 [Text] 'Artefacto tecnológico: Juego serio con IA' || E3: ¿Qué requerimientos
+p6 [Highlight] 'VD: Aprendizaje sobre segregación de residuos sólidos; VI: Uso del juego serio' || VI: Accuracy, SUS, tasa de finalización · VD: <gdec>, <gproc>
+p6 [Highlight] 'Existen dos preguntas, alinear, la pregunta, objetivo e hipótesis' || E4: ¿En qué medida el juego serio con IA incrementa el aprendizaje declarativo y procedimental de los estudiantes sobre la segregación de residuos sólidos, y qué exactitud, usabilidad y compromiso de uso alcanza el artef
+p12 [Highlight] 'Incluir un análisis y de soporte a tu investigación, indicando que en trabajos futuros aplicarás la metodología PRISMA' || Cuadro-resumen de antecedentes (review)
+p22 [Highlight] 'Estas dimensiones evalúan al juego serio, pero para tu investigación, revisa un modelo, teoría, estándar o marco que establezca sus componentes.' || D1. Desempeño del módulo de IA I1. Exactitud de clasificación de residuos (Accuracy, %) Accuracy (%) = (A / N) × 100 A = aciertos de la IA (categoría predicha = categoría real); N = total de escaneos evaluados (Sokolova 
+p24 [Text] 'Todas las figuras, numerarlas y citarlas' || 
+p24 [Highlight] 'Mejorar a un flujo ejecutivo' || El flujo general de la investigación, organizado según las seis fases de la DSRM, se presenta a continuación:
+p29 [Highlight] 'Todas las ecuaciones numerarlas y citarlas' || <g> = (%Post − %Pre) / (100 − %Pre)
+p29 [Highlight] 'Todas las tablas, numerarlas y citarlas' || Subescala (grupo completo) %Pre %Post Ganancia normalizada <g> Nivel (Hake, 1998) Declarativa (saber qué) 45% 78% 0.60 Media Procedimental (saber cómo) 40% 73% 0.55 Media Ejemplo hipotético del formato de presentación de
+
+######## QUISPE MITMA CESAR - AVANCE PARCIAL - EP1 feedback.pdf (32 p)
+p1 [Highlight] 'ia 26%, Nota 14' || QUISPE MITMA CESAR FERNANDO
+p7 [Highlight] 'Las tablas, figuras y ecuaciones deben de citarse en el texto de la tesina' || Tabla 1:
+p7 [Highlight] 'Indicar unos valores de acuerdo a la bibliografía' || (MAE y RMSE bajos, y un R² satisfactorio respecto a un modelo base).
+p7 [Highlight] 'Alinear el problema con el objetivo' || PG: ¿Cómo predecir el número de ocurrencias de robo por distrito y mes en Lima Metropolitana a partir de datos históricos? OG: Desarrollar un modelo de machine learning de regresión que permita predecir el número de ocur
+p8 [Highlight] 'y comparar' || Desarrollar un
+p8 [Highlight] 'seleccionado' || modelo
+p17 [Highlight] 'Incluir en trabajos a futuro el uso de una metodología como el PRISMA' || investigación.
+p24 [Highlight] 'Debes indicarlos en este párrafo' || delimitación establecidos
+p25 [Highlight] 'Incluir una columna de fuentes' || variables.
+p28 [Highlight] 'Las figuras, tablas y ecuaciones deben estar en formato APA' || Figura 1: Flujo de trabajo para el desarrollo de la investigación
+
+######## Tesina Joel Gamboa feedback.pdf (32 p)
+p1 [Highlight] 'Transacciones bancarias fraudulentas' || “Desarrollo de un modelo XGBoost para la detección de fraudes financieros bancarios con enfoque en explicabilidad y minimización
+p1 [Highlight] 'reducción de' || minimización
+p1 [Highlight] '¿Cuál?' || explicabilidad
+p1 [Highlight] 'Nota 14, 29% IA' || Gamboa Checnes Joel Fernando
+p5 [Highlight] 'Revisar que todas los autores estén en las referencias, así como todas las referencias estén citadas' || (Abdallah
+p8 [Highlight] 'Está demás' || El desarrollo de un modelo XGBoost optimizado, en comparación con enfoques tradicionales de detección de fraude, permite reducir la cantidad de
+p13 [Highlight] 'Presentarlo horizontalmente' || Matriz de consistencia
+p14 [Text] 'El PG, OG e HG no están alineados' || 
+p14 [Text] 'No se aplica: preprueba-posprueba' || 
+p15 [Highlight] 'Indicar en trabajos futuros el uso de una metodología como PRISMA' || ANTECEDENTES
+p17 [Highlight] '?' || vacante clara
+p27 [Highlight] 'Todas las figuras, tablas y ecuaciones deben citarse' || Figura 1
+
+######## Tesina Monsefu Ramirez feedback.pdf (30 p)
+p1 [Highlight] 'Nota 14' || Monsefu Ramirez, Edwin
+p10 [Highlight] 'Falta un párrafo para analizar la literatura y justificar tu investigación, así como considerar para un trabajo futuro el uso de PRISMA' || Tabla 1
+p15 [Highlight] 'Turban en las referencias está con 2010, revisar que todos los autores estén en las referencias y viceversa' || Turban
+p17 [Highlight] 'Todos los datos de la matriz de consistencia deben ser los mismo del documento' || Matriz de Consistencia
+p17 [Highlight] 'Citarlo en el texto' || Tabla 2:
+p17 [Highlight] 'Deben de estar alineados' || General: ¿Cómo apoyar la toma de decisiones de inversión en la industria financiera del Perú? General: Apoyar la toma de decisiones de inversión en la industria financiera del Perú, mediante el diseño y desarrollo de un 
+p18 [Highlight] 'Sustentar estos valores referenciales con la literatura' || H1a: El tiempo automatizado es 70% menor al manual. H1b: La tasa de errores es 40% menor a la manual.
+p19 [Highlight] 'Todas las tablas, figuras y ecuaciones deben de citarse' || Tabla 3
+p19 [Highlight] 'Incluir una columna fuente' || Variables
+p23 [Highlight] 'alinearlo con la matriz de operacionalización de variables' || 90
+p23 [Highlight] 'Incluir que pruebas en 5.4' || (sección 5.4).
+
+######## Tesina_Quispe_Rojas_Avance1 feedback.pdf (63 p)
+p1 [Highlight] 'Revisar IA, Nota 14' || QUISPE ROJAS, ALFREDO MARTÍN
+p4 [Highlight] 'Presentarlo en la versión final' || PRÓLOGO
+p6 [Highlight] 'Incluir el diseño metodológico, así como el flujo metodológico' || ÍNDICE
+p8 [Highlight] '?' || ¡Error!
+p14 [Highlight] 'Toda afirmación debe tener cita' || La investigación aborda la detección tardía de la forma seca o no exudativa de la DMAE, enfermedad ocular que afecta principalmente a los adultos de cincuenta años a más. Su progresión asintomática en las etapas iniciale
+p27 [Highlight] 'Incluir una columna para la fórmula' || Nota: Operacionalización de las variables
+p29 [Highlight] 'Alinearlo al objetivo general' || ¿Cómo detectar de forma temprana y automática la degeneración macular asociada a la edad en su forma seca para proporcionar un apoyo diagnóstico oportuno en el primer nivel de atención, a partir de imágenes de fondo de o
+p29 [Highlight] 'Presentarlo en el documento, la matriz es un resumen' || Metodología
+p30 [Highlight] 'Alinear al objetivo' || d) ¿Cuál de las arquitecturas preentrenadas evaluadas alcanza el mejor desempeño en la tarea de clasificación planteada?
+p36 [Highlight] 'Usar formato APA' || Figura 1. Ejemplo de preprocesamiento de imágenes. Original (A); Recorte (B); Rotación de 90° (C); Rotación de 120° (D); Rotación de 180° (E); Rotación de 270° (F); Imagen especular (G). Tomado de Early Detection of Diab
+p45 [Highlight] 'Integrar antecedentes y estado del arte' || 2.1.11 ESTADO DEL ARTE
+p49 [Highlight] 'Usar el formato APA, para tablas, ecuaciones y figuras' || Tabla 5 Nota: Comparación de trabajos recientes sobre detección automatizada de enfermedades oculares
+p52 [Highlight] '' || Presente investigación Aprendizaje por transferencia con VGG-19, ResNet50 e InceptionV3 en condiciones homogéneas; CLAHE como preprocesamiento; rotación y variación cromática como aumento; partición por BRSET: 16 266 ret
+p52 [Text] 'Incluir como un párrafo después de la matriz.' || Presente investigación
+p61 [Highlight] 'Usar formato APA' || Instituto de Evaluación de Tecnologías en Salud e Investigación. (2019). Guía de práctica clínica para el diagnóstico y tratamiento de la degeneración macular relacionada a la edad: Guía en versión extensa (GPC N.° 22). 
+
+######## Tesis - Elias Joel Ortiz Matamoros - v1.8 feedback.pdf (93 p)
+p1 [Highlight] 'ia 36%, Nota 14' || Elias Joel Ortiz Matamoros - 20211361H
+p23 [Highlight] 'Alinear el problema, objetivo e hipótesis' || General: ¿Cómo incrementar el nivel de entendimiento del habla de las personas con disartria asociada a parálisis cerebral por parte de las personas con quienes interactúan? General: Diseñar, desarrollar y validar un sis
+p24 [Highlight] 'Quitar' || La hipótesis general se sostiene en la medida en que se cumplan las cuatro hipótesis específicas.
+p25 [Highlight] 'Indicar en trabajos futuros el uso de PRISMA' || PRISMA 2020
+p59 [Highlight] 'Todas las ecuaciones, figuras y tablas deben de citarse' || G: O₁ X O₂
+p60 [Highlight] 'De un solo sujeto?' || El corpus meta es de 600 emisiones etiquetadas,
+p60 [Highlight] 'Precisar el lugar y las fechas de las tomas de las muestras.' || POBLACIÓN Y MUESTRA
+p61 [Highlight] 'Indicar la separación de los datos para entrenar, de los datos para validar, indicando los porcentajes de acuerdo a la literatura' || TÉCNICAS E INSTRUMENTOS DE RECOLECCIÓN DE DATOS
+p66 [Highlight] 'Usar el formato APA' || Figura 5 Flujo de trabajo para el desarrollo de la investigación (adaptado de Guevara Vélez, 2018b)
+p83 [Highlight] 'Quitar' || 7. PLAN DE EJECUCIÓN Y CRONOGRAMA El plan de ejecución se organiza en cuatro hitos desarrollados a lo largo de cuatro meses. Cada hito declara sus actividades, la evidencia que lo acredita y el criterio que permite darlo
+p84 [Highlight] 'Quitar' || Tabla 9 Plan de ejecución por hitos.
+
+######## Tesis Primer Avance Francis Huamash feedback.pdf (37 p)
+p1 [Highlight] 'Nota 14, IA 35%' || Francis Junior Lenny Huamash Cabanillas
+p8 [Highlight] 'Considerar en trabajos futuros el uso de una metodología como el PRISMA' || ANTECEDENTES
+p8 [Highlight] 'hasta?' || 2023.
+p9 [Highlight] 'Citar en formato APA' || Li, Y., & Yan, K. (2025). Data Science in Finance and Economics, 5(1), 19–34.
+p13 [Highlight] 'Incluir una matriz resumen de todos los artículos, considerando como columnas lo indicado en un artículo review de tu tema, para justificar tu propuesta' || rastreo.
+p14 [Highlight] 'Usar el formato APA, para citar un autor' || los aplica a casos nuevos. (Hastie, T., Tibshirani, R., & Friedman, J. (2009). The Elements of Statistical Learning (2.ª ed.). Springer.)
+p14 [Highlight] 'Precisar que modelos usarás' || Aprendizaje automático:
+p15 [Highlight] 'Citar en formato APA e incluirlos en la lista de referencias' || que expresa esa probabilidad. (Hastie, T., Tibshirani, R., & Friedman, J. (2009). The Elements of Statistical Learning (2.ª ed.). Springer. Formulación aplicada a la fuga bancaria en Văduva et al. (2024) y Li y Yan (2025
+p23 [Highlight] 'Incluirlo en la matriz de consistencia, todo lo indicado en la matriz debe de estar en tu tesina' || b) Discriminación a volumen equiparado
+p26 [Highlight] 'Presentar en flujo' || METODO DE INVESTIGACIÓN
+p27 [Highlight] 'Precisar' || • Partición temporal del conjunto: entrenamiento en periodos anteriores, validación out-of-time en periodos posteriores.
+p27 [Highlight] 'Precisar los % de los datos que usarás para entrenar y validar' || • Producto de la fase: ABT documentada y diccionario de datos.
+p28 [Highlight] '¿Cuántos?' || Totalidad de clientes
+p35 [Highlight] 'Todas las tablas, figuras y ecuaciones deben de citarse' || Tabla 4.
+p35 [Highlight] 'Incluir una columna de fuente' || Variables Dimensiones Indicadores Fórmula VI (X): modalidad de identificación del riesgo de cese de abono No aplica: variable categórica simple Condición de ejecución Sin fórmula. vigente en = modelo
+
+######## Tesis_Avance_Nu#U00f1ez.docx feedback.pdf (46 p)
+p1 [Highlight] 'Nota 11, Urgente tenemos que revisar tu propuesta, IA 65%' || Robert Gianpierro Jesus Nuñez Poma
+p10 [Highlight] 'Citar' || superiores al 77.8% en
+p18 [Highlight] 'Presentar horizontalmente' || Tabla 2 Matriz de consistencia
+p18 [Text] 'Alinear problema, objetivo e hipótesis' || 
+p18 [Highlight] '¿Es posible diseñar...' || ¿De qué manera el diseño de un ecosistem a basado en
+p18 [Highlight] 'Un ecosistema .....permite mejorar la toma de decisiones...' || El diseño de un ecosiste ma basado en MAS guiado por RAG permitirá
+p18 [Highlight] 'Incluirlo en un capítulo' || Metodolo gía
+p21 [Highlight] 'Las tablas, figuras y ecuaciones deben de citarse' || Tabla 3
+p34 [Highlight] 'Falta la metodología, revisa esta propuesta para tu tesis: Elemento metodológico\tFormulación recomendada\rEnfoque\tCuantitativo\rTipo de investigación\tAplicada\rOrientación\tTecnológica, porque se desarrolla/implementa un artefacto MAS-RAG para resolver un problema de Ingeniería de Sistemas\rAlcance\tExplicativo, si realmente se pretende determinar el efecto del uso de MAS-RAG sobre la toma de decisiones\rDiseño\tCuasi-experimental, siempre que exista una condición de comparación válida sin asignación aleatoria\rVI\tUso del ecosistema basado en Sistemas Multi-Agente y RAG\rVD\tToma de decisiones de los analistas\rUnidad de análisis\tCada proceso/caso de toma de decisión del analista frente a un escenario de cambio en el entorno BI\rPoblación\tTotalidad de casos de toma de decisión definidos en el entorno BI objeto del estudio durante el período establecido\rMuestra\tCasos de decisión seleccionados según criterios explícitos; debe establecerse n y justificarse\rMuestreo\tNo probabilístico/intencional solo si se justifica por acceso y criterios técnicos\rTécnicas\tExperimentación/pruebas controladas, análisis de logs y observación estructurada\rInstrumentos\tProtocolo de casos de prueba, ficha de registro de decisiones, scripts de captura de métricas y logs\rAnálisis descriptivo\tMedia/mediana, desviación estándar o RIC, porcentajes, tiempos, exactitud, según indicador\rAnálisis inferencial\tPrueba para comparar las condiciones, seleccionada según diseño, escala y supuestos; acompañada de tamaño del efecto e IC\rValidez\tValidación del protocolo/casos de prueba y establecimiento previo de un ground truth para determinar la decisión correcta\rConfiabilidad/reproducibilidad\tMismas condiciones experimentales, casos, versión/configuración del LLM, configuración RAG, prompts/protocolo y número definido de repeticiones' || Capítulo III. Desarrollo del trabajo de Investigación
+p36 [Highlight] 'Todas las referencias deben de citarse, así como todos los autores citados, deben de estar en las referencias' || Haki, K., Rieder, A., Buchmann, L., & Schneider, A. W. (2023). Digital nudging for technical debt management at Credit Suisse. European Journal of Information Systems, 32(1), 64–80. https://doi.org/10.1080/0960085X.2022.
+
+######## delrio feedback.pdf (72 p)
+p1 [Highlight] 'Quitar para la siguiente versión de tu tesina' || Asesor MSc. Emilio Alverto Un Jan Liau Hing ¿? Asesor externo MSc. Nombres y Apellidos Completos ¿?
+p1 [Highlight] 'Nota 14, IA 47%' || Jairo Kazuo del Río Gutiérrez
+p3 [Highlight] 'Incluir al final' || Dedicatoria Sección opcional en la que el autor o los autores hacen mención a quién va dedicada la realización del trabajo. NOTA: La dedicatoria forma parte de la tabla de contenido, se le considera dentro de la sección 
+p4 [Highlight] 'Presentar en la última versión' || Agradecimientos Sección opcional en la que el autor o los autores hacen mención de las personas o instituciones que contribuyeron o apoyaron en la realización del trabajo. NOTA: Los agradecimientos forman parte de la tab
+p5 [Highlight] 'Quitar' || NOTA: El título “Resumen” debe iniciar inmediatamente después del margen, solo la primera letra al inicio de la palabra Resumen va en mayúscula, en negrita, centrado y con tamaño de letra 14 puntos. El texto debe ir just
+p6 [Highlight] 'Quitar' || NOTA: El abstract es el Resumen, traducido al idioma inglés. Debe iniciar inmediatamente después del margen, solo la primera letra al inicio de la palabra Abstract va en mayúscula, va en negrita, centrado y con tamaño de
+p11 [Highlight] 'Corregir' || Operacionalización preliminar de la variable independiente.......... ¡Error! Marcador no definido.
+p11 [Highlight] 'Falta' || Operacionalización preliminar de la variable independiente..........
+p11 [Highlight] 'Revisar las tablas, algunas no existen y otras no corresponden' || Tabla 5
+p25 [Highlight] 'Los valores justificar con artículos' || Hipótesis específicas
+p26 [Highlight] 'Todas las tablas configurar en formato APA, y citarlos' || Nivel Problema Objetivo A Línea base predictiva Modelo predictivo entrenado exclusivamente con variables estructuradas del inmueble. Sin recuperación documental y sin generación de texto explicativo B Predictivo con expl
+p27 [Highlight] 'Preséntalo en horizontal' || Matriz de consistencia de la investigación
+p27 [Highlight] 'Considerar una columna para la variable y las otras en la matriz de operacionalización de variables' || Dimensión
+p27 [Highlight] 'Presentarlo como pregunta: ¿En qué medida el sistema.....' || PG. No se conoce en qué medida el sistema híbrido mejora la calidad de la valoración referencial de departamentos en Lima Metropolitana
+p27 [Highlight] 'Alinear la pregunta, el objetivo y la hipótesis (general y específicos)' || PE1. No se conoce en qué medida un sistema que integra recuperación aumentada por generación y análisis predictivo mejora la consistencia de la valoración referencial de departamentos en Lima Metropolitana, en comparació
+p37 [Highlight] 'Incluir un párrafo de análisis, para justificar tu título.' || Síntesis comparativa
+p52 [Highlight] 'Definir' || periodo
+p52 [Highlight] 'Precisar con literatura los valores de la población y de la muestra' || Población
+p54 [Highlight] 'También presentarlo como flujo' || Tabla 8 Fases del procedimiento de investigación
