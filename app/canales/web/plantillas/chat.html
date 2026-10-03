@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat de prueba</title>
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; background: #f5f5f5; }
+    #mensajes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .burbuja { padding: 8px 12px; border-radius: 12px; max-width: 80%; white-space: pre-wrap; }
+    .cliente { align-self: flex-end; background: #d9fdd3; }
+    .agente { align-self: flex-start; background: #fff; }
+    .metricas { align-self: flex-start; font-size: 12px; color: #666; }
+    .error { color: #b00020; }
+    form { display: flex; gap: 8px; }
+    input[type=text] { flex: 1; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Chat de prueba</h1>
+  <div id="mensajes"></div>
+  <form hx-post="/chat" hx-target="#mensajes" hx-swap="beforeend"
+        hx-on::after-request="if (event.detail.successful) this.reset()">
+    <input type="hidden" name="conversacion_id" id="conversacion_id" value="">
+    <input type="text" name="texto" placeholder="Escribe tu consulta" required autocomplete="off">
+    <button type="submit">Enviar</button>
+  </form>
+</body>
+</html>

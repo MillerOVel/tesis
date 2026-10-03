@@ -1,0 +1,9 @@
+<div class="burbuja cliente">{{ texto_cliente }}</div>
+<div class="burbuja agente">{{ resultado.texto }}</div>
+{% set r = resultado.registro %}
+<div class="metricas{% if r.resultado == 'error' %} error{% endif %}">
+  {{ "%.2f"|format(r.t_total_ms / 1000) }} s · {{ r.tokens_entrada }}+{{ r.tokens_salida }} tokens ·
+  S/ {{ "%.6f"|format(r.costo_pen) }} · {{ r.modelo }}{% if r.resultado == 'error' %} · error{% endif %}
+</div>
+<input type="hidden" name="conversacion_id" id="conversacion_id"
+       value="{{ resultado.conversacion_id }}" hx-swap-oob="true">
