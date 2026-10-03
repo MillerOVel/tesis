@@ -12,14 +12,18 @@ RAIZ = Path(__file__).resolve().parent.parent
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archivo", nargs="?", default=RAIZ / "datos_demo" / "tienda_ropa.yaml")
+    parser.add_argument("--fotos", default=RAIZ / "datos_demo" / "fotos", type=Path)
     args = parser.parse_args()
     sesiones, catalogo, indexador = servicios()
     with sesiones() as sesion:
-        negocio = cargar_catalogo(sesion, catalogo, Path(args.archivo))
+        negocio = cargar_catalogo(sesion, catalogo, Path(args.archivo), args.fotos)
         sesion.commit()
+        fotos = sum(len(p.imagenes) for p in negocio.productos)
+        imagen = indexador.codificador_imagen.nombre if indexador.codificador_imagen else "—"
         print(
             f"Negocio «{negocio.nombre}»: {len(negocio.productos)} productos y "
-            f"{len(negocio.politicas)} políticas indexados con {indexador.codificador.nombre}.\n"
+            f"{len(negocio.politicas)} políticas indexados con {indexador.codificador.nombre}; "
+            f"{fotos} fotos indexadas con {imagen}.\n"
             f"Panel: /panel/{negocio.slug}  ·  Chat: /chat/{negocio.slug}"
         )
 

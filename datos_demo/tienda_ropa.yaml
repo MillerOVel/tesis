@@ -1,5 +1,6 @@
 # Catálogo FICTICIO para desarrollo y demostraciones. No contiene datos reales de ningún
 # negocio ni cliente (Ley N.º 29733). Precios en soles.
+# Fotos: datos_demo/fotos/<clave>_<n>.jpg|png|webp (fuentes y licencias en fotos/fuentes.csv).
 negocio:
   nombre: Moda Demo
   slug: moda-demo
@@ -15,6 +16,7 @@ politicas:
 
 productos:
   - nombre: Polo básico cuello redondo
+    clave: polo-basico
     categoria: polos
     precio: 35.00
     descripcion: Polo clásico de manga corta, corte regular, ideal para el día a día.
@@ -27,6 +29,7 @@ productos:
       - [L, blanco, 3]
       - [M, verde olivo, 2]
   - nombre: Polo oversize estampado
+    clave: polo-oversize
     categoria: polos
     precio: 45.00
     descripcion: Polo holgado con estampado gráfico en el pecho, estilo urbano.
@@ -37,6 +40,7 @@ productos:
       - [M, beige, 0]
       - [L, beige, 4]
   - nombre: Blusa de lino manga larga
+    clave: blusa-lino
     categoria: blusas
     precio: 59.90
     descripcion: Blusa fresca de lino con botones al frente, ideal para el verano.
@@ -46,6 +50,7 @@ productos:
       - [M, blanco, 2]
       - [M, celeste, 4]
   - nombre: Top deportivo con soporte medio
+    clave: top-deportivo
     categoria: ropa deportiva
     precio: 49.00
     descripcion: Top para entrenar, tela que absorbe el sudor y tirantes cruzados en la espalda.
@@ -55,6 +60,7 @@ productos:
       - [M, negro, 3]
       - [M, lila, 2]
   - nombre: Jean skinny tiro alto
+    clave: jean-skinny
     categoria: jeans
     precio: 89.00
     descripcion: Jean ajustado de tiro alto, tela elástica que se adapta al cuerpo.
@@ -66,6 +72,7 @@ productos:
       - ["28", negro, 0]
       - ["30", negro, 2]
   - nombre: Jean mom fit
+    clave: jean-mom
     categoria: jeans
     precio: 95.00
     descripcion: Jean de corte recto y holgado en la pierna, cintura alta, estilo noventero.
@@ -75,6 +82,7 @@ productos:
       - ["28", celeste, 3]
       - ["30", celeste, 2]
   - nombre: Pantalón cargo
+    clave: pantalon-cargo
     categoria: pantalones
     precio: 85.00
     descripcion: Pantalón amplio con bolsillos laterales y cintura con pretina elástica.
@@ -85,6 +93,7 @@ productos:
       - [M, negro, 3]
       - [L, beige, 1]
   - nombre: Short de jean desflecado
+    clave: short-jean
     categoria: shorts
     precio: 55.00
     descripcion: Short corto de jean con basta desflecada, tiro alto.
@@ -94,6 +103,7 @@ productos:
       - ["28", celeste, 4]
       - ["30", celeste, 0]
   - nombre: Falda plisada midi
+    clave: falda-plisada
     categoria: faldas
     precio: 69.00
     descripcion: Falda plisada a media pierna con cintura elástica, cae con movimiento.
@@ -103,6 +113,7 @@ productos:
       - [Única, palo rosa, 2]
       - [Única, verde esmeralda, 1]
   - nombre: Vestido floral de verano
+    clave: vestido-floral
     categoria: vestidos
     precio: 79.00
     descripcion: Vestido corto con estampado de flores pequeñas, tirantes regulables.
@@ -112,6 +123,7 @@ productos:
       - [M, rosado, 2]
       - [M, amarillo, 0]
   - nombre: Vestido negro de fiesta
+    clave: vestido-fiesta
     categoria: vestidos
     precio: 139.00
     descripcion: Vestido largo con abertura lateral y espalda descubierta, para eventos de noche.
@@ -121,6 +133,7 @@ productos:
       - [M, negro, 2]
       - [L, negro, 1]
   - nombre: Casaca de jean clásica
+    clave: casaca-jean
     categoria: casacas
     precio: 129.00
     descripcion: Casaca de jean con botones metálicos y bolsillos en el pecho.
@@ -129,6 +142,7 @@ productos:
       - [M, azul, 2]
       - [L, azul, 1]
   - nombre: Casaca cortavientos impermeable
+    clave: casaca-cortavientos
     categoria: casacas
     precio: 149.00
     descripcion: Casaca ligera con capucha, repele el agua y el viento; se guarda en su bolsillo.
@@ -138,6 +152,7 @@ productos:
       - [L, negro, 2]
       - [M, rojo, 1, 159.00]
   - nombre: Polerón con capucha
+    clave: poleron-capucha
     categoria: polerones
     precio: 99.00
     descripcion: Polerón abrigador con capucha y bolsillo canguro, interior afelpado.
@@ -148,6 +163,7 @@ productos:
       - [L, negro, 3]
       - [XL, negro, 0]
   - nombre: Cárdigan tejido
+    clave: cardigan
     categoria: chompas
     precio: 89.00
     descripcion: Cárdigan de punto grueso con botones, abriga sin pesar.
@@ -156,6 +172,7 @@ productos:
       - [Única, crema, 3]
       - [Única, marrón, 2]
   - nombre: Leggings deportivos
+    clave: leggings
     categoria: ropa deportiva
     precio: 59.00
     descripcion: Leggings de tiro alto que no transparentan, con bolsillo lateral para el celular.
@@ -165,6 +182,7 @@ productos:
       - [M, negro, 4]
       - [L, azul marino, 2]
   - nombre: Zapatillas urbanas blancas
+    clave: zapatillas-blancas
     categoria: calzado
     precio: 149.00
     descripcion: Zapatillas de caña baja, suela de goma, combinan con todo.
@@ -175,6 +193,7 @@ productos:
       - ["38", blanco, 1]
       - ["39", blanco, 0]
   - nombre: Sandalias de plataforma
+    clave: sandalias-plataforma
     categoria: calzado
     precio: 89.00
     descripcion: Sandalias con plataforma de 4 cm y correa ajustable al tobillo.
@@ -184,6 +203,7 @@ productos:
       - ["37", camel, 3]
       - ["38", camel, 1]
   - nombre: Cartera bandolera pequeña
+    clave: cartera-bandolera
     categoria: accesorios
     precio: 69.00
     descripcion: Cartera pequeña con correa larga regulable y cierre metálico.
@@ -192,6 +212,7 @@ productos:
       - ["", negro, 4]
       - ["", camel, 2]
   - nombre: Gorra bordada
+    clave: gorra
     categoria: accesorios
     precio: 39.00
     descripcion: Gorra de visera curva con logo bordado y ajuste trasero.
