@@ -8,9 +8,9 @@ from app.catalogo.servicio import (
     leer_atributos,
     leer_precio,
     leer_stock,
-    tipo_imagen,
 )
 from app.datos.modelos import Negocio, Politica
+from app.vision.imagenes import ImagenInvalida, tipo_imagen
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"\0" * 20
 JPG = b"\xff\xd8\xff\xe0" + b"\0" * 20
@@ -54,9 +54,9 @@ def test_tipo_imagen_por_firma():
     assert tipo_imagen(PNG) == ("image/png", "png")
     assert tipo_imagen(JPG) == ("image/jpeg", "jpg")
     assert tipo_imagen(WEBP) == ("image/webp", "webp")
-    with pytest.raises(ErrorValidacion):
+    with pytest.raises(ImagenInvalida):
         tipo_imagen(b"GIF89a")
-    with pytest.raises(ErrorValidacion, match="5 MB"):
+    with pytest.raises(ImagenInvalida, match="5 MB"):
         tipo_imagen(PNG + b"\0" * 5 * 1024 * 1024)
 
 
