@@ -1,0 +1,5 @@
+# Instrucciones del agente. El archivo de prompt se versiona; cambiarlo cambia la huella
+# de configuración registrada en cada respuesta.
+prompt_sistema: prompts/sistema_v1.md
+# Mensajes previos de la conversación que se envían al modelo.
+max_turnos_historial: 10

@@ -1,0 +1,5 @@
+# Parámetros de recuperación (RAG). Se usan desde el sprint 1.
+top_k: 5
+umbral_similitud: 0.0
+modelo_embeddings_texto: intfloat/multilingual-e5-base
+modelo_embeddings_imagen: openai/clip-vit-base-patch32

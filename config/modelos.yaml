@@ -1,0 +1,13 @@
+# Modelo de generación usado por el motor conversacional.
+# Provisional para el sprint 0; la selección final se hace en el sprint 3 con el
+# subconjunto de desarrollo del corpus (criterios D1 y D3).
+generacion:
+  proveedor: gemini
+  # Identificador fijo (no usar alias "-latest", cambian sin aviso).
+  modelo: gemini-3.5-flash-lite
+  # Versión que reporta la API para este modelo (listado de modelos, 3 de octubre de 2026).
+  version: 3.5-flash-lite-07-2026
+  temperatura: 0
+  max_tokens_salida: 1024
+  # Tiempo máximo de espera de la API, en segundos.
+  tiempo_espera_s: 30
