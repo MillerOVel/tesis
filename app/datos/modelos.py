@@ -188,6 +188,9 @@ class Mensaje(Base):
     # "cliente" o "agente"
     rol: Mapped[str] = mapped_column(String(10))
     texto: Mapped[str] = mapped_column(Text)
+    tiene_imagen: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    # Foto del cliente en la carpeta de medios (nulo si no se guardan las fotos de clientes).
+    imagen_ruta: Mapped[str | None] = mapped_column(String(255))
     creado_en: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_ahora)
 
     conversacion: Mapped[Conversacion] = relationship(back_populates="mensajes")
@@ -213,10 +216,14 @@ class RegistroRespuesta(Base):
     t_recuperacion_ms: Mapped[float | None] = mapped_column(Float)
     t_generacion_ms: Mapped[float | None] = mapped_column(Float)
 
-    # Tokens. tokens_salida incluye tokens_razonamiento (se cobran como salida).
+    # Tokens de todas las llamadas al modelo (generación + análisis de imagen).
+    # tokens_salida incluye tokens_razonamiento (se cobran como salida).
     tokens_entrada: Mapped[int] = mapped_column(Integer, default=0)
     tokens_salida: Mapped[int] = mapped_column(Integer, default=0)
     tokens_razonamiento: Mapped[int] = mapped_column(Integer, default=0)
+    # Parte de los tokens anteriores que corresponde al análisis de la imagen.
+    tokens_entrada_vision: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    tokens_salida_vision: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
     costo_usd: Mapped[float] = mapped_column(Float, default=0.0)
     costo_pen: Mapped[float] = mapped_column(Float, default=0.0)
@@ -229,6 +236,11 @@ class RegistroRespuesta(Base):
     version_reportada: Mapped[str | None] = mapped_column(String(80))
     temperatura: Mapped[float] = mapped_column(Float)
     vision_habilitada: Mapped[bool] = mapped_column(Boolean)
+    # Consulta con foto del cliente (D3.2) y estrategia aplicada (nula si no se usó visión).
+    tiene_imagen: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    estrategia_vision: Mapped[str | None] = mapped_column(String(20))
+    # Descripción de la foto, productos de cada ruta (texto, clip) y errores de visión.
+    vision_detalle: Mapped[dict | None] = mapped_column(JSON)
     # Recuperación: modelo de embeddings y fragmentos entregados al modelo
     # ([{"tipo", "ref_id", "puntaje"}]); sirve para comparar con productos_esperados del corpus.
     modelo_embeddings: Mapped[str | None] = mapped_column(String(120))

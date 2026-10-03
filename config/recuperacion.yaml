@@ -9,4 +9,3 @@ umbral_similitud: 0.0
 politicas: siempre
 # "falso" usa un codificador determinista sin red (pruebas automatizadas).
 modelo_embeddings_texto: intfloat/multilingual-e5-base
-modelo_embeddings_imagen: openai/clip-vit-base-patch32

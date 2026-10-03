@@ -4,7 +4,9 @@ Los canales (chat web, Telegram) solo llaman a `MotorConversacional.responder`.
 """
 
 import logging
-from dataclasses import dataclass
+import uuid
+from dataclasses import dataclass, field
+from pathlib import Path
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload, sessionmaker
@@ -19,15 +21,21 @@ from app.datos.modelos import (
     RegistroRespuesta,
 )
 from app.metricas import Cronometro, calcular_costo
-from app.motor.contexto import construir_instrucciones
+from app.motor.contexto import construir_instrucciones, texto_foto
 from app.motor.proveedor import ErrorProveedor, ProveedorLLM, RespuestaLLM, Turno
 from app.recuperacion.base import Recuperado, Recuperador
+from app.recuperacion.fusion import fusionar_rrf
+from app.recuperacion.vectorial import productos_por_imagen
+from app.vision.base import UsoModelo
+from app.vision.imagenes import tipo_imagen
+from app.vision.servicio import AnalisisFoto, ComponenteVision
 
 log = logging.getLogger(__name__)
 
 MENSAJE_FALLA = (
     "Disculpa, en este momento no puedo responder. El negocio revisará tu mensaje pronto."
 )
+MARCA_FOTO = "[El cliente envió una foto]"
 
 
 class NegocioNoEncontrado(LookupError):
@@ -41,6 +49,17 @@ class Resultado:
     registro: RegistroRespuesta
 
 
+@dataclass
+class _Estado:
+    """Lo que se acumula durante una respuesta para el registro de métricas."""
+
+    respuesta: RespuestaLLM | None = None
+    recuperados: list[Recuperado] = field(default_factory=list)
+    foto: AnalisisFoto | None = None
+    rutas: dict[str, list[int]] = field(default_factory=dict)
+    error: str | None = None
+
+
 class MotorConversacional:
     def __init__(
         self,
@@ -48,104 +67,168 @@ class MotorConversacional:
         proveedor: ProveedorLLM,
         sesiones: sessionmaker,
         recuperador: Recuperador,
+        vision: ComponenteVision | None = None,
+        dir_medios: Path | None = None,
     ) -> None:
         self.config = config
         self.proveedor = proveedor
         self.sesiones = sesiones
         self.recuperador = recuperador
+        self.vision = vision
+        self.dir_medios = Path(dir_medios) if dir_medios else None
+
+    @property
+    def vision_activa(self) -> bool:
+        return self.config.vision.habilitada and self.vision is not None
 
     def responder(
-        self, negocio_id: int, texto: str, canal: str, conversacion_id: str | None = None
+        self,
+        negocio_id: int,
+        texto: str,
+        canal: str,
+        conversacion_id: str | None = None,
+        imagen: bytes | None = None,
     ) -> Resultado:
+        """Responde un mensaje del cliente (texto y, opcionalmente, una foto).
+
+        Lanza `ImagenInvalida` si la foto no es JPG, PNG o WEBP de hasta 5 MB.
+        """
         crono = Cronometro()
+        tipo_mime = tipo_imagen(imagen)[0] if imagen is not None else None
         with self.sesiones() as sesion:
             negocio = sesion.get(Negocio, negocio_id)
             if negocio is None:
                 raise NegocioNoEncontrado(negocio_id)
             conversacion = self._obtener_conversacion(sesion, negocio_id, conversacion_id, canal)
             historial = self._historial(sesion, conversacion.id)
-            mensaje_cliente = Mensaje(conversacion_id=conversacion.id, rol="cliente", texto=texto)
+            mensaje_cliente = Mensaje(
+                conversacion_id=conversacion.id,
+                rol="cliente",
+                texto=texto,
+                tiene_imagen=imagen is not None,
+                imagen_ruta=self._guardar_foto(negocio_id, imagen),
+            )
             sesion.add(mensaje_cliente)
             sesion.flush()
 
-            respuesta: RespuestaLLM | None = None
-            recuperados: list[Recuperado] = []
-            error: str | None = None
+            estado = _Estado()
             try:
+                if imagen is not None and self.vision_activa:
+                    with crono.etapa("imagen"):
+                        estado.foto = self.vision.analizar(imagen, tipo_mime)
                 with crono.etapa("recuperacion"):
-                    consulta = self._consulta(historial, texto)
-                    recuperados, productos, politicas = self._recuperar(sesion, negocio, consulta)
+                    productos, politicas = self._recuperar(
+                        sesion, negocio, self._consulta(historial, texto), estado
+                    )
                 with crono.etapa("generacion"):
                     g = self.config.generacion
-                    respuesta = self.proveedor.generar(
+                    descripcion = estado.foto.descripcion if estado.foto else None
+                    estado.respuesta = self.proveedor.generar(
                         construir_instrucciones(
                             self.config.prompt_sistema,
                             negocio,
                             productos,
                             politicas,
                             self.config.agente.tono_por_defecto,
+                            texto_foto(imagen is not None, self.vision_activa, descripcion),
                         ),
-                        [*historial, Turno("cliente", texto)],
+                        [*historial, Turno("cliente", _texto_turno(texto, imagen is not None))],
                         modelo=g.modelo,
                         temperatura=g.temperatura,
                         max_tokens_salida=g.max_tokens_salida,
                     )
             except ErrorProveedor as exc:
-                error = str(exc)
+                estado.error = str(exc)
             except Exception as exc:  # la falla se registra; el cliente recibe MENSAJE_FALLA
                 log.exception("Falla al responder")
-                error = f"{type(exc).__name__}: {exc}"
+                estado.error = f"{type(exc).__name__}: {exc}"
 
             mensaje_agente = None
-            if respuesta is not None:
+            if estado.respuesta is not None:
                 mensaje_agente = Mensaje(
-                    conversacion_id=conversacion.id, rol="agente", texto=respuesta.texto
+                    conversacion_id=conversacion.id, rol="agente", texto=estado.respuesta.texto
                 )
                 sesion.add(mensaje_agente)
                 sesion.flush()
 
             crono.detener()
             registro = self._registro(
-                conversacion,
-                mensaje_cliente,
-                mensaje_agente,
-                canal,
-                crono,
-                respuesta,
-                recuperados,
-                error,
+                conversacion, mensaje_cliente, mensaje_agente, canal, crono, estado
             )
             sesion.add(registro)
             sesion.commit()
             return Resultado(
                 conversacion_id=conversacion.id,
-                texto=respuesta.texto if respuesta else MENSAJE_FALLA,
+                texto=estado.respuesta.texto if estado.respuesta else MENSAJE_FALLA,
                 registro=registro,
             )
+
+    def _guardar_foto(self, negocio_id: int, imagen: bytes | None) -> str | None:
+        """Guarda la foto del cliente en la carpeta de medios local si la configuración lo
+        permite (Ley N.º 29733: nunca se sube al repositorio)."""
+        if imagen is None or self.dir_medios is None:
+            return None
+        if not self.config.vision.guardar_imagenes_clientes:
+            return None
+        ruta = f"consultas/{negocio_id}/{uuid.uuid4().hex}.{tipo_imagen(imagen)[1]}"
+        destino = self.dir_medios / ruta
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_bytes(imagen)
+        return ruta
 
     def _consulta(self, historial: list[Turno], texto: str) -> str:
         """Texto de búsqueda: el mensaje actual y los anteriores del cliente."""
         n = self.config.agente.mensajes_cliente_en_consulta
         previos = [t.texto for t in historial if t.rol == "cliente"][-(n - 1) :] if n > 1 else []
-        return "\n".join([*previos, texto])
+        return "\n".join(t for t in [*previos, texto] if t.replace(MARCA_FOTO, "").strip())
 
     def _recuperar(
-        self, sesion: Session, negocio: Negocio, consulta: str
-    ) -> tuple[list[Recuperado], list[Producto], list[Politica]]:
-        r = self.config.recuperacion
-        recuperados = self.recuperador.recuperar(
-            sesion, negocio.id, consulta, "producto", r.top_k, r.umbral_similitud
-        )
-        if r.politicas == "recuperar":
-            recuperados += self.recuperador.recuperar(
+        self, sesion: Session, negocio: Negocio, consulta: str, estado: _Estado
+    ) -> tuple[list[Producto], list[Politica]]:
+        r, v = self.config.recuperacion, self.config.vision
+        foto = estado.foto
+        if foto and foto.descripcion:
+            consulta = "\n".join(x for x in (consulta, foto.descripcion.como_texto()) if x)
+
+        # Ruta de texto (E5). Con foto, aporta candidatos a la fusión.
+        con_foto = foto is not None
+        rankings: list[list[Recuperado]] = []
+        if consulta.strip():
+            ranking_texto = self.recuperador.recuperar(
+                sesion, negocio.id, consulta, "producto",
+                v.candidatos_por_ruta if con_foto else r.top_k, r.umbral_similitud,
+            )  # fmt: skip
+            rankings.append(ranking_texto)
+            estado.rutas["texto"] = [x.ref_id for x in ranking_texto]
+        # Ruta de imagen (CLIP).
+        if foto and foto.vector is not None:
+            ranking_clip = productos_por_imagen(
+                sesion, negocio.id, foto.vector, self.vision.codificador_imagen.nombre,
+                v.candidatos_por_ruta, v.umbral_clip,
+            )  # fmt: skip
+            rankings.append(ranking_clip)
+            estado.rutas["clip"] = [x.ref_id for x in ranking_clip]
+
+        if len(rankings) > 1:
+            productos_rec = fusionar_rrf(rankings, v.rrf_k)[: r.top_k]
+        else:
+            productos_rec = rankings[0][: r.top_k] if rankings else []
+        estado.recuperados = list(productos_rec)
+
+        if r.politicas == "recuperar" and consulta.strip():
+            rec_pol = self.recuperador.recuperar(
                 sesion, negocio.id, consulta, "politica", r.top_k, r.umbral_similitud
             )
-            ids_pol = [x.ref_id for x in recuperados if x.tipo == "politica"]
+            estado.recuperados += rec_pol
+            ids_pol = {x.ref_id for x in rec_pol}
             politicas = [p for p in negocio.politicas if p.id in ids_pol]
+        elif r.politicas == "recuperar":
+            politicas = []
         else:
             politicas = list(negocio.politicas)
-        # Datos vigentes (precio, stock) leídos de la base, en el orden de similitud.
-        ids = [x.ref_id for x in recuperados if x.tipo == "producto"]
+
+        # Datos vigentes (precio, stock) leídos de la base, en el orden de la recuperación.
+        ids = [x.ref_id for x in productos_rec]
         por_id = {
             p.id: p
             for p in sesion.scalars(
@@ -154,8 +237,7 @@ class MotorConversacional:
                 .options(selectinload(Producto.variantes))
             )
         }
-        productos = [por_id[i] for i in ids if i in por_id]
-        return recuperados, productos, politicas
+        return [por_id[i] for i in ids if i in por_id], politicas
 
     def _obtener_conversacion(
         self, sesion: Session, negocio_id: int, conversacion_id: str | None, canal: str
@@ -179,7 +261,7 @@ class MotorConversacional:
             .order_by(Mensaje.id.desc())
             .limit(limite)
         ).all()
-        return [Turno(m.rol, m.texto) for m in reversed(filas)]
+        return [Turno(m.rol, _texto_turno(m.texto, m.tiene_imagen)) for m in reversed(filas)]
 
     def _registro(
         self,
@@ -188,15 +270,22 @@ class MotorConversacional:
         mensaje_agente: Mensaje | None,
         canal: str,
         crono: Cronometro,
-        respuesta: RespuestaLLM | None,
-        recuperados: list[Recuperado],
-        error: str | None,
+        estado: _Estado,
     ) -> RegistroRespuesta:
         g = self.config.generacion
         moneda = self.config.precios.moneda
-        entrada = respuesta.tokens_entrada if respuesta else 0
-        salida = respuesta.tokens_salida if respuesta else 0
-        costo = calcular_costo(entrada, salida, self.config.precios.de(g.modelo), moneda)
+        respuesta = estado.respuesta
+        uso_vision = estado.foto.uso if estado.foto else UsoModelo()
+        uso = uso_vision + (
+            UsoModelo(
+                respuesta.tokens_entrada, respuesta.tokens_salida, respuesta.tokens_razonamiento
+            )
+            if respuesta
+            else UsoModelo()
+        )
+        costo = calcular_costo(
+            uso.tokens_entrada, uso.tokens_salida, self.config.precios.de(g.modelo), moneda
+        )
         return RegistroRespuesta(
             conversacion_id=conversacion.id,
             negocio_id=conversacion.negocio_id,
@@ -207,9 +296,11 @@ class MotorConversacional:
             t_imagen_ms=crono.etapas_ms["imagen"],
             t_recuperacion_ms=crono.etapas_ms["recuperacion"],
             t_generacion_ms=crono.etapas_ms["generacion"],
-            tokens_entrada=entrada,
-            tokens_salida=salida,
-            tokens_razonamiento=respuesta.tokens_razonamiento if respuesta else 0,
+            tokens_entrada=uso.tokens_entrada,
+            tokens_salida=uso.tokens_salida,
+            tokens_razonamiento=uso.tokens_razonamiento,
+            tokens_entrada_vision=uso_vision.tokens_entrada,
+            tokens_salida_vision=uso_vision.tokens_salida,
             costo_usd=costo.usd,
             costo_pen=costo.pen,
             pen_por_usd=moneda.pen_por_usd,
@@ -219,12 +310,36 @@ class MotorConversacional:
             version_reportada=respuesta.version_reportada if respuesta else None,
             temperatura=g.temperatura,
             vision_habilitada=self.config.vision.habilitada,
+            tiene_imagen=mensaje_cliente.tiene_imagen,
+            estrategia_vision=self.config.vision.estrategia if estado.foto else None,
+            vision_detalle=_detalle_vision(
+                estado, self.vision.codificador_imagen.nombre if self.vision else None
+            ),
             huella_config=self.config.huella,
             modelo_embeddings=self.recuperador.nombre_modelo,
             fragmentos_recuperados=[
                 {"tipo": x.tipo, "ref_id": x.ref_id, "puntaje": round(x.puntaje, 6)}
-                for x in recuperados
+                for x in estado.recuperados
             ],
             resultado="ok" if respuesta else "error",
-            detalle_error=error,
+            detalle_error=estado.error,
         )
+
+
+def _texto_turno(texto: str, tiene_imagen: bool) -> str:
+    if not tiene_imagen:
+        return texto
+    return f"{texto}\n{MARCA_FOTO}" if texto.strip() else MARCA_FOTO
+
+
+def _detalle_vision(estado: _Estado, modelo_clip: str | None) -> dict | None:
+    if estado.foto is None:
+        return None
+    d = estado.foto.descripcion
+    return {
+        "descripcion": d.como_texto() if d else None,
+        "es_moda": d.es_moda if d else None,
+        "modelo_clip": modelo_clip if estado.foto.vector is not None else None,
+        "rutas": estado.rutas,
+        "errores": estado.foto.errores,
+    }

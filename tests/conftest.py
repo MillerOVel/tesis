@@ -13,6 +13,7 @@ from app.datos.modelos import Base
 from app.recuperacion.codificadores import CodificadorFalso
 from app.recuperacion.indexador import Indexador
 from app.recuperacion.vectorial import RecuperadorVectorial
+from app.vision.codificadores import CodificadorImagenFalso
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -25,6 +26,7 @@ def config():
         update={
             "generacion": c.generacion.model_copy(update={"proveedor": "falso", "modelo": "falso"}),
             "recuperacion": c.recuperacion.model_copy(update={"modelo_embeddings_texto": "falso"}),
+            "vision": c.vision.model_copy(update={"modelo_embeddings_imagen": "falso"}),
         }
     )
 
@@ -59,8 +61,13 @@ def recuperador(codificador):
 
 
 @pytest.fixture
-def catalogo(codificador, tmp_path):
-    return ServicioCatalogo(Indexador(codificador), tmp_path / "medios")
+def codificador_imagen():
+    return CodificadorImagenFalso()
+
+
+@pytest.fixture
+def catalogo(codificador, codificador_imagen, tmp_path):
+    return ServicioCatalogo(Indexador(codificador, codificador_imagen), tmp_path / "medios")
 
 
 def _producto(nombre, precio, categoria, descripcion, variantes, **atributos):
