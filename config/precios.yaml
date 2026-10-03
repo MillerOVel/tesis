@@ -9,11 +9,12 @@ moneda:
 
 modelos:
   gemini-3.5-flash-lite:
+    # Nivel de pago, modo estándar. Los tokens de razonamiento se cobran como salida.
     entrada_usd_por_millon: 0.30
     salida_usd_por_millon: 2.50
     fecha: 2026-10-03
-    fuente: "Fuentes secundarias (benchlm.ai, eesel.ai); verificar en https://ai.google.dev/gemini-api/docs/pricing"
-    verificado_oficial: false
+    fuente: "Google, precios de la API de Gemini: https://ai.google.dev/gemini-api/docs/pricing"
+    verificado_oficial: true
   gemini-3.5-flash:
     entrada_usd_por_millon: 1.50
     salida_usd_por_millon: 9.00
