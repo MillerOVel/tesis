@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section>
+  <h1>Tus negocios</h1>
+  {% if negocios %}
+  <ul>{% for n in negocios %}<li><a href="/panel/{{ n.slug }}">{{ n.nombre }}</a></li>{% endfor %}</ul>
+  {% else %}<p>Todavía no registras ningún negocio.</p>{% endif %}
+</section>
+<section>
+  <h2>Registrar un negocio</h2>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post" action="/panel/negocios">
+    <label for="nombre">Nombre del negocio</label>
+    <input type="text" id="nombre" name="nombre" required maxlength="120">
+    <div class="acciones"><button type="submit">Registrar</button></div>
+  </form>
+</section>
+{% endblock %}

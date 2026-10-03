@@ -3,20 +3,35 @@
 Los canales (chat web, Telegram) solo llaman a `MotorConversacional.responder`.
 """
 
+import logging
 from dataclasses import dataclass
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import Session, selectinload, sessionmaker
 
 from app.config import Configuracion
-from app.datos.modelos import Conversacion, Mensaje, RegistroRespuesta
+from app.datos.modelos import (
+    Conversacion,
+    Mensaje,
+    Negocio,
+    Politica,
+    Producto,
+    RegistroRespuesta,
+)
 from app.metricas import Cronometro, calcular_costo
+from app.motor.contexto import construir_instrucciones
 from app.motor.proveedor import ErrorProveedor, ProveedorLLM, RespuestaLLM, Turno
-from app.recuperacion import Fragmento, Recuperador, RecuperadorVacio
+from app.recuperacion.base import Recuperado, Recuperador
+
+log = logging.getLogger(__name__)
 
 MENSAJE_FALLA = (
     "Disculpa, en este momento no puedo responder. El negocio revisará tu mensaje pronto."
 )
+
+
+class NegocioNoEncontrado(LookupError):
+    pass
 
 
 @dataclass(frozen=True)
@@ -32,31 +47,44 @@ class MotorConversacional:
         config: Configuracion,
         proveedor: ProveedorLLM,
         sesiones: sessionmaker,
-        recuperador: Recuperador | None = None,
+        recuperador: Recuperador,
     ) -> None:
         self.config = config
         self.proveedor = proveedor
         self.sesiones = sesiones
-        self.recuperador = recuperador or RecuperadorVacio()
+        self.recuperador = recuperador
 
-    def responder(self, texto: str, canal: str, conversacion_id: str | None = None) -> Resultado:
+    def responder(
+        self, negocio_id: int, texto: str, canal: str, conversacion_id: str | None = None
+    ) -> Resultado:
         crono = Cronometro()
         with self.sesiones() as sesion:
-            conversacion = self._obtener_conversacion(sesion, conversacion_id, canal)
+            negocio = sesion.get(Negocio, negocio_id)
+            if negocio is None:
+                raise NegocioNoEncontrado(negocio_id)
+            conversacion = self._obtener_conversacion(sesion, negocio_id, conversacion_id, canal)
             historial = self._historial(sesion, conversacion.id)
             mensaje_cliente = Mensaje(conversacion_id=conversacion.id, rol="cliente", texto=texto)
             sesion.add(mensaje_cliente)
             sesion.flush()
 
             respuesta: RespuestaLLM | None = None
+            recuperados: list[Recuperado] = []
             error: str | None = None
             try:
                 with crono.etapa("recuperacion"):
-                    fragmentos = self.recuperador.recuperar(texto, self.config.recuperacion.top_k)
+                    consulta = self._consulta(historial, texto)
+                    recuperados, productos, politicas = self._recuperar(sesion, negocio, consulta)
                 with crono.etapa("generacion"):
                     g = self.config.generacion
                     respuesta = self.proveedor.generar(
-                        self._instrucciones(fragmentos),
+                        construir_instrucciones(
+                            self.config.prompt_sistema,
+                            negocio,
+                            productos,
+                            politicas,
+                            self.config.agente.tono_por_defecto,
+                        ),
                         [*historial, Turno("cliente", texto)],
                         modelo=g.modelo,
                         temperatura=g.temperatura,
@@ -64,6 +92,9 @@ class MotorConversacional:
                     )
             except ErrorProveedor as exc:
                 error = str(exc)
+            except Exception as exc:  # la falla se registra; el cliente recibe MENSAJE_FALLA
+                log.exception("Falla al responder")
+                error = f"{type(exc).__name__}: {exc}"
 
             mensaje_agente = None
             if respuesta is not None:
@@ -75,7 +106,14 @@ class MotorConversacional:
 
             crono.detener()
             registro = self._registro(
-                conversacion, mensaje_cliente, mensaje_agente, canal, crono, respuesta, error
+                conversacion,
+                mensaje_cliente,
+                mensaje_agente,
+                canal,
+                crono,
+                respuesta,
+                recuperados,
+                error,
             )
             sesion.add(registro)
             sesion.commit()
@@ -85,14 +123,48 @@ class MotorConversacional:
                 registro=registro,
             )
 
+    def _consulta(self, historial: list[Turno], texto: str) -> str:
+        """Texto de búsqueda: el mensaje actual y los anteriores del cliente."""
+        n = self.config.agente.mensajes_cliente_en_consulta
+        previos = [t.texto for t in historial if t.rol == "cliente"][-(n - 1) :] if n > 1 else []
+        return "\n".join([*previos, texto])
+
+    def _recuperar(
+        self, sesion: Session, negocio: Negocio, consulta: str
+    ) -> tuple[list[Recuperado], list[Producto], list[Politica]]:
+        r = self.config.recuperacion
+        recuperados = self.recuperador.recuperar(
+            sesion, negocio.id, consulta, "producto", r.top_k, r.umbral_similitud
+        )
+        if r.politicas == "recuperar":
+            recuperados += self.recuperador.recuperar(
+                sesion, negocio.id, consulta, "politica", r.top_k, r.umbral_similitud
+            )
+            ids_pol = [x.ref_id for x in recuperados if x.tipo == "politica"]
+            politicas = [p for p in negocio.politicas if p.id in ids_pol]
+        else:
+            politicas = list(negocio.politicas)
+        # Datos vigentes (precio, stock) leídos de la base, en el orden de similitud.
+        ids = [x.ref_id for x in recuperados if x.tipo == "producto"]
+        por_id = {
+            p.id: p
+            for p in sesion.scalars(
+                select(Producto)
+                .where(Producto.negocio_id == negocio.id, Producto.id.in_(ids))
+                .options(selectinload(Producto.variantes))
+            )
+        }
+        productos = [por_id[i] for i in ids if i in por_id]
+        return recuperados, productos, politicas
+
     def _obtener_conversacion(
-        self, sesion: Session, conversacion_id: str | None, canal: str
+        self, sesion: Session, negocio_id: int, conversacion_id: str | None, canal: str
     ) -> Conversacion:
         if conversacion_id:
             conversacion = sesion.get(Conversacion, conversacion_id)
-            if conversacion is not None:
+            if conversacion is not None and conversacion.negocio_id == negocio_id:
                 return conversacion
-        conversacion = Conversacion(canal=canal)
+        conversacion = Conversacion(negocio_id=negocio_id, canal=canal)
         sesion.add(conversacion)
         sesion.flush()
         return conversacion
@@ -109,12 +181,6 @@ class MotorConversacional:
         ).all()
         return [Turno(m.rol, m.texto) for m in reversed(filas)]
 
-    def _instrucciones(self, fragmentos: list[Fragmento]) -> str:
-        if not fragmentos:
-            return self.config.prompt_sistema
-        contexto = "\n".join(f"- [{f.fuente}] {f.texto}" for f in fragmentos)
-        return f"{self.config.prompt_sistema}\n\nDatos del negocio:\n{contexto}"
-
     def _registro(
         self,
         conversacion: Conversacion,
@@ -123,6 +189,7 @@ class MotorConversacional:
         canal: str,
         crono: Cronometro,
         respuesta: RespuestaLLM | None,
+        recuperados: list[Recuperado],
         error: str | None,
     ) -> RegistroRespuesta:
         g = self.config.generacion
@@ -132,6 +199,7 @@ class MotorConversacional:
         costo = calcular_costo(entrada, salida, self.config.precios.de(g.modelo), moneda)
         return RegistroRespuesta(
             conversacion_id=conversacion.id,
+            negocio_id=conversacion.negocio_id,
             mensaje_cliente_id=mensaje_cliente.id,
             mensaje_agente_id=mensaje_agente.id if mensaje_agente else None,
             canal=canal,
@@ -152,6 +220,11 @@ class MotorConversacional:
             temperatura=g.temperatura,
             vision_habilitada=self.config.vision.habilitada,
             huella_config=self.config.huella,
+            modelo_embeddings=self.recuperador.nombre_modelo,
+            fragmentos_recuperados=[
+                {"tipo": x.tipo, "ref_id": x.ref_id, "puntaje": round(x.puntaje, 6)}
+                for x in recuperados
+            ],
             resultado="ok" if respuesta else "error",
             detalle_error=error,
         )

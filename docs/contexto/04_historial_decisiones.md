@@ -80,3 +80,38 @@ al PMV solo si Miller lo pide.
   - *Evidencia:* respuesta a "hola" en 0.80–0.95 s, 95 + 16 tokens, S/ 0.00023 (precios sin
     verificar); 24 pruebas automatizadas en SQLite y Postgres.
 
+- **2026-10-03 — Sprint 1: catálogo y recuperación (RAG de texto).**
+  - *Multinegocio:* todo dato del catálogo, conversación y registro lleva `negocio_id`; la
+    recuperación filtra por negocio para que nunca se mezclen catálogos.
+  - *Qué se indexa:* un texto descriptivo por producto (nombre, categoría, descripción,
+    atributos, colores y tallas) con multilingual-E5 (prefijos `query:`/`passage:`). Precio y
+    stock **no** se indexan: tras recuperar, el motor lee los datos vigentes de la base y los
+    entrega al modelo en una ficha por producto. Así un cambio de stock se refleja de inmediato
+    sin reindexar y el modelo no responde con existencias desactualizadas.
+  - *Políticas (envío, horarios, pagos, cambios):* se entregan completas en cada consulta
+    (`politicas: siempre`), porque son pocas y cortas, y una consulta como "¿hacen delivery a
+    Surco?" no debe depender de que la búsqueda relacione "delivery" con "Envíos". Queda la
+    alternativa `politicas: recuperar` en configuración para compararlas con el subconjunto de
+    desarrollo.
+  - *Búsqueda exacta por similitud coseno en pgvector, sin índice aproximado (HNSW):* los
+    catálogos de un microemprendimiento tienen decenas o cientos de productos; la búsqueda
+    exacta es rápida a esa escala y es determinista, lo que favorece la reproducibilidad.
+  - *Un índice por modelo de embeddings:* cada vector guarda su modelo, así se pueden comparar
+    `multilingual-e5-base` (elegido por defecto) y `multilingual-e5-small` sobre el mismo
+    catálogo sin borrar índices.
+  - *Consulta de recuperación:* el mensaje actual y el anterior del cliente
+    (`mensajes_cliente_en_consulta: 2`), para resolver preguntas de seguimiento ("¿y en negro?").
+  - *Registro:* cada respuesta guarda los fragmentos recuperados con su puntaje y el modelo de
+    embeddings; permitirá comparar con `productos_esperados` del corpus.
+  - *Panel sin inicio de sesión* en este sprint (entorno controlado y local); el inicio de
+    sesión se agrega en el sprint 3, antes de la prueba de usabilidad con M1.
+  - *Catálogo de demostración ficticio* (tienda de ropa genérica, 20 productos) en
+    `datos_demo/`; ningún dato real en el repositorio.
+  - *Prompt v2:* plantilla con el nombre y el tono del negocio, las fichas de productos y las
+    políticas; prohíbe inventar datos y tomar pedidos o pagos (fuera del alcance de preventa).
+  - *Evidencia:* con Gemini 3.5 Flash-Lite y el catálogo de demostración, respuestas en
+    0.65–1.11 s, ~1 050 tokens de entrada y ~S/ 0.0016 por respuesta (precios sin verificar);
+    responde con stock real, variantes agotadas y precio propio de la variante, y no inventa
+    marcas ausentes. En este entorno de desarrollo se probó con un codificador léxico de prueba
+    porque Hugging Face no era accesible; la prueba con E5 real queda pendiente
+    (`VENDE_PROBAR_E5=1`). 62 pruebas automatizadas en SQLite y en Postgres con pgvector.

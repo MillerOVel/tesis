@@ -1,5 +1,11 @@
 # Instrucciones del agente. El archivo de prompt se versiona; cambiarlo cambia la huella
 # de configuración registrada en cada respuesta.
-prompt_sistema: prompts/sistema_v1.md
+# Plantilla con variables: $negocio, $tono, $productos, $politicas.
+prompt_sistema: prompts/sistema_v2.md
+# Tono por defecto si el dueño no configuró uno.
+tono_por_defecto: amable, cercano y respetuoso
 # Mensajes previos de la conversación que se envían al modelo.
 max_turnos_historial: 10
+# Mensajes del cliente (el actual y los anteriores) que forman la consulta de recuperación;
+# permite resolver preguntas de seguimiento como "¿y en talla L?".
+mensajes_cliente_en_consulta: 2

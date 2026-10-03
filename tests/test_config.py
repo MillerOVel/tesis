@@ -30,7 +30,7 @@ def test_huella_estable_si_no_cambia_nada(copia_config):
 
 def test_huella_cambia_si_cambia_el_prompt(copia_config):
     antes = cargar_configuracion(copia_config).huella
-    prompt = copia_config / "prompts" / "sistema_v1.md"
+    prompt = copia_config / cargar_configuracion(copia_config).agente.prompt_sistema
     prompt.write_text(prompt.read_text(encoding="utf-8") + "\nSé más breve.", encoding="utf-8")
     assert cargar_configuracion(copia_config).huella != antes
 

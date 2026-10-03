@@ -1,13 +1,27 @@
-"""Modelo de datos mínimo del sprint 0: conversación, mensaje y registro de respuesta.
+"""Modelo de datos: negocio y catálogo, conversaciones y registro de métricas por respuesta.
 
-Catálogo, negocio, producto, variante e imagen se agregan en el sprint 1.
+Todo dato del catálogo pertenece a un negocio; las consultas siempre filtran por `negocio_id`.
 """
 
 import uuid
 from datetime import UTC, datetime
+from decimal import Decimal
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text
+from pgvector.sqlalchemy import Vector
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
+    Numeric,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+from sqlalchemy.types import TypeDecorator
 
 
 def _ahora() -> datetime:
@@ -22,10 +36,142 @@ class Base(DeclarativeBase):
     pass
 
 
+class VectorPortable(TypeDecorator):
+    """`vector` de pgvector en Postgres; JSON en otras bases (SQLite de las pruebas locales).
+
+    Sin dimensión fija: permite guardar vectores de distintos modelos de embeddings (p. ej.,
+    E5 base y small) para compararlos; cada fila indica su modelo.
+    """
+
+    impl = JSON
+    cache_ok = True
+
+    def load_dialect_impl(self, dialect):
+        if dialect.name == "postgresql":
+            return dialect.type_descriptor(Vector())
+        return dialect.type_descriptor(JSON())
+
+    def process_result_value(self, value, dialect):
+        return None if value is None else [float(x) for x in value]
+
+
+class Negocio(Base):
+    __tablename__ = "negocio"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    # Identificador en la URL del chat y del panel.
+    slug: Mapped[str] = mapped_column(String(60), unique=True)
+    nombre: Mapped[str] = mapped_column(String(120))
+    # Tono de comunicación configurado por el dueño (texto libre).
+    tono: Mapped[str] = mapped_column(Text, default="")
+    creado_en: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_ahora)
+
+    productos: Mapped[list["Producto"]] = relationship(
+        back_populates="negocio", cascade="all, delete-orphan", order_by="Producto.id"
+    )
+    politicas: Mapped[list["Politica"]] = relationship(
+        back_populates="negocio", cascade="all, delete-orphan", order_by="Politica.id"
+    )
+
+
+class Producto(Base):
+    __tablename__ = "producto"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    negocio_id: Mapped[int] = mapped_column(ForeignKey("negocio.id"), index=True)
+    nombre: Mapped[str] = mapped_column(String(160))
+    descripcion: Mapped[str] = mapped_column(Text, default="")
+    categoria: Mapped[str] = mapped_column(String(80), default="")
+    # Precio base en soles; una variante puede tener precio propio.
+    precio: Mapped[Decimal] = mapped_column(Numeric(10, 2))
+    # Atributos libres: material, estilo, temporada, etc.
+    atributos: Mapped[dict] = mapped_column(JSON, default=dict)
+    actualizado_en: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_ahora, onupdate=_ahora
+    )
+
+    negocio: Mapped[Negocio] = relationship(back_populates="productos")
+    variantes: Mapped[list["Variante"]] = relationship(
+        back_populates="producto", cascade="all, delete-orphan", order_by="Variante.id"
+    )
+    imagenes: Mapped[list["ImagenProducto"]] = relationship(
+        back_populates="producto", cascade="all, delete-orphan", order_by="ImagenProducto.id"
+    )
+
+
+class Variante(Base):
+    __tablename__ = "variante"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    producto_id: Mapped[int] = mapped_column(ForeignKey("producto.id"), index=True)
+    talla: Mapped[str] = mapped_column(String(20), default="")
+    color: Mapped[str] = mapped_column(String(40), default="")
+    stock: Mapped[int] = mapped_column(Integer, default=0)
+    # Nulo: usa el precio del producto.
+    precio: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
+
+    producto: Mapped[Producto] = relationship(back_populates="variantes")
+
+    @property
+    def precio_efectivo(self) -> Decimal:
+        return self.precio if self.precio is not None else self.producto.precio
+
+
+class ImagenProducto(Base):
+    __tablename__ = "imagen_producto"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    producto_id: Mapped[int] = mapped_column(ForeignKey("producto.id"), index=True)
+    # Ruta relativa a la carpeta de medios (fuera del repositorio).
+    ruta: Mapped[str] = mapped_column(String(255))
+    tipo_mime: Mapped[str] = mapped_column(String(40))
+    creado_en: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_ahora)
+
+    producto: Mapped[Producto] = relationship(back_populates="imagenes")
+
+
+class Politica(Base):
+    """Política del negocio: envío, horario, pagos, cambios u otra."""
+
+    __tablename__ = "politica"
+    __table_args__ = (UniqueConstraint("negocio_id", "tipo"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    negocio_id: Mapped[int] = mapped_column(ForeignKey("negocio.id"), index=True)
+    tipo: Mapped[str] = mapped_column(String(30))
+    texto: Mapped[str] = mapped_column(Text)
+
+    negocio: Mapped[Negocio] = relationship(back_populates="politicas")
+
+
+class FragmentoIndexado(Base):
+    """Texto indexado para la recuperación (un producto o una política) y su embedding.
+
+    Solo contiene datos descriptivos: precio y stock se leen de la base al responder.
+    """
+
+    __tablename__ = "fragmento_indexado"
+    __table_args__ = (UniqueConstraint("tipo", "ref_id", "modelo"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    negocio_id: Mapped[int] = mapped_column(ForeignKey("negocio.id"), index=True)
+    # "producto" o "politica"; ref_id es el id de esa fila.
+    tipo: Mapped[str] = mapped_column(String(20))
+    ref_id: Mapped[int] = mapped_column(Integer)
+    modelo: Mapped[str] = mapped_column(String(120))
+    texto: Mapped[str] = mapped_column(Text)
+    vector: Mapped[list[float]] = mapped_column(VectorPortable())
+    actualizado_en: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_ahora, onupdate=_ahora
+    )
+
+
 class Conversacion(Base):
     __tablename__ = "conversacion"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    # Nulo solo en conversaciones del sprint 0, anteriores al catálogo.
+    negocio_id: Mapped[int | None] = mapped_column(ForeignKey("negocio.id"), index=True)
     canal: Mapped[str] = mapped_column(String(20))
     creada_en: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_ahora)
 
@@ -54,6 +200,7 @@ class RegistroRespuesta(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     conversacion_id: Mapped[str] = mapped_column(ForeignKey("conversacion.id"), index=True)
+    negocio_id: Mapped[int | None] = mapped_column(ForeignKey("negocio.id"), index=True)
     mensaje_cliente_id: Mapped[int] = mapped_column(ForeignKey("mensaje.id"))
     # Nulo si la respuesta falló.
     mensaje_agente_id: Mapped[int | None] = mapped_column(ForeignKey("mensaje.id"))
@@ -82,6 +229,10 @@ class RegistroRespuesta(Base):
     version_reportada: Mapped[str | None] = mapped_column(String(80))
     temperatura: Mapped[float] = mapped_column(Float)
     vision_habilitada: Mapped[bool] = mapped_column(Boolean)
+    # Recuperación: modelo de embeddings y fragmentos entregados al modelo
+    # ([{"tipo", "ref_id", "puntaje"}]); sirve para comparar con productos_esperados del corpus.
+    modelo_embeddings: Mapped[str | None] = mapped_column(String(120))
+    fragmentos_recuperados: Mapped[list | None] = mapped_column(JSON)
     huella_config: Mapped[str] = mapped_column(String(64), index=True)
 
     # "ok" o "error"

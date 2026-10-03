@@ -17,10 +17,15 @@ services:
 
   app:
     build: .
-    env_file: .env
+    env_file:
+      - path: .env
+        required: false
     environment:
       DATABASE_URL: postgresql+psycopg://vende:vende@db:5432/vende
       VENDE_CONFIG_DIR: config
+    volumes:
+      - cache_modelos:/cache/huggingface
+      - medios:/datos/medios
     ports:
       - "8000:8000"
     depends_on:
@@ -29,3 +34,5 @@ services:
 
 volumes:
   datos_db:
+  cache_modelos:
+  medios:

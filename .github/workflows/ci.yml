@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
@@ -40,4 +41,4 @@ jobs:
           uv run pytest -q
         env:
           TEST_DATABASE_URL: postgresql+psycopg://vende:vende@localhost:5432/vende_pruebas
-      # Ninguna prueba llama a la API de Gemini: la CI no necesita la clave.
+      # Ninguna prueba llama a la API de Gemini ni descarga E5: usan proveedor y codificador falsos.

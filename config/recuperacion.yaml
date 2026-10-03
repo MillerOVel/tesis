@@ -1,5 +1,12 @@
-# Parámetros de recuperación (RAG). Se usan desde el sprint 1.
+# Parámetros de recuperación (RAG sobre el catálogo).
+# Productos más parecidos a la consulta que se entregan al modelo.
 top_k: 5
+# Similitud coseno mínima (-1 a 1) para entregar un producto; 0 no filtra casi nada.
 umbral_similitud: 0.0
+# Cómo llegan las políticas (envío, horarios, pagos) al modelo:
+#   siempre   → todas, en cada consulta (son pocas y cortas)
+#   recuperar → solo las que la búsqueda considere parecidas, como los productos
+politicas: siempre
+# "falso" usa un codificador determinista sin red (pruebas automatizadas).
 modelo_embeddings_texto: intfloat/multilingual-e5-base
 modelo_embeddings_imagen: openai/clip-vit-base-patch32
