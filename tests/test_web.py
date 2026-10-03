@@ -143,3 +143,95 @@ def test_panel_rechaza_archivo_que_no_es_imagen(cliente, sesiones, tienda):
 def test_panel_404(cliente, tienda):
     assert cliente.get("/panel/no-existe").status_code == 404
     assert cliente.get("/panel/tienda-prueba/productos/999").status_code == 404
+
+
+# Visión en el chat y en el panel ----------------------------------------------------------
+FOTO = PNG + b"\x01" * 100
+
+
+def test_chat_con_foto(cliente, sesiones, tienda):
+    r = cliente.post(
+        "/chat/tienda-prueba",
+        data={"texto": "¿tienen algo así?"},
+        files={"imagen": ("foto.png", FOTO, "image/png")},
+    )
+    assert r.status_code == 200
+    assert '<img src="/medios/consultas/' in r.text and "visión fusion" in r.text
+    ruta = re.search(r'src="/medios/(consultas/[^"]+)"', r.text).group(1)
+    assert cliente.get(f"/medios/{ruta}").content == FOTO
+    with sesiones() as s:
+        reg = s.scalars(select(RegistroRespuesta)).one()
+        assert reg.tiene_imagen and reg.estrategia_vision == "fusion"
+
+
+def test_chat_solo_foto_sin_texto(cliente, tienda):
+    r = cliente.post("/chat/tienda-prueba", files={"imagen": ("f.png", FOTO, "image/png")})
+    assert r.status_code == 200 and "¡Hola!" in r.text
+
+
+def test_chat_foto_invalida_muestra_aviso(cliente, tienda):
+    r = cliente.post(
+        "/chat/tienda-prueba", data={"texto": "x"}, files={"imagen": ("f.gif", b"GIF89a", "x")}
+    )
+    assert r.status_code == 200 and "JPG, PNG o WEBP" in r.text
+
+
+def test_chat_sin_texto_ni_foto(cliente, tienda):
+    assert cliente.post("/chat/tienda-prueba", data={"texto": "  "}).status_code == 422
+
+
+def test_panel_producto_desde_foto(cliente, sesiones, tienda):
+    assert "Analizar foto" in cliente.get("/panel/tienda-prueba/productos/desde-foto").text
+    r = cliente.post(
+        "/panel/tienda-prueba/productos/desde-foto",
+        files={"archivo": ("p.png", FOTO, "image/png")},
+    )
+    assert r.status_code == 200
+    # Propuesta del proveedor falso: polo negro.
+    assert 'value="Polo negro básico"' in r.text and 'value="negro"' in r.text
+    assert "manga: corta" in r.text and "La IA propuso" in r.text
+    pendiente = re.search(r'name="imagen_pendiente" value="([^"]+)"', r.text).group(1)
+
+    # Sin precio: error de validación, la foto pendiente se conserva.
+    datos = {"nombre": "Polo negro básico", "precio": "", "talla": ["M"], "color": ["negro"],
+             "stock": ["3"], "precio_variante": [""], "imagen_pendiente": pendiente}  # fmt: skip
+    r = cliente.post("/panel/tienda-prueba/productos", data=datos)
+    assert r.status_code == 422 and f'value="{pendiente}"' in r.text
+
+    datos["precio"] = "39.90"
+    r = cliente.post("/panel/tienda-prueba/productos", data=datos, follow_redirects=False)
+    assert r.status_code == 303
+    with sesiones() as s:
+        from app.datos.modelos import Producto
+
+        producto = s.scalar(select(Producto).where(Producto.nombre == "Polo negro básico"))
+        assert len(producto.imagenes) == 1
+        assert cliente.get(f"/medios/{producto.imagenes[0].ruta}").content == FOTO
+
+
+def test_panel_rechaza_foto_pendiente_manipulada(cliente, tienda):
+    r = cliente.post(
+        "/panel/tienda-prueba/productos",
+        data={"nombre": "X", "precio": "10", "imagen_pendiente": "../../config/modelos.yaml"},
+    )
+    assert r.status_code == 422 and "no es válida" in r.text
+
+
+def test_precarga_los_modelos_al_arrancar(config, sesiones, tmp_path):
+    from app.recuperacion.codificadores import CodificadorFalso
+    from app.vision.codificadores import CodificadorImagenFalso
+
+    cargados = []
+
+    class Texto(CodificadorFalso):
+        def precargar(self):
+            cargados.append("texto")
+
+    class Imagen(CodificadorImagenFalso):
+        def precargar(self):
+            cargados.append("imagen")
+
+    app = crear_app(config, ProveedorFalso(), sesiones, Texto(), tmp_path, Imagen())
+    assert cargados == []
+    with TestClient(app):
+        assert cargados == ["texto", "imagen"]

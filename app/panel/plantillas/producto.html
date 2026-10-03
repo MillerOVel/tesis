@@ -6,10 +6,18 @@
 <p><a href="/panel/{{ negocio.slug }}">← {{ negocio.nombre }}</a></p>
 <h1>{{ producto.nombre if producto else "Nuevo producto" }}</h1>
 {% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if url_pendiente %}
+<section>
+  <div class="miniaturas"><figure><img src="{{ url_pendiente }}" alt="Foto subida"></figure></div>
+  <p class="ok">La IA propuso estos datos a partir de la foto. Revísalos, corrige lo necesario y
+    completa el precio y el stock antes de guardar.</p>
+</section>
+{% endif %}
 {% if request.query_params.get("guardado") %}<p class="ok">Producto guardado.</p>{% endif %}
 
 <section>
   <form method="post" action="/panel/{{ negocio.slug }}/productos{% if producto %}/{{ producto.id }}{% endif %}">
+    {% if datos and datos.get("imagen_pendiente") %}<input type="hidden" name="imagen_pendiente" value="{{ datos.imagen_pendiente }}">{% endif %}
     <label for="nombre">Nombre</label>
     <input type="text" id="nombre" name="nombre" required maxlength="160" value="{{ valor('nombre', producto.nombre if producto else '') }}">
     <label for="categoria">Categoría <span class="ayuda">(polos, vestidos, zapatillas…)</span></label>

@@ -2,12 +2,13 @@
 
 from pathlib import Path
 
-from fastapi import APIRouter, Form, HTTPException, Request
+from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import select
 
-from app.datos.modelos import Negocio
+from app.datos.modelos import Mensaje, Negocio
+from app.vision.imagenes import ImagenInvalida
 
 plantillas = Jinja2Templates(directory=Path(__file__).parent / "plantillas")
 router = APIRouter()
@@ -37,15 +38,38 @@ def pagina_chat(request: Request, slug: str) -> HTMLResponse:
 def enviar_mensaje(
     request: Request,
     slug: str,
-    texto: str = Form(..., min_length=1, max_length=2000),
+    texto: str = Form("", max_length=2000),
     conversacion_id: str = Form(""),
+    imagen: UploadFile | None = File(None),
 ) -> HTMLResponse:
     negocio = _negocio(request, slug)
-    resultado = request.app.state.motor.responder(
-        negocio.id, texto.strip(), CANAL, conversacion_id or None
-    )
+    contenido = imagen.file.read() if imagen is not None and imagen.filename else None
+    texto = texto.strip()
+    if not texto and contenido is None:
+        raise HTTPException(422, "Escribe un mensaje o adjunta una foto")
+    try:
+        resultado = request.app.state.motor.responder(
+            negocio.id, texto, CANAL, conversacion_id or None, imagen=contenido
+        )
+    except ImagenInvalida as exc:
+        # 200 para que HTMX muestre el aviso en el chat.
+        return plantillas.TemplateResponse(request, "_intercambio.html", {"error": str(exc)})
+    url_foto = None
+    if contenido is not None:
+        with request.app.state.sesiones() as sesion:
+            ruta = sesion.scalar(
+                select(Mensaje.imagen_ruta).where(
+                    Mensaje.id == resultado.registro.mensaje_cliente_id
+                )
+            )
+        url_foto = f"/medios/{ruta}" if ruta else None
     return plantillas.TemplateResponse(
         request,
         "_intercambio.html",
-        {"texto_cliente": texto.strip(), "resultado": resultado},
+        {
+            "texto_cliente": texto,
+            "resultado": resultado,
+            "hay_foto": contenido is not None,
+            "url_foto": url_foto,
+        },
     )
