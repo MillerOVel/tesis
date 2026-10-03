@@ -1,0 +1,20 @@
+# Secretos y entorno
+.env
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Datos locales (nunca subir datos reales: Ley N.º 29733)
+datos_locales/
+*.sqlite3
+*.db
+
+# LaTeX
+docs/tesis/*.aux
+docs/tesis/*.log
+docs/tesis/*.out
+docs/tesis/*.toc

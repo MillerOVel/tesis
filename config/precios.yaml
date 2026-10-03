@@ -1,0 +1,29 @@
+# Precios para estimar el costo por respuesta (D1.5).
+# Los tokens de razonamiento ("thinking") se cobran como tokens de salida.
+moneda:
+  # Soles por dólar. Actualizar antes de cada corrida de evaluación con el tipo de cambio
+  # oficial (SBS/BCRP) y registrar la fecha.
+  pen_por_usd: 3.372
+  fecha: 2026-09-08
+  fuente: "SUNAT, tipo de cambio de venta publicado a partir del promedio SBS (pendiente de verificar en fuente oficial)"
+
+modelos:
+  gemini-3.5-flash-lite:
+    entrada_usd_por_millon: 0.30
+    salida_usd_por_millon: 2.50
+    fecha: 2026-10-03
+    fuente: "Fuentes secundarias (benchlm.ai, eesel.ai); verificar en https://ai.google.dev/gemini-api/docs/pricing"
+    verificado_oficial: false
+  gemini-3.5-flash:
+    entrada_usd_por_millon: 1.50
+    salida_usd_por_millon: 9.00
+    fecha: 2026-10-03
+    fuente: "Fuentes secundarias (openrouter.ai, metacto.com); verificar en https://ai.google.dev/gemini-api/docs/pricing"
+    verificado_oficial: false
+  # Solo para pruebas automatizadas.
+  falso:
+    entrada_usd_por_millon: 1.00
+    salida_usd_por_millon: 2.00
+    fecha: 2026-10-03
+    fuente: "Valor ficticio para pruebas"
+    verificado_oficial: true

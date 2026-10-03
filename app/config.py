@@ -1,0 +1,113 @@
+"""Carga y validación de la configuración versionada (carpeta `config/`).
+
+Toda la configuración que afecta las respuestas (modelo, temperatura, prompts, recuperación,
+visión, precios) vive en archivos. La huella (SHA-256 del contenido) se guarda con cada
+respuesta para comprobar que las corridas de evaluación usan la misma configuración.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import os
+from datetime import date
+from pathlib import Path
+
+import yaml
+from pydantic import BaseModel, Field
+
+ARCHIVOS = ("modelos.yaml", "precios.yaml", "recuperacion.yaml", "vision.yaml", "agente.yaml")
+
+
+class ConfigGeneracion(BaseModel):
+    proveedor: str
+    modelo: str
+    version: str
+    temperatura: float = Field(ge=0, le=2)
+    max_tokens_salida: int = Field(gt=0)
+    tiempo_espera_s: float = Field(default=30, gt=0)
+
+
+class Moneda(BaseModel):
+    pen_por_usd: float = Field(gt=0)
+    fecha: date
+    fuente: str
+
+
+class PrecioModelo(BaseModel):
+    entrada_usd_por_millon: float = Field(ge=0)
+    salida_usd_por_millon: float = Field(ge=0)
+    fecha: date
+    fuente: str
+    verificado_oficial: bool = False
+
+
+class ConfigPrecios(BaseModel):
+    moneda: Moneda
+    modelos: dict[str, PrecioModelo]
+
+    def de(self, modelo: str) -> PrecioModelo:
+        try:
+            return self.modelos[modelo]
+        except KeyError as exc:
+            raise ValueError(f"No hay precio configurado para el modelo '{modelo}'") from exc
+
+
+class ConfigRecuperacion(BaseModel):
+    top_k: int = Field(gt=0)
+    umbral_similitud: float
+    modelo_embeddings_texto: str
+    modelo_embeddings_imagen: str
+
+
+class ConfigVision(BaseModel):
+    habilitada: bool
+
+
+class ConfigAgente(BaseModel):
+    prompt_sistema: str
+    max_turnos_historial: int = Field(ge=0)
+
+
+class Configuracion(BaseModel):
+    generacion: ConfigGeneracion
+    precios: ConfigPrecios
+    recuperacion: ConfigRecuperacion
+    vision: ConfigVision
+    agente: ConfigAgente
+    prompt_sistema: str
+    huella: str
+
+
+def _leer_yaml(ruta: Path) -> dict:
+    with ruta.open(encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+
+def calcular_huella(directorio: Path, rutas_extra: list[Path]) -> str:
+    """SHA-256 del contenido de los archivos de configuración y del prompt."""
+    h = hashlib.sha256()
+    for ruta in [directorio / nombre for nombre in ARCHIVOS] + rutas_extra:
+        h.update(ruta.relative_to(directorio).as_posix().encode())
+        h.update(b"\0")
+        h.update(ruta.read_bytes())
+        h.update(b"\0")
+    return h.hexdigest()
+
+
+def cargar_configuracion(directorio: str | Path | None = None) -> Configuracion:
+    directorio = Path(directorio or os.environ.get("VENDE_CONFIG_DIR", "config")).resolve()
+    modelos = _leer_yaml(directorio / "modelos.yaml")
+    agente = ConfigAgente(**_leer_yaml(directorio / "agente.yaml"))
+    ruta_prompt = directorio / agente.prompt_sistema
+    config = Configuracion(
+        generacion=ConfigGeneracion(**modelos["generacion"]),
+        precios=ConfigPrecios(**_leer_yaml(directorio / "precios.yaml")),
+        recuperacion=ConfigRecuperacion(**_leer_yaml(directorio / "recuperacion.yaml")),
+        vision=ConfigVision(**_leer_yaml(directorio / "vision.yaml")),
+        agente=agente,
+        prompt_sistema=ruta_prompt.read_text(encoding="utf-8").strip(),
+        huella=calcular_huella(directorio, [ruta_prompt]),
+    )
+    # Falla al arrancar si el modelo configurado no tiene precio (D1.5 no puede quedar vacío).
+    config.precios.de(config.generacion.modelo)
+    return config

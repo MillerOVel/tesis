@@ -32,8 +32,8 @@ lunes 5 de octubre de 2026 y evaluación en diciembre.
 11. Scripts de prueba de carga.
 12. Exportación de resultados para el Capítulo IV.
 
-## Stack (por decidir en el sprint 0)
+## Stack (decidido el 3 de octubre de 2026)
 
-No está fijado en la tesis. Criterios: bajo costo, despliegue simple, modularidad (D1.2),
-soporte de español. Antes de decidir, comparar 2–3 opciones y registrar la decisión en
-`04_historial_decisiones.md`.
+Monolito modular en Python: FastAPI, Jinja2 + HTMX, PostgreSQL + pgvector, E5 y CLIP
+locales, `python-telegram-bot`, configuración en YAML, Docker Compose en un VPS.
+Comparación de opciones y motivo en `04_historial_decisiones.md`.
