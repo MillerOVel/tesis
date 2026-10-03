@@ -58,11 +58,19 @@ class ConfigRecuperacion(BaseModel):
     umbral_similitud: float = Field(ge=-1, le=1)
     politicas: Literal["siempre", "recuperar"]
     modelo_embeddings_texto: str
-    modelo_embeddings_imagen: str
 
 
 class ConfigVision(BaseModel):
     habilitada: bool
+    estrategia: Literal["clip", "descripcion", "fusion"]
+    rrf_k: int = Field(gt=0)
+    candidatos_por_ruta: int = Field(gt=0)
+    umbral_clip: float = Field(ge=-1, le=1)
+    modelo_embeddings_imagen: str
+    resolucion_imagen: Literal["baja", "media", "alta"]
+    prompt_descripcion: str
+    prompt_producto: str
+    guardar_imagenes_clientes: bool
 
 
 class ConfigAgente(BaseModel):
@@ -79,6 +87,8 @@ class Configuracion(BaseModel):
     vision: ConfigVision
     agente: ConfigAgente
     prompt_sistema: str
+    prompt_vision_descripcion: str
+    prompt_vision_producto: str
     huella: str
 
 
@@ -88,7 +98,7 @@ def _leer_yaml(ruta: Path) -> dict:
 
 
 def calcular_huella(directorio: Path, rutas_extra: list[Path]) -> str:
-    """SHA-256 del contenido de los archivos de configuración y del prompt."""
+    """SHA-256 del contenido de los archivos de configuración y de los prompts."""
     h = hashlib.sha256()
     for ruta in [directorio / nombre for nombre in ARCHIVOS] + rutas_extra:
         h.update(ruta.relative_to(directorio).as_posix().encode())
@@ -102,15 +112,22 @@ def cargar_configuracion(directorio: str | Path | None = None) -> Configuracion:
     directorio = Path(directorio or os.environ.get("VENDE_CONFIG_DIR", "config")).resolve()
     modelos = _leer_yaml(directorio / "modelos.yaml")
     agente = ConfigAgente(**_leer_yaml(directorio / "agente.yaml"))
-    ruta_prompt = directorio / agente.prompt_sistema
+    vision = ConfigVision(**_leer_yaml(directorio / "vision.yaml"))
+    prompts = [
+        directorio / ruta
+        for ruta in (agente.prompt_sistema, vision.prompt_descripcion, vision.prompt_producto)
+    ]
+    leer = [ruta.read_text(encoding="utf-8").strip() for ruta in prompts]
     config = Configuracion(
         generacion=ConfigGeneracion(**modelos["generacion"]),
         precios=ConfigPrecios(**_leer_yaml(directorio / "precios.yaml")),
         recuperacion=ConfigRecuperacion(**_leer_yaml(directorio / "recuperacion.yaml")),
-        vision=ConfigVision(**_leer_yaml(directorio / "vision.yaml")),
+        vision=vision,
         agente=agente,
-        prompt_sistema=ruta_prompt.read_text(encoding="utf-8").strip(),
-        huella=calcular_huella(directorio, [ruta_prompt]),
+        prompt_sistema=leer[0],
+        prompt_vision_descripcion=leer[1],
+        prompt_vision_producto=leer[2],
+        huella=calcular_huella(directorio, prompts),
     )
     # Falla al arrancar si el modelo configurado no tiene precio (D1.5 no puede quedar vacío).
     config.precios.de(config.generacion.modelo)

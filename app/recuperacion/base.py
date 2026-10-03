@@ -5,7 +5,7 @@ from typing import Literal, Protocol
 
 from sqlalchemy.orm import Session
 
-TipoFragmento = Literal["producto", "politica"]
+TipoFragmento = Literal["producto", "politica", "imagen"]
 
 
 @dataclass(frozen=True)
@@ -21,6 +21,8 @@ class CodificadorTexto(Protocol):
     """Convierte textos en embeddings normalizados (norma 1)."""
 
     nombre: str
+
+    def precargar(self) -> None: ...
 
     def codificar_consultas(self, textos: list[str]) -> list[list[float]]: ...
 

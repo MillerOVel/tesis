@@ -24,6 +24,9 @@ class CodificadorE5:
         self._dispositivo = dispositivo
         self._modelo = None
 
+    def precargar(self) -> None:
+        self._cargar()
+
     def _cargar(self):
         if self._modelo is None:
             try:
@@ -54,6 +57,9 @@ class CodificadorFalso:
 
     def __init__(self, dimension: int = 256) -> None:
         self.dimension = dimension
+
+    def precargar(self) -> None:
+        pass
 
     def _vector(self, texto: str) -> list[float]:
         sin_tildes = unicodedata.normalize("NFKD", texto.lower()).encode("ascii", "ignore")
