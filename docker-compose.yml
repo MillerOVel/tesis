@@ -1,0 +1,31 @@
+services:
+  db:
+    # Postgres con pgvector (índices vectoriales desde el sprint 1).
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: vende
+      POSTGRES_PASSWORD: vende
+      POSTGRES_DB: vende
+    volumes:
+      - datos_db:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vende"]
+      interval: 2s
+      retries: 30
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://vende:vende@db:5432/vende
+      VENDE_CONFIG_DIR: config
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  datos_db:
