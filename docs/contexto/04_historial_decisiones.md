@@ -115,3 +115,58 @@ al PMV solo si Miller lo pide.
     marcas ausentes. En este entorno de desarrollo se probó con un codificador léxico de prueba
     porque Hugging Face no era accesible; la prueba con E5 real queda pendiente
     (`VENDE_PROBAR_E5=1`). 62 pruebas automatizadas en SQLite y en Postgres con pgvector.
+
+- **2026-10-03 — Precios y tipo de cambio verificados.** Gemini 3.5 Flash-Lite, nivel de pago:
+  US$ 0.30 por millón de tokens de entrada (texto, imagen, video o audio) y US$ 2.50 de salida,
+  incluidos los de razonamiento (página oficial de precios de la API de Gemini). Tipo de cambio
+  SBS venta S/ 3.442 por dólar (3 de octubre de 2026). La misma página confirma que en el
+  nivel gratuito Google usa los datos para mejorar sus productos y en el de pago no: la
+  evaluación final debe correr en el nivel de pago.
+
+- **2026-10-03 — Prueba en el equipo del autor (Docker, E5 real).** Imagen construida con
+  PyTorch CPU; E5 indexó el catálogo. Tiempos: primera respuesta 11.6 s, de los cuales 9.8 s
+  fueron la carga de E5; las siguientes, 1.8–2.4 s (recuperación ~45 ms; generación
+  1.8–2.3 s). *Decisión:* cargar los modelos de embeddings al arrancar la aplicación, antes de
+  atender al primer cliente, para que ninguna respuesta incluya la carga del modelo (D1.3).
+
+- **2026-10-03 — Sprint 2: componente de visión.**
+  - *Dos rutas para la foto del cliente y su fusión (OE3):* (1) CLIP compara la foto con las
+    fotos del catálogo (imagen contra imagen); (2) el modelo multimodal (el mismo de la
+    generación) describe la foto en JSON con esquema (categoría, colores, atributos, si es
+    moda) y esa descripción se busca con E5 junto con el texto del cliente. Las listas se
+    combinan con *Reciprocal Rank Fusion*, puntaje = Σ 1/(k + posición), k = 60 (Cormack,
+    Clarke y Büttcher, 2009, https://doi.org/10.1145/1571941.1572114), que no exige que los
+    puntajes de CLIP y E5 estén en la misma escala. `estrategia: clip | descripcion | fusion`
+    queda en configuración para compararlas con el subconjunto de desarrollo; por defecto,
+    `fusion`.
+  - *La descripción también se entrega al modelo que responde*, para que pueda decir si los
+    productos recuperados se parecen o no a la foto. La imagen no se envía dos veces al
+    modelo (solo en el análisis), para no duplicar el costo de tokens de imagen.
+  - *Resolución de imagen configurable:* medido con Gemini 3.5 Flash-Lite, una imagen cuesta
+    256 tokens en resolución baja, 529 en media y 1 089 en alta. Por defecto, media; la
+    comparación con el subconjunto de desarrollo decidirá (costo D1.5 frente a D3.2).
+  - *Interruptor (D3.3):* con `habilitada: false` la foto no se analiza; el modelo solo sabe
+    que el cliente envió una foto que no puede ver. Así se miden las mismas consultas con y
+    sin visión.
+  - *Degradación ante fallas:* si el análisis de la imagen falla, se sigue con la otra ruta y
+    el error queda en el registro (`vision_detalle.errores`).
+  - *Registro:* por respuesta, si hubo foto, la estrategia aplicada, el tiempo de la etapa
+    "imagen", los tokens de visión por separado (incluidos en el total y en el costo), la
+    descripción y los productos de cada ruta.
+  - *Fotos de clientes:* se guardan solo en el volumen local, nunca en el repositorio
+    (Ley N.º 29733); `guardar_imagenes_clientes: false` evita guardarlas.
+  - *Panel: producto desde una foto:* el modelo propone nombre, categoría, colores, talla (solo
+    si se lee en una etiqueta) y atributos; el dueño corrige y completa precio y stock. El costo
+    de este análisis no entra en el costo por conversación (D1.5), que mide la atención al
+    cliente.
+  - *Fotos del catálogo de demostración:* de Pexels o Unsplash (licencias que permiten uso y
+    modificación), con fuente y autor en `datos_demo/fotos/fuentes.csv`.
+  - *Prompt v3:* sección de la foto del cliente; prohíbe mostrar los códigos internos de
+    producto (en una prueba el agente mostró "[P34]") y tomar reservas.
+  - *Evidencia:* con Gemini real y fotos dibujadas: polerón gris → recomienda el polerón con
+    capucha gris jaspeado (3.4 s, de ellos 2.1 s de análisis de imagen); polo rojo → dice que
+    no hay rojos y ofrece los colores disponibles; taza → aclara que la tienda vende ropa; con
+    visión desactivada pide al cliente que describa la prenda. En el panel, la foto del polerón
+    produjo "Polerón con capucha y bolsillo canguro", categoría polerones, colores gris y gris
+    oscuro. CLIP real no pudo probarse en el entorno de desarrollo (Hugging Face bloqueado); se
+    probó con un codificador falso. 89 pruebas automatizadas en SQLite y en Postgres.
