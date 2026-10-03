@@ -1,0 +1,208 @@
+"""Operaciones del catálogo. Cada cambio en un producto o política actualiza su índice."""
+
+import re
+import unicodedata
+import uuid
+from dataclasses import dataclass, field
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.datos.modelos import ImagenProducto, Negocio, Politica, Producto, Variante
+from app.recuperacion.indexador import ETIQUETAS_POLITICA, Indexador
+
+TIPOS_POLITICA = tuple(ETIQUETAS_POLITICA)
+MAX_BYTES_IMAGEN = 5 * 1024 * 1024
+# Firma de archivo → (tipo MIME, extensión). No se confía en el tipo que envía el navegador.
+FIRMAS_IMAGEN = {
+    b"\xff\xd8\xff": ("image/jpeg", "jpg"),
+    b"\x89PNG\r\n\x1a\n": ("image/png", "png"),
+}
+
+
+class ErrorValidacion(ValueError):
+    """Dato inválido ingresado en el panel; el mensaje se muestra al dueño del negocio."""
+
+
+@dataclass
+class DatosVariante:
+    talla: str = ""
+    color: str = ""
+    stock: int = 0
+    precio: Decimal | None = None
+
+
+@dataclass
+class DatosProducto:
+    nombre: str
+    precio: Decimal
+    descripcion: str = ""
+    categoria: str = ""
+    atributos: dict[str, str] = field(default_factory=dict)
+    variantes: list[DatosVariante] = field(default_factory=list)
+
+
+def leer_precio(texto: str, campo: str = "precio", opcional: bool = False) -> Decimal | None:
+    texto = (texto or "").strip().replace("S/", "").replace(",", ".").strip()
+    if not texto:
+        if opcional:
+            return None
+        raise ErrorValidacion(f"Falta el {campo}.")
+    try:
+        valor = Decimal(texto)
+    except InvalidOperation as exc:
+        raise ErrorValidacion(f"El {campo} «{texto}» no es un número.") from exc
+    if valor < 0 or valor >= Decimal("100000000"):
+        raise ErrorValidacion(f"El {campo} debe estar entre 0 y 99 999 999.")
+    return valor.quantize(Decimal("0.01"))
+
+
+def leer_stock(texto: str) -> int:
+    texto = (texto or "").strip() or "0"
+    if not texto.isdigit():
+        raise ErrorValidacion(f"El stock «{texto}» debe ser un número entero, 0 o mayor.")
+    return int(texto)
+
+
+def leer_atributos(texto: str) -> dict[str, str]:
+    """Una línea por atributo, con el formato «nombre: valor»."""
+    atributos = {}
+    for linea in (texto or "").splitlines():
+        if not linea.strip():
+            continue
+        if ":" not in linea:
+            raise ErrorValidacion(
+                f"El atributo «{linea.strip()}» debe tener la forma nombre: valor."
+            )
+        clave, valor = (x.strip() for x in linea.split(":", 1))
+        if clave and valor:
+            atributos[clave] = valor
+    return atributos
+
+
+def tipo_imagen(contenido: bytes) -> tuple[str, str]:
+    if len(contenido) > MAX_BYTES_IMAGEN:
+        raise ErrorValidacion("La imagen pesa más de 5 MB.")
+    if contenido[:4] == b"RIFF" and contenido[8:12] == b"WEBP":
+        return "image/webp", "webp"
+    for firma, tipo in FIRMAS_IMAGEN.items():
+        if contenido.startswith(firma):
+            return tipo
+    raise ErrorValidacion("Solo se aceptan imágenes JPG, PNG o WEBP.")
+
+
+def generar_slug(nombre: str) -> str:
+    ascii_ = unicodedata.normalize("NFKD", nombre.lower()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", ascii_).strip("-")[:50] or "negocio"
+
+
+class ServicioCatalogo:
+    def __init__(self, indexador: Indexador, dir_medios: Path) -> None:
+        self.indexador = indexador
+        self.dir_medios = Path(dir_medios)
+
+    # Negocio -----------------------------------------------------------------------------
+    def crear_negocio(self, sesion: Session, nombre: str, tono: str = "") -> Negocio:
+        nombre = nombre.strip()
+        if not nombre:
+            raise ErrorValidacion("Falta el nombre del negocio.")
+        base = slug = generar_slug(nombre)
+        n = 2
+        while sesion.scalar(select(Negocio.id).where(Negocio.slug == slug)) is not None:
+            slug, n = f"{base}-{n}", n + 1
+        negocio = Negocio(nombre=nombre, slug=slug, tono=tono.strip())
+        sesion.add(negocio)
+        sesion.flush()
+        return negocio
+
+    @staticmethod
+    def actualizar_tono(negocio: Negocio, tono: str) -> None:
+        negocio.tono = tono.strip()
+
+    # Productos ---------------------------------------------------------------------------
+    def guardar_producto(
+        self,
+        sesion: Session,
+        negocio: Negocio,
+        datos: DatosProducto,
+        producto_id: int | None = None,
+    ) -> Producto:
+        if not datos.nombre.strip():
+            raise ErrorValidacion("Falta el nombre del producto.")
+        if producto_id is None:
+            producto = Producto(negocio_id=negocio.id)
+            sesion.add(producto)
+        else:
+            producto = self.obtener_producto(sesion, negocio, producto_id)
+        producto.nombre = datos.nombre.strip()
+        producto.descripcion = datos.descripcion.strip()
+        producto.categoria = datos.categoria.strip()
+        producto.precio = datos.precio
+        producto.atributos = dict(datos.atributos)
+        producto.variantes = [
+            Variante(talla=v.talla.strip(), color=v.color.strip(), stock=v.stock, precio=v.precio)
+            for v in datos.variantes
+            if v.talla.strip() or v.color.strip()
+        ]
+        sesion.flush()
+        self.indexador.indexar_producto(sesion, producto)
+        return producto
+
+    @staticmethod
+    def obtener_producto(sesion: Session, negocio: Negocio, producto_id: int) -> Producto:
+        producto = sesion.get(Producto, producto_id)
+        if producto is None or producto.negocio_id != negocio.id:
+            raise LookupError(f"Producto {producto_id} no encontrado")
+        return producto
+
+    def eliminar_producto(self, sesion: Session, negocio: Negocio, producto_id: int) -> None:
+        producto = self.obtener_producto(sesion, negocio, producto_id)
+        for imagen in producto.imagenes:
+            (self.dir_medios / imagen.ruta).unlink(missing_ok=True)
+        self.indexador.eliminar(sesion, "producto", producto.id)
+        sesion.delete(producto)
+
+    def agregar_imagen(
+        self, sesion: Session, negocio: Negocio, producto_id: int, contenido: bytes
+    ) -> ImagenProducto:
+        producto = self.obtener_producto(sesion, negocio, producto_id)
+        tipo_mime, extension = tipo_imagen(contenido)
+        ruta = f"{negocio.id}/{uuid.uuid4().hex}.{extension}"
+        destino = self.dir_medios / ruta
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_bytes(contenido)
+        imagen = ImagenProducto(producto=producto, ruta=ruta, tipo_mime=tipo_mime)
+        sesion.add(imagen)
+        return imagen
+
+    def eliminar_imagen(self, sesion: Session, negocio: Negocio, imagen_id: int) -> int:
+        """Elimina la imagen y devuelve el id de su producto."""
+        imagen = sesion.get(ImagenProducto, imagen_id)
+        if imagen is None or imagen.producto.negocio_id != negocio.id:
+            raise LookupError(f"Imagen {imagen_id} no encontrada")
+        (self.dir_medios / imagen.ruta).unlink(missing_ok=True)
+        producto_id = imagen.producto_id
+        sesion.delete(imagen)
+        return producto_id
+
+    # Políticas ---------------------------------------------------------------------------
+    def guardar_politica(self, sesion: Session, negocio: Negocio, tipo: str, texto: str) -> None:
+        """Crea, actualiza o (con texto vacío) elimina la política de ese tipo."""
+        if tipo not in TIPOS_POLITICA:
+            raise ErrorValidacion(f"Tipo de política desconocido: {tipo}")
+        politica = next((p for p in negocio.politicas if p.tipo == tipo), None)
+        texto = texto.strip()
+        if not texto:
+            if politica is not None:
+                self.indexador.eliminar(sesion, "politica", politica.id)
+                negocio.politicas.remove(politica)
+            return
+        if politica is None:
+            politica = Politica(tipo=tipo, texto=texto)
+            negocio.politicas.append(politica)
+        else:
+            politica.texto = texto
+        sesion.flush()
+        self.indexador.indexar_politica(sesion, politica)
