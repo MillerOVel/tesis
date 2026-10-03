@@ -1,24 +1,41 @@
-"""Componente de recuperación (RAG sobre el catálogo). Implementación real en el sprint 1."""
+"""Interfaces del componente de recuperación."""
 
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Literal, Protocol
+
+from sqlalchemy.orm import Session
+
+TipoFragmento = Literal["producto", "politica"]
 
 
 @dataclass(frozen=True)
-class Fragmento:
-    """Dato del catálogo o de las políticas del negocio entregado al modelo como contexto."""
+class Recuperado:
+    """Referencia a un producto o política recuperado y su similitud con la consulta."""
 
-    fuente: str
-    texto: str
+    tipo: TipoFragmento
+    ref_id: int
     puntaje: float
 
 
+class CodificadorTexto(Protocol):
+    """Convierte textos en embeddings normalizados (norma 1)."""
+
+    nombre: str
+
+    def codificar_consultas(self, textos: list[str]) -> list[list[float]]: ...
+
+    def codificar_pasajes(self, textos: list[str]) -> list[list[float]]: ...
+
+
 class Recuperador(Protocol):
-    def recuperar(self, consulta: str, top_k: int) -> list[Fragmento]: ...
+    nombre_modelo: str
 
-
-class RecuperadorVacio:
-    """Sin catálogo todavía: no devuelve fragmentos."""
-
-    def recuperar(self, consulta: str, top_k: int) -> list[Fragmento]:
-        return []
+    def recuperar(
+        self,
+        sesion: Session,
+        negocio_id: int,
+        consulta: str,
+        tipo: TipoFragmento,
+        top_k: int,
+        umbral: float,
+    ) -> list[Recuperado]: ...

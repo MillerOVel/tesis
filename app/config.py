@@ -11,6 +11,7 @@ import hashlib
 import os
 from datetime import date
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, Field
@@ -54,7 +55,8 @@ class ConfigPrecios(BaseModel):
 
 class ConfigRecuperacion(BaseModel):
     top_k: int = Field(gt=0)
-    umbral_similitud: float
+    umbral_similitud: float = Field(ge=-1, le=1)
+    politicas: Literal["siempre", "recuperar"]
     modelo_embeddings_texto: str
     modelo_embeddings_imagen: str
 
@@ -65,7 +67,9 @@ class ConfigVision(BaseModel):
 
 class ConfigAgente(BaseModel):
     prompt_sistema: str
+    tono_por_defecto: str
     max_turnos_historial: int = Field(ge=0)
+    mensajes_cliente_en_consulta: int = Field(ge=1)
 
 
 class Configuracion(BaseModel):
