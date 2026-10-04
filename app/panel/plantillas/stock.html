@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icono %}
+{% from "_ilustraciones.html" import paisaje %}
 {% block titulo %}Stock{% endblock %}
 {% block contenido %}
 {% set con_variantes = negocio.productos|selectattr("variantes")|list %}
@@ -51,7 +52,8 @@
 </form>
 {% else %}
 <section class="tarjeta">
-  <div class="vacio">
+  <div class="vacio con-paisaje">
+    {{ paisaje() }}
     <span class="burbuja-icono">{{ icono("capas", "icono-lg") }}</span>
     <h3>Aún no hay productos con tallas o colores</h3>
     <p>Agrega productos con sus variantes para controlar el stock desde aquí.</p>

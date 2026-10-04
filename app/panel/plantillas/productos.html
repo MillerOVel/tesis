@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icono %}
+{% from "_ilustraciones.html" import paisaje %}
 {% block titulo %}Productos{% endblock %}
 {% block contenido %}
 {% set base = "/panel/" ~ negocio.slug %}
@@ -54,14 +55,16 @@
   </li>
   {% endfor %}
 </ul>
-<div class="vacio" id="sin-resultados" hidden>
+<div class="vacio con-paisaje" id="sin-resultados" hidden>
+  {{ paisaje() }}
   <span class="burbuja-icono">{{ icono("buscar", "icono-lg") }}</span>
   <h3>Ningún producto coincide</h3>
   <p>Prueba con otra palabra o quita el filtro.</p>
 </div>
 {% else %}
 <section class="tarjeta">
-  <div class="vacio">
+  <div class="vacio con-paisaje">
+    {{ paisaje() }}
     <span class="burbuja-icono">{{ icono("camara", "icono-lg") }}</span>
     <h3>Agrega tu primer producto</h3>
     <p>Sube una foto: la inteligencia artificial propone el nombre, la categoría y los colores. Tú solo revisas y pones el precio y el stock.</p>

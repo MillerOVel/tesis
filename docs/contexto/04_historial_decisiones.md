@@ -361,3 +361,10 @@ al PMV solo si Miller lo pide.
     mensajes se deslizan desde abajo y "escribiendo…" se muestra al menos 0.9 s; en Stock,
     "Agotado" lleva un punto que palpita y aparece al momento al bajar una variante a 0. Con
     "reducir movimiento" activado en el sistema, las animaciones no se repiten.
+  - *Toques acogedores (pedido de Miller):* una alpaca con chalina andina en el color de la
+    marca acompaña el saludo de Inicio; está quieta y solo reacciona cuando el cursor se
+    acerca (saltito, reverencia, orejas y una frase amable). Fondo con grano de papel muy
+    tenue y una luz cálida que respira cada 16 s. Las tarjetas se iluminan con un resplandor
+    bronce suave al pasar el cursor. Marcas de agua de colinas, hojas y flores silvestres detrás
+    del gráfico, en los estados vacíos y en el espacio libre del menú. Los íconos del menú
+    rebotan "blanditos". Todo es decorativo (aria-hidden) y respeta "reducir movimiento".

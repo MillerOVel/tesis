@@ -1,4 +1,5 @@
 {% from "_macros.html" import icono, logo, cabeza %}
+{% from "_ilustraciones.html" import ramita %}
 {%- set g = request.query_params.get("guardado") -%}
 <!doctype html>
 <html lang="es">
@@ -8,7 +9,7 @@
   <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
   <script src="{{ estatico('js/panel.js') }}" defer></script>
 </head>
-<body {% if g %}data-aviso="{{ avisos.get(g, 'Cambios guardados') }}"{% endif %}>
+<body class="{{ 'cuerpo-panel' if request.state.slug }}" {% if g %}data-aviso="{{ avisos.get(g, 'Cambios guardados') }}"{% endif %}>
   {% include "_iconos.html" %}
   {% if request.state.slug %}
   {%- set base = "/panel/" ~ request.state.slug -%}
@@ -30,6 +31,7 @@
         <a href="{{ url }}" {% if seccion == clave %}aria-current="page"{% endif %}>{{ icono(ic) }} {{ texto }}</a>
         {% endfor %}
       </nav>
+      {{ ramita() }}
       <div class="lateral-pie">
         <button type="button" class="btn btn-fantasma" data-cambiar-tema>{{ icono("luna") }} <span class="texto-tema">Modo oscuro</span></button>
         <form method="post" action="/panel/salir">

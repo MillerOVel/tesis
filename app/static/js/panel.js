@@ -59,6 +59,21 @@
     });
   });
 
+  // Mascota: una frase amable distinta cada vez que el cursor se acerca --------------------
+  const FRASES = [
+    "¡Hola! 👋", "¡Vamos por esas ventas!", "Tu asistente está atento ✨", "¿Un cafecito y seguimos? ☕",
+    "¡Qué bonito catálogo!", "Hoy es un buen día para vender 🌼", "Aquí te acompaño 🦙",
+  ];
+  $$(".mascota").forEach((m) =>
+    m.addEventListener("mouseenter", () => {
+      const globo = $("[data-frase]", m);
+      const hora = new Date().getHours();
+      const saludo = hora < 12 ? "¡Buenos días!" : hora < 19 ? "¡Buenas tardes!" : "¡Buenas noches!";
+      const opciones = [saludo, ...FRASES].filter((f) => f !== globo.textContent);
+      globo.textContent = opciones[Math.floor(Math.random() * opciones.length)];
+    })
+  );
+
   // Tema claro / oscuro --------------------------------------------------------------------
   function temaActual() {
     const elegido = document.documentElement.dataset.theme;

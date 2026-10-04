@@ -1,0 +1,84 @@
+{# Ilustraciones decorativas (aria-hidden): la mascota y las marcas de agua de los espacios vacíos. #}
+
+{# Alpaca con chalina andina en el color de la marca. Quieta hasta que el cursor se acerca:
+   entonces da un saltito, hace una reverencia, mueve las orejas y saluda (ver vende.css). #}
+{% macro mascota() -%}
+<span class="mascota" aria-hidden="true">
+  <span class="mascota-globo" data-frase>¡Hola!</span>
+  <svg class="mascota-dibujo" viewBox="0 0 64 64" width="56" height="56">
+    <g class="mascota-cuerpo">
+      <ellipse class="sombra-piso" cx="33" cy="61" rx="17" ry="2"/>
+      <g class="patas">
+        <rect x="20" y="48" width="4.2" height="12" rx="2.1"/>
+        <rect x="26" y="49" width="4.2" height="11" rx="2.1"/>
+        <rect x="37" y="49" width="4.2" height="11" rx="2.1"/>
+        <rect x="43" y="48" width="4.2" height="12" rx="2.1"/>
+      </g>
+      <circle class="lana" cx="17.5" cy="41" r="3.6"/>
+      <ellipse class="lana" cx="33" cy="44" rx="16.5" ry="9.5"/>
+      <path class="rizos" d="M21 39.5q2-2 4 0q2-2 4 0q2-2 4 0q2-2 4 0q2-2 4 0"/>
+      <rect class="lana" x="39.5" y="19" width="10" height="27" rx="5"/>
+      <g class="chalina">
+        <rect x="38.6" y="30.5" width="11.8" height="4.6" rx="2.3"/>
+        <path d="M46.5 33.5l2.2 7.5h-3.6z"/>
+        <path class="franja" d="M40.5 32.8h8"/>
+      </g>
+      <g class="mascota-cabeza">
+        <g class="orejas">
+          <path class="oreja oreja-a" d="M41.5 13.5q-3.2-6.4-1.2-10.4q3.6 3.6 4.3 9.2z"/>
+          <path class="oreja oreja-b" d="M46.6 12.2q-0.6-7 2.6-9.6q2.2 4.6 0.3 10.2z"/>
+        </g>
+        <ellipse class="lana" cx="46" cy="17.5" rx="8.2" ry="6.8"/>
+        <path class="rizos" d="M40.5 12.6q1.6-1.8 3.2 0q1.6-1.8 3.2 0q1.6-1.8 3.2 0"/>
+        <ellipse class="hocico" cx="52.4" cy="20" rx="4.6" ry="3.6"/>
+        <circle class="ojo" cx="47.6" cy="16" r="1.35"/>
+        <circle class="brillo-ojo" cx="48.1" cy="15.5" r="0.45"/>
+        <circle class="mejilla" cx="49.6" cy="20.2" r="1.7"/>
+        <path class="boca" d="M53.4 21.6q-1 1-2.2 0.4"/>
+      </g>
+    </g>
+  </svg>
+</span>
+{%- endmacro %}
+
+{# Paisaje mínimo de colinas, hojas y flores silvestres, como marca de agua al fondo. #}
+{% macro paisaje(clase="") -%}
+<svg class="marca-agua {{ clase }}" viewBox="0 0 480 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path class="colina" d="M0 112C70 86 130 92 196 106S330 128 400 100 470 84 480 88V140H0z"/>
+  <path class="colina lejana" d="M0 124C90 104 170 112 250 122S400 132 480 112V140H0z"/>
+  <g class="trazo">
+    <path d="M58 118C58 96 54 82 60 64"/>
+    <path d="M58 98c-9-3-14-10-15-18 9 2 14 8 15 18z"/>
+    <path d="M59 86c8-4 12-11 12-19-8 3-12 10-12 19z"/>
+    <path d="M150 122c0-18 3-30-2-46"/>
+    <path d="M150 100c-7-2-12-8-13-15 7 2 12 7 13 15z"/>
+    <path d="M300 126c1-16-1-28 5-40"/>
+    <path d="M302 110c7-1 12-6 14-13-7 1-12 6-14 13z"/>
+    <path d="M410 116c0-20 4-34-1-50"/>
+    <path d="M410 96c-8-2-13-9-14-17 8 2 13 8 14 17z"/>
+    <path d="M411 82c7-3 11-10 11-17-7 3-11 9-11 17z"/>
+    <path d="M226 122q-4-14 2-26M232 122q2-12 10-20M220 122q-6-10-14-14"/>
+    <path d="M360 124q-3-12 3-22M366 124q3-10 10-15"/>
+    <path d="M96 124q-2-10 3-18M102 124q3-9 9-13"/>
+  </g>
+  <g class="flor"><circle cx="60" cy="60" r="4.2"/><circle cx="54" cy="57" r="3.4"/><circle cx="66" cy="57" r="3.4"/><circle cx="56" cy="65" r="3.4"/><circle cx="64" cy="65" r="3.4"/><circle class="centro" cx="60" cy="61" r="2.2"/></g>
+  <g class="flor"><circle cx="148" cy="73" r="3.6"/><circle cx="143" cy="70" r="2.9"/><circle cx="153" cy="70" r="2.9"/><circle cx="145" cy="77" r="2.9"/><circle cx="151" cy="77" r="2.9"/><circle class="centro" cx="148" cy="74" r="1.9"/></g>
+  <g class="flor"><circle cx="305" cy="83" r="3.2"/><circle cx="300" cy="80" r="2.6"/><circle cx="310" cy="80" r="2.6"/><circle cx="302" cy="87" r="2.6"/><circle cx="308" cy="87" r="2.6"/><circle class="centro" cx="305" cy="84" r="1.7"/></g>
+  <g class="flor"><circle cx="409" cy="62" r="4.6"/><circle cx="402" cy="58" r="3.7"/><circle cx="416" cy="58" r="3.7"/><circle cx="404" cy="67" r="3.7"/><circle cx="414" cy="67" r="3.7"/><circle class="centro" cx="409" cy="63" r="2.4"/></g>
+  <g class="trazo fino"><circle cx="196" cy="40" r="1.4"/><circle cx="262" cy="28" r="1"/><circle cx="352" cy="46" r="1.2"/><path d="M110 34q6-6 12 0q6-6 12 0"/><path d="M330 22q5-5 10 0q5-5 10 0"/></g>
+</svg>
+{%- endmacro %}
+
+{# Ramita de hojas para el espacio libre del menú lateral. #}
+{% macro ramita() -%}
+<svg class="ramita" viewBox="0 0 120 140" aria-hidden="true">
+  <g class="trazo">
+    <path d="M30 136C40 100 52 70 86 18"/>
+    <path d="M45 98c-14-2-24-12-26-24 13 1 23 10 26 24z"/>
+    <path d="M52 82c13-5 20-16 19-29-12 5-19 15-19 29z"/>
+    <path d="M60 66c-13-1-22-10-24-21 12 1 21 9 24 21z"/>
+    <path d="M68 52c11-5 17-15 16-26-10 5-16 14-16 26z"/>
+  </g>
+  <g class="flor"><circle cx="88" cy="16" r="4"/><circle cx="82" cy="13" r="3.2"/><circle cx="94" cy="13" r="3.2"/><circle cx="84" cy="21" r="3.2"/><circle cx="92" cy="21" r="3.2"/><circle class="centro" cx="88" cy="17" r="2"/></g>
+</svg>
+{%- endmacro %}

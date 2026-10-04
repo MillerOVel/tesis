@@ -1,14 +1,18 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icono %}
+{% from "_ilustraciones.html" import mascota, paisaje %}
 {% block titulo %}Inicio{% endblock %}
 {% block contenido %}
 {% set r = resumen %}
 {% set base = "/panel/" ~ negocio.slug %}
 {% set listos = pasos|selectattr("listo")|list|length %}
 <div class="cabecera-pagina">
-  <div>
-    <h1>Hola, {{ negocio.nombre }}</h1>
-    <p>Así va tu asistente de ventas.</p>
+  <div class="saludo">
+    {{ mascota() }}
+    <div>
+      <h1>Hola, {{ negocio.nombre }}</h1>
+      <p>Así va tu asistente de ventas.</p>
+    </div>
   </div>
   <div class="acciones">
     <a class="btn btn-secundario" href="{{ base }}/probar">{{ icono("mensaje") }} Probar asistente</a>
@@ -79,7 +83,8 @@
         <p>Últimos {{ r.por_dia|length }} días · chat web y Telegram</p>
       </div>
     </div>
-    <div class="tarjeta-cuerpo">
+    <div class="tarjeta-cuerpo con-paisaje">
+      {{ paisaje() }}
       {% if maximo %}
       <div class="grafico" style="--n: {{ r.por_dia|length }}" role="img" aria-label="Conversaciones por día; el detalle está en la tabla siguiente">
         {% for dia, n in r.por_dia %}
@@ -131,7 +136,7 @@
       {% endfor %}
     </ul>
     {% else %}
-    <div class="tarjeta-cuerpo"><p class="texto-3 pequeno">Aún no hay consultas de clientes.</p></div>
+    <div class="tarjeta-cuerpo con-paisaje" style="min-height: 160px">{{ paisaje() }}<p class="texto-3 pequeno">Aún no hay consultas de clientes.</p></div>
     {% endif %}
   </section>
 </div>
