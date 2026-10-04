@@ -123,6 +123,20 @@ calificación por evaluador, en `datos_locales/evaluaciones/` dentro del contene
 (`docker compose cp app:/srv/datos_locales/evaluaciones .` para copiarlas). Las variantes de
 GPT-4o necesitan `OPENAI_API_KEY`; sin ella se omiten.
 
+### Indicadores D3 y prueba de carga (D1.4, D1.5)
+
+```bash
+# Tras calificar las planillas de una corrida del arnés (y la corrida sin visión, para D3.3):
+uv run python -m scripts.indicadores datos_locales/evaluaciones/<corrida> --sin-vision datos_locales/evaluaciones/<corrida-sin-vision>
+# Prueba de carga (nivel de pago de la API); λ, W y el tiempo de atención salen de M1/M2:
+docker compose exec app python -m scripts.carga datos_locales/corpus/consultas_particionado.csv   --llegadas-hora 12 --duracion-min 8 --minutos-atencion 6 --infra-pen-mes 40
+```
+
+`scripts.indicadores` calcula κ de Cohen y, si hay desacuerdos, genera `desacuerdos.csv` para
+resolverlos por consenso (`consenso.csv`); luego D3.1, D3.2 y D3.3 por repetición con media y
+desviación estándar. `scripts.carga` sube de nivel de conversaciones simultáneas por escenario
+(`config/evaluacion.yaml`) y reporta D1.4, tiempos bajo carga y D1.5.
+
 Para comparar modelos de embeddings (p. ej., `multilingual-e5-small`), cambiar
 `modelo_embeddings_texto` en `config/recuperacion.yaml` (o `modelo_embeddings_imagen` en
 `config/vision.yaml`) y ejecutar `uv run python -m scripts.reindexar`; cada modelo guarda su

@@ -368,3 +368,34 @@ al PMV solo si Miller lo pide.
     bronce suave al pasar el cursor. Marcas de agua de colinas, hojas y flores silvestres detrás
     del gráfico, en los estados vacíos y en el espacio libre del menú. Los íconos del menú
     rebotan "blanditos". Todo es decorativo (aria-hidden) y respeta "reducir movimiento".
+
+- **2026-10-04 — Indicadores D1.4, D1.5 y D3 (sprint 4).** Fórmulas de `02_requisitos_pmv.md`;
+  las definiciones operativas siguientes son decisiones de implementación que conviene validar
+  con el asesor.
+  - *D3 desde las planillas (`scripts.indicadores`):* el acuerdo se mide con κ de Cohen sobre
+    todas las respuestas calificadas (consulta × repetición). Si hay desacuerdos, el script no
+    calcula nada: genera `desacuerdos.csv` para resolverlos por consenso entre los evaluadores
+    (`consenso.csv`), y la calificación final es la coincidente o la de consenso. D3.1 y D3.2 se
+    calculan por repetición y se informan con media y desviación estándar entre repeticiones;
+    D3.3 es la diferencia de D3.2 con y sin visión por repetición (exige las mismas consultas
+    con imagen en ambas corridas).
+  - *D1.4 (`scripts.carga`):* escenarios solo texto, con imagen y mixto
+    (`config/evaluacion.yaml`), con niveles crecientes de conversaciones simultáneas (1, 2, 4,
+    8, 16, 32) de 3 mensajes cada una, por la API (canal `carga`). Un nivel se *atiende* si
+    todas sus conversaciones reciben todas sus respuestas sin error y cada una en ≤ 10 s
+    medidos desde el cliente (criterio de D1.3; Nielsen, 1993). Aᵢ es el mayor nivel atendido
+    antes del primero que no lo es; D1.4 = ΣAᵢ/n. Es una definición conservadora: también se
+    guarda cuántas conversaciones se atendieron en cada nivel, por si se prefiere otra.
+  - *Demanda pico:* L = λ·W con λ en conversaciones por hora y W en minutos (÷ 60).
+  - *D1.5:* C = costo de modelos de todas las respuestas de la prueba de carga (también las
+    fallidas) + costo del servidor prorrateado por la duración de la prueba (costo mensual ÷
+    730 h × horas); N = conversaciones atendidas. Sin costo de servidor definido, el script lo
+    indica y reporta solo el costo de modelos.
+  - *Costo de atención manual:* RMV S/ 1 230 ÷ (48 h × 52/12 semanas = 208 h) = S/ 5.91 por
+    hora, × minutos de atención por conversación (M1) ÷ 60. Otra convención usual en el Perú
+    es 240 h (30 días × 8 h); con 208 h el costo manual es mayor, así que conviene
+    confirmarla con el asesor.
+  - *Prueba de humo (nivel gratuito, corpus sintético, niveles 1 y 2; no es la medición):* el
+    flujo completo funciona; el nivel gratuito corta la prueba por el límite de solicitudes por
+    minuto y una conversación con foto superó los 10 s. D1.4 y D1.5 deben medirse en el nivel
+    de pago.

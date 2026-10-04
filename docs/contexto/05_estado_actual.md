@@ -3,8 +3,8 @@
 Documento de traspaso entre sesiones de trabajo. Actualizarlo al cerrar cada sprint. Las
 razones de cada decisión están en `04_historial_decisiones.md`.
 
-Última actualización: 4 de octubre de 2026, sprint 3 implementado en la rama `sprint-3`
-(pendiente de PR).
+Última actualización: 4 de octubre de 2026, sprint 4 (herramientas de medición) en la rama
+`sprint-4`. Las mediciones esperan el corpus real y el nivel de pago de la API.
 
 ## Qué está hecho
 
@@ -13,11 +13,14 @@ razones de cada decisión están en `04_historial_decisiones.md`.
 | 0 | Stack (Python, FastAPI, HTMX, Postgres + pgvector, Docker Compose); configuración versionada en `config/` con huella SHA-256; registro de métricas por respuesta (tiempos por etapa, tokens, costo en S/, modelo, versión); chat web; CI | MillerOVel/tesis#1 |
 | 1 | Catálogo multinegocio (producto, variante, imagen, política, tono); RAG de texto con multilingual-E5 y búsqueda exacta en pgvector; precio y stock se leen vigentes al responder; panel mínimo; catálogo ficticio de demostración | MillerOVel/tesis#2 |
 | 2 | Componente de visión: foto del cliente → CLIP (imagen contra fotos del catálogo) y descripción con Gemini (buscada con E5), fusionadas con RRF; estrategias `clip`, `descripcion`, `fusion`; interruptor `habilitada` (D3.3); producto desde foto en el panel; precarga de modelos; 38 fotos de catálogo y 9 consultas con imagen de prueba | MillerOVel/tesis#3 |
-| 3 | Inicio de sesión y registro abierto en el panel (scrypt, sesiones en la base, CSRF); bot de Telegram (servicio aparte) y API JSON de mensajes; panel en secciones (Productos, Stock, Mi negocio, Probar) con stock rápido, búsqueda, ayudas y diseño para celular; cargador y validación del corpus, partición 20/80 estratificada y corpus sintético; adaptador GPT-4o; arnés de evaluación y selección con variantes | rama `sprint-3` |
+| 3 | Inicio de sesión y registro abierto en el panel (scrypt, sesiones en la base, CSRF); bot de Telegram (servicio aparte) y API JSON de mensajes; panel en secciones (Productos, Stock, Mi negocio, Probar) con stock rápido, búsqueda, ayudas y diseño para celular; cargador y validación del corpus, partición 20/80 estratificada y corpus sintético; adaptador GPT-4o; arnés de evaluación y selección con variantes | MillerOVel/tesis#5 |
 
-Pruebas automatizadas: 167 (SQLite y Postgres con pgvector). No llaman a ninguna API ni
+Pruebas automatizadas: 187 (SQLite y Postgres con pgvector). No llaman a ninguna API ni
 descargan modelos (proveedores y codificadores falsos); `tests/test_e5.py` usa E5 real con
 `VENDE_PROBAR_E5=1`.
+
+| Front | Sistema de diseño propio, panel con inicio e indicadores (modo oscuro, celular), chat estilo mensajería, microinteracciones y toques acogedores (mascota, fondo cálido, marcas de agua) | MillerOVel/tesis#6 |
+| 4 | Indicadores D3 desde las planillas (κ de Cohen, consenso, D3.1–D3.3 por repetición); prueba de carga D1.4 con tiempos bajo carga y costo por conversación D1.5; demanda pico L = λ·W; costo de atención manual | rama `sprint-4` |
 
 ## Configuración vigente
 
@@ -28,7 +31,9 @@ descargan modelos (proveedores y codificadores falsos); `tests/test_e5.py` usa E
   US$ 0.15 / 0.60. Tipo de cambio SBS venta S/ 3.442 (3 oct 2026). Actualizar antes de medir.
 - Recuperación: E5 base, top-k 5, políticas siempre en el contexto.
 - Visión: `fusion`, resolución media, CLIP ViT-B/32.
-- Evaluación (`config/evaluacion.yaml`): partición 0.2 con semilla 20261004; 5 repeticiones.
+- Evaluación (`config/evaluacion.yaml`): partición 0.2 con semilla 20261004; 5 repeticiones;
+  RMV S/ 1 230 y 48 h/semana para el costo manual; prueba de carga con umbral de 10 s, niveles
+  1–32 y escenarios solo texto, con imagen y mixto.
 - Candidatas para la selección: `config/variantes_seleccion.yaml`.
 
 ## Resultados obtenidos hasta ahora (preliminares, no son la evaluación de la tesis)
@@ -55,6 +60,12 @@ descargan modelos (proveedores y codificadores falsos); `tests/test_e5.py` usa E
    contenido; verificar los vigentes).
 4. Opcional: `OPENAI_API_KEY` para comparar la familia GPT-4o; sin ella esas variantes se omiten.
 5. Fuentes de las fotos de demostración (`datos_demo/fotos/fuentes.csv`).
+6. **Datos de M1/M2 para los criterios de D1:** λ (conversaciones por hora en la hora pico), W
+   (duración media de una conversación) y el tiempo de atención manual por conversación.
+7. **Costo mensual del servidor** donde correrá el PMV (`infraestructura_pen_mes` en
+   `config/evaluacion.yaml`), para que D1.5 incluya la infraestructura.
+8. Confirmar con el asesor: horas mensuales del costo manual (208 h con 48 h/semana o 240 h) y la
+   definición de "nivel atendido" de la prueba de carga (ver historial de decisiones).
 
 ## Cómo correrlo
 
@@ -83,18 +94,18 @@ Pruebas: `uv run pytest` y `uv run ruff check . && uv run ruff format --check .`
 - Una prueba que dependía de cuándo se liberaban objetos de la sesión de SQLAlchemy falló al
   agregar modelos: los precios ahora se redondean a céntimos también en memoria.
 
-## Plan propuesto del sprint 4 (pendiente de confirmar con Miller)
+## Sprint 4: qué falta para cerrarlo
 
-Objetivo: resultados D1 y D3 con el corpus real.
+Las herramientas están listas y probadas; faltan las corridas, que dependen de los insumos de
+arriba:
 
-1. **Selección de modelo y estrategia** con el subconjunto de desarrollo real (nivel de pago);
-   pasar la ganadora a `config/` y registrar la decisión.
-2. **Cálculo de indicadores desde las planillas:** kappa de Cohen entre evaluadores (≥ 0.61),
-   lista de desacuerdos para consenso, D3.1, D3.2 y D3.3 (con y sin visión) por repetición,
-   con media y desviación estándar; con pruebas de las fórmulas de `02_requisitos_pmv.md`.
-3. **Prueba de carga (D1.4):** script con conversaciones simultáneas por la API (canal
-   `carga`), que registre tiempos, conversaciones atendidas y consumo; demanda pico L = λ·W con
-   datos de M1/M2.
-4. **D1.5:** costo por conversación desde el registro y comparación con el costo de atención
-   manual (fórmula de `02_requisitos_pmv.md`).
-5. **Evaluación final** (una sola vez) con y sin visión, y exportación para el Capítulo IV.
+1. **Selección de modelo y estrategia** con el subconjunto de desarrollo real
+   (`scripts.evaluar --variantes config/variantes_seleccion.yaml`, nivel de pago); pasar la
+   ganadora a `config/` y registrar la decisión.
+2. **Evaluación final** (una sola vez) con y sin visión (`--evaluacion-final`, luego
+   `--sin-vision`), calificación por dos evaluadores y `scripts.indicadores` → D1.3, D3.1–D3.3.
+3. **Prueba de carga** (`scripts.carga`) con λ, W y el tiempo de atención de M1/M2 → D1.4 y D1.5.
+4. Exportar los resultados para el Capítulo IV.
+
+Sprint 5 (según `03_plan_scrum_solo.md`): prueba de usabilidad con M1 (D2), juicio de expertos
+(D4.1) y ATAM (D4.2, D4.3).

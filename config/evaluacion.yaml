@@ -9,3 +9,30 @@ particion:
 
 # Ejecuciones por consulta; se reportan media y desviación estándar (Ouyang et al., 2025).
 repeticiones: 5
+
+# Costo por conversación (D1.5) y su criterio: costo de atención manual.
+costos:
+  # Remuneración mínima vital desde octubre de 2026 (Ministerio de Trabajo y Promoción del
+  # Empleo, 2026).
+  rmv_pen: 1230
+  # Jornada máxima (Constitución Política del Perú, art. 25): 48 h/semana ≈ 208 h/mes.
+  horas_semanales: 48
+  # Costo mensual del servidor donde corre el PMV (VPS); se prorratea por la duración de la
+  # prueba. null mientras no se defina el despliegue.
+  infraestructura_pen_mes: null
+
+# Prueba de carga (D1.4). Un nivel se atiende si todas sus conversaciones reciben todas sus
+# respuestas sin error y cada una en ≤ umbral_respuesta_s (criterio de D1.3; Nielsen, 1993).
+prueba_carga:
+  umbral_respuesta_s: 10
+  mensajes_por_conversacion: 3
+  niveles: [1, 2, 4, 8, 16, 32]
+  pausa_entre_niveles_s: 10
+  semilla: 20261004
+  escenarios:
+    - nombre: solo-texto
+      tipos: [disponibilidad, caracteristicas, precio, recomendacion]
+    - nombre: con-imagen
+      tipos: [imagen]
+    # Sin tipos: todo el corpus, en su proporción.
+    - nombre: mixto
