@@ -4,7 +4,8 @@
 habilitada: true
 
 # Cómo se buscan productos parecidos a la foto del cliente:
-#   clip        → imagen contra fotos del catálogo (CLIP) + texto del cliente
+#   clip        → solo imagen contra fotos del catálogo (CLIP); el texto del cliente llega
+#                 al modelo que responde, pero no a la búsqueda
 #   descripcion → el modelo multimodal describe la foto y la descripción se busca con E5
 #   fusion      → ambas rutas combinadas con Reciprocal Rank Fusion (Cormack et al., 2009)
 estrategia: fusion

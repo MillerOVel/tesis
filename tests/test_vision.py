@@ -205,10 +205,11 @@ def test_consulta_con_foto_en_modo_fusion(sesiones, tienda, tienda_con_fotos, cr
     assert reg.fragmentos_recuperados[0]["ref_id"] == tienda_con_fotos["polo"]
 
 
-def test_estrategia_clip_sin_texto_usa_solo_la_imagen(sesiones, tienda, tienda_con_fotos,
-                                                       crear_motor):  # fmt: skip
+def test_estrategia_clip_busca_solo_por_imagen(sesiones, tienda, tienda_con_fotos,
+                                                crear_motor):  # fmt: skip
     motor, proveedor = crear_motor(estrategia="clip")
-    motor.responder(tienda, "", "web", imagen=foto(2, ruido=5))
+    # El texto genérico coincide con el vestido en la ruta de texto; no debe influir.
+    motor.responder(tienda, "¿tienen un vestido floral así?", "web", imagen=foto(2, ruido=5))
     assert FOTO_SIN_DESCRIPCION in proveedor.llamadas[-1]["sistema"]
     assert proveedor.llamadas_imagen == []
     reg = _registro(sesiones)
@@ -266,3 +267,28 @@ def test_falla_de_vision_no_impide_responder(sesiones, tienda, tienda_con_fotos,
     reg = _registro(sesiones)
     assert "cuota agotada" in reg.vision_detalle["errores"][0]
     assert list(reg.vision_detalle["rutas"]) == ["clip"]
+
+
+def test_estrategia_clip_usa_el_texto_si_clip_falla(sesiones, tienda, crear_motor, config,
+                                                     recuperador, tmp_path):  # fmt: skip
+    class ClipRoto:
+        nombre = "roto"
+
+        def precargar(self):
+            pass
+
+        def codificar(self, imagenes):
+            raise RuntimeError("sin modelo")
+
+    cfg = config.model_copy(
+        update={"vision": config.vision.model_copy(update={"estrategia": "clip"})}
+    )
+    proveedor = ProveedorFalso()
+    motor = MotorConversacional(
+        cfg, proveedor, sesiones, recuperador,
+        ComponenteVision(cfg.vision, AnalizadorLLM(cfg, proveedor), ClipRoto()), tmp_path,
+    )  # fmt: skip
+    motor.responder(tienda, "vestido floral", "web", imagen=foto(1))
+    reg = _registro(sesiones)
+    assert list(reg.vision_detalle["rutas"]) == ["texto"]
+    assert "sin modelo" in reg.vision_detalle["errores"][0]

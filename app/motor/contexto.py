@@ -15,8 +15,10 @@ FOTO_NO_VISIBLE = (
     "pídele que lo describa con palabras.)"
 )
 FOTO_SIN_DESCRIPCION = (
-    "(No tienes una descripción de la foto; los productos listados son los más parecidos "
-    "visualmente según el buscador de imágenes.)"
+    "(No tienes una descripción escrita de la foto. Los productos listados están ordenados "
+    "por parecido visual con la foto según el buscador de imágenes: el primero es el más "
+    "parecido. Ofrécelo como la opción más cercana, sin afirmar detalles de la foto que no "
+    "puedas confirmar, como el color exacto.)"
 )
 
 

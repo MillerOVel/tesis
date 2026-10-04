@@ -53,12 +53,16 @@ def main() -> None:
 
     sesiones = crear_fabrica_sesiones(crear_motor())
     proveedor = crear_proveedor(config.generacion)
+    codificador = crear_codificador(config.recuperacion.modelo_embeddings_texto)
     codificador_imagen = crear_codificador_imagen(config.vision.modelo_embeddings_imagen)
+    # Como la aplicación: los modelos se cargan antes de medir la primera consulta.
+    codificador.precargar()
+    codificador_imagen.precargar()
     motor = MotorConversacional(
         config,
         proveedor,
         sesiones,
-        RecuperadorVectorial(crear_codificador(config.recuperacion.modelo_embeddings_texto)),
+        RecuperadorVectorial(codificador),
         ComponenteVision(config.vision, AnalizadorLLM(config, proveedor), codificador_imagen),
     )
     with sesiones() as s:

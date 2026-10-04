@@ -187,3 +187,21 @@ al PMV solo si Miller lo pide.
   - *Hallazgo:* en el nivel gratuito, 9 consultas con foto seguidas (2 llamadas cada una)
     agotaron la cuota por minuto (error 429); la evaluación y la prueba de carga requieren el
     nivel de pago. El script tiene `--pausa` para desarrollo en el nivel gratuito.
+
+- **2026-10-04 — Prueba de visión en el equipo del autor (E5 y CLIP reales, nivel gratuito).**
+  - *`fusion`:* 9 de 9 consultas con el producto esperado en primer lugar y respuesta correcta
+    (en "zapatillas azules" aclaró que no hay azules). Tiempo total 3.3–17.1 s: el análisis de
+    imagen varió entre 2.2 y 12.8 s, y una respuesta con visión desactivada llegó a 22 s solo
+    en generación. *Interpretación:* la variabilidad viene de la latencia de la API en el nivel
+    gratuito; la primera consulta incluyó además la carga de CLIP (el script no precargaba).
+    D1.3 debe medirse en el nivel de pago; si los picos persisten, evaluar la resolución
+    `baja` y otro modelo en el sprint 3.
+  - *`clip`:* solo 1 de 9 en primer lugar y respuestas evasivas ("no puedo ver la foto").
+    *Causas:* (1) la ruta de texto con la frase genérica "¿Tienen algo así?" entraba a la
+    fusión y empujaba siempre los mismos productos (cárdigan, casaca, leggings); (2) la
+    instrucción para el caso sin descripción hacía dudar al modelo. *Decisión:* en la
+    estrategia `clip` la foto se busca solo por imagen (el texto llega al modelo que responde,
+    no a la búsqueda; si CLIP falla, se usa el texto) y la instrucción indica que el primer
+    producto es el más parecido visualmente. Así cada estrategia mide una sola ruta (`clip`,
+    `descripcion`) o su combinación (`fusion`), lo que permite atribuir la ganancia en la
+    comparación del sprint 3. Además, el script precarga los modelos antes de medir.

@@ -190,10 +190,13 @@ class MotorConversacional:
         if foto and foto.descripcion:
             consulta = "\n".join(x for x in (consulta, foto.descripcion.como_texto()) if x)
 
-        # Ruta de texto (E5). Con foto, aporta candidatos a la fusión.
+        # Ruta de texto (E5). Con foto, aporta candidatos a la fusión. En la estrategia
+        # "clip" la foto se busca solo por imagen: un texto genérico ("¿tienen algo así?")
+        # sumaría a la fusión productos sin relación con la foto. Si CLIP falla, se usa el texto.
         con_foto = foto is not None
+        solo_imagen = con_foto and foto.vector is not None and v.estrategia == "clip"
         rankings: list[list[Recuperado]] = []
-        if consulta.strip():
+        if consulta.strip() and not solo_imagen:
             ranking_texto = self.recuperador.recuperar(
                 sesion, negocio.id, consulta, "producto",
                 v.candidatos_por_ruta if con_foto else r.top_k, r.umbral_similitud,
