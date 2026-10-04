@@ -49,12 +49,17 @@ def test_chat_web_del_negocio(cliente, sesiones, tienda):
 
     r = cliente.post("/chat/tienda-prueba", data={"texto": "hola"})
     assert r.status_code == 200
-    assert "¡Hola! ¿En qué te puedo ayudar?" in r.text and "S/" in r.text
+    # El cliente ve la respuesta, pero no las métricas (tiempo, tokens, costo).
+    assert "¡Hola! ¿En qué te puedo ayudar?" in r.text and "S/" not in r.text
     conversacion_id = re.search(r'value="([0-9a-f-]{36})"', r.text).group(1)
 
-    cliente.post(
-        "/chat/tienda-prueba", data={"texto": "gracias", "conversacion_id": conversacion_id}
+    # La vista previa del panel (metricas=1) sí las muestra.
+    assert 'name="metricas" value="1"' in cliente.get("/chat/tienda-prueba?metricas=1").text
+    r = cliente.post(
+        "/chat/tienda-prueba",
+        data={"texto": "gracias", "conversacion_id": conversacion_id, "metricas": "1"},
     )
+    assert "S/" in r.text and "tokens" in r.text
     with sesiones() as s:
         assert s.scalar(select(func.count()).select_from(RegistroRespuesta)) == 2
         assert set(s.scalars(select(RegistroRespuesta.conversacion_id))) == {conversacion_id}
@@ -111,7 +116,7 @@ def test_panel_flujo_completo(cliente, sesiones):
     assert r.status_code == 303
     url_producto = r.headers["location"].split("?")[0]
 
-    assert "Casaca jean" in cliente.get("/panel/moda-demo").text
+    assert "Casaca jean" in cliente.get("/panel/moda-demo/productos").text
     pagina = cliente.get("/panel/moda-demo/negocio").text
     assert "Delivery en Lima" in pagina and "alegre, tutea" in pagina
 
@@ -184,16 +189,18 @@ FOTO = PNG + b"\x01" * 100
 def test_chat_con_foto(cliente, sesiones, tienda):
     r = cliente.post(
         "/chat/tienda-prueba",
-        data={"texto": "¿tienen algo así?"},
+        data={"texto": "¿tienen algo así?", "metricas": "1"},
         files={"imagen": ("foto.png", FOTO, "image/png")},
     )
-    assert r.status_code == 200
-    assert '<img src="/medios/consultas/' in r.text and "visión fusion" in r.text
-    ruta = re.search(r'src="/medios/(consultas/[^"]+)"', r.text).group(1)
-    assert cliente.get(f"/medios/{ruta}").content == FOTO
+    assert r.status_code == 200 and "visión fusion" in r.text
+    from app.datos.modelos import Mensaje
+
     with sesiones() as s:
         reg = s.scalars(select(RegistroRespuesta)).one()
         assert reg.tiene_imagen and reg.estrategia_vision == "fusion"
+        ruta = s.scalar(select(Mensaje.imagen_ruta).where(Mensaje.id == reg.mensaje_cliente_id))
+    # La foto del cliente se guarda en la carpeta de medios (nunca en el repositorio).
+    assert ruta.startswith("consultas/") and cliente.get(f"/medios/{ruta}").content == FOTO
 
 
 def test_chat_solo_foto_sin_texto(cliente, tienda):
@@ -270,44 +277,78 @@ def test_precarga_los_modelos_al_arrancar(config, sesiones, tmp_path):
 
 
 # Secciones del panel para la prueba de usabilidad -----------------------------------------
-def test_panel_pasos_pendientes(panel, sesiones, tienda):
+def test_panel_inicio_con_pasos_e_indicadores(panel, sesiones, tienda):
     pagina = panel.get("/panel/tienda-prueba").text
     # La tienda de prueba tiene productos sin foto, envío, sin horario y con tono.
-    assert "Prepara tu asistente" in pagina and "(3 de 5 listos)" in pagina
+    assert "Prepara tu asistente" in pagina and "3 de 5 listos" in pagina
     assert "Sube una foto de cada producto (faltan 3)" in pagina
     assert 'href="/panel/tienda-prueba/negocio#pol-horario"' in pagina
+    assert 'aria-current="page">' in pagina and "Variantes agotadas" in pagina
+    assert "Todavía no hay conversaciones" in pagina
     panel.post("/panel/tienda-prueba/politicas", data={"envio": "x", "horario": "9 a 6"})
-    assert "(4 de 5 listos)" in panel.get("/panel/tienda-prueba").text
+    assert "4 de 5 listos" in panel.get("/panel/tienda-prueba").text
 
-
-def test_panel_lista_productos_con_stock(panel):
+    # Una conversación de un cliente aparece en el gráfico y en las últimas consultas.
+    panel.post("/chat/tienda-prueba", data={"texto": "¿tienen jeans?"})
     pagina = panel.get("/panel/tienda-prueba").text
-    assert 'id="buscar"' in pagina
-    assert 'data-buscar="jean skinny tiro alto jeans"' in pagina
+    assert "Todavía no hay conversaciones" not in pagina and "¿tienen jeans?" in pagina
+    assert "1 conversación" in pagina
+
+
+def test_panel_catalogo(panel):
+    pagina = panel.get("/panel/tienda-prueba/productos").text
+    assert 'id="buscar"' in pagina and 'data-filtro="agotados"' in pagina
+    assert 'data-filtro="jeans"' in pagina and 'data-categoria="jeans"' in pagina
+    assert 'data-buscar="Jean skinny tiro alto jeans"' in pagina
     # Jean: 2 + 1 en stock; vestido: 4.
     assert "3 en stock" in pagina and "4 en stock" in pagina and "Quedan pocas" not in pagina
-    assert 'aria-current="page">Productos' in pagina
+    assert 'aria-current="page">' in pagina
 
 
 def test_panel_stock_rapido(panel, sesiones):
     from app.datos.modelos import Variante
 
     pagina = panel.get("/panel/tienda-prueba/stock").text
-    assert "Guardar stock" in pagina and 'aria-current="page">Stock' in pagina
+    assert "Guardar stock" in pagina and 'hx-post="/panel/tienda-prueba/stock"' in pagina
     with sesiones() as s:
         ids = s.scalars(select(Variante.id).order_by(Variante.id)).all()
     datos = {f"stock-{ids[0]}": "10", f"stock-{ids[1]}": " 0 ", "stock-99999": "7"}
     r = panel.post("/panel/tienda-prueba/stock", data=datos, follow_redirects=False)
-    assert r.status_code == 303 and r.headers["location"].endswith("/stock?guardado=1")
+    assert r.status_code == 303 and r.headers["location"].endswith("/stock?guardado=stock")
     with sesiones() as s:
         stocks = {v.id: v.stock for v in s.scalars(select(Variante))}
     assert stocks[ids[0]] == 10 and stocks[ids[1]] == 0 and stocks[ids[2]] == 5
+    assert "Stock actualizado" in panel.get("/panel/tienda-prueba/stock?guardado=stock").text
 
     r = panel.post("/panel/tienda-prueba/stock", data={f"stock-{ids[0]}": "-1"})
     assert r.status_code == 422 and "Polo básico cuello redondo (M · negro)" in r.text
     assert 'value="-1"' in r.text
     with sesiones() as s:
         assert s.get(Variante, ids[0]).stock == 10
+
+
+def test_panel_guarda_con_htmx_sin_recargar(panel, sesiones):
+    import json
+
+    from app.datos.modelos import Variante
+
+    htmx = {"HX-Request": "true"}
+    with sesiones() as s:
+        variante = s.scalars(select(Variante.id).order_by(Variante.id)).first()
+    r = panel.post("/panel/tienda-prueba/stock", data={f"stock-{variante}": "7"}, headers=htmx)
+    assert r.status_code == 200 and r.headers["HX-Reswap"] == "none"
+    eventos = json.loads(r.headers["HX-Trigger"])
+    assert eventos["aviso"]["tipo"] == "ok" and eventos["stock-guardado"] is True
+
+    r = panel.post("/panel/tienda-prueba/stock", data={f"stock-{variante}": "x"}, headers=htmx)
+    assert json.loads(r.headers["HX-Trigger"])["aviso"]["tipo"] == "error"
+
+    r = panel.post("/panel/tienda-prueba/tono", data={"tono": "formal"}, headers=htmx)
+    assert "Tono guardado" in json.loads(r.headers["HX-Trigger"])["aviso"]["texto"]
+    r = panel.post("/panel/tienda-prueba/nombre", data={"nombre": " "}, headers=htmx)
+    assert json.loads(r.headers["HX-Trigger"])["aviso"]["texto"] == "Falta el nombre del negocio."
+    with sesiones() as s:
+        assert s.get(Variante, variante).stock == 7 and s.scalar(select(Negocio.tono)) == "formal"
 
 
 def test_panel_stock_de_otro_negocio_no_cambia(panel, sesiones, catalogo):
@@ -328,7 +369,7 @@ def test_panel_stock_de_otro_negocio_no_cambia(panel, sesiones, catalogo):
 
 def test_panel_cambiar_nombre(panel, sesiones):
     r = panel.post("/panel/tienda-prueba/nombre", data={"nombre": "Tienda Nueva"})
-    assert "Cambios guardados" in r.text and 'value="Tienda Nueva"' in r.text
+    assert 'data-aviso="Nombre actualizado"' in r.text and 'value="Tienda Nueva"' in r.text
     r = panel.post("/panel/tienda-prueba/nombre", data={"nombre": " "})
     assert "Escribe el nombre del negocio" in r.text
     with sesiones() as s:
@@ -339,5 +380,24 @@ def test_panel_cambiar_nombre(panel, sesiones):
 
 def test_panel_probar_asistente(panel):
     pagina = panel.get("/panel/tienda-prueba/probar").text
-    assert '<iframe src="/chat/tienda-prueba"' in pagina
+    assert '<iframe src="/chat/tienda-prueba?metricas=1"' in pagina
     assert 'value="http://testserver/chat/tienda-prueba"' in pagina
+
+
+def test_archivos_estaticos_con_version(panel):
+    pagina = panel.get("/panel/tienda-prueba").text
+    css = re.search(r'href="(/static/css/vende\.css\?v=[0-9a-f]{10})"', pagina).group(1)
+    r = panel.get(css)
+    assert r.status_code == 200 and "--primario" in r.text
+    assert panel.get("/static/js/panel.js").status_code == 200
+
+
+def test_formato_del_chat():
+    from app.canales.web.rutas import formato_chat, iniciales
+
+    html = formato_chat("Tenemos:\n* **Polo** <b>negro</b>\n- Jean & más")
+    assert str(html) == (
+        "Tenemos:<br>• <strong>Polo</strong> &lt;b&gt;negro&lt;/b&gt;<br>• Jean &amp; más"
+    )
+    assert iniciales("Moda Demo") == "MD" and iniciales("  zapatería  ") == "Z"
+    assert iniciales("¡Ofertas! Lima Centro") == "LC"

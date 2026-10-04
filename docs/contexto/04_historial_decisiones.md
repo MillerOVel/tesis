@@ -331,3 +331,40 @@ al PMV solo si Miller lo pide.
     1.77 s y S/ 0.00184; ambas recuperaron un producto esperado en 10 de 10. Hallazgo para la
     calificación: ante "sandalias doradas en 36", el agente dijo que la 36 "se acaba de agotar"
     en lugar de ofrecer la 36 plateada.
+
+- **2026-10-04 — Rediseño del front (antes del sprint 4).** Miller pidió un front moderno,
+  "empresarial", responsivo y dinámico, y delegó las decisiones de diseño.
+  - *Sin paso de compilación:* se mantiene Jinja + HTMX; un sistema de diseño propio en
+    `app/static/css/vende.css` (tokens de color, tipografía Inter, componentes) y JavaScript
+    sin dependencias (`panel.js`, `chat.js`). Los archivos estáticos llevan la huella de su
+    contenido en la URL para que el navegador no use versiones viejas.
+  - *Identidad:* índigo como color de marca (validado para gráficos: contraste ≥ 3:1 sobre la
+    superficie clara y la oscura), grises neutros, íconos de trazo propios y modo oscuro
+    (preferencia del sistema o botón).
+  - *Panel:* barra lateral en escritorio y barra inferior en el celular; nueva página de
+    Inicio con indicadores (productos, variantes agotadas, conversaciones de 7 días frente a
+    los 7 previos, tiempo medio de respuesta), conversaciones por día (14 días, con tabla
+    accesible) y últimas consultas; solo cuenta canales de clientes (web, Telegram, API), no
+    evaluación ni pruebas. Catálogo con tarjetas, filtros por categoría, agotados y sin foto.
+    Stock, nombre, tono y políticas se guardan sin recargar (HTMX) con avisos; sin JavaScript
+    siguen funcionando con redirección. Confirmación antes de eliminar.
+  - *Chat del cliente:* estilo mensajería, con sugerencias iniciales, vista previa de la foto,
+    "escribiendo…" y formato seguro de la respuesta (negrita y viñetas; el resto se escapa).
+    Las métricas (tiempo, tokens, costo) solo se muestran en la vista previa del panel
+    (`?metricas=1`); el cliente ya no las ve.
+  - *Revisión:* escritorio (1366 × 860) y celular (375 × 812), claro y oscuro; ninguna página
+    se desborda a lo ancho en el celular.
+  - *Microinteracciones (pedido de Miller):* las tarjetas de producto se elevan con sombra
+    profunda y la foto se acerca dentro del borde redondeado; los botones primarios brillan
+    al pasar el cursor y todos los botones (incluidos + y − del stock) se reducen al
+    presionarlos; los campos pasan a borde violeta con resplandor al escribir; en el chat los
+    mensajes se deslizan desde abajo y "escribiendo…" se muestra al menos 0.9 s; en Stock,
+    "Agotado" lleva un punto que palpita y aparece al momento al bajar una variante a 0. Con
+    "reducir movimiento" activado en el sistema, las animaciones no se repiten.
+  - *Toques acogedores (pedido de Miller):* una alpaca con chalina andina en el color de la
+    marca acompaña el saludo de Inicio; está quieta y solo reacciona cuando el cursor se
+    acerca (saltito, reverencia, orejas y una frase amable). Fondo con grano de papel muy
+    tenue y una luz cálida que respira cada 16 s. Las tarjetas se iluminan con un resplandor
+    bronce suave al pasar el cursor. Marcas de agua de colinas, hojas y flores silvestres detrás
+    del gráfico, en los estados vacíos y en el espacio libre del menú. Los íconos del menú
+    rebotan "blanditos". Todo es decorativo (aria-hidden) y respeta "reducir movimiento".

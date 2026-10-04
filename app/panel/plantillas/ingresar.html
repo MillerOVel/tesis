@@ -1,17 +1,24 @@
-{% extends "base.html" %}
+{% extends "_acceso.html" %}
+{% from "_macros.html" import icono %}
 {% block titulo %}Ingresar{% endblock %}
-{% block contenido %}
-<section class="angosta">
-  <h1>Ingresa a tu panel</h1>
-  {% if error %}<p class="error">{{ error }}</p>{% endif %}
-  <form method="post" action="/panel/ingresar">
-    <label for="usuario">Usuario</label>
-    <input type="text" id="usuario" name="usuario" required maxlength="60" autocomplete="username"
-           autocapitalize="none" value="{{ usuario or '' }}" autofocus>
-    <label for="clave">Contraseña</label>
-    <input type="password" id="clave" name="clave" required autocomplete="current-password">
-    <div class="acciones"><button type="submit">Ingresar</button></div>
-  </form>
-  <p>¿Aún no tienes cuenta? <a href="/panel/registro">Registra tu negocio</a></p>
-</section>
+{% block formulario %}
+<h1>Ingresa a tu panel</h1>
+<p>Qué bueno verte de nuevo.</p>
+{% if error %}<div class="alerta alerta-error" role="alert" style="margin-bottom: 20px">{{ icono("alerta") }}<div>{{ error }}</div></div>{% endif %}
+<form method="post" action="/panel/ingresar" data-cargando>
+  <div class="campo">
+    <label class="etiqueta" for="usuario">Usuario</label>
+    <input class="entrada" type="text" id="usuario" name="usuario" required maxlength="60" autocomplete="username"
+           autocapitalize="none" spellcheck="false" value="{{ usuario or '' }}" autofocus placeholder="tu@correo.com">
+  </div>
+  <div class="campo">
+    <label class="etiqueta" for="clave">Contraseña</label>
+    <div class="mostrar-clave">
+      <input class="entrada" type="password" id="clave" name="clave" required autocomplete="current-password">
+      <button type="button" class="btn btn-fantasma btn-icono btn-sm" data-mostrar-clave="#clave" aria-label="Mostrar contraseña" aria-pressed="false">{{ icono("ojo", "icono-sm") }}</button>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primario btn-lg btn-bloque mt-3">{{ icono("cargando", "girando") }}Ingresar {{ icono("flecha", "icono-sm") }}</button>
+</form>
+<p class="alternativa">¿Aún no tienes cuenta? <a href="/panel/registro">Registra tu negocio</a></p>
 {% endblock %}

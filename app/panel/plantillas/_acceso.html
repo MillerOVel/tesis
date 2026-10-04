@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icono, logo %}
+{% block publico %}
+<div class="acceso">
+  <aside class="acceso-marca">
+    <span class="marca">{{ logo() }} Vende</span>
+    <div>
+      <h2>Tu vendedor con IA, atendiendo a tus clientes todo el día.</h2>
+      <p>Arma tu catálogo con fotos y deja que tu asistente responda precios, tallas, stock y envíos por chat y Telegram.</p>
+      <ul class="beneficios">
+        <li><span class="burbuja-icono">{{ icono("camara") }}</span><div><strong>Catálogo desde fotos</strong><span>La IA reconoce el producto y llena los datos por ti.</span></div></li>
+        <li><span class="burbuja-icono">{{ icono("imagen") }}</span><div><strong>Entiende las fotos de tus clientes</strong><span>Encuentra en tu catálogo lo más parecido a lo que buscan.</span></div></li>
+        <li><span class="burbuja-icono">{{ icono("rayo") }}</span><div><strong>Respuestas en segundos</strong><span>Con tu stock y tus precios al momento, sin programar nada.</span></div></li>
+      </ul>
+    </div>
+    <span class="acceso-pie">Producto mínimo viable · Tesis FIIS-UNI 2026</span>
+  </aside>
+  <main class="acceso-formulario">
+    <div class="acceso-caja aparecer">
+      <span class="marca">{{ logo() }} Vende</span>
+      {% block formulario %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% endblock %}

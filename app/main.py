@@ -15,6 +15,7 @@ from app.canales.web.rutas import router as router_web
 from app.catalogo.servicio import ServicioCatalogo
 from app.config import Configuracion, cargar_configuracion
 from app.datos.db import crear_fabrica_sesiones, crear_motor
+from app.interfaz import DIR_ESTATICOS
 from app.motor.fabrica import crear_proveedor
 from app.motor.proveedor import ProveedorLLM
 from app.motor.servicio import MotorConversacional
@@ -78,6 +79,7 @@ def crear_app(
     app.include_router(router_api)
     app.include_router(router_panel)
     app.mount("/medios", StaticFiles(directory=dir_medios), name="medios")
+    app.mount("/static", StaticFiles(directory=DIR_ESTATICOS), name="static")
 
     @app.get("/salud")
     def salud() -> dict:

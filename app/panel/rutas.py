@@ -1,13 +1,14 @@
-"""Rutas del panel sin código. Formularios simples con redirección después de guardar."""
+"""Rutas del panel sin código. Los formularios funcionan sin JavaScript (redirección después
+de guardar); con HTMX, guardan sin recargar y muestran un aviso."""
 
+import json
 import logging
 import os
 from collections.abc import Iterator
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import HTMLResponse, RedirectResponse
-from fastapi.templating import Jinja2Templates
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy.orm import Session
 
 from app.catalogo.servicio import (
@@ -22,15 +23,30 @@ from app.catalogo.servicio import (
 )
 from app.cuentas import servicio as cuentas
 from app.datos.modelos import Negocio, Producto
+from app.interfaz import crear_plantillas
+from app.panel import resumen
 from app.recuperacion.indexador import ETIQUETAS_POLITICA
 from app.vision.imagenes import tipo_imagen
 
 log = logging.getLogger(__name__)
 
-plantillas = Jinja2Templates(directory=Path(__file__).parent / "plantillas")
+plantillas = crear_plantillas(Path(__file__).parent / "plantillas")
 router = APIRouter(prefix="/panel")
 
 COOKIE_SESION = "vende_sesion"
+
+# Avisos tras guardar (?guardado=…): los muestra la plantilla base como notificación.
+AVISOS = {
+    "producto": "Producto guardado",
+    "eliminado": "Producto eliminado",
+    "fotos": "Fotos subidas",
+    "foto-eliminada": "Foto eliminada",
+    "stock": "Stock actualizado. Tu asistente ya responde con estas cantidades.",
+    "nombre": "Nombre actualizado",
+    "tono": "Tono guardado. Tu asistente ya habla así.",
+    "politicas": "Políticas guardadas. Tu asistente ya las usa.",
+}
+plantillas.env.globals["avisos"] = AVISOS
 
 
 def obtener_sesion(request: Request) -> Iterator[Session]:
@@ -59,6 +75,7 @@ async def obtener_negocio(
             raise HTTPException(403, "El formulario venció. Recarga la página y reintenta.")
     request.state.csrf = abierta.csrf
     request.state.slug = negocio.slug
+    request.state.negocio_nombre = negocio.nombre
     return negocio
 
 
@@ -152,14 +169,37 @@ def salir(request: Request, sesion: Session = Depends(obtener_sesion)):
     return respuesta
 
 
-# Productos (inicio del panel) -------------------------------------------------------------
+# Guardado: con HTMX responde un aviso sin recargar; sin JavaScript, redirige ---------------
+def guardado(request: Request, url: str, aviso: str, *eventos: str) -> Response:
+    if request.headers.get("hx-request"):
+        disparadores = {"aviso": {"texto": aviso, "tipo": "ok"}, **dict.fromkeys(eventos, True)}
+        return Response(
+            headers={"HX-Trigger": json.dumps(disparadores), "HX-Reswap": "none"},
+        )
+    return ir(url)
+
+
+def error_htmx(mensaje: str) -> Response:
+    # 200 con HX-Reswap none: HTMX muestra el aviso y deja el formulario como está.
+    aviso = json.dumps({"aviso": {"texto": mensaje, "tipo": "error"}})
+    return Response(headers={"HX-Trigger": aviso, "HX-Reswap": "none"})
+
+
+# Inicio -----------------------------------------------------------------------------------
 @router.get("/{slug}", response_class=HTMLResponse)
-def ver_productos(request: Request, negocio: Negocio = Depends(obtener_negocio)):
+def inicio_negocio(
+    request: Request,
+    negocio: Negocio = Depends(obtener_negocio),
+    sesion: Session = Depends(obtener_sesion),
+):
+    datos = resumen.calcular(sesion, negocio)
+    maximo = max((n for _, n in datos.por_dia), default=0)
     return plantillas.TemplateResponse(
         request,
-        "productos.html",
-        {"negocio": negocio, "pasos": pasos_configuracion(negocio)},
-    )
+        "inicio.html",
+        {"negocio": negocio, "resumen": datos, "maximo": maximo,
+         "pasos": pasos_configuracion(negocio)},
+    )  # fmt: skip
 
 
 def pasos_configuracion(negocio: Negocio) -> list[dict]:
@@ -173,7 +213,7 @@ def pasos_configuracion(negocio: Negocio) -> list[dict]:
         {"listo": bool(negocio.productos) and sin_foto == 0,
          "texto": "Sube una foto de cada producto"
          + (f" (faltan {sin_foto})" if negocio.productos and sin_foto else ""),
-         "url": base},
+         "url": f"{base}/productos"},
         {"listo": "envio" in politicas, "texto": "Escribe cómo haces los envíos",
          "url": f"{base}/negocio#pol-envio"},
         {"listo": "horario" in politicas, "texto": "Indica tu horario de atención",
@@ -183,17 +223,21 @@ def pasos_configuracion(negocio: Negocio) -> list[dict]:
     ]  # fmt: skip
 
 
+# Catálogo ---------------------------------------------------------------------------------
+@router.get("/{slug}/productos", response_class=HTMLResponse)
+def ver_productos(request: Request, negocio: Negocio = Depends(obtener_negocio)):
+    categorias = sorted({p.categoria.strip().lower() for p in negocio.productos if p.categoria})
+    return plantillas.TemplateResponse(
+        request, "productos.html", {"negocio": negocio, "categorias": categorias}
+    )
+
+
 # Stock rápido -----------------------------------------------------------------------------
 def _form_stock(request, negocio, error=None, enviado=None, status_code=200):
     return plantillas.TemplateResponse(
         request,
         "stock.html",
-        {
-            "negocio": negocio,
-            "error": error,
-            "enviado": enviado or {},
-            "guardado": request.query_params.get("guardado"),
-        },
+        {"negocio": negocio, "error": error, "enviado": enviado or {}},
         status_code=status_code,
     )
 
@@ -225,11 +269,15 @@ async def guardar_stock(
                 detalle = " · ".join(x for x in (variante.talla, variante.color) if x)
                 errores.append(f"{producto.nombre} ({detalle}): {exc}")
     if errores:
+        if request.headers.get("hx-request"):
+            return error_htmx(" ".join(errores))
         return _form_stock(request, negocio, " ".join(errores), enviado, 422)
     for variante, stock in nuevos.items():
         variante.stock = stock
     sesion.commit()
-    return ir(f"/panel/{negocio.slug}/stock?guardado=1")
+    return guardado(
+        request, f"/panel/{negocio.slug}/stock?guardado=stock", AVISOS["stock"], "stock-guardado"
+    )
 
 
 # Mi negocio: nombre, tono y políticas -----------------------------------------------------
@@ -241,6 +289,10 @@ EJEMPLOS_POLITICA = {
     "cambios": "Ejemplo: Cambios de talla dentro de los 7 días, con etiqueta.",
     "otro": "Cualquier otra cosa que tus clientes suelan preguntar.",
 }
+ICONOS_POLITICA = {
+    "envio": "camion", "horario": "reloj", "pago": "billete", "cambios": "capas",
+    "otro": "mensaje",
+}  # fmt: skip
 
 
 @router.get("/{slug}/negocio", response_class=HTMLResponse)
@@ -253,35 +305,38 @@ def ver_negocio(request: Request, negocio: Negocio = Depends(obtener_negocio)):
             "politicas": {p.tipo: p.texto for p in negocio.politicas},
             "etiquetas": ETIQUETAS_POLITICA,
             "ejemplos": EJEMPLOS_POLITICA,
-            "guardado": request.query_params.get("guardado"),
-            "error": request.query_params.get("error"),
+            "iconos": ICONOS_POLITICA,
         },
     )
 
 
 @router.post("/{slug}/nombre")
 def guardar_nombre(
+    request: Request,
     nombre: str = Form(""),
     negocio: Negocio = Depends(obtener_negocio),
     sesion: Session = Depends(obtener_sesion),
 ):
     try:
         ServicioCatalogo.actualizar_nombre(negocio, nombre)
-    except ErrorValidacion:
+    except ErrorValidacion as exc:
+        if request.headers.get("hx-request"):
+            return error_htmx(str(exc))
         return ir(f"/panel/{negocio.slug}/negocio?error=nombre")
     sesion.commit()
-    return ir(f"/panel/{negocio.slug}/negocio?guardado=nombre")
+    return guardado(request, f"/panel/{negocio.slug}/negocio?guardado=nombre", AVISOS["nombre"])
 
 
 @router.post("/{slug}/tono")
 def guardar_tono(
+    request: Request,
     tono: str = Form(""),
     negocio: Negocio = Depends(obtener_negocio),
     sesion: Session = Depends(obtener_sesion),
 ):
     ServicioCatalogo.actualizar_tono(negocio, tono)
     sesion.commit()
-    return ir(f"/panel/{negocio.slug}/negocio?guardado=tono")
+    return guardado(request, f"/panel/{negocio.slug}/negocio?guardado=tono", AVISOS["tono"])
 
 
 @router.post("/{slug}/politicas")
@@ -295,7 +350,9 @@ async def guardar_politicas(
     for tipo in TIPOS_POLITICA:
         catalogo.guardar_politica(sesion, negocio, tipo, str(formulario.get(tipo, "")))
     sesion.commit()
-    return ir(f"/panel/{negocio.slug}/negocio?guardado=politicas")
+    return guardado(
+        request, f"/panel/{negocio.slug}/negocio?guardado=politicas", AVISOS["politicas"]
+    )
 
 
 # Probar el asistente ----------------------------------------------------------------------
@@ -467,7 +524,7 @@ def guardar_producto(
                 enviado["imagen_pendiente"] = ""
         return _form_producto(request, negocio, producto, enviado, mensaje, 422, url)
     sesion.commit()
-    return ir(f"/panel/{negocio.slug}/productos/{producto.id}?guardado=1")
+    return ir(f"/panel/{negocio.slug}/productos/{producto.id}?guardado=producto")
 
 
 @router.post("/{slug}/productos/{producto_id}/eliminar")
@@ -482,7 +539,7 @@ def eliminar_producto(
     except LookupError as exc:
         raise HTTPException(404, str(exc)) from exc
     sesion.commit()
-    return ir(f"/panel/{negocio.slug}")
+    return ir(f"/panel/{negocio.slug}/productos?guardado=eliminado")
 
 
 @router.post("/{slug}/productos/{producto_id}/imagenes")
@@ -505,7 +562,7 @@ def subir_imagenes(
         producto = sesion.get(Producto, producto_id)
         return _form_producto(request, negocio, producto, None, str(exc), 422)
     sesion.commit()
-    return ir(f"/panel/{negocio.slug}/productos/{producto_id}")
+    return ir(f"/panel/{negocio.slug}/productos/{producto_id}?guardado=fotos")
 
 
 @router.post("/{slug}/imagenes/{imagen_id}/eliminar")
@@ -520,4 +577,4 @@ def eliminar_imagen(
     except LookupError as exc:
         raise HTTPException(404, str(exc)) from exc
     sesion.commit()
-    return ir(f"/panel/{negocio.slug}/productos/{producto_id}")
+    return ir(f"/panel/{negocio.slug}/productos/{producto_id}?guardado=foto-eliminada")

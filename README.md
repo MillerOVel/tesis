@@ -18,6 +18,14 @@ de ventas personalizados con capacidades multimodales para microemprendimientos 
   el modelo multimodal, fusionadas con RRF. Interruptor `habilitada` en `config/vision.yaml`
   (D3.3). En el panel, "Agregar desde una foto": la IA propone los datos y el dueño corrige.
 
+## Interfaz
+
+- **Panel** (`/panel`): inicio con indicadores, productos, stock, mi negocio y probar asistente;
+  responsivo, con modo oscuro. Estilos en `app/static/css/vende.css` (tokens de diseño en
+  `:root`), comportamiento en `app/static/js/panel.js`.
+- **Chat del cliente** (`/chat/{slug}`): `app/static/css/chat.css` y `app/static/js/chat.js`.
+  Con `?metricas=1` (vista previa del panel) muestra tiempo, tokens y costo de cada respuesta.
+
 ## Ejecutar con Docker (recomendado)
 
 ```bash
