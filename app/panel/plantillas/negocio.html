@@ -20,7 +20,10 @@
     {% endfor %}
   </table></div>
   {% else %}<p>Aún no hay productos.</p>{% endif %}
-  <div class="acciones"><a class="boton" href="/panel/{{ negocio.slug }}/productos/nuevo">Agregar producto</a></div>
+  <div class="acciones">
+    <a class="boton" href="/panel/{{ negocio.slug }}/productos/desde-foto">Agregar desde una foto</a>
+    <a class="boton secundario" href="/panel/{{ negocio.slug }}/productos/nuevo">Agregar manualmente</a>
+  </div>
 </section>
 
 <section>

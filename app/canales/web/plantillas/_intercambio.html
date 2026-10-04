@@ -1,9 +1,13 @@
-<div class="burbuja cliente">{{ texto_cliente }}</div>
+{% if error %}
+<div class="metricas error">{{ error }}</div>
+{% else %}
+<div class="burbuja cliente">{% if url_foto %}<img src="{{ url_foto }}" alt="Foto enviada">{% elif hay_foto %}📷 Foto enviada<br>{% endif %}{{ texto_cliente }}</div>
 <div class="burbuja agente">{{ resultado.texto }}</div>
 {% set r = resultado.registro %}
 <div class="metricas{% if r.resultado == 'error' %} error{% endif %}">
-  {{ "%.2f"|format(r.t_total_ms / 1000) }} s · {{ r.tokens_entrada }}+{{ r.tokens_salida }} tokens ·
-  S/ {{ "%.6f"|format(r.costo_pen) }} · {{ r.modelo }}{% if r.resultado == 'error' %} · error{% endif %}
+  {{ "%.2f"|format(r.t_total_ms / 1000) }} s{% if r.t_imagen_ms is not none %} (imagen {{ "%.2f"|format(r.t_imagen_ms / 1000) }} s){% endif %} ·
+  {{ r.tokens_entrada }}+{{ r.tokens_salida }} tokens · S/ {{ "%.6f"|format(r.costo_pen) }} · {{ r.modelo }}{% if r.tiene_imagen %} · visión {{ r.estrategia_vision or "apagada" }}{% endif %}{% if r.resultado == 'error' %} · error{% endif %}
 </div>
 <input type="hidden" name="conversacion_id" id="conversacion_id"
        value="{{ resultado.conversacion_id }}" hx-swap-oob="true">
+{% endif %}

@@ -1,5 +1,6 @@
 """Rutas del panel sin código. Formularios simples con redirección después de guardar."""
 
+import logging
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -21,6 +22,9 @@ from app.catalogo.servicio import (
 )
 from app.datos.modelos import Negocio, Producto
 from app.recuperacion.indexador import ETIQUETAS_POLITICA
+from app.vision.imagenes import tipo_imagen
+
+log = logging.getLogger(__name__)
 
 plantillas = Jinja2Templates(directory=Path(__file__).parent / "plantillas")
 router = APIRouter(prefix="/panel")
@@ -112,11 +116,19 @@ async def guardar_politicas(
 
 
 # Productos --------------------------------------------------------------------------------
-def _form_producto(request, negocio, producto=None, datos=None, error=None, status_code=200):
+def _form_producto(
+    request, negocio, producto=None, datos=None, error=None, status_code=200, url_pendiente=None
+):
     return plantillas.TemplateResponse(
         request,
         "producto.html",
-        {"negocio": negocio, "producto": producto, "datos": datos, "error": error},
+        {
+            "negocio": negocio,
+            "producto": producto,
+            "datos": datos,
+            "error": error,
+            "url_pendiente": url_pendiente,
+        },
         status_code=status_code,
     )
 
@@ -137,6 +149,58 @@ def _datos_producto(
             )
             for t, c, s, p in filas
         ],
+    )
+
+
+# Producto desde una foto (la IA propone, el dueño corrige) -----------------------------
+# Declaradas antes de /productos/{producto_id} para que "desde-foto" no se lea como un id.
+@router.get("/{slug}/productos/desde-foto", response_class=HTMLResponse)
+def form_desde_foto(request: Request, negocio: Negocio = Depends(obtener_negocio)):
+    return plantillas.TemplateResponse(request, "desde_foto.html", {"negocio": negocio})
+
+
+@router.post("/{slug}/productos/desde-foto", response_class=HTMLResponse)
+def proponer_desde_foto(
+    request: Request,
+    archivo: UploadFile = File(...),
+    negocio: Negocio = Depends(obtener_negocio),
+    catalogo: ServicioCatalogo = Depends(servicio),
+):
+    contenido = archivo.file.read()
+    try:
+        nombre_foto = catalogo.guardar_pendiente(negocio, contenido)
+        tipo_mime = tipo_imagen(contenido)[0]
+        propuesta = request.app.state.analizador.proponer_producto(contenido, tipo_mime)
+    except ErrorValidacion as exc:
+        return plantillas.TemplateResponse(
+            request, "desde_foto.html", {"negocio": negocio, "error": str(exc)}, status_code=422
+        )
+    except Exception:
+        log.exception("Falla al analizar la foto del producto")
+        return plantillas.TemplateResponse(
+            request,
+            "desde_foto.html",
+            {
+                "negocio": negocio,
+                "error": "No se pudo analizar la foto. Inténtalo de nuevo o registra el "
+                "producto manualmente.",
+            },
+            status_code=502,
+        )
+    filas = [(propuesta.talla or "", c, "", "") for c in propuesta.colores] or [
+        (propuesta.talla or "", "", "", "")
+    ]
+    datos = {
+        "nombre": propuesta.nombre,
+        "precio": "",
+        "descripcion": propuesta.descripcion,
+        "categoria": propuesta.categoria,
+        "atributos": "\n".join(f"{k}: {v}" for k, v in propuesta.atributos.items()),
+        "variantes": filas,
+        "imagen_pendiente": nombre_foto,
+    }
+    return _form_producto(
+        request, negocio, None, datos, url_pendiente=catalogo.url_pendiente(negocio, nombre_foto)
     )
 
 
@@ -173,6 +237,7 @@ def guardar_producto(
     color: list[str] = Form([]),
     stock: list[str] = Form([]),
     precio_variante: list[str] = Form([]),
+    imagen_pendiente: str = Form(""),
     negocio: Negocio = Depends(obtener_negocio),
     sesion: Session = Depends(obtener_sesion),
     catalogo: ServicioCatalogo = Depends(servicio),
@@ -185,6 +250,8 @@ def guardar_producto(
             nombre, precio, descripcion, categoria, atributos, talla, color, stock, precio_variante
         )
         producto = catalogo.guardar_producto(sesion, negocio, datos, producto_id)
+        if imagen_pendiente:
+            catalogo.adjuntar_pendiente(sesion, negocio, producto.id, imagen_pendiente)
     except LookupError as exc:
         raise HTTPException(404, str(exc)) from exc
     except (ErrorValidacion, ValueError) as exc:
@@ -194,8 +261,15 @@ def guardar_producto(
             "nombre": nombre, "precio": precio, "descripcion": descripcion,
             "categoria": categoria, "atributos": atributos,
             "variantes": list(zip(talla, color, stock, precio_variante, strict=False)),
+            "imagen_pendiente": imagen_pendiente,
         }  # fmt: skip
-        return _form_producto(request, negocio, producto, enviado, mensaje, 422)
+        url = None
+        if imagen_pendiente:
+            try:
+                url = catalogo.url_pendiente(negocio, imagen_pendiente)
+            except ErrorValidacion:
+                enviado["imagen_pendiente"] = ""
+        return _form_producto(request, negocio, producto, enviado, mensaje, 422, url)
     sesion.commit()
     return ir(f"/panel/{negocio.slug}/productos/{producto.id}?guardado=1")
 

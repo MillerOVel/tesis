@@ -1,7 +1,7 @@
 # Instrucciones del agente. El archivo de prompt se versiona; cambiarlo cambia la huella
 # de configuración registrada en cada respuesta.
-# Plantilla con variables: $negocio, $tono, $productos, $politicas.
-prompt_sistema: prompts/sistema_v2.md
+# Plantilla con variables: $negocio, $tono, $imagen, $productos, $politicas.
+prompt_sistema: prompts/sistema_v3.md
 # Tono por defecto si el dueño no configuró uno.
 tono_por_defecto: amable, cercano y respetuoso
 # Mensajes previos de la conversación que se envían al modelo.

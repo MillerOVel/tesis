@@ -26,6 +26,9 @@ class ErrorProveedor(RuntimeError):
     """Falla al llamar al proveedor (red, cuota, respuesta vacía o bloqueada)."""
 
 
+Resolucion = Literal["baja", "media", "alta"]
+
+
 class ProveedorLLM(Protocol):
     nombre: str
 
@@ -38,3 +41,18 @@ class ProveedorLLM(Protocol):
         temperatura: float,
         max_tokens_salida: int,
     ) -> RespuestaLLM: ...
+
+    def generar_json_con_imagen(
+        self,
+        instrucciones: str,
+        imagen: bytes,
+        tipo_mime: str,
+        esquema: dict,
+        *,
+        modelo: str,
+        temperatura: float,
+        max_tokens_salida: int,
+        resolucion: Resolucion,
+    ) -> RespuestaLLM:
+        """Analiza una imagen y devuelve JSON (en `texto`) que cumple `esquema` (JSON Schema)."""
+        ...

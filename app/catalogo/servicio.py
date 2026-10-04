@@ -12,14 +12,11 @@ from sqlalchemy.orm import Session
 
 from app.datos.modelos import ImagenProducto, Negocio, Politica, Producto, Variante
 from app.recuperacion.indexador import ETIQUETAS_POLITICA, Indexador
+from app.vision.imagenes import ImagenInvalida, tipo_imagen
 
 TIPOS_POLITICA = tuple(ETIQUETAS_POLITICA)
-MAX_BYTES_IMAGEN = 5 * 1024 * 1024
-# Firma de archivo → (tipo MIME, extensión). No se confía en el tipo que envía el navegador.
-FIRMAS_IMAGEN = {
-    b"\xff\xd8\xff": ("image/jpeg", "jpg"),
-    b"\x89PNG\r\n\x1a\n": ("image/png", "png"),
-}
+# Nombre de una foto pendiente (subida para proponer un producto, aún sin guardar).
+PATRON_PENDIENTE = re.compile(r"[0-9a-f]{32}\.(jpg|png|webp)")
 
 
 class ErrorValidacion(ValueError):
@@ -80,17 +77,6 @@ def leer_atributos(texto: str) -> dict[str, str]:
         if clave and valor:
             atributos[clave] = valor
     return atributos
-
-
-def tipo_imagen(contenido: bytes) -> tuple[str, str]:
-    if len(contenido) > MAX_BYTES_IMAGEN:
-        raise ErrorValidacion("La imagen pesa más de 5 MB.")
-    if contenido[:4] == b"RIFF" and contenido[8:12] == b"WEBP":
-        return "image/webp", "webp"
-    for firma, tipo in FIRMAS_IMAGEN.items():
-        if contenido.startswith(firma):
-            return tipo
-    raise ErrorValidacion("Solo se aceptan imágenes JPG, PNG o WEBP.")
 
 
 def generar_slug(nombre: str) -> str:
@@ -161,6 +147,7 @@ class ServicioCatalogo:
         producto = self.obtener_producto(sesion, negocio, producto_id)
         for imagen in producto.imagenes:
             (self.dir_medios / imagen.ruta).unlink(missing_ok=True)
+            self.indexador.eliminar(sesion, "imagen", imagen.id)
         self.indexador.eliminar(sesion, "producto", producto.id)
         sesion.delete(producto)
 
@@ -168,13 +155,51 @@ class ServicioCatalogo:
         self, sesion: Session, negocio: Negocio, producto_id: int, contenido: bytes
     ) -> ImagenProducto:
         producto = self.obtener_producto(sesion, negocio, producto_id)
-        tipo_mime, extension = tipo_imagen(contenido)
+        try:
+            tipo_mime, extension = tipo_imagen(contenido)
+        except ImagenInvalida as exc:
+            raise ErrorValidacion(str(exc)) from exc
         ruta = f"{negocio.id}/{uuid.uuid4().hex}.{extension}"
         destino = self.dir_medios / ruta
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_bytes(contenido)
         imagen = ImagenProducto(producto=producto, ruta=ruta, tipo_mime=tipo_mime)
         sesion.add(imagen)
+        sesion.flush()
+        self.indexador.indexar_imagen(sesion, negocio.id, imagen, contenido)
+        return imagen
+
+    # Fotos pendientes (producto creado desde una foto) -----------------------------------
+    def _ruta_pendiente(self, negocio: Negocio, nombre: str) -> Path:
+        if not PATRON_PENDIENTE.fullmatch(nombre):
+            raise ErrorValidacion("La foto pendiente no es válida; vuelve a subirla.")
+        return self.dir_medios / "pendientes" / str(negocio.id) / nombre
+
+    def guardar_pendiente(self, negocio: Negocio, contenido: bytes) -> str:
+        """Guarda la foto mientras el dueño revisa la propuesta; devuelve su nombre."""
+        try:
+            _, extension = tipo_imagen(contenido)
+        except ImagenInvalida as exc:
+            raise ErrorValidacion(str(exc)) from exc
+        nombre = f"{uuid.uuid4().hex}.{extension}"
+        destino = self._ruta_pendiente(negocio, nombre)
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_bytes(contenido)
+        return nombre
+
+    def url_pendiente(self, negocio: Negocio, nombre: str) -> str:
+        self._ruta_pendiente(negocio, nombre)
+        return f"/medios/pendientes/{negocio.id}/{nombre}"
+
+    def adjuntar_pendiente(
+        self, sesion: Session, negocio: Negocio, producto_id: int, nombre: str
+    ) -> ImagenProducto | None:
+        """Pasa la foto pendiente al producto ya guardado (y la indexa)."""
+        archivo = self._ruta_pendiente(negocio, nombre)
+        if not archivo.exists():
+            return None
+        imagen = self.agregar_imagen(sesion, negocio, producto_id, archivo.read_bytes())
+        archivo.unlink()
         return imagen
 
     def eliminar_imagen(self, sesion: Session, negocio: Negocio, imagen_id: int) -> int:
@@ -183,6 +208,7 @@ class ServicioCatalogo:
         if imagen is None or imagen.producto.negocio_id != negocio.id:
             raise LookupError(f"Imagen {imagen_id} no encontrada")
         (self.dir_medios / imagen.ruta).unlink(missing_ok=True)
+        self.indexador.eliminar(sesion, "imagen", imagen.id)
         producto_id = imagen.producto_id
         sesion.delete(imagen)
         return producto_id

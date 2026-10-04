@@ -1,11 +1,18 @@
 """Adaptador para la API de Gemini (REST `generateContent`)."""
 
+import base64
+
 import httpx
 
-from app.motor.proveedor import ErrorProveedor, RespuestaLLM, Turno
+from app.motor.proveedor import ErrorProveedor, Resolucion, RespuestaLLM, Turno
 
 URL_BASE = "https://generativelanguage.googleapis.com/v1beta"
 ROLES = {"cliente": "user", "agente": "model"}
+RESOLUCIONES = {
+    "baja": "MEDIA_RESOLUTION_LOW",
+    "media": "MEDIA_RESOLUTION_MEDIUM",
+    "alta": "MEDIA_RESOLUTION_HIGH",
+}
 
 
 class ProveedorGemini:
@@ -36,6 +43,46 @@ class ProveedorGemini:
                 "maxOutputTokens": max_tokens_salida,
             },
         }
+        return self._llamar(modelo, cuerpo)
+
+    def generar_json_con_imagen(
+        self,
+        instrucciones: str,
+        imagen: bytes,
+        tipo_mime: str,
+        esquema: dict,
+        *,
+        modelo: str,
+        temperatura: float,
+        max_tokens_salida: int,
+        resolucion: Resolucion,
+    ) -> RespuestaLLM:
+        cuerpo = {
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "inlineData": {
+                                "mimeType": tipo_mime,
+                                "data": base64.b64encode(imagen).decode("ascii"),
+                            }
+                        },
+                        {"text": instrucciones},
+                    ],
+                }
+            ],
+            "generationConfig": {
+                "temperature": temperatura,
+                "maxOutputTokens": max_tokens_salida,
+                "responseMimeType": "application/json",
+                "responseJsonSchema": esquema,
+                "mediaResolution": RESOLUCIONES[resolucion],
+            },
+        }
+        return self._llamar(modelo, cuerpo)
+
+    def _llamar(self, modelo: str, cuerpo: dict) -> RespuestaLLM:
         try:
             r = self._cliente.post(
                 f"{URL_BASE}/models/{modelo}:generateContent",

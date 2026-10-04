@@ -13,6 +13,10 @@ de ventas personalizados con capacidades multimodales para microemprendimientos 
   costo en S/, modelo, versión y huella de la configuración (tabla `registro_respuesta`).
 - Sprint 1: panel mínimo para cargar el catálogo (productos, variantes, fotos), políticas y
   tono; agente con RAG sobre el catálogo (multilingual-E5 + pgvector).
+- Sprint 2: componente de visión. El cliente puede enviar una foto en el chat; se buscan
+  productos parecidos con CLIP (foto contra fotos del catálogo) y con la descripción que genera
+  el modelo multimodal, fusionadas con RRF. Interruptor `habilitada` en `config/vision.yaml`
+  (D3.3). En el panel, "Agregar desde una foto": la IA propone los datos y el dueño corrige.
 
 ## Ejecutar con Docker (recomendado)
 
@@ -21,8 +25,9 @@ cp .env.example .env        # y escribir tu GEMINI_API_KEY (el .env no se sube a
 docker compose up --build
 ```
 
-Las migraciones se aplican solas al arrancar. Cargar el catálogo ficticio de demostración
-(la primera vez descarga el modelo E5, ~1 GB, que queda en un volumen):
+Las migraciones se aplican solas al arrancar y los modelos E5 y CLIP se cargan antes de
+atender al primer cliente (la primera vez se descargan, ~1.7 GB, y quedan en un volumen).
+Cargar el catálogo ficticio de demostración (con las fotos de `datos_demo/fotos/`, si existen):
 
 ```bash
 docker compose exec app python -m scripts.cargar_demo
@@ -62,9 +67,20 @@ TEST_DATABASE_URL=postgresql+psycopg://vende:vende@localhost:5432/vende_pruebas 
 VENDE_PROBAR_E5=1 uv run pytest tests/test_e5.py                                                # E5 real
 ```
 
+Prueba rápida de las consultas con foto de `datos_demo/consultas_imagen/` (muestra los
+productos encontrados y la respuesta de cada una):
+
+```bash
+docker compose exec app python -m scripts.probar_fotos --pausa 8          # configuración actual
+docker compose exec app python -m scripts.probar_fotos --estrategia clip --pausa 8
+docker compose exec app python -m scripts.probar_fotos --sin-vision --pausa 8
+```
+
 Para comparar modelos de embeddings (p. ej., `multilingual-e5-small`), cambiar
-`modelo_embeddings_texto` en `config/recuperacion.yaml` y ejecutar
-`uv run python -m scripts.reindexar`; cada modelo guarda su propio índice.
+`modelo_embeddings_texto` en `config/recuperacion.yaml` (o `modelo_embeddings_imagen` en
+`config/vision.yaml`) y ejecutar `uv run python -m scripts.reindexar`; cada modelo guarda su
+propio índice. La estrategia de visión (`clip`, `descripcion`, `fusion`), la resolución de
+imagen y el interruptor se cambian en `config/vision.yaml`.
 
 ## Estructura
 
@@ -72,8 +88,8 @@ Para comparar modelos de embeddings (p. ej., `multilingual-e5-small`), cambiar
 |---|---|
 | `config/` | Configuración versionada: modelo y temperatura, precios por token y tipo de cambio, recuperación (top-k, umbral, políticas, modelo de embeddings), interruptor de visión, prompts. Cambiarla cambia la huella registrada. |
 | `app/motor/` | Motor conversacional (RAG), armado del contexto e interfaz `ProveedorLLM` con adaptadores (Gemini, falso). |
-| `app/recuperacion/` | Codificadores de texto (E5, falso), indexador y recuperador vectorial (pgvector). |
-| `app/vision/` | Interfaz del componente de visión (sprint 2). |
+| `app/recuperacion/` | Codificadores de texto (E5, falso), indexador (texto y fotos), recuperador vectorial (pgvector) y fusión RRF. |
+| `app/vision/` | Componente de visión: análisis de fotos con el modelo multimodal (descripción y propuesta de producto), codificadores de imagen (CLIP, falso) y validación de imágenes. |
 | `app/catalogo/`, `app/panel/` | Lógica del catálogo y panel sin código (FastAPI + HTMX). |
 | `datos_demo/`, `scripts/` | Catálogo ficticio de demostración y scripts de carga y reindexación. |
 | `app/metricas/` | Cronómetro por etapa y cálculo de costo. |

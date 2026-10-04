@@ -1,2 +1,30 @@
-# Interruptor del componente de visión (D3.3: misma consulta con visión activada/desactivada).
+# Componente de visión (D3).
+# Interruptor: con false, la foto del cliente se ignora y el agente usa solo el texto
+# (D3.3: mismas consultas con visión activada y desactivada).
 habilitada: true
+
+# Cómo se buscan productos parecidos a la foto del cliente:
+#   clip        → solo imagen contra fotos del catálogo (CLIP); el texto del cliente llega
+#                 al modelo que responde, pero no a la búsqueda
+#   descripcion → el modelo multimodal describe la foto y la descripción se busca con E5
+#   fusion      → ambas rutas combinadas con Reciprocal Rank Fusion (Cormack et al., 2009)
+estrategia: fusion
+# Constante k de RRF: puntaje = Σ 1 / (k + posición). 60 es el valor del artículo original.
+rrf_k: 60
+# Candidatos que aporta cada ruta antes de fusionar.
+candidatos_por_ruta: 10
+# Similitud coseno mínima de la ruta CLIP.
+umbral_clip: 0.0
+
+# Modelo de embeddings de imagen (sentence-transformers); "falso" solo para pruebas.
+modelo_embeddings_imagen: sentence-transformers/clip-ViT-B-32
+# Resolución con que el modelo multimodal analiza la imagen: baja | media | alta.
+# Medido con Gemini 3.5 Flash-Lite: 256, 529 y 1089 tokens por imagen, respectivamente.
+resolucion_imagen: media
+
+# Instrucciones del análisis de imágenes.
+prompt_descripcion: prompts/vision_descripcion_v1.md
+prompt_producto: prompts/vision_producto_v1.md
+
+# Guardar las fotos que envían los clientes (solo en el volumen local, nunca en el repositorio).
+guardar_imagenes_clientes: true

@@ -37,7 +37,11 @@ def test_huella_cambia_si_cambia_el_prompt(copia_config):
 
 def test_huella_cambia_si_cambia_el_interruptor_de_vision(copia_config):
     antes = cargar_configuracion(copia_config).huella
-    (copia_config / "vision.yaml").write_text("habilitada: false\n", encoding="utf-8")
+    ruta = copia_config / "vision.yaml"
+    ruta.write_text(
+        ruta.read_text(encoding="utf-8").replace("habilitada: true", "habilitada: false"),
+        encoding="utf-8",
+    )
     c = cargar_configuracion(copia_config)
     assert c.vision.habilitada is False
     assert c.huella != antes
@@ -63,3 +67,10 @@ def test_falla_si_el_modelo_no_tiene_precio(copia_config):
     )
     with pytest.raises(ValueError, match="sin-precio"):
         cargar_configuracion(copia_config)
+
+
+def test_huella_incluye_los_prompts_de_vision(copia_config):
+    antes = cargar_configuracion(copia_config).huella
+    prompt = copia_config / cargar_configuracion(copia_config).vision.prompt_descripcion
+    prompt.write_text(prompt.read_text(encoding="utf-8") + "\nSé breve.", encoding="utf-8")
+    assert cargar_configuracion(copia_config).huella != antes
