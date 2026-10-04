@@ -17,6 +17,7 @@
 
 <section>
   <form method="post" action="/panel/{{ negocio.slug }}/productos{% if producto %}/{{ producto.id }}{% endif %}">
+    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
     {% if datos and datos.get("imagen_pendiente") %}<input type="hidden" name="imagen_pendiente" value="{{ datos.imagen_pendiente }}">{% endif %}
     <label for="nombre">Nombre</label>
     <input type="text" id="nombre" name="nombre" required maxlength="160" value="{{ valor('nombre', producto.nombre if producto else '') }}">
@@ -38,10 +39,10 @@
       {% else %}{% set filas = [("", "", "", "")] %}{% endif %}
       {% for t, c, s, p in filas %}
       <tr>
-        <td><input type="text" name="talla" value="{{ t }}" maxlength="20" aria-label="Talla"></td>
-        <td><input type="text" name="color" value="{{ c }}" maxlength="40" aria-label="Color"></td>
-        <td><input type="text" name="stock" value="{{ s }}" inputmode="numeric" aria-label="Stock"></td>
-        <td><input type="text" name="precio_variante" value="{{ p }}" inputmode="decimal" aria-label="Precio de la variante"></td>
+        <td data-et="Talla"><input type="text" name="talla" value="{{ t }}" maxlength="20" aria-label="Talla" placeholder="Talla"></td>
+        <td data-et="Color"><input type="text" name="color" value="{{ c }}" maxlength="40" aria-label="Color" placeholder="Color"></td>
+        <td data-et="Stock"><input type="text" name="stock" value="{{ s }}" inputmode="numeric" aria-label="Stock" placeholder="Stock"></td>
+        <td data-et="Precio (opcional)"><input type="text" name="precio_variante" value="{{ p }}" inputmode="decimal" aria-label="Precio de la variante" placeholder="Precio (opcional)"></td>
         <td><button type="button" class="peligro" onclick="this.closest('tr').remove()">Quitar</button></td>
       </tr>
       {% endfor %}
@@ -61,12 +62,14 @@
     <figure>
       <img src="/medios/{{ img.ruta }}" alt="Foto de {{ producto.nombre }}">
       <form method="post" action="/panel/{{ negocio.slug }}/imagenes/{{ img.id }}/eliminar">
+    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
         <button type="submit" class="peligro">Quitar</button>
       </form>
     </figure>
     {% else %}<p class="ayuda">Sin fotos todavía.</p>{% endfor %}
   </div>
   <form method="post" enctype="multipart/form-data" action="/panel/{{ negocio.slug }}/productos/{{ producto.id }}/imagenes">
+    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
     <label for="archivos">Subir fotos <span class="ayuda">JPG, PNG o WEBP, hasta 5 MB cada una.</span></label>
     <input type="file" id="archivos" name="archivos" accept="image/jpeg,image/png,image/webp" multiple required>
     <div class="acciones"><button type="submit">Subir</button></div>
@@ -75,6 +78,7 @@
 <section>
   <form method="post" action="/panel/{{ negocio.slug }}/productos/{{ producto.id }}/eliminar"
         onsubmit="return confirm('¿Eliminar este producto? No se puede deshacer.')">
+    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
     <button type="submit" class="peligro">Eliminar producto</button>
   </form>
 </section>
@@ -82,10 +86,10 @@
 
 <template id="fila-variante">
   <tr>
-    <td><input type="text" name="talla" maxlength="20" aria-label="Talla"></td>
-    <td><input type="text" name="color" maxlength="40" aria-label="Color"></td>
-    <td><input type="text" name="stock" inputmode="numeric" aria-label="Stock"></td>
-    <td><input type="text" name="precio_variante" inputmode="decimal" aria-label="Precio de la variante"></td>
+    <td data-et="Talla"><input type="text" name="talla" maxlength="20" aria-label="Talla" placeholder="Talla"></td>
+    <td data-et="Color"><input type="text" name="color" maxlength="40" aria-label="Color" placeholder="Color"></td>
+    <td data-et="Stock"><input type="text" name="stock" inputmode="numeric" aria-label="Stock" placeholder="Stock"></td>
+    <td data-et="Precio (opcional)"><input type="text" name="precio_variante" inputmode="decimal" aria-label="Precio de la variante" placeholder="Precio (opcional)"></td>
     <td><button type="button" class="peligro" onclick="this.closest('tr').remove()">Quitar</button></td>
   </tr>
 </template>

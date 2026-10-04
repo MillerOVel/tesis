@@ -33,8 +33,17 @@ Cargar el catálogo ficticio de demostración (con las fotos de `datos_demo/foto
 docker compose exec app python -m scripts.cargar_demo
 ```
 
-- Panel: <http://localhost:8000/panel/moda-demo>
-- Chat: <http://localhost:8000/chat/moda-demo>
+- Panel: <http://localhost:8000/panel> (usuario `moda-demo`, contraseña `VENDE_DEMO_CLAVE` del
+  `.env`; sin esa variable, `cargar_demo` no crea la cuenta). Cada negocio nuevo se registra
+  en <http://localhost:8000/panel/registro>.
+- Chat: <http://localhost:8000/chat/moda-demo> (público: es el canal del cliente)
+
+### Bot de Telegram
+
+Con `TELEGRAM_BOT_TOKEN` en `.env` (token de @BotFather), `docker compose up` inicia también el
+servicio `telegram`, que atiende el negocio `TELEGRAM_NEGOCIO` (por defecto `moda-demo`) y
+responde por la API de la aplicación. Sin token, el servicio termina sin error. `/start`
+empieza una conversación nueva. Registros: `docker compose logs -f telegram`.
 
 Ver las métricas registradas:
 
@@ -75,6 +84,36 @@ docker compose exec app python -m scripts.probar_fotos --pausa 8          # conf
 docker compose exec app python -m scripts.probar_fotos --estrategia clip --pausa 8
 docker compose exec app python -m scripts.probar_fotos --sin-vision --pausa 8
 ```
+
+### Corpus de consultas
+
+El corpus real (M2) va en `datos_locales/corpus/`, que no se sube al repositorio. Mientras se
+reúne, `datos_demo/corpus_sintetico/` tiene 60 consultas ficticias para desarrollo.
+
+```bash
+uv run python -m scripts.corpus validar datos_demo/corpus_sintetico/consultas.csv --catalogo
+uv run python -m scripts.corpus particionar datos_locales/corpus/consultas.csv
+```
+
+`validar` revisa el formato y, con `--catalogo`, que los negocios y productos esperados existan
+en la base. `particionar` aplica la partición 20/80 estratificada por tipo con la semilla de
+`config/evaluacion.yaml` y guarda un manifiesto con las huellas SHA-256; no rehace una partición.
+
+### Arnés de evaluación y selección de modelos
+
+```bash
+# Selección con el subconjunto de desarrollo (variantes de config/variantes_seleccion.yaml):
+docker compose exec app python -m scripts.evaluar datos_demo/corpus_sintetico/consultas_particionado.csv   --variantes config/variantes_seleccion.yaml --solo flash-lite-fusion flash-lite-clip --pausa 8
+# Evaluación final (una sola vez, con la configuración de config/; repetir con --sin-vision para D3.3):
+docker compose exec app python -m scripts.evaluar datos_locales/corpus/consultas_particionado.csv   --particion evaluacion --evaluacion-final
+```
+
+Cada consulta se ejecuta 5 veces (`config/evaluacion.yaml`), en conversaciones nuevas. Por
+variante se guardan `ejecuciones.csv`, `resumen.json` (tiempo y costo: media, desviación
+estándar, mínimo y máximo; acierto de la recuperación por repetición) y una planilla de
+calificación por evaluador, en `datos_locales/evaluaciones/` dentro del contenedor
+(`docker compose cp app:/srv/datos_locales/evaluaciones .` para copiarlas). Las variantes de
+GPT-4o necesitan `OPENAI_API_KEY`; sin ella se omiten.
 
 Para comparar modelos de embeddings (p. ej., `multilingual-e5-small`), cambiar
 `modelo_embeddings_texto` en `config/recuperacion.yaml` (o `modelo_embeddings_imagen` en

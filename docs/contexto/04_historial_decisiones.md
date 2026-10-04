@@ -223,3 +223,111 @@ al PMV solo si Miller lo pide.
   analizar la imagen, pero pierde atributos como el color; la descripción los aporta. La
   elección final se hará en el sprint 3 con el subconjunto de desarrollo, ponderando D3.2,
   D1.3 y D1.5.
+
+- **2026-10-04 — Inicio de sesión del panel (sprint 3).**
+  - *Registro abierto:* el microemprendedor crea su negocio y su cuenta desde el panel
+    (`/panel/registro`), sin intervención del desarrollador; así la creación de la cuenta puede
+    ser una tarea más de la prueba de usabilidad (D2.2) y no exige código (D2.1). Un usuario
+    por negocio.
+  - *Contraseñas:* hash scrypt de la biblioteca estándar de Python (función de derivación
+    resistente a ataques por fuerza bruta con hardware especializado), con sal aleatoria; no
+    se agregó ninguna dependencia.
+  - *Sesiones en la base, no en una cookie firmada:* la cookie lleva un token aleatorio y la
+    base guarda solo su SHA-256; cerrar sesión la invalida en el servidor. Cookie `HttpOnly`,
+    `SameSite=Lax` y `Secure` configurable (`VENDE_COOKIE_SEGURA=1` con HTTPS).
+  - *Protección de formularios:* token CSRF por sesión en cada formulario del panel. Otro
+    negocio responde 404 para no revelar qué negocios existen. El chat web sigue público
+    porque es el canal del cliente.
+  - *Fotos:* `/medios` sigue siendo público; las fotos de clientes y las pendientes usan nombres
+    aleatorios de 128 bits, imposibles de adivinar. Si el PMV saliera del entorno controlado,
+    habría que servirlas con control de acceso.
+  - *Usuario de demostración:* `cargar_demo` crea el usuario `moda-demo` con la clave de
+    `VENDE_DEMO_CLAVE` (en `.env`, fuera del repositorio).
+
+- **2026-10-04 — Bot de Telegram y API de mensajes (sprint 3).**
+  - *API JSON `POST /api/{slug}/mensajes`:* el bot no llama al motor directamente, sino por
+    HTTP. Así el contenedor del bot no carga E5 ni CLIP (≈ 2 GB de memoria más), el canal se
+    puede cambiar sin tocar el motor (D1.2) y la misma API sirve a la prueba de carga (D1.4,
+    canal `carga`, separable en el registro).
+  - *`httpx` en lugar de `python-telegram-bot`* (cambio respecto del plan): el bot solo usa
+    cuatro métodos de la API de Telegram (`getUpdates` con sondeo largo, `sendMessage`,
+    `sendChatAction`, `getFile`); `httpx` ya era dependencia y permite probar el bot de punta a
+    punta contra la aplicación real con el proveedor falso.
+  - *Una conversación por chat, persistente:* `conversacion.ref_externa` guarda un HMAC-SHA256
+    del id del chat con el token del bot como clave (seudonimización, Ley N.º 29733); el id
+    real no sale del bot. `/start` empieza una conversación nueva. Si se cambia el token, las
+    conversaciones empiezan de cero.
+  - *Concurrencia:* chats distintos se atienden en paralelo (8 hilos); los mensajes de un mismo
+    chat, en orden. Solo chats privados, texto y fotos (incluida la foto enviada como archivo,
+    hasta 5 MB como en el chat web).
+  - *Token:* los registros de `httpx` se silencian en el bot porque incluyen la URL con el token,
+    y los errores propios no la incluyen (hay una prueba para eso).
+
+- **2026-10-04 — Corpus: formato, partición y corpus sintético (sprint 3).**
+  - *Corpus sintético mientras se reúne M2:* Miller decidió avanzar con datos sintéticos. Las 60
+    consultas de `datos_demo/corpus_sintetico/` (12 por tipo) se escribieron sobre el catálogo
+    ficticio y solo sirven para construir y probar el cargador, la partición y el arnés. No se
+    usan para indicadores: la tesis exige consultas reales de M1, anonimizadas y con respuesta
+    de referencia confirmada por el dueño. Los conjuntos de datos publicados que cita la tesis
+    (U-NEED, VOGUE, MMD, Fashion IQ) no sirven como M2: otro idioma, otros catálogos y, en la
+    mayoría, datos de laboratorio, que la propia tesis señala como limitación.
+  - *Productos esperados por nombre:* se identifican por el nombre del producto en el catálogo
+    (comparación sin tildes ni mayúsculas) en lugar de un código, que el panel no pide. Si el
+    dueño renombra un producto, `scripts.corpus validar --catalogo` lo detecta.
+  - *Partición:* estratificada por tipo de consulta (Raschka, 2018), con el tipo "imagen" como
+    estrato, lo que conserva la proporción de consultas con imagen. En cada tipo se ordenan los
+    ids, se barajan con la semilla de `config/evaluacion.yaml` y van a desarrollo
+    round(n × 0.2) consultas, con la mitad redondeada hacia arriba. No se rehace: el script se
+    niega si el corpus ya tiene partición o si existe el archivo de salida, y guarda un
+    manifiesto con la semilla y las huellas SHA-256 de entrada y salida.
+  - *`config/evaluacion.yaml` aparte:* la partición y las repeticiones no cambian las
+    respuestas del agente, así que no entran en la huella de la configuración.
+
+- **2026-10-04 — Panel para la prueba de usabilidad (sprint 3, D2).**
+  - *Secciones:* el panel pasó de una sola página larga (20 productos empujaban el tono y las
+    políticas fuera de la vista en el celular) a cuatro secciones con navegación fija:
+    Productos, Stock, Mi negocio y Probar. Cada tarea de configuración de la prueba de
+    usabilidad (D2.2–D2.4) empieza en una sección con nombre propio.
+  - *Revisión de D2.1 (parámetros configurables sin código):* catálogo (productos, variantes,
+    fotos, características, alta desde foto con IA), precios (del producto y por variante),
+    envío, horario, pagos, cambios, tono y nombre del negocio se editan en el panel. A = 0
+    parámetros que requieran código; el nombre del negocio no se podía cambiar tras el registro
+    y se agregó.
+  - *Stock rápido:* una página con todas las variantes y un solo botón para guardar; no
+    reindexa porque el stock se lee vigente al responder.
+  - *Ayudas:* lista "Prepara tu asistente" con lo que falta (productos, fotos, envío, horario,
+    tono) y enlaces directos; ejemplos en cada política; búsqueda de productos sin tildes.
+  - *Celular:* productos como tarjetas con miniatura, precio y stock (aviso de agotado o de
+    pocas unidades) y variantes del formulario como tarjetas con etiqueta en cada campo;
+    revisado en un viewport de 375 × 812.
+
+- **2026-10-04 — Adaptador GPT-4o y arnés de evaluación (sprint 3).**
+  - *Adaptador OpenAI (`app/motor/gpt.py`):* misma interfaz que Gemini (Chat Completions por
+    REST con `httpx`), así el motor y la visión no cambian al cambiar de proveedor (D1.2).
+    Modelos verificados en la documentación oficial el 4 de octubre de 2026: instantáneas fijas
+    `gpt-4o-2024-11-20` (US$ 2.50 / 10.00 por millón de tokens de entrada / salida) y
+    `gpt-4o-mini-2024-07-18` (US$ 0.15 / 0.60); `gpt-4o-2024-05-13` se retira el 23 de octubre
+    de 2026 y no se usa. GPT-4o no tiene resolución "media" de imagen: baja → `low`,
+    media → `auto`, alta → `high`. El análisis de imagen usa salidas estructuradas en modo
+    estricto; el esquema se adapta (todas las propiedades requeridas, las opcionales admiten
+    null). Sin `OPENAI_API_KEY`, la comparación con GPT-4o queda pendiente (decisión de Miller).
+  - *Arnés (`app/evaluacion/arnes.py`, `scripts/evaluar.py`):* cada consulta se ejecuta N veces
+    (5 por `config/evaluacion.yaml`), siempre en una conversación nueva, con canal `evaluacion`.
+    Resume por tipo y en total el tiempo y el costo por respuesta (media, desviación estándar,
+    mínimo y máximo) y exporta una planilla de calificación por evaluador (1 = correcta,
+    0 = incorrecta) para el kappa de Cohen. D3.1–D3.3 salen de esa calificación, no del arnés.
+  - *Acierto de la recuperación:* porcentaje de consultas con algún producto esperado entre los
+    recuperados, por repetición. Es una métrica auxiliar para la selección (no es un indicador
+    de la tesis) y no se calcula en consultas sin productos esperados.
+  - *Variantes:* `config/variantes_seleccion.yaml` declara las configuraciones candidatas como
+    cambios sobre `config/`; el arnés valida cada cambio y recalcula la huella, para que cada
+    respuesta registrada identifique su configuración exacta. Los prompts se varían editando
+    sus archivos.
+  - *Evaluación final una sola vez:* el subconjunto de evaluación solo corre con
+    `--evaluacion-final`, sin variantes, y deja una marca por corpus (con y sin visión); una
+    segunda corrida se rechaza.
+  - *Prueba de punta a punta (nivel gratuito, corpus sintético, 10 consultas de desarrollo,
+    1 repetición; no es la selección):* `fusion` 2.37 s y S/ 0.00225 por respuesta, `clip`
+    1.77 s y S/ 0.00184; ambas recuperaron un producto esperado en 10 de 10. Hallazgo para la
+    calificación: ante "sandalias doradas en 36", el agente dijo que la 36 "se acaba de agotar"
+    en lugar de ofrecer la 36 plateada.

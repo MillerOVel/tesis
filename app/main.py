@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import sessionmaker
 
+from app.canales.api.rutas import router as router_api
 from app.canales.web.rutas import router as router_web
 from app.catalogo.servicio import ServicioCatalogo
 from app.config import Configuracion, cargar_configuracion
@@ -74,6 +75,7 @@ def crear_app(
         dir_medios,
     )
     app.include_router(router_web)
+    app.include_router(router_api)
     app.include_router(router_panel)
     app.mount("/medios", StaticFiles(directory=dir_medios), name="medios")
 

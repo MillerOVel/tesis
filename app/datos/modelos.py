@@ -74,6 +74,37 @@ class Negocio(Base):
     )
 
 
+class Usuario(Base):
+    """Cuenta del dueño en el panel: un usuario por negocio."""
+
+    __tablename__ = "usuario"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    negocio_id: Mapped[int] = mapped_column(ForeignKey("negocio.id"), unique=True)
+    # En minúsculas: correo o nombre de usuario.
+    usuario: Mapped[str] = mapped_column(String(60), unique=True)
+    # scrypt$n$r$p$sal$hash (sal y hash en base64); nunca la contraseña.
+    clave_hash: Mapped[str] = mapped_column(String(255))
+    creado_en: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_ahora)
+
+    negocio: Mapped[Negocio] = relationship()
+
+
+class SesionPanel(Base):
+    """Sesión abierta en el panel. La cookie lleva el token; aquí solo se guarda su SHA-256."""
+
+    __tablename__ = "sesion_panel"
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    usuario_id: Mapped[int] = mapped_column(ForeignKey("usuario.id"), index=True)
+    # Token de los formularios (protección CSRF), uno por sesión.
+    csrf: Mapped[str] = mapped_column(String(64))
+    creada_en: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_ahora)
+    expira_en: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+    usuario: Mapped[Usuario] = relationship()
+
+
 class Producto(Base):
     __tablename__ = "producto"
 
@@ -173,6 +204,9 @@ class Conversacion(Base):
     # Nulo solo en conversaciones del sprint 0, anteriores al catálogo.
     negocio_id: Mapped[int | None] = mapped_column(ForeignKey("negocio.id"), index=True)
     canal: Mapped[str] = mapped_column(String(20))
+    # Identificador seudonimizado del chat en el canal (p. ej., hash del chat de Telegram);
+    # nulo en el chat web, que lleva el id de la conversación en la página.
+    ref_externa: Mapped[str | None] = mapped_column(String(64), index=True)
     creada_en: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_ahora)
 
     mensajes: Mapped[list["Mensaje"]] = relationship(
