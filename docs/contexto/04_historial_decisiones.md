@@ -205,3 +205,21 @@ al PMV solo si Miller lo pide.
     producto es el más parecido visualmente. Así cada estrategia mide una sola ruta (`clip`,
     `descripcion`) o su combinación (`fusion`), lo que permite atribuir la ganancia en la
     comparación del sprint 3. Además, el script precarga los modelos antes de medir.
+
+- **2026-10-04 — Comparación preliminar de estrategias de visión (9 consultas de prueba).**
+  No es la evaluación de la tesis (el corpus M2 y su partición 20/80 aún no existen) ni usa
+  las 5 corridas del protocolo; sirve para orientar el diseño.
+
+  | Estrategia | Producto esperado 1.º | Respuesta correcta | Tiempo total | Análisis de imagen | Costo por respuesta |
+  |---|---|---|---|---|---|
+  | `descripcion` | 9/9 | 9/9 | 2.3–3.7 s | 1.3–2.9 s | S/ 0.0034–0.0046 |
+  | `clip` (corregida) | 8/9 | 7/9 | 1.0–2.6 s | 0.05–0.43 s | S/ 0.0017–0.0025 |
+  | `fusion` | 9/9 | 9/9 | 3.3–17.1 s* | 2.2–12.8 s* | S/ 0.0037–0.0046 |
+
+  *Picos de latencia de la API en el nivel gratuito. Fallas de `clip`: el polo blanco quedó
+  segundo detrás de la blusa blanca, y ante las zapatillas azules ofreció las blancas sin
+  advertir la diferencia de color (sin descripción, el modelo no conoce el color de la foto).
+  *Lectura:* `clip` cuesta la mitad y responde más rápido porque no llama al modelo para
+  analizar la imagen, pero pierde atributos como el color; la descripción los aporta. La
+  elección final se hará en el sprint 3 con el subconjunto de desarrollo, ponderando D3.2,
+  D1.3 y D1.5.
