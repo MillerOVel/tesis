@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prototipo navegable · Panel de Vende</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../app/static/css/vende.css">
+<link rel="stylesheet" href="../../app/static/css/chat.css">
+<style>
+  /* Solo del prototipo: muestra una pantalla a la vez y marca que no tiene funcionalidad. */
+  [data-pantalla] { display: none; }
+  [data-pantalla].visible { display: block; }
+  .aviso-prototipo { position: fixed; top: 10px; right: 12px; z-index: 200; font-size: 0.72rem; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--texto) 85%, transparent); color: var(--superficie); }
+  .telefono .chat { height: 560px; border: 0; }
+  .telefono .burbuja img { max-width: 150px; max-height: 150px; }
+  .vista-foto { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; background: var(--superficie); }
+  .ocultar-captura .aviso-prototipo { display: none; }
+</style>
+</head>
+<body class="cuerpo-panel">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-paquete" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/><path d="m7.5 5.5 9 5"/></symbol>
+  <symbol id="i-capas" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5" opacity=".5"/></symbol>
+  <symbol id="i-tienda" viewBox="0 0 24 24"><path d="M4 4h16l1 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 12v9h14v-9"/><path d="M10 21v-5h4v5"/></symbol>
+  <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+  <symbol id="i-salir" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-camara" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-subir" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-basura" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-externo" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+  <symbol id="i-imagen" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-chispas" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-billete" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+  <symbol id="i-izquierda" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-derecha" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-luna" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-camion" viewBox="0 0 24 24"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-enlace" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9 14h.01M15 14h.01"/><path d="M2 13v3M22 13v3"/></symbol>
+  <symbol id="i-lapiz" viewBox="0 0 24 24"><path d="M17 3l4 4L8 20H4v-4z"/><path d="m14 6 4 4"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-cargando" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></symbol>
+  <symbol id="i-caja-alerta" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M12 9v4M12 16h.01"/></symbol>
+  <symbol id="i-paleta" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 9.8C22 6 17.5 3 12 3z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15.5" cy="7.5" r="1"/></symbol>
+</svg>
+
+<span class="aviso-prototipo">Prototipo navegable · sin funcionalidad</span>
+
+<!-- 1. Registro ------------------------------------------------------------------------ -->
+<section data-pantalla="registro">
+  <div class="acceso">
+    <aside class="acceso-marca">
+      <span class="marca"><span class="marca-logo"><svg class="icono"><use href="#i-chispas"/></svg></span> Vende</span>
+      <div>
+        <h2>Tu vendedor con IA, atendiendo a tus clientes todo el día.</h2>
+        <p>Arma tu catálogo con fotos y deja que tu asistente responda precios, tallas, stock y envíos por chat y Telegram.</p>
+        <ul class="beneficios">
+          <li><span class="burbuja-icono"><svg class="icono"><use href="#i-camara"/></svg></span><div><strong>Catálogo desde fotos</strong><span>La IA reconoce el producto y llena los datos por ti.</span></div></li>
+          <li><span class="burbuja-icono"><svg class="icono"><use href="#i-imagen"/></svg></span><div><strong>Entiende las fotos de tus clientes</strong><span>Encuentra en tu catálogo lo más parecido a lo que buscan.</span></div></li>
+          <li><span class="burbuja-icono"><svg class="icono"><use href="#i-rayo"/></svg></span><div><strong>Respuestas en segundos</strong><span>Con tu stock y tus precios al momento, sin programar nada.</span></div></li>
+        </ul>
+      </div>
+      <span class="acceso-pie">Producto mínimo viable · Tesis FIIS-UNI 2026</span>
+    </aside>
+    <main class="acceso-formulario">
+      <div class="acceso-caja">
+        <span class="marca"><span class="marca-logo"><svg class="icono"><use href="#i-chispas"/></svg></span> Vende</span>
+        <h1>Registra tu negocio</h1>
+        <p>Crea tu cuenta y arma tu asistente de ventas en minutos.</p>
+        <div class="campo"><label class="etiqueta">Nombre del negocio</label><input class="entrada" value="Moda Lima"><span class="ayuda">Así te verán tus clientes.</span></div>
+        <div class="campo"><label class="etiqueta">Usuario</label><input class="entrada" value="ana@correo.pe"><span class="ayuda">Tu correo o un nombre sin espacios.</span></div>
+        <div class="fila-campos mt-2">
+          <div class="campo"><label class="etiqueta">Contraseña</label><input class="entrada" type="password" value="********"></div>
+          <div class="campo"><label class="etiqueta">Repítela</label><input class="entrada" type="password" value="********"></div>
+        </div>
+        <a class="btn btn-primario btn-lg btn-bloque mt-3" href="#inicio">Crear cuenta <svg class="icono icono-sm"><use href="#i-flecha"/></svg></a>
+        <p class="alternativa">¿Ya tienes cuenta? <a href="#inicio">Ingresa</a></p>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- Estructura del panel (pantallas 2 a 9) ---------------------------------------------- -->
+<div class="app" data-panel>
+  <aside class="lateral">
+    <a class="marca" href="#inicio"><span class="marca-logo"><svg class="icono"><use href="#i-chispas"/></svg></span> Vende</a>
+    <div class="negocio-actual"><small>Tu negocio</small><strong>Moda Lima</strong></div>
+    <nav class="navegacion">
+      <a href="#inicio" data-seccion="inicio"><svg class="icono"><use href="#i-inicio"/></svg> Inicio</a>
+      <a href="#productos" data-seccion="productos"><svg class="icono"><use href="#i-paquete"/></svg> Productos</a>
+      <a href="#stock" data-seccion="stock"><svg class="icono"><use href="#i-capas"/></svg> Stock</a>
+      <a href="#negocio" data-seccion="negocio"><svg class="icono"><use href="#i-tienda"/></svg> Mi negocio</a>
+      <a href="#probar" data-seccion="probar"><svg class="icono"><use href="#i-mensaje"/></svg> Probar asistente</a>
+    </nav>
+    <svg class="ramita" viewBox="0 0 120 140" aria-hidden="true">
+  <g class="trazo">
+    <path d="M30 136C40 100 52 70 86 18"/>
+    <path d="M45 98c-14-2-24-12-26-24 13 1 23 10 26 24z"/>
+    <path d="M52 82c13-5 20-16 19-29-12 5-19 15-19 29z"/>
+    <path d="M60 66c-13-1-22-10-24-21 12 1 21 9 24 21z"/>
+    <path d="M68 52c11-5 17-15 16-26-10 5-16 14-16 26z"/>
+  </g>
+  <g class="flor"><circle cx="88" cy="16" r="4"/><circle cx="82" cy="13" r="3.2"/><circle cx="94" cy="13" r="3.2"/><circle cx="84" cy="21" r="3.2"/><circle cx="92" cy="21" r="3.2"/><circle class="centro" cx="88" cy="17" r="2"/></g>
+</svg>
+    <div class="lateral-pie">
+      <a class="btn btn-fantasma" href="#registro"><svg class="icono"><use href="#i-salir"/></svg> Salir</a>
+    </div>
+  </aside>
+  <div class="principal">
+    <header class="barra-superior">
+      <a class="marca" href="#inicio"><span class="marca-logo"><svg class="icono"><use href="#i-chispas"/></svg></span> <span>Moda Lima</span></a>
+      <a class="btn btn-fantasma btn-icono" href="#registro" aria-label="Salir"><svg class="icono"><use href="#i-salir"/></svg></a>
+    </header>
+    <main class="contenedor">
+
+      <!-- 2. Inicio -->
+      <section data-pantalla="inicio" data-seccion-activa="inicio">
+        <div class="cabecera-pagina">
+          <div class="saludo"><span class="mascota" aria-hidden="true">
+  <span class="mascota-globo" data-frase>¡Hola!</span>
+  <svg class="mascota-dibujo" viewBox="0 0 64 64" width="56" height="56">
+    <g class="mascota-cuerpo">
+      <ellipse class="sombra-piso" cx="33" cy="61" rx="17" ry="2"/>
+      <g class="patas">
+        <rect x="20" y="48" width="4.2" height="12" rx="2.1"/>
+        <rect x="26" y="49" width="4.2" height="11" rx="2.1"/>
+        <rect x="37" y="49" width="4.2" height="11" rx="2.1"/>
+        <rect x="43" y="48" width="4.2" height="12" rx="2.1"/>
+      </g>
+      <circle class="lana" cx="17.5" cy="41" r="3.6"/>
+      <ellipse class="lana" cx="33" cy="44" rx="16.5" ry="9.5"/>
+      <path class="rizos" d="M21 39.5q2-2 4 0q2-2 4 0q2-2 4 0q2-2 4 0q2-2 4 0"/>
+      <rect class="lana" x="39.5" y="19" width="10" height="27" rx="5"/>
+      <g class="chalina">
+        <rect x="38.6" y="30.5" width="11.8" height="4.6" rx="2.3"/>
+        <path d="M46.5 33.5l2.2 7.5h-3.6z"/>
+        <path class="franja" d="M40.5 32.8h8"/>
+      </g>
+      <g class="mascota-cabeza">
+        <g class="orejas">
+          <path class="oreja oreja-a" d="M41.5 13.5q-3.2-6.4-1.2-10.4q3.6 3.6 4.3 9.2z"/>
+          <path class="oreja oreja-b" d="M46.6 12.2q-0.6-7 2.6-9.6q2.2 4.6 0.3 10.2z"/>
+        </g>
+        <ellipse class="lana" cx="46" cy="17.5" rx="8.2" ry="6.8"/>
+        <path class="rizos" d="M40.5 12.6q1.6-1.8 3.2 0q1.6-1.8 3.2 0q1.6-1.8 3.2 0"/>
+        <ellipse class="hocico" cx="52.4" cy="20" rx="4.6" ry="3.6"/>
+        <circle class="ojo" cx="47.6" cy="16" r="1.35"/>
+        <circle class="brillo-ojo" cx="48.1" cy="15.5" r="0.45"/>
+        <circle class="mejilla" cx="49.6" cy="20.2" r="1.7"/>
+        <path class="boca" d="M53.4 21.6q-1 1-2.2 0.4"/>
+      </g>
+    </g>
+  </svg>
+</span><div><h1>Hola, Moda Lima</h1><p>Así va tu asistente de ventas.</p></div></div>
+          <div class="acciones">
+            <a class="btn btn-secundario" href="#probar"><svg class="icono"><use href="#i-mensaje"/></svg> Probar asistente</a>
+            <a class="btn btn-primario" href="#desde-foto"><svg class="icono"><use href="#i-camara"/></svg> Agregar producto</a>
+          </div>
+        </div>
+        <section class="tarjeta" style="margin-bottom: 20px">
+          <div class="tarjeta-cuerpo">
+            <div class="fila entre envolver">
+              <div><h2>Prepara tu asistente</h2><p class="texto-2 pequeno mt-1">Completa estos pasos para que responda bien a tus clientes.</p></div>
+              <span class="insignia insignia-primario sin-punto">1 de 5 listos</span>
+            </div>
+            <div class="progreso mt-2"><span style="width: 20%"></span></div>
+            <ul class="pasos">
+              <li><a href="#desde-foto"><span class="marca-paso"></span>Agrega tus productos<svg class="icono icono-sm icono-flecha"><use href="#i-derecha"/></svg></a></li>
+              <li><a href="#productos"><span class="marca-paso"></span>Sube una foto de cada producto<svg class="icono icono-sm icono-flecha"><use href="#i-derecha"/></svg></a></li>
+              <li><a href="#negocio"><span class="marca-paso"></span>Escribe cómo haces los envíos<svg class="icono icono-sm icono-flecha"><use href="#i-derecha"/></svg></a></li>
+              <li><span class="hecho"><span class="marca-paso"><svg class="icono"><use href="#i-check"/></svg></span>Indica tu horario de atención</span></li>
+              <li><a href="#negocio"><span class="marca-paso"></span>Elige cómo habla tu asistente<svg class="icono icono-sm icono-flecha"><use href="#i-derecha"/></svg></a></li>
+            </ul>
+          </div>
+        </section>
+        <section class="rejilla-kpi">
+          <a class="tarjeta kpi" href="#productos" style="color: inherit; text-decoration: none"><div class="kpi-etiqueta"><svg class="icono"><use href="#i-paquete"/></svg> Productos</div><div class="kpi-valor">0</div><div class="kpi-nota">Agrega el primero</div></a>
+          <a class="tarjeta kpi" href="#stock" style="color: inherit; text-decoration: none"><div class="kpi-etiqueta"><svg class="icono"><use href="#i-caja-alerta"/></svg> Variantes agotadas</div><div class="kpi-valor">0</div><div class="kpi-nota">de 0 variantes</div></a>
+          <div class="tarjeta kpi"><div class="kpi-etiqueta"><svg class="icono"><use href="#i-mensaje"/></svg> Conversaciones</div><div class="kpi-valor">0</div><div class="kpi-nota">últimos 7 días</div></div>
+          <div class="tarjeta kpi"><div class="kpi-etiqueta"><svg class="icono"><use href="#i-rayo"/></svg> Tiempo de respuesta</div><div class="kpi-valor">—</div><div class="kpi-nota">promedio, últimos 7 días</div></div>
+        </section>
+        <section class="tarjeta mt-3">
+          <div class="tarjeta-cabecera"><div><h2>Conversaciones por día</h2><p>Últimos 14 días · chat web y Telegram</p></div></div>
+          <div class="tarjeta-cuerpo con-paisaje">
+            <svg class="marca-agua" viewBox="0 0 480 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path class="colina" d="M0 112C70 86 130 92 196 106S330 128 400 100 470 84 480 88V140H0z"/>
+  <path class="colina lejana" d="M0 124C90 104 170 112 250 122S400 132 480 112V140H0z"/>
+  <g class="trazo">
+    <path d="M58 118C58 96 54 82 60 64"/>
+    <path d="M58 98c-9-3-14-10-15-18 9 2 14 8 15 18z"/>
+    <path d="M59 86c8-4 12-11 12-19-8 3-12 10-12 19z"/>
+    <path d="M150 122c0-18 3-30-2-46"/>
+    <path d="M150 100c-7-2-12-8-13-15 7 2 12 7 13 15z"/>
+    <path d="M300 126c1-16-1-28 5-40"/>
+    <path d="M302 110c7-1 12-6 14-13-7 1-12 6-14 13z"/>
+    <path d="M410 116c0-20 4-34-1-50"/>
+    <path d="M410 96c-8-2-13-9-14-17 8 2 13 8 14 17z"/>
+    <path d="M411 82c7-3 11-10 11-17-7 3-11 9-11 17z"/>
+    <path d="M226 122q-4-14 2-26M232 122q2-12 10-20M220 122q-6-10-14-14"/>
+    <path d="M360 124q-3-12 3-22M366 124q3-10 10-15"/>
+    <path d="M96 124q-2-10 3-18M102 124q3-9 9-13"/>
+  </g>
+  <g class="flor"><circle cx="60" cy="60" r="4.2"/><circle cx="54" cy="57" r="3.4"/><circle cx="66" cy="57" r="3.4"/><circle cx="56" cy="65" r="3.4"/><circle cx="64" cy="65" r="3.4"/><circle class="centro" cx="60" cy="61" r="2.2"/></g>
+  <g class="flor"><circle cx="148" cy="73" r="3.6"/><circle cx="143" cy="70" r="2.9"/><circle cx="153" cy="70" r="2.9"/><circle cx="145" cy="77" r="2.9"/><circle cx="151" cy="77" r="2.9"/><circle class="centro" cx="148" cy="74" r="1.9"/></g>
+  <g class="flor"><circle cx="305" cy="83" r="3.2"/><circle cx="300" cy="80" r="2.6"/><circle cx="310" cy="80" r="2.6"/><circle cx="302" cy="87" r="2.6"/><circle cx="308" cy="87" r="2.6"/><circle class="centro" cx="305" cy="84" r="1.7"/></g>
+  <g class="flor"><circle cx="409" cy="62" r="4.6"/><circle cx="402" cy="58" r="3.7"/><circle cx="416" cy="58" r="3.7"/><circle cx="404" cy="67" r="3.7"/><circle cx="414" cy="67" r="3.7"/><circle class="centro" cx="409" cy="63" r="2.4"/></g>
+  <g class="trazo fino"><circle cx="196" cy="40" r="1.4"/><circle cx="262" cy="28" r="1"/><circle cx="352" cy="46" r="1.2"/><path d="M110 34q6-6 12 0q6-6 12 0"/><path d="M330 22q5-5 10 0q5-5 10 0"/></g>
+</svg>
+            <div class="vacio">
+              <span class="burbuja-icono"><svg class="icono icono-lg"><use href="#i-grafico"/></svg></span>
+              <h3>Todavía no hay conversaciones</h3>
+              <p>Comparte el enlace de tu chat o tu bot de Telegram; aquí verás cuántos clientes te escriben cada día.</p>
+              <a class="btn btn-secundario mt-1" href="#probar"><svg class="icono"><use href="#i-enlace"/></svg> Ver enlace del chat</a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- 3. Agregar desde una foto -->
+      <section data-pantalla="desde-foto" data-seccion-activa="productos">
+        <a class="miga" href="#productos"><svg class="icono icono-sm"><use href="#i-izquierda"/></svg> Productos</a>
+        <div class="cabecera-pagina"><div><h1>Agregar desde una foto</h1><p>La inteligencia artificial propone el nombre, la categoría, los colores y las características.</p></div></div>
+        <div class="rejilla-2">
+          <section class="tarjeta">
+            <div class="tarjeta-cuerpo">
+              <div class="zona-foto" style="min-height: 320px">
+                <img class="vista-foto" src="../../datos_demo/fotos/polo-oversize_2.jpg" alt="Foto elegida">
+              </div>
+              <p class="ayuda mt-1">polo-estampado.jpg · JPG, PNG o WEBP, hasta 5 MB.</p>
+            </div>
+            <div class="tarjeta-pie">
+              <a class="btn btn-fantasma" href="#propuesta">Prefiero llenarlo a mano</a>
+              <a class="btn btn-primario" href="#analizando"><svg class="icono"><use href="#i-chispas"/></svg> Analizar foto</a>
+            </div>
+          </section>
+          <aside class="tarjeta"><div class="tarjeta-cuerpo">
+            <h3>Consejos para una buena foto</h3>
+            <ul class="pasos">
+              <li><span class="hecho" style="text-decoration: none; color: var(--texto-2)"><span class="marca-paso"><svg class="icono"><use href="#i-check"/></svg></span>Un solo producto, centrado</span></li>
+              <li><span class="hecho" style="text-decoration: none; color: var(--texto-2)"><span class="marca-paso"><svg class="icono"><use href="#i-check"/></svg></span>Buena luz, sin sombras fuertes</span></li>
+              <li><span class="hecho" style="text-decoration: none; color: var(--texto-2)"><span class="marca-paso"><svg class="icono"><use href="#i-check"/></svg></span>Fondo liso que contraste</span></li>
+            </ul>
+          </div></aside>
+        </div>
+      </section>
+
+      <!-- 4. Analizando la foto -->
+      <section data-pantalla="analizando" data-seccion-activa="productos">
+        <div class="cabecera-pagina"><div><h1>Agregar desde una foto</h1><p>La inteligencia artificial propone el nombre, la categoría, los colores y las características.</p></div></div>
+        <section class="tarjeta" style="position: relative; min-height: 380px">
+          <div class="cargando-capa activa">
+            <span class="burbuja-icono"><svg class="icono icono-lg"><use href="#i-chispas"/></svg></span>
+            <strong>Analizando la foto…</strong>
+            <span class="ayuda">La IA está reconociendo el producto. Tarda unos segundos.</span>
+          </div>
+        </section>
+      </section>
+
+      <!-- 5. Propuesta de la IA -->
+      <section data-pantalla="propuesta" data-seccion-activa="productos">
+        <a class="miga" href="#productos"><svg class="icono icono-sm"><use href="#i-izquierda"/></svg> Productos</a>
+        <div class="cabecera-pagina"><div><h1>Nuevo producto</h1><p>Completa los datos; el precio y al menos una variante con stock son lo más importante.</p></div></div>
+        <div class="alerta alerta-info" style="margin-bottom: 20px"><svg class="icono"><use href="#i-chispas"/></svg><div><strong>La IA propuso estos datos a partir de la foto.</strong> Revísalos, corrige lo necesario y completa el precio y el stock antes de guardar.</div></div>
+        <div class="rejilla-2">
+          <div class="pila">
+            <section class="tarjeta">
+              <div class="tarjeta-cabecera"><div><h2>Información</h2><p>Lo que el asistente le cuenta al cliente.</p></div></div>
+              <div class="tarjeta-cuerpo">
+                <div class="campo"><label class="etiqueta">Nombre</label><input class="entrada" value="Polo oversize estampado"></div>
+                <div class="fila-campos mt-2">
+                  <div class="campo"><label class="etiqueta">Categoría</label><input class="entrada" value="polos"></div>
+                  <div class="campo"><label class="etiqueta">Precio</label><div class="prefijo"><span>S/</span><input class="entrada" placeholder="0.00"></div></div>
+                </div>
+                <div class="campo mt-2"><label class="etiqueta">Descripción</label><textarea class="area">Polo holgado con estampado gráfico en el pecho, estilo urbano.</textarea></div>
+                <div class="campo mt-2"><label class="etiqueta">Características <span class="ayuda">· una por línea</span></label><textarea class="area">corte: oversize
+estampado: gráfico frontal</textarea></div>
+              </div>
+            </section>
+            <section class="tarjeta">
+              <div class="tarjeta-cabecera"><div><h2>Variantes y stock</h2><p>Cada combinación de talla y color, con sus unidades disponibles.</p></div></div>
+              <div class="tarjeta-cuerpo">
+                <table class="variantes"><thead><tr><th>Talla</th><th>Color</th><th>Stock</th><th>Precio (opcional)</th><th></th></tr></thead><tbody>
+                  <tr><td data-et="Talla"><input class="entrada" placeholder="Ej.: M"></td><td data-et="Color"><input class="entrada" value="beige"></td><td data-et="Stock"><input class="entrada" placeholder="0"></td><td data-et="Precio (opcional)"><input class="entrada" placeholder="Igual al producto"></td><td><span class="btn btn-fantasma btn-icono"><svg class="icono"><use href="#i-basura"/></svg></span></td></tr>
+                  <tr><td data-et="Talla"><input class="entrada" placeholder="Ej.: M"></td><td data-et="Color"><input class="entrada" value="blanco"></td><td data-et="Stock"><input class="entrada" placeholder="0"></td><td data-et="Precio (opcional)"><input class="entrada" placeholder="Igual al producto"></td><td><span class="btn btn-fantasma btn-icono"><svg class="icono"><use href="#i-basura"/></svg></span></td></tr>
+                </tbody></table>
+                <span class="btn btn-secundario btn-sm mt-1"><svg class="icono icono-sm"><use href="#i-mas"/></svg> Agregar variante</span>
+              </div>
+            </section>
+            <div class="barra-guardar">
+              <span class="estado">Revisa los datos antes de guardar</span>
+              <div class="fila"><a class="btn btn-fantasma" href="#productos">Cancelar</a><a class="btn btn-primario" href="#productos" data-aviso="Producto guardado"><svg class="icono"><use href="#i-check"/></svg> Guardar producto</a></div>
+            </div>
+          </div>
+          <aside class="tarjeta"><div class="tarjeta-cabecera"><div><h2>Fotos</h2><p>Con fotos, el asistente reconoce el producto en las fotos de tus clientes.</p></div></div>
+            <div class="tarjeta-cuerpo"><div class="galeria"><figure><img src="../../datos_demo/fotos/polo-oversize_2.jpg" alt=""></figure></div><p class="ayuda mt-1">Esta foto se guardará con el producto.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 6. Productos -->
+      <section data-pantalla="productos" data-seccion-activa="productos">
+        <div class="cabecera-pagina">
+          <div><h1>Productos</h1><p>6 de 6 productos en tu catálogo</p></div>
+          <div class="acciones">
+            <a class="btn btn-secundario" href="#propuesta"><svg class="icono"><use href="#i-lapiz"/></svg> Agregar sin foto</a>
+            <a class="btn btn-primario" href="#desde-foto"><svg class="icono"><use href="#i-chispas"/></svg> Agregar desde una foto</a>
+          </div>
+        </div>
+        <div class="barra-filtros">
+          <label class="con-icono"><svg class="icono"><use href="#i-buscar"/></svg><input class="entrada" type="search" placeholder="Buscar por nombre o categoría…"></label>
+          <div class="chips"><span class="chip" aria-pressed="true">Todos</span><span class="chip">Agotados</span><span class="chip">Sin foto</span><span class="chip">Polos</span><span class="chip">Jeans</span><span class="chip">Vestidos</span></div>
+        </div>
+        <ul class="catalogo"><li><a class="tarjeta producto-tarjeta" href="#propuesta"><div class="producto-foto"><img src="../../datos_demo/fotos/polo-oversize_2.jpg" alt=""></div><div class="producto-datos"><span class="categoria">polos</span><strong>Polo oversize estampado</strong><div class="pie"><span class="precio">S/ 45.00</span><span class="stock">11 en stock</span></div></div></a></li><li><a class="tarjeta producto-tarjeta" href="#propuesta"><div class="producto-foto"><img src="../../datos_demo/fotos/polo-basico_1.jpg" alt=""></div><div class="producto-datos"><span class="categoria">polos</span><strong>Polo básico cuello redondo</strong><div class="pie"><span class="precio">S/ 35.00</span><span class="stock">23 en stock</span></div></div></a></li><li><a class="tarjeta producto-tarjeta" href="#propuesta"><div class="producto-foto"><img src="../../datos_demo/fotos/jean-skinny_1.jpg" alt=""></div><div class="producto-datos"><span class="categoria">jeans</span><strong>Jean skinny tiro alto</strong><div class="pie"><span class="precio">S/ 89.00</span><span class="stock">12 en stock</span></div></div></a></li><li><a class="tarjeta producto-tarjeta" href="#propuesta"><div class="producto-foto"><img src="../../datos_demo/fotos/jean-mom_1.jpg" alt=""><span class="insignia insignia-peligro">Agotado</span></div><div class="producto-datos"><span class="categoria">jeans</span><strong>Jean mom fit</strong><div class="pie"><span class="precio">S/ 95.00</span><span class="stock">0 en stock</span></div></div></a></li><li><a class="tarjeta producto-tarjeta" href="#propuesta"><div class="producto-foto"><img src="../../datos_demo/fotos/vestido-floral_1.jpg" alt=""></div><div class="producto-datos"><span class="categoria">vestidos</span><strong>Vestido floral de verano</strong><div class="pie"><span class="precio">S/ 79.00</span><span class="stock">5 en stock</span></div></div></a></li><li><a class="tarjeta producto-tarjeta" href="#propuesta"><div class="producto-foto"><img src="../../datos_demo/fotos/casaca-jean_1.jpg" alt=""><span class="insignia insignia-aviso">Quedan pocas</span></div><div class="producto-datos"><span class="categoria">casacas</span><strong>Casaca de jean clásica</strong><div class="pie"><span class="precio">S/ 129.00</span><span class="stock">2 en stock</span></div></div></a></li></ul>
+      </section>
+
+      <!-- 7. Stock -->
+      <section data-pantalla="stock" data-seccion-activa="stock">
+        <div class="cabecera-pagina">
+          <div><h1>Stock</h1><p>Actualiza las cantidades y guarda una sola vez. Tu asistente responde con el stock al momento.</p></div>
+          <span class="insignia insignia-peligro latido">2 variantes agotadas</span>
+        </div>
+        <section class="tarjeta"><div class="stock-grupo"><header><img src="../../datos_demo/fotos/polo-oversize_2.jpg" alt=""><div><h3>Polo oversize estampado</h3></div></header><div class="stock-fila"><span class="variante">M · negro </span><div class="stepper"><button type="button"><svg class="icono icono-sm"><use href="#i-menos"/></svg></button><input type="number" value="5"><button type="button"><svg class="icono icono-sm"><use href="#i-mas"/></svg></button></div></div><div class="stock-fila cambiada"><span class="variante">L · negro <span class="insignia insignia-aviso">Pocas</span></span><div class="stepper"><button type="button"><svg class="icono icono-sm"><use href="#i-menos"/></svg></button><input type="number" value="3"><button type="button"><svg class="icono icono-sm"><use href="#i-mas"/></svg></button></div></div><div class="stock-fila"><span class="variante">M · beige <span class="insignia insignia-peligro latido">Agotado</span></span><div class="stepper"><button type="button"><svg class="icono icono-sm"><use href="#i-menos"/></svg></button><input type="number" value="0"><button type="button"><svg class="icono icono-sm"><use href="#i-mas"/></svg></button></div></div><div class="stock-fila"><span class="variante">L · beige </span><div class="stepper"><button type="button"><svg class="icono icono-sm"><use href="#i-menos"/></svg></button><input type="number" value="4"><button type="button"><svg class="icono icono-sm"><use href="#i-mas"/></svg></button></div></div></div><div class="stock-grupo"><header><img src="../../datos_demo/fotos/jean-mom_1.jpg" alt=""><div><h3>Jean mom fit</h3></div></header><div class="stock-fila"><span class="variante">26 · celeste <span class="insignia insignia-peligro latido">Agotado</span></span><div class="stepper"><button type="button"><svg class="icono icono-sm"><use href="#i-menos"/></svg></button><input type="number" value="0"><button type="button"><svg class="icono icono-sm"><use href="#i-mas"/></svg></button></div></div><div class="stock-fila"><span class="variante">28 · celeste </span><div class="stepper"><button type="button"><svg class="icono icono-sm"><use href="#i-menos"/></svg></button><input type="number" value="3"><button type="button"><svg class="icono icono-sm"><use href="#i-mas"/></svg></button></div></div></div></section>
+        <div class="barra-guardar">
+          <span class="estado">1 cambio sin guardar</span>
+          <a class="btn btn-primario" href="#stock" data-aviso="Stock actualizado. Tu asistente ya responde con estas cantidades."><svg class="icono"><use href="#i-check"/></svg> Guardar stock</a>
+        </div>
+      </section>
+
+      <!-- 8. Mi negocio -->
+      <section data-pantalla="negocio" data-seccion-activa="negocio">
+        <div class="cabecera-pagina"><div><h1>Mi negocio</h1><p>Cómo se presenta tu asistente y qué responde sobre envíos, horarios y pagos.</p></div></div>
+        <div class="rejilla-2">
+          <section class="tarjeta">
+            <div class="tarjeta-cabecera"><div><h2>Envíos, horario y pagos</h2><p>Escribe como se lo dirías a un cliente. Deja en blanco lo que no aplique.</p></div></div>
+            <div class="tarjeta-cuerpo">
+              <div class="campo"><label class="etiqueta fila"><svg class="icono icono-sm"><use href="#i-camion"/></svg> Envíos</label><textarea class="area" rows="2">Delivery en Lima en 24 a 48 horas, S/ 10. Provincias por Shalom, pago al recoger.</textarea></div>
+              <div class="campo"><label class="etiqueta fila"><svg class="icono icono-sm"><use href="#i-reloj"/></svg> Horario de atención</label><textarea class="area" rows="2">Lunes a sábado de 9:00 a 19:00.</textarea></div>
+              <div class="campo"><label class="etiqueta fila"><svg class="icono icono-sm"><use href="#i-billete"/></svg> Medios de pago</label><textarea class="area" rows="2" placeholder="Ejemplo: Yape, Plin y transferencia BCP."></textarea></div>
+              <div class="campo"><label class="etiqueta fila"><svg class="icono icono-sm"><use href="#i-capas"/></svg> Cambios y devoluciones</label><textarea class="area" rows="2" placeholder="Ejemplo: Cambios de talla dentro de los 7 días, con etiqueta."></textarea></div>
+            </div>
+            <div class="tarjeta-pie"><a class="btn btn-primario" href="#negocio" data-aviso="Políticas guardadas. Tu asistente ya las usa."><svg class="icono"><use href="#i-check"/></svg> Guardar</a></div>
+          </section>
+          <div class="pila">
+            <section class="tarjeta">
+              <div class="tarjeta-cabecera"><div><h2>Nombre</h2><p>Así se presenta el asistente.</p></div></div>
+              <div class="tarjeta-cuerpo"><div class="campo"><label class="etiqueta">Nombre del negocio</label><input class="entrada" value="Moda Lima"></div></div>
+              <div class="tarjeta-pie"><a class="btn btn-primario" href="#negocio" data-aviso="Nombre actualizado"><svg class="icono"><use href="#i-check"/></svg> Guardar nombre</a></div>
+            </section>
+            <section class="tarjeta">
+              <div class="tarjeta-cabecera"><div><h2>Cómo habla tu asistente</h2><p>Su personalidad con tus clientes.</p></div></div>
+              <div class="tarjeta-cuerpo">
+                <div class="campo"><label class="etiqueta">Tono de comunicación</label><textarea class="area" placeholder="Ej.: cercano y alegre, tutea, usa emojis con moderación."></textarea></div>
+                <div class="chips mt-1"><span class="chip">+ Cercano y alegre, tutea</span><span class="chip">+ Formal y respetuoso</span><span class="chip">+ Breve y directo</span></div>
+              </div>
+              <div class="tarjeta-pie"><a class="btn btn-primario" href="#negocio" data-aviso="Tono guardado. Tu asistente ya habla así."><svg class="icono"><use href="#i-check"/></svg> Guardar tono</a></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Probar asistente -->
+      <section data-pantalla="probar" data-seccion-activa="probar">
+        <div class="cabecera-pagina"><div><h1>Prueba tu asistente</h1><p>Escríbele como lo haría un cliente. Responde con tu catálogo y tu stock actuales.</p></div></div>
+        <div class="rejilla-2">
+          <div class="telefono">
+            <div class="chat">
+              <header class="chat-cabecera"><span class="avatar">ML</span><div><h1>Moda Lima</h1><p><span class="en-linea"></span> Asistente virtual · responde al instante</p></div></header>
+              <main class="chat-mensajes">
+                <div class="dia">Hoy</div>
+                <div class="mensaje agente"><div class="burbuja">¡Hola! 👋 Soy el asistente de <strong>Moda Lima</strong>. Pregúntame por productos, tallas, precios o envíos, o mándame una foto de lo que buscas.<span class="hora">10:02</span></div></div>
+                <div class="mensaje cliente"><div class="burbuja"><img src="../../datos_demo/consultas_imagen/8.jpg" alt=""><div class="texto">¿Tienen algo así en M?</div><span class="hora">10:03</span></div></div>
+                <div class="mensaje agente"><div class="burbuja">¡Sí! 🙌 Tenemos el <strong>Polo básico cuello redondo</strong> en negro, talla M, a S/ 35, y el <strong>Polo oversize estampado</strong> en negro, talla M, a S/ 45. ¿Cuál te gusta más?<span class="hora">10:03</span></div></div>
+              </main>
+              <div class="chat-redactor"><div class="redactor-fila"><span class="boton-redondo secundario"><svg class="icono"><use href="#i-camara"/></svg></span><textarea rows="1" placeholder="Escribe tu consulta…"></textarea><span class="boton-redondo"><svg class="icono"><use href="#i-enviar"/></svg></span></div></div>
+            </div>
+          </div>
+          <aside class="pila">
+            <section class="tarjeta">
+              <div class="tarjeta-cabecera"><div><h2>Enlace para tus clientes</h2><p>Compártelo en tu bio, estados o mensajes.</p></div></div>
+              <div class="tarjeta-cuerpo"><div class="enlace-copiar"><input class="entrada" value="https://vende.pe/chat/moda-lima" readonly><span class="btn btn-secundario btn-icono"><svg class="icono"><use href="#i-copiar"/></svg></span></div></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <nav class="barra-movil">
+    <a href="#inicio" data-seccion="inicio"><svg class="icono icono-lg"><use href="#i-inicio"/></svg><span>Inicio</span></a>
+    <a href="#productos" data-seccion="productos"><svg class="icono icono-lg"><use href="#i-paquete"/></svg><span>Productos</span></a>
+    <a href="#stock" data-seccion="stock"><svg class="icono icono-lg"><use href="#i-capas"/></svg><span>Stock</span></a>
+    <a href="#negocio" data-seccion="negocio"><svg class="icono icono-lg"><use href="#i-tienda"/></svg><span>Mi negocio</span></a>
+    <a href="#probar" data-seccion="probar"><svg class="icono icono-lg"><use href="#i-mensaje"/></svg><span>Probar</span></a>
+  </nav>
+</div>
+
+<script>
+  // Navegación del prototipo: cada enlace #pantalla muestra una pantalla; no hay servidor.
+  const panel = document.querySelector("[data-panel]");
+  let temporizador = null;
+  function mostrar() {
+    const id = (location.hash || "#registro").slice(1);
+    const pantalla = document.querySelector(`[data-pantalla="${id}"]`) || document.querySelector('[data-pantalla="registro"]');
+    document.querySelectorAll("[data-pantalla]").forEach((p) => p.classList.toggle("visible", p === pantalla));
+    const enPanel = pantalla.dataset.pantalla !== "registro";
+    panel.hidden = !enPanel;
+    const seccion = pantalla.dataset.seccionActiva;
+    document.querySelectorAll("[data-seccion]").forEach((a) =>
+      a.dataset.seccion === seccion ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    window.scrollTo(0, 0);
+    document.querySelectorAll(".chat-mensajes").forEach((m) => (m.scrollTop = m.scrollHeight));
+    clearTimeout(temporizador);
+    if (id === "analizando") temporizador = setTimeout(() => (location.hash = "#propuesta"), 1800);
+  }
+  document.addEventListener("click", (e) => {
+    const enlace = e.target.closest("[data-aviso]");
+    if (!enlace) return;
+    setTimeout(() => {
+      const caja = document.createElement("div");
+      caja.className = "notificaciones";
+      caja.innerHTML = '<div class="toast"><svg class="icono"><use href="#i-check-circulo"/></svg><span></span></div>';
+      caja.querySelector("span").textContent = enlace.dataset.aviso;
+      document.body.appendChild(caja);
+      setTimeout(() => caja.remove(), 3000);
+    }, 50);
+  });
+  // ?captura: sin el aviso de prototipo y en modo claro (para las figuras de la tesis).
+  if (new URLSearchParams(location.search).has("captura")) {
+    document.body.classList.add("ocultar-captura");
+    document.documentElement.dataset.theme = "light";
+  }
+  window.addEventListener("hashchange", mostrar);
+  mostrar();
+</script>
+</body>
+</html>

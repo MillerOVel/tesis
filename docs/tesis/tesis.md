@@ -1630,7 +1630,96 @@ Cada vez que el microemprendedor guarda un producto, una fotografía o una polí
 
 ### Prototipo navegable y panel de configuración
 
-El panel de configuración es una aplicación web adaptable a pantallas de escritorio y de teléfono móvil, dado que el microemprendedor suele gestionar su negocio desde este último. El microemprendedor crea su cuenta y su negocio desde el propio panel, sin intervención de un técnico (RF01), y accede con un usuario y una contraseña que la plataforma almacena derivada con la función scrypt (Percival y Josefsson, 2016). El panel se organiza en cinco secciones:
+El flujo de configuración se representó primero en bocetos de baja fidelidad y luego en un prototipo navegable de alta fidelidad, una representación interactiva de la interfaz que permite recorrer sus pantallas sin que la funcionalidad esté implementada (Rudd et al., 1996). Los bocetos fijan la distribución de los elementos en la pantalla de un teléfono móvil, dado que el microemprendedor suele gestionar su negocio desde este dispositivo; la Figura~\ref{fig:bocetos} muestra los de las cuatro pantallas centrales del flujo.
+
+```latex
+\begin{figure}[!htbp]
+\centering
+\caption{Bocetos de baja fidelidad de las pantallas centrales del panel de configuración}
+\label{fig:bocetos}
+\begin{tikzpicture}[
+  font=\sffamily\tiny,
+  marco/.style={draw=black!70, rounded corners=6pt, line width=0.7pt},
+  bloque/.style={fill=black!12, draw=none, rounded corners=1pt},
+  caja/.style={draw=black!45, rounded corners=1.5pt, line width=0.4pt},
+  linea/.style={line width=1.4pt, black!35, line cap=round},
+  fina/.style={line width=0.8pt, black!25, line cap=round},
+  rotulo/.style={font=\sffamily\scriptsize, align=center}
+]
+\newcommand{\telefono}[2]{%
+  \draw[marco] (#1,0) rectangle ++(3,5.6);
+  \draw[black!45] (#1,5.15) -- ++(3,0);
+  \fill[bloque] (#1+0.2,5.24) rectangle ++(0.24,0.24);
+  \draw[linea] (#1+0.55,5.36) -- ++(1.0,0);
+  \draw[black!45] (#1,0.5) -- ++(3,0);
+  \foreach \k in {0,...,4} \fill[black!25] (#1+0.35+\k*0.575,0.25) circle (0.07);
+  \node[rotulo] at (#1+1.5,-0.35) {#2};
+}
+% (a) Inicio
+\telefono{0}{(a) Inicio}
+\draw[linea] (0.2,4.8) -- ++(1.7,0);
+\fill[bloque] (0.2,4.25) rectangle ++(1.25,0.3);
+\fill[black!55, rounded corners=1pt] (1.55,4.25) rectangle ++(1.25,0.3);
+\draw[caja] (0.2,2.45) rectangle (2.8,4.05);
+\draw[linea] (0.35,3.8) -- ++(1.3,0);
+\fill[black!10] (0.35,3.5) rectangle ++(2.3,0.08); \fill[black!45] (0.35,3.5) rectangle ++(0.5,0.08);
+\foreach \k in {0,...,3} { \draw[black!45] (0.45,3.2-\k*0.22) circle (0.06); \draw[fina] (0.6,3.2-\k*0.22) -- ++(1.6,0); }
+\foreach \x/\y in {0.2/1.55, 1.55/1.55, 0.2/0.7, 1.55/0.7} { \draw[caja] (\x,\y) rectangle ++(1.25,0.72); \draw[linea] (\x+0.12,\y+0.28) -- ++(0.35,0); \draw[fina] (\x+0.12,\y+0.55) -- ++(0.8,0); }
+% (b) Alta desde una foto
+\telefono{3.6}{(b) Alta desde una foto}
+\draw[linea] (3.8,4.8) -- ++(1.9,0);
+\draw[fina] (3.8,4.55) -- ++(2.3,0);
+\draw[caja, dashed] (3.8,1.75) rectangle (6.4,4.3);
+\draw[black!45] (4.9,3.05) rectangle ++(0.4,0.3); \draw[black!45] (5.1,3.2) circle (0.09);
+\draw[fina] (4.4,2.7) -- ++(1.4,0); \draw[fina] (4.6,2.5) -- ++(1.0,0);
+\draw[fina] (3.8,1.25) -- ++(0.9,0);
+\fill[black!55, rounded corners=1pt] (5.15,1.1) rectangle ++(1.25,0.3);
+% (c) Revisión de la propuesta
+\telefono{7.2}{(c) Revisión de la propuesta}
+\fill[black!10, rounded corners=1pt] (7.4,4.35) rectangle ++(2.6,0.55);
+\draw[fina] (7.55,4.72) -- ++(2.0,0); \draw[fina] (7.55,4.52) -- ++(1.5,0);
+\foreach \k in {0,...,2} { \draw[fina] (7.4,4.1-\k*0.6) -- ++(0.6,0); \draw[caja] (7.4,3.7-\k*0.6) rectangle ++(2.6,0.28); }
+\draw[fina] (7.4,2.3) -- ++(0.9,0);
+\foreach \k in {0,1} \foreach \c in {0,...,3} \draw[caja] (7.4+\c*0.66,1.9-\k*0.36) rectangle ++(0.58,0.26);
+\draw[caja] (7.3,0.62) rectangle (10.1,1.12);
+\fill[black!55, rounded corners=1pt] (8.75,0.72) rectangle ++(1.25,0.3);
+% (d) Stock
+\telefono{10.8}{(d) Stock}
+\draw[linea] (11.0,4.8) -- ++(0.9,0);
+\fill[bloque] (11.0,4.2) rectangle ++(0.35,0.35); \draw[linea] (11.5,4.38) -- ++(1.2,0);
+\foreach \k in {0,...,4} { \draw[fina] (11.05,3.85-\k*0.5) -- ++(0.8,0); \draw[caja] (12.45,3.72-\k*0.5) rectangle ++(1.15,0.28); \draw[black!45] (12.83,3.72-\k*0.5) -- ++(0,0.28); \draw[black!45] (13.22,3.72-\k*0.5) -- ++(0,0.28); }
+\fill[black!35, rounded corners=1pt] (11.55,3.3) rectangle ++(0.45,0.12);
+\draw[caja] (10.9,0.62) rectangle (13.7,1.12);
+\fill[black!55, rounded corners=1pt] (12.35,0.72) rectangle ++(1.25,0.3);
+\end{tikzpicture}
+\notafig{(a) Inicio, con la lista de pasos pendientes y los indicadores del negocio; (b) alta de un producto a partir de su fotografía; (c) revisión de los datos que propone el componente multimodal, con las variantes y la barra para guardar; (d) actualización del stock de todas las variantes en una sola operación. Las barras inferiores representan la navegación entre las cinco secciones del panel.}{Elaboración propia.}
+\end{figure}
+```
+
+El prototipo navegable reproduce, con el diseño visual definitivo y datos de ejemplo, el recorrido completo del microemprendedor: el registro de su negocio, la página de inicio, el alta de un producto desde una fotografía, la revisión de los datos que propone el componente multimodal, el catálogo, la actualización del stock, la configuración del negocio y la vista previa del agente. Se recorre en un navegador web, tanto en escritorio como en un teléfono móvil, y permite revisar el flujo de configuración con el grupo de validación sin depender del servidor del PMV. La Figura~\ref{fig:prototipo} muestra cuatro de sus pantallas.
+
+```latex
+\begin{figure}[!htbp]
+\centering
+\caption{Pantallas del prototipo navegable de alta fidelidad en un teléfono móvil}
+\label{fig:prototipo}
+\begin{minipage}[t]{0.235\linewidth}\centering
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fbox{\includegraphics[width=\dimexpr\linewidth-0.8pt\relax]{figuras/prototipo_inicio.png}}}\\[2pt]{\scriptsize (a) Inicio}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\linewidth}\centering
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fbox{\includegraphics[width=\dimexpr\linewidth-0.8pt\relax]{figuras/prototipo_propuesta.png}}}\\[2pt]{\scriptsize (b) Propuesta de la IA}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\linewidth}\centering
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fbox{\includegraphics[width=\dimexpr\linewidth-0.8pt\relax]{figuras/prototipo_stock.png}}}\\[2pt]{\scriptsize (c) Stock}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.235\linewidth}\centering
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fbox{\includegraphics[width=\dimexpr\linewidth-0.8pt\relax]{figuras/prototipo_probar.png}}}\\[2pt]{\scriptsize (d) Probar asistente}
+\end{minipage}
+\notafig{(a) Página de inicio de un negocio recién registrado, con los pasos pendientes; (b) datos propuestos por el componente multimodal a partir de la fotografía, que el microemprendedor revisa antes de guardar; (c) stock con variantes agotadas y un cambio sin guardar; (d) vista previa del agente respondiendo una consulta con imagen. Los datos son de ejemplo.}{Elaboración propia.}
+\end{figure}
+```
+
+El panel de configuración del PMV implementa el flujo del prototipo. El microemprendedor crea su cuenta y su negocio desde el propio panel, sin intervención de un técnico (RF01), y accede con un usuario y una contraseña que la plataforma almacena derivada con la función scrypt (Percival y Josefsson, 2016). El panel se organiza en cinco secciones:
 
 <!-- lista: itemize [leftmargin=1.2cm,itemsep=4pt] -->
 - **Inicio:** resume el estado del negocio (productos, variantes agotadas, conversaciones de los últimos siete días y tiempo medio de respuesta) y presenta una lista de los pasos que faltan para que el agente responda correctamente, con un enlace a cada uno.
@@ -1807,24 +1896,32 @@ El arnés de evaluación ejecuta cada consulta del subconjunto elegido cinco vec
 %==============================================================================
 \chapter{Análisis y discusión de resultados}
 
-En este capítulo se presentan los resultados de la validación del diseño propuesto y se discuten a la luz de los objetivos planteados y de los antecedentes revisados. Conforme al alcance del trabajo, la validación se apoya en el juicio de expertos y en la evaluación basada en escenarios de calidad, y no en un experimento de campo, dado que la implementación y el despliegue quedan fuera del alcance de esta investigación.
+En este capítulo se presentan los resultados de la evaluación del artefacto y se discuten a la luz de los objetivos planteados y de los antecedentes revisados. Los resultados se organizan según las dimensiones de la Tabla~\ref{tab:operacionalizacion}: primero, los indicadores medidos en el PMV con el subconjunto de evaluación del corpus y con la prueba de carga (D1 y D3); luego, los de la prueba de usabilidad del panel de configuración (D2); y, por último, los de la evaluación de la arquitectura por el panel de expertos y mediante escenarios de calidad (D4).
 
 %------------------------------------------------------------------------------
-\section{Validación del diseño propuesto}
+\section{Resultados de las pruebas del PMV}
 
-\subsection{Diseño de la validación}
-
-
-
-\subsection{Resultados del juicio de expertos}
+\subsection{Arquitectura y eficiencia (D1)}
 
 
 
-\subsection{Resultados de la evaluación basada en escenarios de calidad}
+\subsection{Resolución de consultas y ganancia multimodal (D3)}
 
 
 
-\subsection{Resultados de la evaluación de los prototipos de interfaz}
+%------------------------------------------------------------------------------
+\section{Resultados de la prueba de usabilidad (D2)}
+
+
+
+%------------------------------------------------------------------------------
+\section{Resultados de la evaluación del artefacto (D4)}
+
+\subsection{Juicio de expertos}
+
+
+
+\subsection{Escenarios de calidad y riesgos arquitectónicos}
 
 
 
@@ -1832,10 +1929,6 @@ En este capítulo se presentan los resultados de la validación del diseño prop
 \section{Discusión de resultados}
 
 \subsection{Cumplimiento de los criterios de validación}
-
-
-
-\subsection{Adecuación del diseño a los requisitos y a los objetivos}
 
 
 
