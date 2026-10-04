@@ -47,7 +47,7 @@
 \usepackage[table]{xcolor}
 \usepackage{pdflscape}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,shapes.geometric,decorations.pathreplacing,calc}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,decorations.pathreplacing,calc,fit,backgrounds}
 \definecolor{encabezado}{RGB}{255,255,255}
 \definecolor{general}{RGB}{255,255,255}
 \usepackage[font=normalsize,labelfont=bf,textfont=it,labelsep=newline,justification=raggedright,%
@@ -173,7 +173,7 @@
 
 \vspace{1.5cm}
 % Reemplazar por el escudo de la UNI:
-\includegraphics[width=5cm]{escudo_uni.jpeg}
+\includegraphics[width=5cm]{escudo_uni.png}
 
 \vspace{2cm}
 {\fontsize{12}{15}\selectfont TESIS PARA OPTAR EL GRADO ACADÉMICO DE BACHILLER EN\\ INGENIERÍA DE SISTEMAS\par}
@@ -1434,73 +1434,374 @@ Las técnicas e instrumentos se seleccionaron en función de los indicadores def
 Las entrevistas se analizarán mediante codificación temática (Braun y Clarke, 2006), con el fin de identificar las tareas, las dificultades y los requisitos del proceso de atención. Las consultas del corpus se clasificarán por tipo (disponibilidad, características, precio, recomendación y consulta con imagen) y se analizarán con estadística descriptiva (frecuencias y porcentajes). Un modelo de lenguaje puede dar respuestas distintas a una misma entrada, y fijar la temperatura en cero reduce esa variación, aunque no la elimina (Ouyang et al., 2025). Por eso, todas las pruebas del PMV se ejecutan con la misma versión del modelo, la misma temperatura, las mismas instrucciones y la misma configuración de recuperación, y cada consulta se ejecuta cinco veces; los indicadores se informan con su media y su desviación estándar. Los tiempos de respuesta, la capacidad y el costo por conversación medidos en el PMV se resumirán con su promedio, su mínimo y su máximo. La validez del artefacto se cuantificará con el coeficiente V de Aiken (Aiken, 1985), y se considerará válido cada criterio que obtenga un valor igual o superior a 0.80 (Escurra, 1988); la usabilidad del panel de configuración se medirá con el puntaje SUS, que se contrastará con el valor de referencia de 68 (Sauro y Lewis, 2016); y el cumplimiento de los escenarios de calidad se expresará como el porcentaje de escenarios de importancia alta satisfechos. Finalmente, el cumplimiento de cada objetivo se determinará comparando estos resultados con los criterios de validación establecidos en la sección~\ref{subsec:criterios}.
 
 ```latex
-\iffalse
 %==============================================================================
 %  CAPITULO III
 %==============================================================================
-\chapter{Desarrollo del trabajo de investigación}
+```
+# Desarrollo del trabajo de investigación
 
 Este capítulo presenta el desarrollo del diseño de la plataforma, siguiendo las fases descritas en el marco metodológico. Cada sección corresponde a uno de los objetivos específicos planteados en el Capítulo~I: la especificación de requisitos y la arquitectura general (OE1), el módulo de personalización sin código (OE2), el componente multimodal de análisis de imágenes (OE3) y la construcción del producto mínimo viable funcional que implementa la arquitectura.
 
+```latex
 %------------------------------------------------------------------------------
-\section{Análisis y especificación de requisitos}
+```
+## Análisis y especificación de requisitos
 
-\subsection{Caracterización del proceso actual de atención}
+### Caracterización del proceso actual de atención
 
+```latex
+\pendiente{codificación temática de las entrevistas a los microemprendimientos de M1 y descripción del corpus M2 por tipo de consulta, con frecuencias y porcentajes.}
 
+```
+### Requisitos funcionales y de calidad de la plataforma
 
-\subsection{Requisitos funcionales y de calidad de la plataforma}
+Los requisitos de la plataforma se obtienen de dos fuentes. Los requisitos funcionales concretan el alcance del estudio: la atención de consultas de preventa con información del catálogo, la interpretación de las imágenes que envía el cliente, la configuración del agente sin conocimientos técnicos y la atención por canales de prueba. Los requisitos de calidad trasladan a la plataforma los criterios de validación de la sección~\ref{subsec:criterios}, de modo que cada uno puede verificarse con un indicador del artefacto. La Tabla~\ref{tab:requisitos} los presenta junto con el componente que los atiende y el indicador que los verifica.
 
-
+```latex
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.45cm}
+                  >{\raggedright\arraybackslash}p{5.95cm}
+                  >{\raggedright\arraybackslash}p{2.95cm}
+                  >{\raggedright\arraybackslash}p{1.95cm}}
+\caption{Requisitos funcionales y de calidad de la plataforma}
+\label{tab:requisitos}\\
+\hline
+\textbf{Código} & \textbf{Requisito} & \textbf{Componente} & \textbf{Indicador} \\
+\hline
+\endfirsthead
+\caption[]{Requisitos funcionales y de calidad de la plataforma (continuación)}\\
+\hline
+\textbf{Código} & \textbf{Requisito} & \textbf{Componente} & \textbf{Indicador} \\
+\hline
+\endhead
+\hline
+\endfoot
+RF01 & El microemprendedor registra su negocio y su cuenta desde el panel, sin intervención de un técnico. & Personalización & D2.2 \\
+RF02 & El microemprendedor registra sus productos con nombre, categoría, descripción, características, precio y variantes de talla y color, cada una con su stock. & Personalización & D2.1 \\
+RF03 & A partir de la fotografía de un producto, la plataforma propone su nombre, categoría, colores y características para que el microemprendedor los revise. & Personalización y visión & D2.2, D2.4 \\
+RF04 & El microemprendedor configura las políticas de envío, el horario de atención, los medios de pago, las condiciones de cambio y el tono de comunicación del agente. & Personalización & D2.1 \\
+RF05 & El agente responde consultas de disponibilidad, características, precio y recomendación con la información vigente del catálogo del negocio. & Motor conversacional & D3.1 \\
+RF06 & El agente interpreta la imagen que envía el cliente y ofrece los productos del catálogo más parecidos. & Componente multimodal & D3.2, D3.3 \\
+RF07 & El agente atiende por un chat web y por un bot de Telegram, y mantiene el contexto de cada conversación. & Canales & D1.1 \\
+RF08 & La plataforma registra, por cada respuesta, el tiempo total y el de cada etapa, los tokens consumidos, el costo estimado y la versión de la configuración empleada. & Motor conversacional & D1.3, D1.5 \\
+\hline
+RC01 & Eficiencia temporal: el tiempo medio de respuesta no supera los 10 segundos. & Arquitectura & D1.3 \\
+RC02 & Capacidad: la plataforma atiende al menos la demanda pico de conversaciones simultáneas del negocio. & Arquitectura & D1.4 \\
+RC03 & Costo: el costo por conversación es menor que el de la atención manual. & Arquitectura & D1.5 \\
+RC04 & Modificabilidad: el proveedor de modelos, los modelos de representación y los canales se reemplazan sin modificar los demás componentes. & Arquitectura & D1.2 \\
+RC05 & Usabilidad: el panel de configuración alcanza un puntaje SUS de al menos 68. & Personalización & D2.5 \\
+RC06 & Reproducibilidad: la versión del modelo, la temperatura, las instrucciones y los parámetros de recuperación se fijan en archivos versionados y cada respuesta registra la configuración que la produjo. & Motor conversacional & D3.1 a D3.3 \\
+RC07 & Protección de datos: cada negocio accede solo a su información, el corpus se anonimiza y los canales no conservan la identidad del cliente. & Arquitectura & D4.2 \\
+\end{longtable}
+\notatab{RF = requisito funcional; RC = requisito de calidad. Los indicadores se definen en la Tabla~\ref{tab:operacionalizacion}. RC06 responde a la variabilidad de las respuestas de los modelos de lenguaje aun con temperatura cero (Ouyang et al., 2025), y RC07, a la Ley N.º~29733 (Congreso de la República del Perú, 2011) y al requisito de proteger los datos de cada negocio en servicios compartidos (Xie et al., 2026).}{Elaboración propia.}
 
 %------------------------------------------------------------------------------
-\section{Diseño de la arquitectura general de la plataforma (OE1)}
+```
+## Diseño de la arquitectura general de la plataforma (OE1)
 
-\subsection{Visión general de la arquitectura}
+### Visión general de la arquitectura
 
+La plataforma se diseñó como un monolito modular: una sola aplicación, desplegada en un único servidor, organizada en módulos con responsabilidades separadas que se comunican mediante interfaces explícitas. Esta forma permite operar la plataforma con los recursos de un servidor modesto, sin la infraestructura que exigiría distribuir los componentes en servicios independientes, y conserva a la vez la separación que requiere el requisito de modificabilidad (RC04).
 
+La división en módulos sigue los dos marcos que sustentan los componentes del artefacto. Del sistema de recomendación conversacional se toman sus tres componentes desacoplados (Gao et al., 2021): los canales cumplen el papel de la interfaz con el usuario; el motor conversacional, el de la estrategia conversacional; y la recuperación sobre el catálogo, junto con el componente de visión, el del motor de recomendación. Del enfoque RAG se toma la secuencia de recuperación, aumento del contexto y generación (Gao et al., 2023), que el motor conversacional ejecuta en cada respuesta. A estos módulos se suman el panel de configuración, por el que el negocio aporta el conocimiento que el motor recupera, y el registro de métricas. La Figura~\ref{fig:arquitectura} muestra los módulos y sus dependencias.
 
-\subsection{Diseño del motor conversacional basado en RAG}
+```latex
+\begin{figure}[!htbp]
+\centering
+\caption{Vista de componentes de la arquitectura de la plataforma}
+\label{fig:arquitectura}
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  comp/.style={draw=black!70, fill=black!7, rounded corners=2pt, align=center,
+               text width=27mm, minimum height=12mm, inner sep=2pt, line width=0.6pt},
+  ext/.style={draw=black!60, dashed, rounded corners=2pt, align=center,
+              text width=27mm, minimum height=10mm, inner sep=2pt},
+  actor/.style={align=center, font=\sffamily\scriptsize\bfseries},
+  flecha/.style={-{Stealth[length=1.8mm]}, line width=0.55pt, black!75},
+  punteada/.style={-{Stealth[length=1.6mm]}, dashed, line width=0.5pt, black!60}
+]
+% Columnas: 0, 3.35, 6.7 y 10.05 cm; filas de arriba hacia abajo.
+\node[actor] (cliente) at (0, 0) {Cliente};
+\node[actor] (dueno) at (10.05, 0) {Microemprendedor};
+\node[comp] (canales) at (0, -1.45) {\textbf{Canales}\\chat web, bot de Telegram y API de mensajes};
+\node[ext] (config) at (3.35, -1.45) {Configuración versionada (archivos)};
+\node[comp] (panel) at (10.05, -1.45) {\textbf{Panel de configuración} sin código};
+\node[comp] (motor) at (0, -3.45) {\textbf{Motor conversacional}\\recuperación, contexto, generación y registro de métricas};
+\node[comp] (vision) at (3.35, -3.45) {\textbf{Componente multimodal}\\análisis de imágenes y fusión};
+\node[comp] (catalogo) at (10.05, -3.45) {\textbf{Catálogo}\\productos, variantes, fotos y políticas};
+\node[comp] (recup) at (0, -5.45) {\textbf{Recuperación}\\representaciones de texto (E5) e imagen (CLIP)};
+\node[comp] (proveedor) at (3.35, -5.45) {\textbf{Proveedor de modelos}\\adaptadores Gemini y GPT-4o};
+\node[ext] (api) at (6.7, -5.45) {API del modelo multimodal (externa)};
+\node[comp] (indexador) at (10.05, -5.45) {\textbf{Indexador}\\actualiza las representaciones};
+\node[draw=black!70, fill=white, rounded corners=2pt, align=center, minimum width=127mm,
+      minimum height=10mm, line width=0.6pt] (bd) at (5.025, -7.3)
+      {\textbf{Base de datos relacional y vectorial}\\catálogo, conversaciones, métricas y representaciones};
 
+\draw[flecha] (cliente) -- (canales);
+\draw[flecha] (dueno) -- (panel);
+\draw[flecha] (canales) -- (motor);
+\draw[punteada] (config.south) -- (motor.north east);
+\draw[flecha] (panel) -- (catalogo);
+\draw[flecha] (catalogo) -- (indexador);
+\draw[flecha] (motor) -- (vision);
+\draw[flecha] (motor) -- (recup);
+\draw[flecha] (motor.south east) -- (proveedor.north west);
+\draw[flecha] (vision) -- (proveedor);
+\draw[flecha] (proveedor) -- (api);
+\draw[flecha] (recup) -- (recup |- bd.north);
+\draw[flecha] (indexador) -- (indexador |- bd.north);
+\draw[flecha] (motor.west) -- ++(-3.5mm, 0) |- (bd.west);
+\end{tikzpicture}
+\notafig{Las flechas indican dependencias de uso; la flecha discontinua indica que el motor lee su configuración de archivos versionados. Los recuadros con línea discontinua son elementos fuera de la aplicación. El catálogo se guarda en la base de datos, de la que el motor lee el precio y el stock vigentes al responder, y el indexador mantiene las representaciones vectoriales de productos, fotos y políticas. E5 = modelo multilingüe de representación de textos (Wang et al., 2024); CLIP = modelo de representación conjunta de imágenes y textos (Radford et al., 2021).}{Elaboración propia.}
+\end{figure}
+```
 
+Toda la información del catálogo pertenece a un negocio, y cada consulta a la base de datos se filtra por ese negocio, de modo que varios microemprendimientos comparten la plataforma sin acceder a la información de los demás (RC07). La configuración que afecta a las respuestas, es decir, el modelo y su versión, la temperatura, las instrucciones, los parámetros de recuperación y los de visión, se guarda en archivos versionados y no en el código. Al iniciar, la plataforma calcula una huella SHA-256 del contenido de esos archivos y la registra con cada respuesta, lo que permite comprobar que las ejecuciones de una evaluación usan exactamente la misma configuración (RC06), condición necesaria porque fijar la temperatura en cero reduce, pero no elimina, la variación de las respuestas de un modelo de lenguaje (Ouyang et al., 2025).
+
+### Diseño del motor conversacional basado en RAG
+
+El motor conversacional atiende cada mensaje del cliente mediante la secuencia de recuperación, aumento del contexto y generación que caracteriza a los sistemas RAG (Gao et al., 2023; Lewis et al., 2020). Para cada mensaje ejecuta los siguientes pasos:
+
+<!-- lista: enumerate [leftmargin=1.2cm,itemsep=4pt] -->
+1. **Contexto de la conversación.** Recupera la conversación a la que pertenece el mensaje y sus últimos diez turnos, que forman el historial que recibe el modelo.
+2. **Análisis de la imagen.** Si el mensaje incluye una fotografía y el componente de visión está activado, la analiza según la sección~\ref{sec:multimodal}.
+3. **Recuperación.** Forma la consulta con el mensaje actual y el mensaje anterior del cliente, de modo que las preguntas que continúan una conversación (``¿y en negro?'') conserven su referente, y la representa con el modelo multilingüe E5, que distingue las consultas de los documentos mediante prefijos (Wang et al., 2024). La búsqueda calcula la similitud coseno con las representaciones de los productos del negocio y devuelve los cinco más cercanos. Las políticas del negocio, que son pocas y breves, se entregan siempre al modelo.
+4. **Datos vigentes.** Las representaciones del índice contienen solo la descripción de los productos; el precio y el stock de cada variante se leen de la base de datos en el momento de responder. Así, un cambio de stock se refleja de inmediato en las respuestas sin reconstruir el índice.
+5. **Aumento del contexto y generación.** Construye las instrucciones del sistema con las reglas del agente, el tono configurado por el negocio, los productos recuperados con sus variantes, precios y existencias, y las políticas, y las entrega al modelo junto con el historial. La generación se realiza con temperatura cero.
+6. **Registro.** Guarda el mensaje del cliente, la respuesta y una fila de métricas con el tiempo total, desde la recepción hasta el envío, el tiempo de cada etapa (análisis de imagen, recuperación y generación), los tokens de entrada y salida, el costo estimado en soles, el modelo y la versión que reportó el proveedor, y los productos recuperados (RF08).
+<!-- fin de lista -->
+
+Las instrucciones del sistema restringen al agente a la información del catálogo y de las políticas que recibe, con el fin de reducir las alucinaciones, es decir, las respuestas plausibles pero falsas (Gao et al., 2023). Si el proveedor del modelo falla, el cliente recibe un mensaje de disculpa y la falla queda registrada, de modo que también se contabiliza en las pruebas. La Tabla~\ref{tab:parametros} resume los parámetros con los que se configuró el motor y el componente multimodal en el PMV.
+
+```latex
+\begin{table}[!htbp]
+\centering
+\caption{Parámetros versionados del motor conversacional y del componente multimodal}
+\label{tab:parametros}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{8.1cm}}
+\hline
+\textbf{Parámetro} & \textbf{Valor en el PMV} \\
+\hline
+Modelo de generación y de análisis de imágenes & Modelo multimodal de la familia Gemini (Gemini Team, 2023), con versión fija; adaptador alternativo para la familia GPT-4o (OpenAI, 2024) \\
+Temperatura & 0 \\
+Historial entregado al modelo & 10 turnos \\
+Modelo de representación de textos & multilingual-E5 base (Wang et al., 2024) \\
+Productos recuperados (\textit{top-k}) & 5 \\
+Políticas del negocio & Siempre incluidas en el contexto \\
+Modelo de representación de imágenes & CLIP ViT-B/32 (Radford et al., 2021) \\
+Estrategia de recuperación por imagen & Fusión de rankings con RRF, constante $k = 60$ (Cormack et al., 2009) \\
+Resolución del análisis de imágenes & Media \\
+Componente de visión & Activado o desactivado por configuración \\
+\hline
+\end{tabular}
+\notatab{RRF = fusión por rango recíproco. El modelo, la estrategia de visión y la resolución se eligen con el subconjunto de desarrollo del corpus, según la sección~\ref{sec:metodologia}; los valores de la tabla son los de la configuración inicial.}{Elaboración propia.}
+\end{table}
 
 %------------------------------------------------------------------------------
-\section{Diseño del módulo de personalización sin código (OE2)}
+```
+## Diseño del módulo de personalización sin código (OE2)
 
-\subsection{Modelo de configuración del negocio}
+### Modelo de configuración del negocio
 
+El módulo de personalización traduce el conocimiento del microemprendedor a la información que el motor conversacional recupera, en línea con las plataformas sin código que acercan la inteligencia artificial a usuarios no especialistas (Sundberg y Holmström, 2023). El modelo de configuración se organiza en torno al negocio, que tiene una cuenta de acceso, un nombre, un tono de comunicación, sus políticas y su catálogo. Cada producto tiene nombre, categoría, descripción, características libres en forma de pares ``nombre: valor'' y un precio base, y se desagrega en variantes de talla y color, cada una con su stock y, si corresponde, un precio propio. Las fotografías de cada producto alimentan tanto la vista del catálogo como la búsqueda por imagen. La Tabla~\ref{tab:configuracion} relaciona los parámetros requeridos por la definición del indicador D2.1 con el elemento del modelo que los almacena y la sección del panel en que se configuran.
 
+```latex
+\begin{table}[!htbp]
+\centering
+\caption{Parámetros del negocio configurables en el panel}
+\label{tab:configuracion}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{4.1cm}}
+\hline
+\textbf{Parámetro requerido} & \textbf{Elemento del modelo de configuración} & \textbf{Sección del panel} \\
+\hline
+Catálogo & Producto (nombre, categoría, descripción, características), variantes y fotografías & Productos; alta desde una fotografía \\
+Precios & Precio base del producto y precio propio de la variante & Productos \\
+Existencias & Stock de cada variante & Stock; Productos \\
+Envío & Política de envío & Mi negocio \\
+Horario, pagos y cambios & Políticas de horario, medios de pago y cambios & Mi negocio \\
+Tono de comunicación & Tono del negocio & Mi negocio \\
+\hline
+\end{tabular}
+\notatab{Los parámetros requeridos son los que definen el indicador D2.1 (Tabla~\ref{tab:operacionalizacion}); el horario, los pagos, los cambios y las existencias completan la información que el agente necesita para la preventa.}{Elaboración propia.}
+\end{table}
+```
 
-\subsection{Prototipo navegable y panel de configuración}
+Cada vez que el microemprendedor guarda un producto, una fotografía o una política, el indexador actualiza su representación vectorial, de modo que el agente usa el cambio desde la siguiente respuesta. Los cambios de stock no requieren esta actualización, porque las existencias se leen de la base de datos al responder.
 
+### Prototipo navegable y panel de configuración
 
+El panel de configuración es una aplicación web adaptable a pantallas de escritorio y de teléfono móvil, dado que el microemprendedor suele gestionar su negocio desde este último. El microemprendedor crea su cuenta y su negocio desde el propio panel, sin intervención de un técnico (RF01), y accede con un usuario y una contraseña que la plataforma almacena derivada con la función scrypt (Percival y Josefsson, 2016). El panel se organiza en cinco secciones:
 
+<!-- lista: itemize [leftmargin=1.2cm,itemsep=4pt] -->
+- **Inicio:** resume el estado del negocio (productos, variantes agotadas, conversaciones de los últimos siete días y tiempo medio de respuesta) y presenta una lista de los pasos que faltan para que el agente responda correctamente, con un enlace a cada uno.
+- **Productos:** muestra el catálogo con su fotografía, precio y stock, con búsqueda y filtros por categoría, productos agotados y productos sin foto. El alta de un producto puede partir de una fotografía: el componente multimodal propone el nombre, la categoría, los colores y las características, y el microemprendedor los revisa, los corrige y completa el precio y el stock (RF03).
+- **Stock:** reúne todas las variantes del catálogo para actualizar sus existencias en una sola operación.
+- **Mi negocio:** permite editar el nombre del negocio, el tono de comunicación y las políticas de envío, horario, pagos y cambios, con ejemplos de redacción en cada campo.
+- **Probar asistente:** ofrece una vista previa del chat con el catálogo vigente, que muestra además el tiempo y el costo de cada respuesta, y el enlace del chat para compartirlo con los clientes.
+<!-- fin de lista -->
+
+```latex
 %------------------------------------------------------------------------------
-\section{Diseño del componente multimodal de análisis de imágenes (OE3)}
+```
+## Diseño del componente multimodal de análisis de imágenes (OE3) {#sec:multimodal}
 
-\subsection{Procesamiento de las imágenes enviadas por el cliente}
+### Procesamiento de las imágenes enviadas por el cliente
 
+Cuando el cliente envía una fotografía, el componente multimodal verifica que se trate de una imagen JPG, PNG o WEBP de hasta 5~MB y la analiza por dos vías complementarias:
 
+<!-- lista: itemize [leftmargin=1.2cm,itemsep=4pt] -->
+- **Descripción estructurada.** El modelo multimodal describe la imagen en un formato JSON validado con un esquema: categoría del producto, colores, una descripción breve, sus características y si corresponde a un artículo de moda. La resolución con que el modelo procesa la imagen se fija por configuración, porque determina los tokens que consume el análisis y, con ellos, su costo.
+- **Representación visual.** El modelo CLIP proyecta la imagen en un espacio compartido de imágenes y textos (Radford et al., 2021), en el que se compara con las representaciones de las fotografías del catálogo, que el indexador calcula cuando el microemprendedor las sube. Un producto con varias fotografías se ubica según la más parecida a la del cliente.
+<!-- fin de lista -->
 
-\subsection{Estrategia de fusión visual--textual}
+El mismo análisis estructurado se reutiliza en el panel para proponer los datos de un producto a partir de su fotografía (RF03), con un esquema que añade el nombre y la talla. Las fotografías de los clientes se guardan solo en el almacenamiento local del servidor, y su conservación puede desactivarse por configuración.
 
+### Estrategia de fusión visual--textual
 
+Las dos vías producen sendos rankings de productos. La ruta textual busca la descripción generada, junto con el mensaje del cliente, mediante las representaciones E5 del catálogo; la ruta visual ordena los productos por la similitud de sus fotografías con la del cliente. La descripción aporta atributos explícitos, como el color o el tipo de prenda, que pueden contrastarse con el texto del catálogo, mientras que la representación visual capta la apariencia del producto aunque el catálogo no la describa con palabras. El componente admite tres estrategias:
 
+<!-- lista: itemize [leftmargin=1.2cm,itemsep=4pt] -->
+- **Solo visual:** ordena los productos únicamente por la similitud de sus fotografías con la del cliente.
+- **Solo descripción:** busca los productos con la descripción generada por el modelo multimodal.
+- **Fusión:** combina ambos rankings mediante la fusión por rango recíproco (RRF), que asigna a cada producto $d$ la puntuación
+<!-- fin de lista -->
+
+```latex
+\begin{equation}
+\mathrm{RRF}(d) = \sum_{r \in R} \frac{1}{k + r(d)},
+\end{equation}
+
+\noindent donde $R$ es el conjunto de rankings, $r(d)$ es la posición del producto $d$ en el ranking $r$ y $k$ es una constante que atenúa el peso de las primeras posiciones, para la que se adoptó el valor de 60 propuesto por sus autores (Cormack et al., 2009). Como la combinación se realiza sobre los resultados de cada modalidad y no sobre sus representaciones, corresponde a una fusión tardía (Baltrušaitis et al., 2019), que no exige entrenar un modelo conjunto y permite medir por separado el aporte de cada ruta.
+```
+
+La descripción de la imagen se entrega también al modelo que genera la respuesta, junto con los productos recuperados, para que pueda señalar diferencias entre lo que el cliente busca y lo que ofrece el catálogo. El componente se activa o desactiva por configuración: desactivado, la fotografía se ignora y el agente responde solo con el texto del cliente, lo que permite medir la ganancia multimodal D3.3 sobre las mismas consultas. La estrategia definitiva se elige con el subconjunto de desarrollo del corpus, junto con el modelo y la resolución, según el procedimiento de la sección~\ref{sec:metodologia}.
+
+```latex
 %------------------------------------------------------------------------------
-\section{Construcción del producto mínimo viable funcional}
+```
+## Construcción del producto mínimo viable funcional
 
-\subsection{Interfaces entre componentes}
+### Interfaces entre componentes
+
+Cada componente expone una interfaz que oculta su implementación, de modo que la implementación puede reemplazarse sin modificar a quienes la usan (RC04). La Tabla~\ref{tab:interfaces} describe las interfaces del PMV y las implementaciones disponibles para cada una. Además de las implementaciones reales, cada interfaz cuenta con una implementación simulada que no llama a servicios externos, con la que se ejecutan las pruebas automatizadas.
+
+```latex
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.0cm}
+                  >{\raggedright\arraybackslash}p{5.6cm}
+                  >{\raggedright\arraybackslash}p{4.1cm}}
+\caption{Interfaces entre los componentes del PMV}
+\label{tab:interfaces}\\
+\hline
+\textbf{Componente} & \textbf{Operaciones de la interfaz} & \textbf{Implementaciones} \\
+\hline
+\endfirsthead
+\caption[]{Interfaces entre los componentes del PMV (continuación)}\\
+\hline
+\textbf{Componente} & \textbf{Operaciones de la interfaz} & \textbf{Implementaciones} \\
+\hline
+\endhead
+\hline
+\endfoot
+Proveedor de modelos & Generar una respuesta a partir de instrucciones e historial; analizar una imagen y devolver JSON conforme a un esquema & Gemini; GPT-4o \\
+Codificadores & Representar consultas y documentos de texto; representar imágenes & multilingual-E5; CLIP \\
+Recuperación & Devolver los productos o políticas de un negocio más cercanos a una consulta & Búsqueda exacta por similitud coseno en la base vectorial \\
+Componente multimodal & Analizar una imagen y devolver su descripción, su representación visual y el consumo del modelo & Estrategias solo visual, solo descripción y fusión \\
+Motor conversacional & Responder un mensaje (texto y, opcionalmente, imagen) de un negocio en una conversación y canal dados, y registrar sus métricas & Única \\
+Canales & Enviar el mensaje de un cliente y recibir la respuesta & Chat web; API de mensajes en JSON, usada por el bot de Telegram y por la prueba de carga \\
+\end{longtable}
+\notatab{JSON = notación de objetos de JavaScript. La interfaz del canal es HTTP; las demás son interfaces internas de la aplicación.}{Elaboración propia.}
+```
+
+El bot de Telegram no invoca al motor directamente, sino a la API de mensajes, igual que cualquier otro canal. Así, el bot se ejecuta como un proceso liviano que no carga los modelos de representación, y la misma API permite generar conversaciones simultáneas en la prueba de carga. El bot identifica cada conversación mediante un código de autenticación de mensajes HMAC del identificador del chat (Krawczyk et al., 1997), de modo que la plataforma mantiene el contexto de cada cliente sin almacenar su identidad en Telegram (RC07).
+
+### Modelo de despliegue propuesto
+
+El PMV se despliega en un solo servidor mediante contenedores que se describen en un archivo de composición, lo que permite reproducir el entorno completo con una sola orden. La Figura~\ref{fig:despliegue} muestra sus tres contenedores: la aplicación web, que reúne el panel, los canales web, el motor conversacional y los modelos de representación; la base de datos PostgreSQL (PostgreSQL Global Development Group, 2023) con la extensión pgvector (Kane, 2021), que almacena el catálogo, las conversaciones, el registro de métricas y las representaciones vectoriales; y el bot de Telegram. Los modelos E5 y CLIP se ejecutan en el procesador del servidor, sin requerir una tarjeta gráfica, y se cargan al iniciar la aplicación para que la primera consulta no sufra la demora de su carga. La generación de respuestas y el análisis de imágenes se delegan a la API del proveedor del modelo multimodal, que se paga por consumo.
+
+```latex
+\begin{figure}[!htbp]
+\centering
+\caption{Modelo de despliegue del PMV}
+\label{fig:despliegue}
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  cont/.style={draw=black!70, fill=black!7, rounded corners=2pt, align=center,
+               text width=31mm, minimum height=15mm, inner sep=2.5pt, line width=0.6pt},
+  ext/.style={draw=black!60, dashed, rounded corners=2pt, align=center,
+              text width=31mm, minimum height=9mm, inner sep=2pt},
+  vol/.style={draw=black!60, fill=white, cylinder, shape border rotate=90, aspect=0.2,
+              align=center, text width=22mm, minimum height=9mm, inner sep=1.5pt},
+  actor/.style={align=center, text width=34mm, font=\sffamily\scriptsize\bfseries},
+  doble/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, line width=0.55pt, black!75}
+]
+\node[actor] (cliente) at (-4.4, 0) {Cliente en Telegram};
+\node[actor] (navegador) at (0, 0) {Navegador del cliente y del microemprendedor};
+\node[ext] (tg) at (-4.4, -1.5) {API de Telegram};
+\node[ext] (llm) at (4.4, -1.5) {API del modelo multimodal};
+\node[cont] (bot) at (-4.4, -3.7) {\textbf{Bot de Telegram}\\sondeo de mensajes};
+\node[cont] (app) at (0, -3.7) {\textbf{Aplicación web}\\panel, chat web, API de mensajes, motor, E5 y CLIP};
+\node[cont] (db) at (4.4, -3.7) {\textbf{Base de datos}\\PostgreSQL con pgvector};
+\node[vol] (cache) at (-4.4, -5.6) {Modelos E5 y CLIP};
+\node[vol] (medios) at (0, -5.6) {Fotografías};
+\node[vol] (datos) at (4.4, -5.6) {Datos};
+\begin{scope}[on background layer]
+\node[draw=black!70, rounded corners=4pt, fit=(bot)(app)(db)(cache)(medios)(datos),
+      inner xsep=3mm, inner ysep=5mm] (srv) {};
+\end{scope}
+\node[anchor=north west, font=\sffamily\scriptsize\bfseries] at (srv.north west) {Servidor del PMV (contenedores)};
+
+\draw[doble] (cliente) -- (tg);
+\draw[doble] (tg) -- (bot);
+\draw[doble] (navegador) -- (app);
+\draw[doble] (app.north east) -- (llm.south west);
+\draw[doble] (bot) -- (app);
+\draw[doble] (app) -- (db);
+\draw[doble] (app) -- (medios);
+\draw[doble] (db) -- (datos);
+\draw[doble] (app.south west) -- (cache.north east);
+\end{tikzpicture}
+\notafig{Las flechas indican comunicación entre elementos; los recuadros con línea discontinua son servicios externos. Los volúmenes conservan los datos, las fotografías y los modelos descargados cuando los contenedores se reconstruyen.}{Elaboración propia.}
+\end{figure}
+
+```
+### Desarrollo del PMV con Scrum Solo
+
+El PMV se construyó en cinco sprints, siguiendo el marco de trabajo descrito en la sección~\ref{sec:metodologia}. La pila del producto se ordenó para contar desde el primer sprint con el registro de métricas, de modo que todas las respuestas del agente, desde la primera, registran los datos que alimentan los indicadores D1.3 y D1.5. La Tabla~\ref{tab:sprints} resume el objetivo y el incremento de cada sprint.
+
+```latex
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.3cm}
+                  >{\raggedright\arraybackslash}p{3.4cm}
+                  >{\raggedright\arraybackslash}p{8.0cm}}
+\caption{Sprints del desarrollo del PMV}
+\label{tab:sprints}\\
+\hline
+\textbf{Sprint} & \textbf{Objetivo} & \textbf{Incremento} \\
+\hline
+\endfirsthead
+\caption[]{Sprints del desarrollo del PMV (continuación)}\\
+\hline
+\textbf{Sprint} & \textbf{Objetivo} & \textbf{Incremento} \\
+\hline
+\endhead
+\hline
+\endfoot
+0 & Base técnica y medición & Estructura de módulos, configuración versionada con huella, registro de métricas por respuesta, chat web e integración continua con pruebas automatizadas. \\
+1 & Catálogo y RAG de texto & Modelo de datos del catálogo multinegocio, panel inicial, índice vectorial con E5 y respuestas con precio y stock vigentes. \\
+2 & Componente multimodal & Análisis estructurado de imágenes, búsqueda por similitud visual con CLIP, estrategias de fusión con RRF, interruptor del componente y alta de productos desde una fotografía. \\
+3 & PMV funcional completo & Cuentas de acceso, bot de Telegram y API de mensajes; panel completo y adaptable al móvil; adaptador para la familia GPT-4o; carga, validación y partición del corpus; arnés de evaluación con repeticiones y planillas de calificación. \\
+4 & Instrumentos de medición & Cálculo del acuerdo entre evaluadores y de los indicadores D3, prueba de carga para D1.4 y cálculo del costo por conversación para D1.5. \\
+\end{longtable}
+\notatab{Cada incremento incluye sus pruebas automatizadas, que se ejecutan con cada cambio sobre SQLite y sobre PostgreSQL con pgvector.}{Elaboración propia.}
+```
+
+Durante el desarrollo, mientras se reunía el corpus M2, el arnés de evaluación se probó con un conjunto de consultas escritas sobre un catálogo ficticio de demostración. Ese conjunto sirve solo para verificar el funcionamiento de las herramientas y no interviene en la medición de los indicadores, que exige consultas reales, porque los datos generados fuera del comercio real se parecen poco a las conversaciones entre clientes y vendedores (Liu et al., 2023).
+
+El arnés de evaluación ejecuta cada consulta del subconjunto elegido cinco veces, cada una en una conversación nueva, y resume el tiempo y el costo de las respuestas con su media, desviación estándar, mínimo y máximo. Además, exporta una planilla por evaluador para la calificación independiente de las respuestas. La partición del corpus aplica una semilla fija y se registra con la huella de los archivos de entrada y salida, y el arnés impide ejecutar más de una vez el subconjunto de evaluación, de modo que la evaluación final se realiza una sola vez con la versión final del PMV, como exige el protocolo de la sección~\ref{sec:metodologia}. La prueba de carga lanza conversaciones simultáneas en niveles crecientes por la API de mensajes; un nivel se considera atendido cuando todas sus conversaciones reciben todas sus respuestas sin error y en no más de 10~segundos, el criterio de D1.3 (Nielsen, 1993).
 
 
-
-\subsection{Modelo de despliegue propuesto}
-
-
-
-\subsection{Desarrollo del PMV con Scrum Solo}
-
-
-
+```latex
+\iffalse
 %==============================================================================
 %  CAPITULO IV
 %==============================================================================
@@ -1619,6 +1920,8 @@ Congreso de la República del Perú. (2013, 2 de julio). \textit{Ley N.º 30056,
 
 Conrardy, A., Capozucca, A., y Cabot, J. (2026). A low-code approach for the automatic personalization of conversational agents. En \textit{Web Engineering: 26th International Conference, ICWE 2026} (Lecture Notes in Computer Science). Springer. \url{https://doi.org/10.1007/978-3-032-29372-5_4}
 
+Cormack, G. V., Clarke, C. L. A., y Büttcher, S. (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. En \textit{Proceedings of the 32nd International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '09)} (pp. 758--759). ACM. \url{https://doi.org/10.1145/1571941.1572114}
+
 De la Torre Ganoza, R. J., y Reyes Herrera, A. (2023). \textit{Aplicación de reconocimiento de imágenes para productos en el sector retail} [Trabajo de investigación para optar el grado de bachiller en Ingeniería de Sistemas, Universidad Peruana de Ciencias Aplicadas]. Repositorio Académico UPC. \url{http://hdl.handle.net/10757/667951}
 
 Deldjoo, Y., Nazary, F., Ramisa, A., McAuley, J., Pellegrini, G., Bellogín, A., y Di Noia, T. (2024). A review of modern fashion recommender systems. \textit{ACM Computing Surveys, 56}(4), Artículo 87, 1--37. \url{https://doi.org/10.1145/3624733}
@@ -1659,7 +1962,11 @@ Jeon, H., Koide, S., Wang, Y., He, Z., y McAuley, J. (2025). Adapting large visi
 
 Jurafsky, D., y Martin, J. H. (2026). \textit{Speech and language processing: An introduction to natural language processing, computational linguistics, and speech recognition with language models} (3.ª ed., manuscrito en línea). \url{https://web.stanford.edu/~jurafsky/slp3/}
 
+Kane, A. (2021). \textit{pgvector: Open-source vector similarity search for Postgres} [Software]. GitHub. \url{https://github.com/pgvector/pgvector}
+
 Kazman, R., Klein, M., y Clements, P. (2000). \textit{ATAM: Method for architecture evaluation} (Informe técnico CMU/SEI-2000-TR-004). Software Engineering Institute, Carnegie Mellon University.
+
+Krawczyk, H., Bellare, M., y Canetti, R. (1997). \textit{HMAC: Keyed-hashing for message authentication} (RFC 2104). Internet Engineering Task Force. \url{https://doi.org/10.17487/RFC2104}
 
 Landis, J. R., y Koch, G. G. (1977). The measurement of observer agreement for categorical data. \textit{Biometrics, 33}(1), 159--174. \url{https://doi.org/10.2307/2529310}
 
@@ -1702,6 +2009,10 @@ Ouyang, S., Zhang, J. M., Harman, M., y Wang, M. (2025). An empirical study of t
 Pagotto, T., Fabri, J. A., Lerario, A., y Gonçalves, J. A. (2016). Scrum solo: Software process for individual development. En \textit{2016 11th Iberian Conference on Information Systems and Technologies (CISTI)} (pp. 1--6). IEEE. \url{https://doi.org/10.1109/CISTI.2016.7521555}
 
 Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., Shamseer, L., Tetzlaff, J. M., Akl, E. A., Brennan, S. E., y otros. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. \textit{BMJ, 372}, n71. \url{https://doi.org/10.1136/bmj.n71}
+
+Percival, C., y Josefsson, S. (2016). \textit{The scrypt password-based key derivation function} (RFC 7914). Internet Engineering Task Force. \url{https://doi.org/10.17487/RFC7914}
+
+PostgreSQL Global Development Group. (2023). \textit{PostgreSQL} (Versión 16) [Software]. \url{https://www.postgresql.org}
 
 Programa de las Naciones Unidas para el Desarrollo --- PNUD Perú. (2024). \textit{La transformación digital de las MYPES es clave para impulsar la competitividad y la sostenibilidad en mercados globales}. \url{https://www.undp.org/es/peru/noticias/la-transformacion-digital-de-las-mypes-es-clave-para-impulsar-la-competitividad-y-la-sostenibilidad-en-mercados-globales}
 
@@ -1851,5 +2162,4 @@ SpringerLink & Q6 & \texttt{(\textquotedbl{}social commerce\textquotedbl{} OR \t
 \fi
 
 \end{document}
-
 ```
