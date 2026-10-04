@@ -204,6 +204,9 @@ class Conversacion(Base):
     # Nulo solo en conversaciones del sprint 0, anteriores al catálogo.
     negocio_id: Mapped[int | None] = mapped_column(ForeignKey("negocio.id"), index=True)
     canal: Mapped[str] = mapped_column(String(20))
+    # Identificador seudonimizado del chat en el canal (p. ej., hash del chat de Telegram);
+    # nulo en el chat web, que lleva el id de la conversación en la página.
+    ref_externa: Mapped[str | None] = mapped_column(String(64), index=True)
     creada_en: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_ahora)
 
     mensajes: Mapped[list["Mensaje"]] = relationship(

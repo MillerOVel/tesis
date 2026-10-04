@@ -243,3 +243,22 @@ al PMV solo si Miller lo pide.
     habría que servirlas con control de acceso.
   - *Usuario de demostración:* `cargar_demo` crea el usuario `moda-demo` con la clave de
     `VENDE_DEMO_CLAVE` (en `.env`, fuera del repositorio).
+
+- **2026-10-04 — Bot de Telegram y API de mensajes (sprint 3).**
+  - *API JSON `POST /api/{slug}/mensajes`:* el bot no llama al motor directamente, sino por
+    HTTP. Así el contenedor del bot no carga E5 ni CLIP (≈ 2 GB de memoria más), el canal se
+    puede cambiar sin tocar el motor (D1.2) y la misma API sirve a la prueba de carga (D1.4,
+    canal `carga`, separable en el registro).
+  - *`httpx` en lugar de `python-telegram-bot`* (cambio respecto del plan): el bot solo usa
+    cuatro métodos de la API de Telegram (`getUpdates` con sondeo largo, `sendMessage`,
+    `sendChatAction`, `getFile`); `httpx` ya era dependencia y permite probar el bot de punta a
+    punta contra la aplicación real con el proveedor falso.
+  - *Una conversación por chat, persistente:* `conversacion.ref_externa` guarda un HMAC-SHA256
+    del id del chat con el token del bot como clave (seudonimización, Ley N.º 29733); el id
+    real no sale del bot. `/start` empieza una conversación nueva. Si se cambia el token, las
+    conversaciones empiezan de cero.
+  - *Concurrencia:* chats distintos se atienden en paralelo (8 hilos); los mensajes de un mismo
+    chat, en orden. Solo chats privados, texto y fotos (incluida la foto enviada como archivo,
+    hasta 5 MB como en el chat web).
+  - *Token:* los registros de `httpx` se silencian en el bot porque incluyen la URL con el token,
+    y los errores propios no la incluyen (hay una prueba para eso).

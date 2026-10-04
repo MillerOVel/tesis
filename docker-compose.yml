@@ -17,6 +17,7 @@ services:
 
   app:
     build: .
+    image: vende-pmv:local
     env_file:
       - path: .env
         required: false
@@ -31,6 +32,29 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      # Lista cuando cargó los modelos de embeddings y responde.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud')"]
+      interval: 5s
+      start_period: 300s
+      retries: 3
+
+  telegram:
+    # Misma imagen que app; solo usa httpx (no carga modelos) y llama a la API de app.
+    image: vende-pmv:local
+    pull_policy: never
+    command: ["python", "-m", "app.canales.telegram"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      VENDE_API_URL: http://app:8000
+      TELEGRAM_NEGOCIO: ${TELEGRAM_NEGOCIO:-moda-demo}
+    depends_on:
+      app:
+        condition: service_healthy
+    # Sin TELEGRAM_BOT_TOKEN el bot termina sin error y no se reinicia.
+    restart: on-failure
 
 volumes:
   datos_db:

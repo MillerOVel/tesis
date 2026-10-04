@@ -242,6 +242,34 @@ class MotorConversacional:
         }
         return [por_id[i] for i in ids if i in por_id], politicas
 
+    def conversacion_externa(
+        self, negocio_id: int, canal: str, ref_externa: str, nueva: bool = False
+    ) -> str:
+        """Id de la conversación vigente de un chat externo (Telegram); la crea si no hay o si
+        se pide una nueva (el cliente reinicia el chat)."""
+        with self.sesiones() as sesion:
+            if sesion.get(Negocio, negocio_id) is None:
+                raise NegocioNoEncontrado(negocio_id)
+            conversacion = None
+            if not nueva:
+                conversacion = sesion.scalar(
+                    select(Conversacion)
+                    .where(
+                        Conversacion.negocio_id == negocio_id,
+                        Conversacion.canal == canal,
+                        Conversacion.ref_externa == ref_externa,
+                    )
+                    .order_by(Conversacion.creada_en.desc())
+                    .limit(1)
+                )
+            if conversacion is None:
+                conversacion = Conversacion(
+                    negocio_id=negocio_id, canal=canal, ref_externa=ref_externa
+                )
+                sesion.add(conversacion)
+                sesion.commit()
+            return conversacion.id
+
     def _obtener_conversacion(
         self, sesion: Session, negocio_id: int, conversacion_id: str | None, canal: str
     ) -> Conversacion:

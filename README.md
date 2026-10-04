@@ -38,6 +38,13 @@ docker compose exec app python -m scripts.cargar_demo
   en <http://localhost:8000/panel/registro>.
 - Chat: <http://localhost:8000/chat/moda-demo> (público: es el canal del cliente)
 
+### Bot de Telegram
+
+Con `TELEGRAM_BOT_TOKEN` en `.env` (token de @BotFather), `docker compose up` inicia también el
+servicio `telegram`, que atiende el negocio `TELEGRAM_NEGOCIO` (por defecto `moda-demo`) y
+responde por la API de la aplicación. Sin token, el servicio termina sin error. `/start`
+empieza una conversación nueva. Registros: `docker compose logs -f telegram`.
+
 Ver las métricas registradas:
 
 ```bash
