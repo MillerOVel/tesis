@@ -56,9 +56,9 @@ productos:
     descripcion: Top para entrenar, tela que absorbe el sudor y tirantes cruzados en la espalda.
     atributos: {material: poliéster con elastano, soporte: medio, uso: gimnasio y running}
     variantes:
-      - [S, negro, 5]
-      - [M, negro, 3]
-      - [M, lila, 2]
+      - [S, azul marino, 5]
+      - [M, azul marino, 3]
+      - [M, negro, 2]
   - nombre: Jean skinny tiro alto
     clave: jean-skinny
     categoria: jeans
@@ -99,7 +99,7 @@ productos:
     descripcion: Short corto de jean con basta desflecada, tiro alto.
     atributos: {material: denim, largo: corto}
     variantes:
-      - ["26", celeste, 2]
+      - ["26", gris, 2]
       - ["28", celeste, 4]
       - ["30", celeste, 0]
   - nombre: Falda plisada midi
@@ -109,9 +109,9 @@ productos:
     descripcion: Falda plisada a media pierna con cintura elástica, cae con movimiento.
     atributos: {material: satén, largo: midi}
     variantes:
-      - [Única, negro, 3]
-      - [Única, palo rosa, 2]
-      - [Única, verde esmeralda, 1]
+      - [Única, marrón, 3]
+      - [Única, guinda, 2]
+      - [Única, negro, 1]
   - nombre: Vestido floral de verano
     clave: vestido-floral
     categoria: vestidos
@@ -119,8 +119,8 @@ productos:
     descripcion: Vestido corto con estampado de flores pequeñas, tirantes regulables.
     atributos: {material: viscosa, largo: corto, estampado: floral}
     variantes:
-      - [S, rosado, 3]
-      - [M, rosado, 2]
+      - [S, blanco con flores rosadas, 3]
+      - [M, blanco con flores rosadas, 2]
       - [M, amarillo, 0]
   - nombre: Vestido negro de fiesta
     clave: vestido-fiesta
@@ -148,8 +148,8 @@ productos:
     descripcion: Casaca ligera con capucha, repele el agua y el viento; se guarda en su bolsillo.
     atributos: {material: nylon impermeable, capucha: sí, uso: lluvia y viaje}
     variantes:
-      - [M, negro, 3]
-      - [L, negro, 2]
+      - [M, blanco y negro, 3]
+      - [L, blanco y negro, 2]
       - [M, rojo, 1, 159.00]
   - nombre: Polerón con capucha
     clave: poleron-capucha
@@ -199,9 +199,9 @@ productos:
     descripcion: Sandalias con plataforma de 4 cm y correa ajustable al tobillo.
     atributos: {material: cuero sintético, plataforma: 4 cm}
     variantes:
-      - ["36", negro, 2]
-      - ["37", camel, 3]
-      - ["38", camel, 1]
+      - ["36", plateado, 2]
+      - ["37", dorado, 3]
+      - ["38", dorado, 1]
   - nombre: Cartera bandolera pequeña
     clave: cartera-bandolera
     categoria: accesorios
@@ -218,5 +218,5 @@ productos:
     descripcion: Gorra de visera curva con logo bordado y ajuste trasero.
     atributos: {material: drill de algodón, ajuste: correa regulable}
     variantes:
-      - [Única, negro, 5]
-      - [Única, beige, 3]
+      - [Única, azul, 5]
+      - [Única, negro, 3]
