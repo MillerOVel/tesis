@@ -1,19 +1,44 @@
 {% extends "base.html" %}
-{% block titulo %}Probar asistente · {{ negocio.nombre }}{% endblock %}
+{% from "_macros.html" import icono %}
+{% block titulo %}Probar asistente{% endblock %}
 {% block contenido %}
-<h1>Prueba tu asistente</h1>
-<section>
-  <p class="ayuda">Escríbele como lo haría un cliente: pregunta por un producto, una talla o un
-    precio, o envíale una foto. Responde con tu catálogo y tu stock actuales.</p>
-  <iframe src="/chat/{{ negocio.slug }}" title="Chat de prueba del asistente"></iframe>
-</section>
-<section>
-  <h2>Enlace para tus clientes</h2>
-  <p class="ayuda">Comparte este enlace para que te escriban por el chat web.</p>
-  <input type="text" id="enlace" value="{{ url_chat }}" readonly onclick="this.select()">
-  <div class="acciones">
-    <button type="button" class="secundario" onclick="navigator.clipboard.writeText(document.getElementById('enlace').value).then(() => this.textContent = 'Enlace copiado')">Copiar enlace</button>
-    <a href="/chat/{{ negocio.slug }}" target="_blank" rel="noopener">Abrir en otra pestaña</a>
+<div class="cabecera-pagina">
+  <div>
+    <h1>Prueba tu asistente</h1>
+    <p>Escríbele como lo haría un cliente. Responde con tu catálogo y tu stock actuales.</p>
   </div>
-</section>
+</div>
+
+<div class="rejilla-2">
+  <section aria-label="Chat de prueba">
+    <div class="telefono">
+      <iframe src="/chat/{{ negocio.slug }}?metricas=1" title="Chat de prueba del asistente"></iframe>
+    </div>
+    <p class="ayuda mt-1" style="text-align: center">En esta vista previa ves además el tiempo y el costo de cada respuesta; tus clientes no los ven.</p>
+  </section>
+
+  <aside class="pila">
+    <section class="tarjeta">
+      <div class="tarjeta-cabecera"><div><h2>Enlace para tus clientes</h2><p>Compártelo en tu bio, estados o mensajes.</p></div></div>
+      <div class="tarjeta-cuerpo">
+        <div class="enlace-copiar">
+          <label class="sr-only" for="enlace">Enlace del chat</label>
+          <input class="entrada" type="text" id="enlace" value="{{ url_chat }}" readonly onclick="this.select()">
+          <button type="button" class="btn btn-secundario btn-icono" data-copiar="#enlace" aria-label="Copiar enlace">{{ icono("copiar") }}</button>
+        </div>
+        <a class="btn btn-fantasma btn-sm mt-1" href="/chat/{{ negocio.slug }}" target="_blank" rel="noopener">{{ icono("externo", "icono-sm") }} Abrir en otra pestaña</a>
+      </div>
+    </section>
+    <section class="tarjeta">
+      <div class="tarjeta-cuerpo">
+        <h3>Ideas para probar</h3>
+        <ul class="pasos">
+          {% for idea in ["¿Tienen polos negros en talla M?", "¿Cuánto cuesta el envío a provincia?", "Busco algo para una fiesta", "Envía la foto de una prenda parecida"] %}
+          <li><span class="hecho" style="text-decoration: none; color: var(--texto-2)"><span class="marca-paso" style="background: var(--primario-suave); color: var(--primario)">{{ icono("chispas") }}</span>{{ idea }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  </aside>
+</div>
 {% endblock %}

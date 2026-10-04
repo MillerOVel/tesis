@@ -1,77 +1,79 @@
+{% from "_macros.html" import icono, logo, cabeza %}
+{%- set g = request.query_params.get("guardado") -%}
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block titulo %}Panel{% endblock %}</title>
-  <style>
-    :root { --borde: #d0d4d9; --suave: #f5f6f8; --acento: #1f6feb; --error: #b00020; --ok: #1a7f37; --aviso: #9a6700; --texto2: #57606a; }
-    * { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; margin: 0; background: var(--suave); color: #1d2125; font-size: 16px; }
-    header { background: #fff; border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 10; }
-    .barra { max-width: 880px; margin: 0 auto; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .barra a { color: inherit; text-decoration: none; font-weight: 600; }
-    .barra form button { padding: 6px 10px; }
-    nav { max-width: 880px; margin: 0 auto; padding: 0 16px 8px; display: flex; gap: 6px; overflow-x: auto; }
-    nav a { flex: none; padding: 6px 12px; border-radius: 999px; color: var(--texto2); text-decoration: none; font-weight: 600; font-size: .95rem; }
-    nav a[aria-current] { background: #e7f0fe; color: var(--acento); }
-    main { max-width: 880px; margin: 0 auto; padding: 16px; }
-    section { background: #fff; border: 1px solid var(--borde); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-    h1 { font-size: 1.4rem; margin: 0 0 12px; } h2 { font-size: 1.1rem; margin: 0 0 12px; }
-    label { display: block; font-weight: 600; margin: 12px 0 4px; }
-    .ayuda { font-weight: 400; color: var(--texto2); font-size: .9rem; }
-    input[type=text], input[type=number], input[type=password], input[type=search], textarea { width: 100%; padding: 10px; border: 1px solid var(--borde); border-radius: 6px; font: inherit; }
-    textarea { min-height: 70px; }
-    button, .boton { display: inline-block; background: var(--acento); color: #fff; border: 0; border-radius: 6px; padding: 10px 14px; font: inherit; cursor: pointer; text-decoration: none; }
-    .secundario { background: #fff; color: var(--acento); border: 1px solid var(--acento); }
-    .peligro { background: #fff; color: var(--error); border: 1px solid var(--error); }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--borde); vertical-align: top; }
-    .tabla { overflow-x: auto; }
-    .precio { white-space: nowrap; }
-    .error { color: var(--error); background: #fdecee; padding: 8px 12px; border-radius: 6px; }
-    .ok { color: var(--ok); background: #e9f7ee; padding: 8px 12px; border-radius: 6px; }
-    .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
-    .miniaturas { display: flex; gap: 8px; flex-wrap: wrap; }
-    .miniaturas figure { margin: 0; text-align: center; }
-    .miniaturas img { width: 110px; height: 110px; object-fit: cover; border-radius: 6px; border: 1px solid var(--borde); }
-    .angosta { max-width: 420px; margin: 24px auto; }
-    .etiqueta { display: inline-block; font-size: .8rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
-    .agotado { background: #fdecee; color: var(--error); } .pocas { background: #fff4d6; color: var(--aviso); }
-    iframe { width: 100%; height: 560px; border: 1px solid var(--borde); border-radius: 8px; background: #fff; }
-    /* Variantes del producto: en celular, cada variante es una tarjeta con campos de 2 en 2. */
-    @media (max-width: 600px) {
-      #variantes tr:first-child { display: none; }
-      #variantes tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
-      #variantes td { border: 0; padding: 0; }
-      #variantes td:last-child { grid-column: span 2; }
-      #variantes td[data-et]::before { content: attr(data-et); display: block; font-size: .8rem; color: var(--texto2); margin-bottom: 2px; }
-    }
-  </style>
+  {{ cabeza() }}
+  <title>{% block titulo %}Panel{% endblock %} · Vende</title>
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+  <script src="{{ estatico('js/panel.js') }}" defer></script>
 </head>
-<body>
-  <header>
-    <div class="barra">
-      <a href="/panel">Panel del negocio</a>
-      {% if request.state.csrf %}
-      <form method="post" action="/panel/salir">
-        <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
-        <button type="submit" class="secundario">Salir</button>
-      </form>
-      {% endif %}
+<body {% if g %}data-aviso="{{ avisos.get(g, 'Cambios guardados') }}"{% endif %}>
+  {% include "_iconos.html" %}
+  {% if request.state.slug %}
+  {%- set base = "/panel/" ~ request.state.slug -%}
+  {%- set ruta = request.url.path -%}
+  {%- set seccion = "productos" if "/productos" in ruta else "stock" if ruta.endswith("/stock") else "negocio" if ruta.endswith("/negocio") else "probar" if ruta.endswith("/probar") else "inicio" -%}
+  {%- set enlaces = [
+      ("inicio", base, "Inicio", "inicio"),
+      ("productos", base ~ "/productos", "Productos", "paquete"),
+      ("stock", base ~ "/stock", "Stock", "capas"),
+      ("negocio", base ~ "/negocio", "Mi negocio", "tienda"),
+      ("probar", base ~ "/probar", "Probar asistente", "mensaje"),
+  ] -%}
+  <div class="app">
+    <aside class="lateral" aria-label="Menú principal">
+      <a class="marca" href="{{ base }}">{{ logo() }} Vende</a>
+      <div class="negocio-actual"><small>Tu negocio</small><strong>{{ request.state.negocio_nombre }}</strong></div>
+      <nav class="navegacion">
+        {% for clave, url, texto, ic in enlaces %}
+        <a href="{{ url }}" {% if seccion == clave %}aria-current="page"{% endif %}>{{ icono(ic) }} {{ texto }}</a>
+        {% endfor %}
+      </nav>
+      <div class="lateral-pie">
+        <button type="button" class="btn btn-fantasma" data-cambiar-tema>{{ icono("luna") }} <span class="texto-tema">Modo oscuro</span></button>
+        <form method="post" action="/panel/salir">
+          <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+          <button type="submit" class="btn btn-fantasma">{{ icono("salir") }} Salir</button>
+        </form>
+      </div>
+    </aside>
+
+    <div class="principal">
+      <header class="barra-superior">
+        <a class="marca" href="{{ base }}">{{ logo() }} <span>{{ request.state.negocio_nombre }}</span></a>
+        <div class="fila">
+          <button type="button" class="btn btn-fantasma btn-icono" data-cambiar-tema aria-label="Cambiar tema">{{ icono("luna") }}</button>
+          <form method="post" action="/panel/salir">
+            <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+            <button type="submit" class="btn btn-fantasma btn-icono" aria-label="Salir">{{ icono("salir") }}</button>
+          </form>
+        </div>
+      </header>
+      <main class="contenedor" id="contenido">{% block contenido %}{% endblock %}</main>
     </div>
-    {% if request.state.slug %}
-    {% set base = "/panel/" ~ request.state.slug %}
-    {% set ruta = request.url.path %}
-    {% set seccion = "stock" if ruta.endswith("/stock") else "negocio" if ruta.endswith("/negocio") else "probar" if ruta.endswith("/probar") else "productos" %}
-    <nav aria-label="Secciones del panel">
-      <a href="{{ base }}" {% if seccion == "productos" %}aria-current="page"{% endif %}>Productos</a>
-      <a href="{{ base }}/stock" {% if seccion == "stock" %}aria-current="page"{% endif %}>Stock</a>
-      <a href="{{ base }}/negocio" {% if seccion == "negocio" %}aria-current="page"{% endif %}>Mi negocio</a>
-      <a href="{{ base }}/probar" {% if seccion == "probar" %}aria-current="page"{% endif %}>Probar</a>
+
+    <nav class="barra-movil" aria-label="Secciones">
+      {% for clave, url, texto, ic in enlaces %}
+      <a href="{{ url }}" {% if seccion == clave %}aria-current="page"{% endif %}>{{ icono(ic, "icono-lg") }}<span>{{ "Probar" if clave == "probar" else texto }}</span></a>
+      {% endfor %}
     </nav>
-    {% endif %}
-  </header>
-  <main>{% block contenido %}{% endblock %}</main>
+  </div>
+
+  <dialog class="modal" id="confirmar" aria-labelledby="confirmar-titulo">
+    <form method="dialog">
+      <div class="modal-cuerpo">
+        <span class="burbuja-icono">{{ icono("alerta") }}</span>
+        <div><h3 id="confirmar-titulo">¿Seguro?</h3><p id="confirmar-detalle"></p></div>
+      </div>
+      <div class="modal-pie">
+        <button class="btn btn-secundario" value="no">Cancelar</button>
+        <button class="btn btn-primario boton-peligro" value="si">Sí, eliminar</button>
+      </div>
+    </form>
+  </dialog>
+  {% else %}
+  {% block publico %}{% endblock %}
+  {% endif %}
 </body>
 </html>

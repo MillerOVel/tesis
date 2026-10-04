@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icono %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+{% set r = resumen %}
+{% set base = "/panel/" ~ negocio.slug %}
+{% set listos = pasos|selectattr("listo")|list|length %}
+<div class="cabecera-pagina">
+  <div>
+    <h1>Hola, {{ negocio.nombre }}</h1>
+    <p>Así va tu asistente de ventas.</p>
+  </div>
+  <div class="acciones">
+    <a class="btn btn-secundario" href="{{ base }}/probar">{{ icono("mensaje") }} Probar asistente</a>
+    <a class="btn btn-primario" href="{{ base }}/productos/desde-foto">{{ icono("camara") }} Agregar producto</a>
+  </div>
+</div>
+
+{% if listos < pasos|length %}
+<section class="tarjeta aparecer" aria-labelledby="titulo-pasos" style="margin-bottom: 20px">
+  <div class="tarjeta-cuerpo">
+    <div class="fila entre envolver">
+      <div>
+        <h2 id="titulo-pasos">Prepara tu asistente</h2>
+        <p class="texto-2 pequeno mt-1">Completa estos pasos para que responda bien a tus clientes.</p>
+      </div>
+      <span class="insignia insignia-primario sin-punto">{{ listos }} de {{ pasos|length }} listos</span>
+    </div>
+    <div class="progreso mt-2" role="progressbar" aria-valuemin="0" aria-valuemax="{{ pasos|length }}" aria-valuenow="{{ listos }}">
+      <span style="width: {{ (100 * listos / pasos|length)|round }}%"></span>
+    </div>
+    <ul class="pasos">
+      {% for paso in pasos %}
+      <li>
+        {% if paso.listo %}
+        <span class="hecho"><span class="marca-paso">{{ icono("check") }}</span>{{ paso.texto }}</span>
+        {% else %}
+        <a href="{{ paso.url }}"><span class="marca-paso"></span>{{ paso.texto }}{{ icono("derecha", "icono-sm icono-flecha") }}</a>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<section class="rejilla-kpi" aria-label="Indicadores">
+  <a class="tarjeta kpi" href="{{ base }}/productos" style="color: inherit; text-decoration: none">
+    <div class="kpi-etiqueta">{{ icono("paquete") }} Productos</div>
+    <div class="kpi-valor">{{ r.productos }}</div>
+    <div class="kpi-nota">{% if r.sin_foto %}{{ r.sin_foto }} sin foto{% else %}Todos con foto{% endif %}</div>
+  </a>
+  <a class="tarjeta kpi" href="{{ base }}/stock" style="color: inherit; text-decoration: none">
+    <div class="kpi-etiqueta">{{ icono("caja-alerta") }} Variantes agotadas</div>
+    <div class="kpi-valor">{{ r.agotadas }}</div>
+    <div class="kpi-nota">de {{ r.variantes }} variantes</div>
+  </a>
+  <div class="tarjeta kpi">
+    <div class="kpi-etiqueta">{{ icono("mensaje") }} Conversaciones</div>
+    <div class="kpi-valor">{{ r.conversaciones_7d }}</div>
+    <div class="kpi-nota">
+      {% set v = r.variacion_conversaciones %}
+      {% if v is none %}últimos 7 días
+      {% else %}<span class="{{ 'delta-sube' if v >= 0 else 'delta-baja' }}">{{ "+" if v >= 0 }}{{ v|round|int }} %</span> vs. 7 días previos{% endif %}
+    </div>
+  </div>
+  <div class="tarjeta kpi">
+    <div class="kpi-etiqueta">{{ icono("rayo") }} Tiempo de respuesta</div>
+    <div class="kpi-valor">{% if r.tiempo_medio_s is not none %}{{ "%.1f"|format(r.tiempo_medio_s) }} s{% else %}—{% endif %}</div>
+    <div class="kpi-nota">promedio, últimos 7 días</div>
+  </div>
+</section>
+
+<div class="rejilla-2 mt-3">
+  <section class="tarjeta" aria-labelledby="titulo-grafico">
+    <div class="tarjeta-cabecera">
+      <div>
+        <h2 id="titulo-grafico">Conversaciones por día</h2>
+        <p>Últimos {{ r.por_dia|length }} días · chat web y Telegram</p>
+      </div>
+    </div>
+    <div class="tarjeta-cuerpo">
+      {% if maximo %}
+      <div class="grafico" style="--n: {{ r.por_dia|length }}" role="img" aria-label="Conversaciones por día; el detalle está en la tabla siguiente">
+        {% for dia, n in r.por_dia %}
+        {% set alto = (100 * n / maximo) if n else 0 %}
+        <div class="barra-col" tabindex="0" style="--alto: {{ alto }}%">
+          <span class="punta">{{ dia.strftime("%d/%m") }}: {{ n }} conversación{{ "es" if n != 1 }}</span>
+          <div class="barra {{ 'vacia' if not n }}" style="height: {{ alto if n else 1 }}%"></div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="eje-x" style="--n: {{ r.por_dia|length }}" aria-hidden="true">
+        {% for dia, n in r.por_dia %}<span>{{ dia.day if loop.index is odd or loop.last else "" }}</span>{% endfor %}
+      </div>
+      <table class="sr-only">
+        <caption>Conversaciones por día</caption>
+        <tr><th>Día</th><th>Conversaciones</th></tr>
+        {% for dia, n in r.por_dia %}<tr><td>{{ dia.isoformat() }}</td><td>{{ n }}</td></tr>{% endfor %}
+      </table>
+      {% else %}
+      <div class="vacio">
+        <span class="burbuja-icono">{{ icono("grafico", "icono-lg") }}</span>
+        <h3>Todavía no hay conversaciones</h3>
+        <p>Comparte el enlace de tu chat o tu bot de Telegram; aquí verás cuántos clientes te escriben cada día.</p>
+        <a class="btn btn-secundario mt-1" href="{{ base }}/probar">{{ icono("enlace") }} Ver enlace del chat</a>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="tarjeta" aria-labelledby="titulo-ultimas">
+    <div class="tarjeta-cabecera">
+      <div>
+        <h2 id="titulo-ultimas">Últimas consultas</h2>
+        <p>Lo que te preguntan tus clientes</p>
+      </div>
+    </div>
+    {% if r.ultimas %}
+    <ul class="lista">
+      {% for c in r.ultimas %}
+      <li style="padding: 12px 20px">
+        <div class="fila entre">
+          <span class="insignia sin-punto">{{ icono("enviar" if c.canal == "telegram" else "mensaje", "icono-sm") }} {{ "Telegram" if c.canal == "telegram" else "Chat web" if c.canal == "web" else "API" }}</span>
+          <span class="texto-3 pequeno">{{ c.momento.strftime("%d/%m %H:%M") }}</span>
+        </div>
+        <p class="mt-1 pequeno" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">
+          {% if c.tiene_imagen %}<span class="texto-3">{{ icono("imagen", "icono-sm") }}</span> {% endif %}{{ c.texto or "Envió una foto" }}
+        </p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="tarjeta-cuerpo"><p class="texto-3 pequeno">Aún no hay consultas de clientes.</p></div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

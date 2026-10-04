@@ -1,87 +1,72 @@
 {% extends "base.html" %}
-{% block titulo %}{{ negocio.nombre }}{% endblock %}
+{% from "_macros.html" import icono %}
+{% block titulo %}Productos{% endblock %}
 {% block contenido %}
-<h1>{{ negocio.nombre }}</h1>
+{% set base = "/panel/" ~ negocio.slug %}
+<div class="cabecera-pagina">
+  <div>
+    <h1>Productos</h1>
+    <p><span id="contador-productos">{{ negocio.productos|length }}</span> de {{ negocio.productos|length }} productos en tu catálogo</p>
+  </div>
+  <div class="acciones">
+    <a class="btn btn-secundario" href="{{ base }}/productos/nuevo">{{ icono("lapiz") }} Agregar sin foto</a>
+    <a class="btn btn-primario" href="{{ base }}/productos/desde-foto">{{ icono("chispas") }} Agregar desde una foto</a>
+  </div>
+</div>
 
-{% set faltan = pasos|rejectattr("listo")|list %}
-{% if faltan %}
-<section aria-labelledby="titulo-pasos">
-  <h2 id="titulo-pasos">Prepara tu asistente <span class="ayuda">({{ pasos|length - faltan|length }} de {{ pasos|length }} listos)</span></h2>
-  <ul class="pasos">
-    {% for paso in pasos %}
-    <li class="{{ 'hecho' if paso.listo else '' }}">
-      {% if paso.listo %}<span aria-hidden="true">✓</span> {{ paso.texto }}
-      {% else %}<span aria-hidden="true">○</span> <a href="{{ paso.url }}">{{ paso.texto }}</a>{% endif %}
-    </li>
-    {% endfor %}
-  </ul>
+{% if negocio.productos %}
+<div class="barra-filtros">
+  <label class="con-icono">
+    <span class="sr-only">Buscar producto</span>
+    {{ icono("buscar") }}
+    <input type="search" id="buscar" class="entrada" placeholder="Buscar por nombre o categoría…" title="Atajo: tecla /" autocomplete="off">
+  </label>
+  <div class="chips" role="group" aria-label="Filtrar productos">
+    <button type="button" class="chip" data-filtro="todos" aria-pressed="true">Todos</button>
+    <button type="button" class="chip" data-filtro="agotados" aria-pressed="false">Agotados</button>
+    <button type="button" class="chip" data-filtro="sin-foto" aria-pressed="false">Sin foto</button>
+    {% for c in categorias %}<button type="button" class="chip" data-filtro="{{ c }}" aria-pressed="false" style="text-transform: capitalize">{{ c }}</button>{% endfor %}
+  </div>
+</div>
+
+<ul class="catalogo" id="catalogo">
+  {% for p in negocio.productos %}
+  {% set stock = p.variantes|sum(attribute="stock") %}
+  {% set agotado = p.variantes and stock == 0 %}
+  <li data-producto data-buscar="{{ p.nombre }} {{ p.categoria }}" data-categoria="{{ p.categoria|lower|trim }}"
+      data-agotado="{{ '1' if agotado else '0' }}" data-sin-foto="{{ '0' if p.imagenes else '1' }}">
+    <a class="tarjeta producto-tarjeta" href="{{ base }}/productos/{{ p.id }}">
+      <div class="producto-foto">
+        {% if p.imagenes %}<img src="/medios/{{ p.imagenes[0].ruta }}" alt="" loading="lazy">
+        {% else %}<div class="sin-foto"><div>{{ icono("imagen", "icono-lg") }}Sin foto</div></div>{% endif %}
+        {% if agotado %}<span class="insignia insignia-peligro">Agotado</span>
+        {% elif p.variantes and stock <= 2 %}<span class="insignia insignia-aviso">Quedan pocas</span>{% endif %}
+      </div>
+      <div class="producto-datos">
+        <span class="categoria">{{ p.categoria or "Sin categoría" }}</span>
+        <strong>{{ p.nombre }}</strong>
+        <div class="pie">
+          <span class="precio">S/ {{ "%.2f"|format(p.precio) }}</span>
+          <span class="stock">{% if p.variantes %}{{ stock }} en stock{% else %}sin variantes{% endif %}</span>
+        </div>
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+<div class="vacio" id="sin-resultados" hidden>
+  <span class="burbuja-icono">{{ icono("buscar", "icono-lg") }}</span>
+  <h3>Ningún producto coincide</h3>
+  <p>Prueba con otra palabra o quita el filtro.</p>
+</div>
+{% else %}
+<section class="tarjeta">
+  <div class="vacio">
+    <span class="burbuja-icono">{{ icono("camara", "icono-lg") }}</span>
+    <h3>Agrega tu primer producto</h3>
+    <p>Sube una foto: la inteligencia artificial propone el nombre, la categoría y los colores. Tú solo revisas y pones el precio y el stock.</p>
+    <a class="btn btn-primario mt-1" href="{{ base }}/productos/desde-foto">{{ icono("chispas") }} Agregar desde una foto</a>
+  </div>
 </section>
 {% endif %}
-
-<section>
-  <h2>Productos <span class="ayuda">({{ negocio.productos|length }})</span></h2>
-  <div class="acciones">
-    <a class="boton" href="/panel/{{ negocio.slug }}/productos/desde-foto">+ Agregar desde una foto</a>
-    <a class="boton secundario" href="/panel/{{ negocio.slug }}/productos/nuevo">Agregar sin foto</a>
-  </div>
-  <p class="ayuda">Con una foto, la inteligencia artificial completa el nombre, la categoría y los
-    colores; tú solo revisas y pones el precio y el stock.</p>
-  {% if negocio.productos %}
-  <label for="buscar">Buscar producto</label>
-  <input type="search" id="buscar" placeholder="Nombre o categoría, por ejemplo «jean»" autocomplete="off">
-  <ul class="tarjetas" id="lista-productos">
-    {% for p in negocio.productos %}
-    {% set stock = p.variantes|sum(attribute="stock") %}
-    <li data-buscar="{{ (p.nombre ~ ' ' ~ p.categoria)|lower }}">
-      <a href="/panel/{{ negocio.slug }}/productos/{{ p.id }}">
-        {% if p.imagenes %}<img src="/medios/{{ p.imagenes[0].ruta }}" alt="" loading="lazy">
-        {% else %}<span class="sin-foto">Sin foto</span>{% endif %}
-        <span class="datos">
-          <strong>{{ p.nombre }}</strong>
-          <span class="ayuda">{{ p.categoria or "Sin categoría" }} · {{ p.variantes|length }} variante{{ "s" if p.variantes|length != 1 }}</span>
-          <span><span class="precio">S/ {{ "%.2f"|format(p.precio) }}</span> ·
-            {% if p.variantes and stock == 0 %}<span class="etiqueta agotado">Agotado</span>
-            {% elif p.variantes %}{{ stock }} en stock{% if stock <= 2 %} <span class="etiqueta pocas">Quedan pocas</span>{% endif %}
-            {% else %}<span class="ayuda">sin tallas ni colores</span>{% endif %}
-          </span>
-        </span>
-      </a>
-    </li>
-    {% endfor %}
-  </ul>
-  <p id="sin-resultados" class="ayuda" hidden>Ningún producto coincide con la búsqueda.</p>
-  {% else %}
-  <p>Aún no tienes productos. Empieza subiendo la foto de uno.</p>
-  {% endif %}
-</section>
-
-<style>
-  .pasos { list-style: none; padding: 0; margin: 0; }
-  .pasos li { padding: 6px 0; }
-  .pasos li.hecho { color: var(--ok); }
-  .tarjetas { list-style: none; padding: 0; margin: 12px 0 0; }
-  .tarjetas li { border-bottom: 1px solid var(--borde); }
-  .tarjetas a { display: flex; gap: 12px; padding: 10px 0; color: inherit; text-decoration: none; align-items: center; }
-  .tarjetas img, .sin-foto { width: 64px; height: 64px; flex: none; border-radius: 6px; object-fit: cover; border: 1px solid var(--borde); }
-  .sin-foto { display: flex; align-items: center; justify-content: center; font-size: .75rem; color: var(--texto2); background: var(--suave); }
-  .datos { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .datos strong { color: var(--acento); }
-</style>
-<script>
-  // Búsqueda en la lista, sin distinguir tildes ni mayúsculas.
-  const quitarTildes = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  const buscar = document.getElementById("buscar");
-  if (buscar) {
-    buscar.addEventListener("input", () => {
-      const q = quitarTildes(buscar.value.trim());
-      let visibles = 0;
-      for (const li of document.querySelectorAll("#lista-productos li")) {
-        const coincide = quitarTildes(li.dataset.buscar).includes(q);
-        li.hidden = !coincide;
-        visibles += coincide;
-      }
-      document.getElementById("sin-resultados").hidden = visibles > 0;
-    });
-  }
-</script>
 {% endblock %}

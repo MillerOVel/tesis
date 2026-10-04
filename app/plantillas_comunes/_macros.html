@@ -1,0 +1,24 @@
+{% macro icono(nombre, clase="") -%}
+<svg class="icono {{ clase }}" aria-hidden="true"><use href="#i-{{ nombre }}"/></svg>
+{%- endmacro %}
+
+{% macro logo() -%}
+<span class="marca-logo">{{ icono("chispas") }}</span>
+{%- endmacro %}
+
+{# El <title> lo pone cada página. #}
+{% macro cabeza(descripcion="Asistente de ventas con IA para tu negocio") -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="{{ descripcion }}">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234f46e5'/%3E%3Cpath d='M16 7l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{ estatico('css/vende.css') }}">
+<script>
+  // Tema elegido por el usuario (antes de pintar, para evitar el parpadeo).
+  try { const t = localStorage.getItem("vende-tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+{%- endmacro %}

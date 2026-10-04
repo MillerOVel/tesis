@@ -1,102 +1,148 @@
 {% extends "base.html" %}
+{% from "_macros.html" import icono %}
 {% block titulo %}{{ producto.nombre if producto else "Nuevo producto" }}{% endblock %}
 {% block contenido %}
 {% set d = datos or {} %}
+{% set base = "/panel/" ~ negocio.slug %}
 {% macro valor(campo, defecto="") %}{{ d[campo] if datos else defecto }}{% endmacro %}
-<p><a href="/panel/{{ negocio.slug }}">← {{ negocio.nombre }}</a></p>
-<h1>{{ producto.nombre if producto else "Nuevo producto" }}</h1>
-{% if error %}<p class="error">{{ error }}</p>{% endif %}
-{% if url_pendiente %}
-<section>
-  <div class="miniaturas"><figure><img src="{{ url_pendiente }}" alt="Foto subida"></figure></div>
-  <p class="ok">La IA propuso estos datos a partir de la foto. Revísalos, corrige lo necesario y
-    completa el precio y el stock antes de guardar.</p>
-</section>
-{% endif %}
-{% if request.query_params.get("guardado") %}<p class="ok">Producto guardado.</p>{% endif %}
+{% macro fila_variante(t="", c="", s="", p="") %}
+<tr>
+  <td data-et="Talla"><input class="entrada" type="text" name="talla" value="{{ t }}" maxlength="20" aria-label="Talla" placeholder="Ej.: M"></td>
+  <td data-et="Color"><input class="entrada" type="text" name="color" value="{{ c }}" maxlength="40" aria-label="Color" placeholder="Ej.: negro"></td>
+  <td data-et="Stock"><input class="entrada" type="text" name="stock" value="{{ s }}" inputmode="numeric" aria-label="Stock" placeholder="0"></td>
+  <td data-et="Precio (opcional)"><input class="entrada" type="text" name="precio_variante" value="{{ p }}" inputmode="decimal" aria-label="Precio de la variante" placeholder="Igual al producto"></td>
+  <td><button type="button" class="btn btn-fantasma btn-icono" data-quitar-fila aria-label="Quitar variante">{{ icono("basura") }}</button></td>
+</tr>
+{% endmacro %}
 
-<section>
-  <form method="post" action="/panel/{{ negocio.slug }}/productos{% if producto %}/{{ producto.id }}{% endif %}">
+<a class="miga" href="{{ base }}/productos">{{ icono("izquierda", "icono-sm") }} Productos</a>
+<div class="cabecera-pagina">
+  <div>
+    <h1>{{ producto.nombre if producto else "Nuevo producto" }}</h1>
+    <p>{% if producto %}Los cambios se reflejan en las respuestas de tu asistente al guardar.{% else %}Completa los datos; el precio y al menos una variante con stock son lo más importante.{% endif %}</p>
+  </div>
+</div>
+
+{% if error %}<div class="alerta alerta-error" role="alert" style="margin-bottom: 20px">{{ icono("alerta") }}<div>{{ error }}</div></div>{% endif %}
+{% if url_pendiente %}
+<div class="alerta alerta-info" style="margin-bottom: 20px">{{ icono("chispas") }}<div><strong>La IA propuso estos datos a partir de la foto.</strong> Revísalos, corrige lo necesario y completa el precio y el stock antes de guardar.</div></div>
+{% endif %}
+
+<div class="rejilla-2">
+  <form class="pila" method="post" id="form-producto" data-cargando action="{{ base }}/productos{% if producto %}/{{ producto.id }}{% endif %}">
     <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
     {% if datos and datos.get("imagen_pendiente") %}<input type="hidden" name="imagen_pendiente" value="{{ datos.imagen_pendiente }}">{% endif %}
-    <label for="nombre">Nombre</label>
-    <input type="text" id="nombre" name="nombre" required maxlength="160" value="{{ valor('nombre', producto.nombre if producto else '') }}">
-    <label for="categoria">Categoría <span class="ayuda">(polos, vestidos, zapatillas…)</span></label>
-    <input type="text" id="categoria" name="categoria" maxlength="80" value="{{ valor('categoria', producto.categoria if producto else '') }}">
-    <label for="precio">Precio (S/)</label>
-    <input type="text" id="precio" name="precio" inputmode="decimal" required value="{{ valor('precio', '%.2f'|format(producto.precio) if producto else '') }}">
-    <label for="descripcion">Descripción</label>
-    <textarea id="descripcion" name="descripcion">{{ valor('descripcion', producto.descripcion if producto else '') }}</textarea>
-    <label for="atributos">Características <span class="ayuda">Una por línea, por ejemplo «material: algodón».</span></label>
-    {% set attrs = producto.atributos.items()|map("join", ": ")|join("\n") if producto else "" %}
-    <textarea id="atributos" name="atributos">{{ valor('atributos', attrs) }}</textarea>
 
-    <label>Variantes <span class="ayuda">Talla y/o color, con su stock. El precio solo si es distinto al del producto.</span></label>
-    <div class="tabla"><table id="variantes">
-      <tr><th>Talla</th><th>Color</th><th>Stock</th><th>Precio (opcional)</th><th></th></tr>
-      {% if datos %}{% set filas = d.variantes %}
-      {% elif producto %}{% set filas = [] %}{% for v in producto.variantes %}{% set _ = filas.append((v.talla, v.color, v.stock, "%.2f"|format(v.precio) if v.precio is not none else "")) %}{% endfor %}
-      {% else %}{% set filas = [("", "", "", "")] %}{% endif %}
-      {% for t, c, s, p in filas %}
-      <tr>
-        <td data-et="Talla"><input type="text" name="talla" value="{{ t }}" maxlength="20" aria-label="Talla" placeholder="Talla"></td>
-        <td data-et="Color"><input type="text" name="color" value="{{ c }}" maxlength="40" aria-label="Color" placeholder="Color"></td>
-        <td data-et="Stock"><input type="text" name="stock" value="{{ s }}" inputmode="numeric" aria-label="Stock" placeholder="Stock"></td>
-        <td data-et="Precio (opcional)"><input type="text" name="precio_variante" value="{{ p }}" inputmode="decimal" aria-label="Precio de la variante" placeholder="Precio (opcional)"></td>
-        <td><button type="button" class="peligro" onclick="this.closest('tr').remove()">Quitar</button></td>
-      </tr>
-      {% endfor %}
-    </table></div>
-    <div class="acciones">
-      <button type="button" class="secundario" onclick="agregarVariante()">Agregar variante</button>
-      <button type="submit">Guardar producto</button>
+    <section class="tarjeta">
+      <div class="tarjeta-cabecera"><div><h2>Información</h2><p>Lo que el asistente le cuenta al cliente.</p></div></div>
+      <div class="tarjeta-cuerpo">
+        <div class="campo">
+          <label class="etiqueta" for="nombre">Nombre</label>
+          <input class="entrada" type="text" id="nombre" name="nombre" required maxlength="160" value="{{ valor('nombre', producto.nombre if producto else '') }}" placeholder="Ej.: Polo básico cuello redondo">
+        </div>
+        <div class="fila-campos mt-2">
+          <div class="campo">
+            <label class="etiqueta" for="categoria">Categoría</label>
+            <input class="entrada" type="text" id="categoria" name="categoria" maxlength="80" value="{{ valor('categoria', producto.categoria if producto else '') }}" placeholder="Polos, vestidos, zapatillas…">
+          </div>
+          <div class="campo">
+            <label class="etiqueta" for="precio">Precio</label>
+            <div class="prefijo"><span>S/</span><input class="entrada" type="text" id="precio" name="precio" inputmode="decimal" required value="{{ valor('precio', '%.2f'|format(producto.precio) if producto else '') }}" placeholder="0.00"></div>
+          </div>
+        </div>
+        <div class="campo mt-2">
+          <label class="etiqueta" for="descripcion">Descripción</label>
+          <textarea class="area" id="descripcion" name="descripcion" placeholder="Cómo es, para qué sirve, qué lo hace especial…">{{ valor('descripcion', producto.descripcion if producto else '') }}</textarea>
+        </div>
+        <div class="campo mt-2">
+          <label class="etiqueta" for="atributos">Características <span class="ayuda">· una por línea, con la forma «nombre: valor»</span></label>
+          {% set attrs = producto.atributos.items()|map("join", ": ")|join("\n") if producto else "" %}
+          <textarea class="area" id="atributos" name="atributos" placeholder="material: algodón&#10;manga: corta">{{ valor('atributos', attrs) }}</textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <div class="tarjeta-cabecera">
+        <div><h2>Variantes y stock</h2><p>Cada combinación de talla y color, con sus unidades disponibles.</p></div>
+      </div>
+      <div class="tarjeta-cuerpo">
+        <table class="variantes" id="variantes">
+          <thead><tr><th>Talla</th><th>Color</th><th>Stock</th><th>Precio (opcional)</th><th><span class="sr-only">Quitar</span></th></tr></thead>
+          <tbody>
+          {% if datos %}{% set filas = d.variantes %}
+          {% elif producto %}{% set filas = [] %}{% for v in producto.variantes %}{% set _ = filas.append((v.talla, v.color, v.stock, "%.2f"|format(v.precio) if v.precio is not none else "")) %}{% endfor %}
+          {% else %}{% set filas = [("", "", "", "")] %}{% endif %}
+          {% for t, c, s, p in filas %}{{ fila_variante(t, c, s, p) }}{% endfor %}
+          </tbody>
+        </table>
+        <button type="button" class="btn btn-secundario btn-sm mt-1" id="agregar-variante">{{ icono("mas", "icono-sm") }} Agregar variante</button>
+      </div>
+    </section>
+
+    <div class="barra-guardar">
+      <span class="estado">{{ "Revisa los datos antes de guardar" if not producto else "Guarda para actualizar tu asistente" }}</span>
+      <div class="fila">
+        <a class="btn btn-fantasma" href="{{ base }}/productos">Cancelar</a>
+        <button type="submit" class="btn btn-primario">{{ icono("cargando", "girando") }}{{ icono("check") }} Guardar producto</button>
+      </div>
     </div>
   </form>
-</section>
 
-{% if producto %}
-<section>
-  <h2>Fotos</h2>
-  <div class="miniaturas">
-    {% for img in producto.imagenes %}
-    <figure>
-      <img src="/medios/{{ img.ruta }}" alt="Foto de {{ producto.nombre }}">
-      <form method="post" action="/panel/{{ negocio.slug }}/imagenes/{{ img.id }}/eliminar">
-    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
-        <button type="submit" class="peligro">Quitar</button>
-      </form>
-    </figure>
-    {% else %}<p class="ayuda">Sin fotos todavía.</p>{% endfor %}
-  </div>
-  <form method="post" enctype="multipart/form-data" action="/panel/{{ negocio.slug }}/productos/{{ producto.id }}/imagenes">
-    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
-    <label for="archivos">Subir fotos <span class="ayuda">JPG, PNG o WEBP, hasta 5 MB cada una.</span></label>
-    <input type="file" id="archivos" name="archivos" accept="image/jpeg,image/png,image/webp" multiple required>
-    <div class="acciones"><button type="submit">Subir</button></div>
-  </form>
-</section>
-<section>
-  <form method="post" action="/panel/{{ negocio.slug }}/productos/{{ producto.id }}/eliminar"
-        onsubmit="return confirm('¿Eliminar este producto? No se puede deshacer.')">
-    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
-    <button type="submit" class="peligro">Eliminar producto</button>
-  </form>
-</section>
-{% endif %}
+  <aside class="pila">
+    <section class="tarjeta">
+      <div class="tarjeta-cabecera"><div><h2>Fotos</h2><p>Con fotos, el asistente reconoce el producto en las fotos de tus clientes.</p></div></div>
+      <div class="tarjeta-cuerpo">
+        {% if url_pendiente %}
+        <div class="galeria"><figure><img src="{{ url_pendiente }}" alt="Foto subida"></figure></div>
+        <p class="ayuda mt-1">Esta foto se guardará con el producto.</p>
+        {% elif producto %}
+        {% if producto.imagenes %}
+        <div class="galeria">
+          {% for img in producto.imagenes %}
+          <figure>
+            <img src="/medios/{{ img.ruta }}" alt="Foto de {{ producto.nombre }}" loading="lazy">
+            <form method="post" action="{{ base }}/imagenes/{{ img.id }}/eliminar" data-confirmar="¿Quitar esta foto?" data-confirmar-detalle="El asistente dejará de usarla para reconocer el producto.">
+              <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+              <button type="submit" class="btn btn-icono btn-sm" aria-label="Quitar foto">{{ icono("basura", "icono-sm") }}</button>
+            </form>
+          </figure>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <form method="post" enctype="multipart/form-data" action="{{ base }}/productos/{{ producto.id }}/imagenes" class="mt-2" data-cargando>
+          <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+          <label class="zona-foto compacta" data-enviar-al-elegir>
+            <input type="file" name="archivos" accept="image/jpeg,image/png,image/webp" multiple required aria-label="Subir fotos">
+            <span class="burbuja-icono">{{ icono("subir") }}</span>
+            <strong>Subir fotos</strong>
+            <span class="ayuda" data-nombre-archivo>JPG, PNG o WEBP, hasta 5 MB cada una.</span>
+          </label>
+        </form>
+        {% else %}
+        <div class="vacio" style="padding: 24px 8px">
+          <span class="burbuja-icono">{{ icono("imagen", "icono-lg") }}</span>
+          <p class="pequeno">Guarda el producto para agregarle fotos.</p>
+        </div>
+        {% endif %}
+      </div>
+    </section>
 
-<template id="fila-variante">
-  <tr>
-    <td data-et="Talla"><input type="text" name="talla" maxlength="20" aria-label="Talla" placeholder="Talla"></td>
-    <td data-et="Color"><input type="text" name="color" maxlength="40" aria-label="Color" placeholder="Color"></td>
-    <td data-et="Stock"><input type="text" name="stock" inputmode="numeric" aria-label="Stock" placeholder="Stock"></td>
-    <td data-et="Precio (opcional)"><input type="text" name="precio_variante" inputmode="decimal" aria-label="Precio de la variante" placeholder="Precio (opcional)"></td>
-    <td><button type="button" class="peligro" onclick="this.closest('tr').remove()">Quitar</button></td>
-  </tr>
-</template>
-<script>
-  function agregarVariante() {
-    const fila = document.getElementById("fila-variante").content.cloneNode(true);
-    document.getElementById("variantes").tBodies[0].appendChild(fila);
-  }
-</script>
+    {% if producto %}
+    <section class="tarjeta">
+      <div class="tarjeta-cuerpo">
+        <h3>Eliminar producto</h3>
+        <p class="ayuda mt-1">El asistente dejará de ofrecerlo. No se puede deshacer.</p>
+        <form method="post" action="{{ base }}/productos/{{ producto.id }}/eliminar" class="mt-2"
+              data-confirmar="¿Eliminar «{{ producto.nombre }}»?" data-confirmar-detalle="Se borran también sus fotos y variantes. No se puede deshacer.">
+          <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+          <button type="submit" class="btn btn-peligro btn-bloque">{{ icono("basura") }} Eliminar producto</button>
+        </form>
+      </div>
+    </section>
+    {% endif %}
+  </aside>
+</div>
+
+<template id="fila-variante">{{ fila_variante() }}</template>
 {% endblock %}

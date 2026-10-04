@@ -1,41 +1,63 @@
 {% extends "base.html" %}
-{% block titulo %}Stock · {{ negocio.nombre }}{% endblock %}
+{% from "_macros.html" import icono %}
+{% block titulo %}Stock{% endblock %}
 {% block contenido %}
-<h1>Stock</h1>
-{% if guardado %}<p class="ok">Stock actualizado. Tu asistente ya responde con estas cantidades.</p>{% endif %}
-{% if error %}<p class="error">{{ error }}</p>{% endif %}
 {% set con_variantes = negocio.productos|selectattr("variantes")|list %}
+{% set agotadas = con_variantes|map(attribute="variantes")|sum(start=[])|selectattr("stock", "equalto", 0)|list|length %}
+<div class="cabecera-pagina">
+  <div>
+    <h1>Stock</h1>
+    <p>Actualiza las cantidades y guarda una sola vez. Tu asistente responde con el stock al momento.</p>
+  </div>
+  {% if agotadas %}<span class="insignia insignia-peligro">{{ agotadas }} variante{{ "s" if agotadas != 1 }} agotada{{ "s" if agotadas != 1 }}</span>{% endif %}
+</div>
+
+{% if error %}<div class="alerta alerta-error" role="alert" style="margin-bottom: 20px">{{ icono("alerta") }}<div>{{ error }}</div></div>{% endif %}
+
 {% if con_variantes %}
-<section>
-  <p class="ayuda">Cambia las cantidades y guarda una sola vez al final. Pon 0 si se agotó.</p>
-  <form method="post" action="/panel/{{ negocio.slug }}/stock">
-    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+<form method="post" action="/panel/{{ negocio.slug }}/stock" id="form-stock"
+      hx-post="/panel/{{ negocio.slug }}/stock" hx-swap="none">
+  <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+  <section class="tarjeta">
     {% for p in con_variantes %}
-    <fieldset>
-      <legend>{{ p.nombre }}</legend>
+    <div class="stock-grupo">
+      <header>
+        {% if p.imagenes %}<img src="/medios/{{ p.imagenes[0].ruta }}" alt="" loading="lazy">{% else %}<span class="mini-vacia"></span>{% endif %}
+        <div><h3>{{ p.nombre }}</h3><span class="ayuda">{{ p.categoria }}</span></div>
+      </header>
       {% for v in p.variantes %}
       {% set campo = "stock-" ~ v.id %}
-      <div class="fila-stock">
-        <label for="{{ campo }}">{{ [v.talla, v.color]|select|join(" · ") }}</label>
-        <input type="number" id="{{ campo }}" name="{{ campo }}" min="0" step="1" inputmode="numeric"
-               value="{{ enviado.get(campo, v.stock) }}">
+      {% set etiqueta = [v.talla, v.color]|select|join(" · ") %}
+      <div class="stock-fila">
+        <label class="variante" for="{{ campo }}">
+          {{ etiqueta or "Única" }}
+          {% if v.stock == 0 %}<span class="insignia insignia-peligro">Agotado</span>
+          {% elif v.stock <= 2 %}<span class="insignia insignia-aviso">Pocas</span>{% endif %}
+        </label>
+        <div class="stepper">
+          <button type="button" data-paso="-1" aria-label="Restar uno a {{ p.nombre }} {{ etiqueta }}">{{ icono("menos", "icono-sm") }}</button>
+          <input type="number" id="{{ campo }}" name="{{ campo }}" min="0" step="1" inputmode="numeric"
+                 value="{{ enviado.get(campo, v.stock) }}" data-original="{{ v.stock }}">
+          <button type="button" data-paso="1" aria-label="Sumar uno a {{ p.nombre }} {{ etiqueta }}">{{ icono("mas", "icono-sm") }}</button>
+        </div>
       </div>
       {% endfor %}
-    </fieldset>
+    </div>
     {% endfor %}
-    <div class="acciones guardar"><button type="submit">Guardar stock</button></div>
-  </form>
-</section>
+  </section>
+  <div class="barra-guardar" id="barra-guardar-stock">
+    <span class="estado" id="estado-stock" aria-live="polite">Sin cambios pendientes</span>
+    <button type="submit" class="btn btn-primario">{{ icono("cargando", "girando") }}{{ icono("check") }} Guardar stock</button>
+  </div>
+</form>
 {% else %}
-<section><p>Todavía no hay productos con tallas o colores. <a href="/panel/{{ negocio.slug }}">Agrega productos</a> para controlar su stock.</p></section>
+<section class="tarjeta">
+  <div class="vacio">
+    <span class="burbuja-icono">{{ icono("capas", "icono-lg") }}</span>
+    <h3>Aún no hay productos con tallas o colores</h3>
+    <p>Agrega productos con sus variantes para controlar el stock desde aquí.</p>
+    <a class="btn btn-primario mt-1" href="/panel/{{ negocio.slug }}/productos">{{ icono("paquete") }} Ir a productos</a>
+  </div>
+</section>
 {% endif %}
-<style>
-  fieldset { border: 0; border-bottom: 1px solid var(--borde); margin: 0; padding: 8px 0 12px; }
-  legend { font-weight: 700; padding: 0; }
-  .fila-stock { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
-  .fila-stock label { margin: 0; font-weight: 400; }
-  .fila-stock input { width: 96px; flex: none; text-align: right; }
-  /* El botón queda siempre a la vista en listas largas. */
-  .guardar { position: sticky; bottom: 0; background: #fff; padding: 12px 0; margin: 0; }
-</style>
 {% endblock %}
