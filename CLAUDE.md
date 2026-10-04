@@ -71,7 +71,9 @@ ajuste fino (fine-tuning) de modelos.
 - Las fórmulas de indicadores salen de fuentes publicadas; no inventarlas.
 - Tablas y figuras en APA 7 (numeración consecutiva, título en cursiva en línea aparte, "Nota.").
 - El texto debe leerse como versión final: sin notas de borrador ni "se cambió X".
-- El Capítulo III en adelante está comentado con `\iffalse`, salvo las referencias.
+- El Capítulo IV en adelante está comentado con `\iffalse`, salvo las referencias (el Capítulo III
+  describe el desarrollo; su sección 3.1.1 espera las entrevistas a M1).
+- Las imágenes van en `docs/tesis/figuras/`; compilar dentro de `docs/tesis/`.
 - Usar "PMV" (producto mínimo viable), nunca "MVP", dentro de la tesis.
 - Compilar con `pdflatex -interaction=nonstopmode main.tex` (3 pasadas).
 - Para revisar redacción, convertir con `docs/herramientas/tex2md.py` y volver con `md2tex.py`
