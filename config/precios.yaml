@@ -21,6 +21,20 @@ modelos:
     fecha: 2026-10-03
     fuente: "Fuentes secundarias (openrouter.ai, metacto.com); verificar en https://ai.google.dev/gemini-api/docs/pricing"
     verificado_oficial: false
+  # Familia GPT-4o (proveedor openai). Instantáneas fijas; gpt-4o-2024-05-13 se retira el
+  # 23 de octubre de 2026 (https://developers.openai.com/docs/deprecations).
+  gpt-4o-2024-11-20:
+    entrada_usd_por_millon: 2.50
+    salida_usd_por_millon: 10.00
+    fecha: 2026-10-04
+    fuente: "OpenAI, ficha del modelo: https://developers.openai.com/api/docs/models/gpt-4o"
+    verificado_oficial: true
+  gpt-4o-mini-2024-07-18:
+    entrada_usd_por_millon: 0.15
+    salida_usd_por_millon: 0.60
+    fecha: 2026-10-04
+    fuente: "OpenAI, ficha del modelo: https://developers.openai.com/api/docs/models/gpt-4o-mini"
+    verificado_oficial: true
   # Solo para pruebas automatizadas.
   falso:
     entrada_usd_por_millon: 1.00

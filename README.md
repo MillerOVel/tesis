@@ -99,6 +99,22 @@ uv run python -m scripts.corpus particionar datos_locales/corpus/consultas.csv
 en la base. `particionar` aplica la partición 20/80 estratificada por tipo con la semilla de
 `config/evaluacion.yaml` y guarda un manifiesto con las huellas SHA-256; no rehace una partición.
 
+### Arnés de evaluación y selección de modelos
+
+```bash
+# Selección con el subconjunto de desarrollo (variantes de config/variantes_seleccion.yaml):
+docker compose exec app python -m scripts.evaluar datos_demo/corpus_sintetico/consultas_particionado.csv   --variantes config/variantes_seleccion.yaml --solo flash-lite-fusion flash-lite-clip --pausa 8
+# Evaluación final (una sola vez, con la configuración de config/; repetir con --sin-vision para D3.3):
+docker compose exec app python -m scripts.evaluar datos_locales/corpus/consultas_particionado.csv   --particion evaluacion --evaluacion-final
+```
+
+Cada consulta se ejecuta 5 veces (`config/evaluacion.yaml`), en conversaciones nuevas. Por
+variante se guardan `ejecuciones.csv`, `resumen.json` (tiempo y costo: media, desviación
+estándar, mínimo y máximo; acierto de la recuperación por repetición) y una planilla de
+calificación por evaluador, en `datos_locales/evaluaciones/` dentro del contenedor
+(`docker compose cp app:/srv/datos_locales/evaluaciones .` para copiarlas). Las variantes de
+GPT-4o necesitan `OPENAI_API_KEY`; sin ella se omiten.
+
 Para comparar modelos de embeddings (p. ej., `multilingual-e5-small`), cambiar
 `modelo_embeddings_texto` en `config/recuperacion.yaml` (o `modelo_embeddings_imagen` en
 `config/vision.yaml`) y ejecutar `uv run python -m scripts.reindexar`; cada modelo guarda su

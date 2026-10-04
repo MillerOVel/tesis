@@ -1,0 +1,38 @@
+# Configuraciones candidatas para la selección de modelo y estrategia de visión con el
+# subconjunto de desarrollo (sprint 3). Cada variante cambia solo lo indicado respecto de
+# config/; el arnés recalcula la huella. La variante elegida se pasa a config/ y la decisión
+# se registra en docs/contexto/04_historial_decisiones.md.
+#
+#   docker compose exec app python -m scripts.evaluar CORPUS.csv --variantes config/variantes_seleccion.yaml
+
+variantes:
+  # Configuración vigente (config/).
+  - nombre: flash-lite-fusion
+    cambios: {}
+
+  - nombre: flash-lite-clip
+    cambios:
+      vision: {estrategia: clip}
+
+  - nombre: flash-lite-descripcion
+    cambios:
+      vision: {estrategia: descripcion}
+
+  - nombre: flash-lite-fusion-baja
+    cambios:
+      vision: {resolucion_imagen: baja}
+
+  # Familia GPT-4o: requiere OPENAI_API_KEY en .env.
+  - nombre: gpt-4o-mini-fusion
+    cambios:
+      generacion:
+        proveedor: openai
+        modelo: gpt-4o-mini-2024-07-18
+        version: gpt-4o-mini-2024-07-18
+
+  - nombre: gpt-4o-fusion
+    cambios:
+      generacion:
+        proveedor: openai
+        modelo: gpt-4o-2024-11-20
+        version: gpt-4o-2024-11-20

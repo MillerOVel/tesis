@@ -300,3 +300,34 @@ al PMV solo si Miller lo pide.
   - *Celular:* productos como tarjetas con miniatura, precio y stock (aviso de agotado o de
     pocas unidades) y variantes del formulario como tarjetas con etiqueta en cada campo;
     revisado en un viewport de 375 × 812.
+
+- **2026-10-04 — Adaptador GPT-4o y arnés de evaluación (sprint 3).**
+  - *Adaptador OpenAI (`app/motor/gpt.py`):* misma interfaz que Gemini (Chat Completions por
+    REST con `httpx`), así el motor y la visión no cambian al cambiar de proveedor (D1.2).
+    Modelos verificados en la documentación oficial el 4 de octubre de 2026: instantáneas fijas
+    `gpt-4o-2024-11-20` (US$ 2.50 / 10.00 por millón de tokens de entrada / salida) y
+    `gpt-4o-mini-2024-07-18` (US$ 0.15 / 0.60); `gpt-4o-2024-05-13` se retira el 23 de octubre
+    de 2026 y no se usa. GPT-4o no tiene resolución "media" de imagen: baja → `low`,
+    media → `auto`, alta → `high`. El análisis de imagen usa salidas estructuradas en modo
+    estricto; el esquema se adapta (todas las propiedades requeridas, las opcionales admiten
+    null). Sin `OPENAI_API_KEY`, la comparación con GPT-4o queda pendiente (decisión de Miller).
+  - *Arnés (`app/evaluacion/arnes.py`, `scripts/evaluar.py`):* cada consulta se ejecuta N veces
+    (5 por `config/evaluacion.yaml`), siempre en una conversación nueva, con canal `evaluacion`.
+    Resume por tipo y en total el tiempo y el costo por respuesta (media, desviación estándar,
+    mínimo y máximo) y exporta una planilla de calificación por evaluador (1 = correcta,
+    0 = incorrecta) para el kappa de Cohen. D3.1–D3.3 salen de esa calificación, no del arnés.
+  - *Acierto de la recuperación:* porcentaje de consultas con algún producto esperado entre los
+    recuperados, por repetición. Es una métrica auxiliar para la selección (no es un indicador
+    de la tesis) y no se calcula en consultas sin productos esperados.
+  - *Variantes:* `config/variantes_seleccion.yaml` declara las configuraciones candidatas como
+    cambios sobre `config/`; el arnés valida cada cambio y recalcula la huella, para que cada
+    respuesta registrada identifique su configuración exacta. Los prompts se varían editando
+    sus archivos.
+  - *Evaluación final una sola vez:* el subconjunto de evaluación solo corre con
+    `--evaluacion-final`, sin variantes, y deja una marca por corpus (con y sin visión); una
+    segunda corrida se rechaza.
+  - *Prueba de punta a punta (nivel gratuito, corpus sintético, 10 consultas de desarrollo,
+    1 repetición; no es la selección):* `fusion` 2.37 s y S/ 0.00225 por respuesta, `clip`
+    1.77 s y S/ 0.00184; ambas recuperaron un producto esperado en 10 de 10. Hallazgo para la
+    calificación: ante "sandalias doradas en 36", el agente dijo que la 36 "se acaba de agotar"
+    en lugar de ofrecer la 36 plateada.
