@@ -170,3 +170,20 @@ al PMV solo si Miller lo pide.
     produjo "Polerón con capucha y bolsillo canguro", categoría polerones, colores gris y gris
     oscuro. CLIP real no pudo probarse en el entorno de desarrollo (Hugging Face bloqueado); se
     probó con un codificador falso. 89 pruebas automatizadas en SQLite y en Postgres.
+
+- **2026-10-04 — Fotos del catálogo de demostración y consultas con imagen de prueba.**
+  - 38 fotos de catálogo (1–2 por producto, `datos_demo/fotos/<clave>_<n>.jpg`) y 9 fotos de
+    consulta con su producto esperado (`datos_demo/consultas_imagen/consultas.csv`),
+    descargadas por el autor de bancos de imágenes libres. **Pendiente:** registrar fuente,
+    autor y licencia de cada foto en `datos_demo/fotos/fuentes.csv` antes de usarlas en la
+    tesis. Algunas fotos muestran logotipos de marcas o modelos; son solo de demostración.
+  - Se ajustaron colores de variantes del catálogo ficticio para que coincidan con las fotos
+    (gorra azul, falda marrón y guinda, top azul marino, sandalias dorado y plateado, etc.).
+  - *Resultado con Gemini real y estrategia `descripcion`* (`scripts/probar_fotos.py`): 9 de 9
+    consultas con el producto esperado en primer lugar y respuesta correcta; en "zapatillas
+    azules" el agente aclaró que solo hay zapatillas blancas. Tiempo 2.3–3.7 s por consulta
+    (análisis de imagen 1.3–2.9 s); costo S/ 0.0034–0.0046 por respuesta. CLIP y `fusion`
+    quedan por probar en el equipo del autor.
+  - *Hallazgo:* en el nivel gratuito, 9 consultas con foto seguidas (2 llamadas cada una)
+    agotaron la cuota por minuto (error 429); la evaluación y la prueba de carga requieren el
+    nivel de pago. El script tiene `--pausa` para desarrollo en el nivel gratuito.

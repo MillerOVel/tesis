@@ -67,6 +67,15 @@ TEST_DATABASE_URL=postgresql+psycopg://vende:vende@localhost:5432/vende_pruebas 
 VENDE_PROBAR_E5=1 uv run pytest tests/test_e5.py                                                # E5 real
 ```
 
+Prueba rápida de las consultas con foto de `datos_demo/consultas_imagen/` (muestra los
+productos encontrados y la respuesta de cada una):
+
+```bash
+docker compose exec app python -m scripts.probar_fotos --pausa 8          # configuración actual
+docker compose exec app python -m scripts.probar_fotos --estrategia clip --pausa 8
+docker compose exec app python -m scripts.probar_fotos --sin-vision --pausa 8
+```
+
 Para comparar modelos de embeddings (p. ej., `multilingual-e5-small`), cambiar
 `modelo_embeddings_texto` en `config/recuperacion.yaml` (o `modelo_embeddings_imagen` en
 `config/vision.yaml`) y ejecutar `uv run python -m scripts.reindexar`; cada modelo guarda su
