@@ -51,9 +51,31 @@ class ConfigParticion(BaseModel):
     semilla: int
 
 
+class ConfigCostos(BaseModel):
+    rmv_pen: float = Field(gt=0)
+    horas_semanales: float = Field(gt=0, le=168)
+    infraestructura_pen_mes: float | None = Field(default=None, ge=0)
+
+
+class ConfigEscenarioCarga(BaseModel):
+    nombre: str
+    tipos: list[str] | None = None
+
+
+class ConfigCarga(BaseModel):
+    umbral_respuesta_s: float = Field(gt=0)
+    mensajes_por_conversacion: int = Field(ge=1)
+    niveles: list[int] = Field(min_length=1)
+    pausa_entre_niveles_s: float = Field(ge=0)
+    semilla: int
+    escenarios: list[ConfigEscenarioCarga] = Field(min_length=1)
+
+
 class ConfigEvaluacion(BaseModel):
     particion: ConfigParticion
     repeticiones: int = Field(ge=1)
+    costos: ConfigCostos
+    prueba_carga: ConfigCarga
 
 
 def cargar_config_evaluacion(directorio: str | Path | None = None) -> ConfigEvaluacion:
