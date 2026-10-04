@@ -9,6 +9,9 @@
   const enviar = $("enviar");
   const adjunto = $("adjunto");
   let urlVista = null;
+  // "Escribiendo…" se ve al menos este tiempo, aunque la respuesta llegue antes.
+  const MIN_ESCRIBIENDO_MS = 900;
+  let inicioEnvio = 0;
 
   const hora = () => new Date().toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit", hour12: false });
   const alFinal = () => (mensajes.scrollTop = mensajes.scrollHeight);
@@ -60,6 +63,7 @@
 
   // Al enviar: burbuja del cliente y "escribiendo…" (los datos ya se tomaron del formulario).
   form.addEventListener("htmx:beforeSend", () => {
+    inicioEnvio = performance.now();
     $("sugerencias")?.remove();
     const burbuja = document.createElement("div");
     burbuja.className = "mensaje cliente";
@@ -99,9 +103,20 @@
     alFinal();
   });
 
-  form.addEventListener("htmx:afterRequest", (e) => {
+  // Si la respuesta llegó muy rápido, se demora su inserción para que se vea "escribiendo…".
+  form.addEventListener("htmx:beforeSwap", (e) => {
+    const restante = MIN_ESCRIBIENDO_MS - (performance.now() - inicioEnvio);
+    if (e.detail.shouldSwap && restante > 0) e.detail.swapOverride = `beforeend swap:${Math.round(restante)}ms`;
+  });
+  // La respuesta reemplaza al indicador justo cuando aparece.
+  document.body.addEventListener("htmx:afterSwap", () => {
     $("escribiendo")?.remove();
+    alFinal();
+  });
+
+  form.addEventListener("htmx:afterRequest", (e) => {
     if (!e.detail.successful) {
+      $("escribiendo")?.remove();
       const aviso = document.createElement("div");
       aviso.className = "mensaje sistema";
       aviso.textContent = "No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo.";

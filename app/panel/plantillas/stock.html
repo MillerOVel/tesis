@@ -9,7 +9,7 @@
     <h1>Stock</h1>
     <p>Actualiza las cantidades y guarda una sola vez. Tu asistente responde con el stock al momento.</p>
   </div>
-  {% if agotadas %}<span class="insignia insignia-peligro">{{ agotadas }} variante{{ "s" if agotadas != 1 }} agotada{{ "s" if agotadas != 1 }}</span>{% endif %}
+  {% if agotadas %}<span class="insignia insignia-peligro latido">{{ agotadas }} variante{{ "s" if agotadas != 1 }} agotada{{ "s" if agotadas != 1 }}</span>{% endif %}
 </div>
 
 {% if error %}<div class="alerta alerta-error" role="alert" style="margin-bottom: 20px">{{ icono("alerta") }}<div>{{ error }}</div></div>{% endif %}
@@ -31,8 +31,7 @@
       <div class="stock-fila">
         <label class="variante" for="{{ campo }}">
           {{ etiqueta or "Única" }}
-          {% if v.stock == 0 %}<span class="insignia insignia-peligro">Agotado</span>
-          {% elif v.stock <= 2 %}<span class="insignia insignia-aviso">Pocas</span>{% endif %}
+          <span data-estado-stock>{% if v.stock == 0 %}<span class="insignia insignia-peligro latido">Agotado</span>{% elif v.stock <= 2 %}<span class="insignia insignia-aviso">Pocas</span>{% endif %}</span>
         </label>
         <div class="stepper">
           <button type="button" data-paso="-1" aria-label="Restar uno a {{ p.nombre }} {{ etiqueta }}">{{ icono("menos", "icono-sm") }}</button>

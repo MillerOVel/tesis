@@ -354,3 +354,10 @@ al PMV solo si Miller lo pide.
     (`?metricas=1`); el cliente ya no las ve.
   - *Revisión:* escritorio (1366 × 860) y celular (375 × 812), claro y oscuro; ninguna página
     se desborda a lo ancho en el celular.
+  - *Microinteracciones (pedido de Miller):* las tarjetas de producto se elevan con sombra
+    profunda y la foto se acerca dentro del borde redondeado; los botones primarios brillan
+    al pasar el cursor y todos los botones (incluidos + y − del stock) se reducen al
+    presionarlos; los campos pasan a borde violeta con resplandor al escribir; en el chat los
+    mensajes se deslizan desde abajo y "escribiendo…" se muestra al menos 0.9 s; en Stock,
+    "Agotado" lleva un punto que palpita y aparece al momento al bajar una variante a 0. Con
+    "reducir movimiento" activado en el sistema, las animaciones no se repiten.

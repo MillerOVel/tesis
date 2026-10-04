@@ -189,9 +189,20 @@
     function revisar() {
       let cambios = 0;
       entradas.forEach((entrada) => {
+        const fila = entrada.closest(".stock-fila");
         const cambiada = entrada.value !== entrada.dataset.original;
-        entrada.closest(".stock-fila").classList.toggle("cambiada", cambiada);
+        fila.classList.toggle("cambiada", cambiada);
         cambios += cambiada;
+        // Etiqueta de estado al momento, antes de guardar.
+        const valor = parseInt(entrada.value, 10);
+        const estado = Number.isNaN(valor) ? "" : valor === 0 ? "agotado" : valor <= 2 ? "pocas" : "";
+        const caja = $("[data-estado-stock]", fila);
+        if (caja && caja.dataset.actual !== estado) {
+          caja.dataset.actual = estado;
+          caja.innerHTML = estado === "agotado"
+            ? '<span class="insignia insignia-peligro latido">Agotado</span>'
+            : estado === "pocas" ? '<span class="insignia insignia-aviso">Pocas</span>' : "";
+        }
       });
       $("[type=submit]", barra).disabled = cambios === 0;
       estado.textContent = cambios === 0 ? "Sin cambios pendientes" : cambios === 1 ? "1 cambio sin guardar" : `${cambios} cambios sin guardar`;
