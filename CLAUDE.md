@@ -11,6 +11,7 @@ El contexto completo está en `docs/contexto/`. Léelo cuando la tarea lo requie
 - `docs/contexto/02_requisitos_pmv.md`: alcance del PMV, indicadores, fórmulas, criterios y protocolo de evaluación. **Fuente de verdad para lo que el PMV debe medir.**
 - `docs/contexto/03_plan_scrum_solo.md`: marco de trabajo, sprints y pila del producto inicial.
 - `docs/contexto/04_historial_decisiones.md`: por qué se decidió cada cosa (observaciones del profesor, etc.).
+- `docs/contexto/05_estado_actual.md`: **qué está hecho, pendientes y siguiente sprint. Leerlo al empezar una sesión.**
 - `docs/tesis/main.tex` (LaTeX de la tesis), `docs/tesis/tesis.md` (versión markdown reversible), `docs/tesis/tesis_vista_previa.pdf`.
 
 ## Qué es el PMV (alcance cerrado)
