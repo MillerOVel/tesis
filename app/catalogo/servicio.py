@@ -15,6 +15,8 @@ from app.recuperacion.indexador import ETIQUETAS_POLITICA, Indexador
 from app.vision.imagenes import ImagenInvalida, tipo_imagen
 
 TIPOS_POLITICA = tuple(ETIQUETAS_POLITICA)
+# Rutas fijas del panel (/panel/ingresar…): ningún negocio puede usarlas como slug.
+SLUGS_RESERVADOS = {"ingresar", "registro", "salir"}
 # Nombre de una foto pendiente (subida para proponer un producto, aún sin guardar).
 PATRON_PENDIENTE = re.compile(r"[0-9a-f]{32}\.(jpg|png|webp)")
 
@@ -54,6 +56,11 @@ def leer_precio(texto: str, campo: str = "precio", opcional: bool = False) -> De
     if valor < 0 or valor >= Decimal("100000000"):
         raise ErrorValidacion(f"El {campo} debe estar entre 0 y 99 999 999.")
     return valor.quantize(Decimal("0.01"))
+
+
+def _centimos(valor: Decimal) -> Decimal:
+    # Igual que Numeric(10, 2): el objeto en memoria vale lo mismo que la fila guardada.
+    return Decimal(valor).quantize(Decimal("0.01"))
 
 
 def leer_stock(texto: str) -> int:
@@ -96,7 +103,10 @@ class ServicioCatalogo:
             raise ErrorValidacion("Falta el nombre del negocio.")
         base = slug = generar_slug(nombre)
         n = 2
-        while sesion.scalar(select(Negocio.id).where(Negocio.slug == slug)) is not None:
+        while (
+            slug in SLUGS_RESERVADOS
+            or sesion.scalar(select(Negocio.id).where(Negocio.slug == slug)) is not None
+        ):
             slug, n = f"{base}-{n}", n + 1
         negocio = Negocio(nombre=nombre, slug=slug, tono=tono.strip())
         sesion.add(negocio)
@@ -125,10 +135,15 @@ class ServicioCatalogo:
         producto.nombre = datos.nombre.strip()
         producto.descripcion = datos.descripcion.strip()
         producto.categoria = datos.categoria.strip()
-        producto.precio = datos.precio
+        producto.precio = _centimos(datos.precio)
         producto.atributos = dict(datos.atributos)
         producto.variantes = [
-            Variante(talla=v.talla.strip(), color=v.color.strip(), stock=v.stock, precio=v.precio)
+            Variante(
+                talla=v.talla.strip(),
+                color=v.color.strip(),
+                stock=v.stock,
+                precio=None if v.precio is None else _centimos(v.precio),
+            )
             for v in datos.variantes
             if v.talla.strip() or v.color.strip()
         ]

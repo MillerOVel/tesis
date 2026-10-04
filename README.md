@@ -33,8 +33,10 @@ Cargar el catálogo ficticio de demostración (con las fotos de `datos_demo/foto
 docker compose exec app python -m scripts.cargar_demo
 ```
 
-- Panel: <http://localhost:8000/panel/moda-demo>
-- Chat: <http://localhost:8000/chat/moda-demo>
+- Panel: <http://localhost:8000/panel> (usuario `moda-demo`, contraseña `VENDE_DEMO_CLAVE` del
+  `.env`; sin esa variable, `cargar_demo` no crea la cuenta). Cada negocio nuevo se registra
+  en <http://localhost:8000/panel/registro>.
+- Chat: <http://localhost:8000/chat/moda-demo> (público: es el canal del cliente)
 
 Ver las métricas registradas:
 

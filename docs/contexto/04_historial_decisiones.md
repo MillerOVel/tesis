@@ -223,3 +223,23 @@ al PMV solo si Miller lo pide.
   analizar la imagen, pero pierde atributos como el color; la descripción los aporta. La
   elección final se hará en el sprint 3 con el subconjunto de desarrollo, ponderando D3.2,
   D1.3 y D1.5.
+
+- **2026-10-04 — Inicio de sesión del panel (sprint 3).**
+  - *Registro abierto:* el microemprendedor crea su negocio y su cuenta desde el panel
+    (`/panel/registro`), sin intervención del desarrollador; así la creación de la cuenta puede
+    ser una tarea más de la prueba de usabilidad (D2.2) y no exige código (D2.1). Un usuario
+    por negocio.
+  - *Contraseñas:* hash scrypt de la biblioteca estándar de Python (función de derivación
+    resistente a ataques por fuerza bruta con hardware especializado), con sal aleatoria; no
+    se agregó ninguna dependencia.
+  - *Sesiones en la base, no en una cookie firmada:* la cookie lleva un token aleatorio y la
+    base guarda solo su SHA-256; cerrar sesión la invalida en el servidor. Cookie `HttpOnly`,
+    `SameSite=Lax` y `Secure` configurable (`VENDE_COOKIE_SEGURA=1` con HTTPS).
+  - *Protección de formularios:* token CSRF por sesión en cada formulario del panel. Otro
+    negocio responde 404 para no revelar qué negocios existen. El chat web sigue público
+    porque es el canal del cliente.
+  - *Fotos:* `/medios` sigue siendo público; las fotos de clientes y las pendientes usan nombres
+    aleatorios de 128 bits, imposibles de adivinar. Si el PMV saliera del entorno controlado,
+    habría que servirlas con control de acceso.
+  - *Usuario de demostración:* `cargar_demo` crea el usuario `moda-demo` con la clave de
+    `VENDE_DEMO_CLAVE` (en `.env`, fuera del repositorio).

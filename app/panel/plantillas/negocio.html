@@ -29,6 +29,7 @@
 <section>
   <h2>Tono de comunicación</h2>
   <form method="post" action="/panel/{{ negocio.slug }}/tono">
+    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
     <label for="tono">¿Cómo quieres que el asistente hable con tus clientes?
       <span class="ayuda">Ejemplo: cercano y alegre, tutea, usa emojis con moderación.</span></label>
     <textarea id="tono" name="tono" maxlength="500">{{ negocio.tono }}</textarea>
@@ -39,6 +40,7 @@
 <section>
   <h2>Políticas del negocio</h2>
   <form method="post" action="/panel/{{ negocio.slug }}/politicas">
+    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
     {% for tipo, etiqueta in etiquetas.items() %}
     <label for="pol-{{ tipo }}">{{ etiqueta }}</label>
     <textarea id="pol-{{ tipo }}" name="{{ tipo }}" maxlength="2000">{{ politicas.get(tipo, "") }}</textarea>

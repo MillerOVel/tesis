@@ -17,6 +17,7 @@
 
 <section>
   <form method="post" action="/panel/{{ negocio.slug }}/productos{% if producto %}/{{ producto.id }}{% endif %}">
+    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
     {% if datos and datos.get("imagen_pendiente") %}<input type="hidden" name="imagen_pendiente" value="{{ datos.imagen_pendiente }}">{% endif %}
     <label for="nombre">Nombre</label>
     <input type="text" id="nombre" name="nombre" required maxlength="160" value="{{ valor('nombre', producto.nombre if producto else '') }}">
@@ -61,12 +62,14 @@
     <figure>
       <img src="/medios/{{ img.ruta }}" alt="Foto de {{ producto.nombre }}">
       <form method="post" action="/panel/{{ negocio.slug }}/imagenes/{{ img.id }}/eliminar">
+    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
         <button type="submit" class="peligro">Quitar</button>
       </form>
     </figure>
     {% else %}<p class="ayuda">Sin fotos todavía.</p>{% endfor %}
   </div>
   <form method="post" enctype="multipart/form-data" action="/panel/{{ negocio.slug }}/productos/{{ producto.id }}/imagenes">
+    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
     <label for="archivos">Subir fotos <span class="ayuda">JPG, PNG o WEBP, hasta 5 MB cada una.</span></label>
     <input type="file" id="archivos" name="archivos" accept="image/jpeg,image/png,image/webp" multiple required>
     <div class="acciones"><button type="submit">Subir</button></div>
@@ -75,6 +78,7 @@
 <section>
   <form method="post" action="/panel/{{ negocio.slug }}/productos/{{ producto.id }}/eliminar"
         onsubmit="return confirm('¿Eliminar este producto? No se puede deshacer.')">
+    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
     <button type="submit" class="peligro">Eliminar producto</button>
   </form>
 </section>

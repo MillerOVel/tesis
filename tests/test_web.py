@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
+from app.cuentas import servicio as cuentas
 from app.datos.modelos import Negocio, Producto, RegistroRespuesta
 from app.main import crear_app
 from app.motor.falso import ProveedorFalso
@@ -11,10 +12,34 @@ from app.motor.falso import ProveedorFalso
 PNG = b"\x89PNG\r\n\x1a\n" + b"\0" * 20
 
 
+CLAVE = "clave-de-prueba"
+
+
 @pytest.fixture
 def cliente(config, sesiones, codificador, tmp_path):
     app = crear_app(config, ProveedorFalso(), sesiones, codificador, tmp_path / "medios")
     return TestClient(app)
+
+
+def token_csrf(html: str) -> str:
+    return re.search(r'name="csrf" value="([^"]+)"', html).group(1)
+
+
+def ingresar(cliente, usuario: str, clave: str = CLAVE) -> None:
+    """Abre la sesión y deja el token CSRF en las cabeceras del cliente."""
+    r = cliente.post("/panel/ingresar", data={"usuario": usuario, "clave": clave})
+    assert r.status_code == 200, r.text
+    cliente.headers["X-CSRF-Token"] = token_csrf(r.text)
+
+
+@pytest.fixture
+def panel(cliente, sesiones, tienda):
+    """Cliente con la sesión del dueño de la tienda de prueba abierta."""
+    with sesiones() as s:
+        cuentas.crear_usuario(s, s.get(Negocio, tienda), "tienda", CLAVE)
+        s.commit()
+    ingresar(cliente, "tienda")
+    return cliente
 
 
 def test_chat_web_del_negocio(cliente, sesiones, tienda):
@@ -54,9 +79,13 @@ def test_salud_expone_huella(cliente, config):
 
 # Panel ------------------------------------------------------------------------------------
 def test_panel_flujo_completo(cliente, sesiones):
-    r = cliente.post("/panel/negocios", data={"nombre": "Moda Demo"}, follow_redirects=False)
+    datos = {"nombre": "Moda Demo", "usuario": " Duena@Correo.pe ", "clave": CLAVE,
+             "confirmacion": CLAVE}  # fmt: skip
+    r = cliente.post("/panel/registro", data=datos, follow_redirects=False)
     assert r.status_code == 303 and r.headers["location"] == "/panel/moda-demo"
-    assert "Moda Demo" in cliente.get("/panel").text
+    pagina = cliente.get("/panel").text
+    assert "Moda Demo" in pagina
+    cliente.headers["X-CSRF-Token"] = token_csrf(pagina)
 
     cliente.post("/panel/moda-demo/tono", data={"tono": "alegre, tutea"})
     cliente.post(
@@ -117,7 +146,7 @@ def test_panel_flujo_completo(cliente, sesiones):
         assert s.scalar(select(func.count()).select_from(Producto)) == 0
 
 
-def test_panel_muestra_errores_de_validacion(cliente, tienda):
+def test_panel_muestra_errores_de_validacion(cliente, panel):
     r = cliente.post(
         "/panel/tienda-prueba/productos",
         data={"nombre": "Gorra", "precio": "barato", "talla": [""], "color": [""],
@@ -126,11 +155,12 @@ def test_panel_muestra_errores_de_validacion(cliente, tienda):
     assert r.status_code == 422
     assert "no es un número" in r.text and 'value="Gorra"' in r.text
 
-    r = cliente.post("/panel/negocios", data={"nombre": ""})
-    assert r.status_code == 422
+    r = cliente.post("/panel/registro", data={"nombre": "", "usuario": "otra", "clave": CLAVE,
+                                              "confirmacion": CLAVE})  # fmt: skip
+    assert r.status_code == 422 and "Falta el nombre" in r.text
 
 
-def test_panel_rechaza_archivo_que_no_es_imagen(cliente, sesiones, tienda):
+def test_panel_rechaza_archivo_que_no_es_imagen(cliente, sesiones, panel):
     with sesiones() as s:
         producto_id = s.scalar(select(Producto.id))
     r = cliente.post(
@@ -140,7 +170,7 @@ def test_panel_rechaza_archivo_que_no_es_imagen(cliente, sesiones, tienda):
     assert r.status_code == 422 and "JPG, PNG o WEBP" in r.text
 
 
-def test_panel_404(cliente, tienda):
+def test_panel_404(cliente, panel):
     assert cliente.get("/panel/no-existe").status_code == 404
     assert cliente.get("/panel/tienda-prueba/productos/999").status_code == 404
 
@@ -180,7 +210,7 @@ def test_chat_sin_texto_ni_foto(cliente, tienda):
     assert cliente.post("/chat/tienda-prueba", data={"texto": "  "}).status_code == 422
 
 
-def test_panel_producto_desde_foto(cliente, sesiones, tienda):
+def test_panel_producto_desde_foto(cliente, sesiones, panel):
     assert "Analizar foto" in cliente.get("/panel/tienda-prueba/productos/desde-foto").text
     r = cliente.post(
         "/panel/tienda-prueba/productos/desde-foto",
@@ -209,7 +239,7 @@ def test_panel_producto_desde_foto(cliente, sesiones, tienda):
         assert cliente.get(f"/medios/{producto.imagenes[0].ruta}").content == FOTO
 
 
-def test_panel_rechaza_foto_pendiente_manipulada(cliente, tienda):
+def test_panel_rechaza_foto_pendiente_manipulada(cliente, panel):
     r = cliente.post(
         "/panel/tienda-prueba/productos",
         data={"nombre": "X", "precio": "10", "imagen_pendiente": "../../config/modelos.yaml"},
