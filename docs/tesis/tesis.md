@@ -186,6 +186,8 @@
 \counterwithout{figure}{chapter}
 \counterwithout{table}{chapter}
 \counterwithout{equation}{chapter}
+% Separación entre filas de las tablas (las tablas con un valor propio lo conservan)
+\renewcommand{\arraystretch}{1.35}
 % Las páginas que solo tienen figuras o tablas empiezan arriba, no centradas.
 \makeatletter
 \setlength{\@fptop}{0pt}
@@ -1749,7 +1751,6 @@ Cada componente que puede reemplazarse se define como una interfaz de Python, es
 \label{fig:clases}
 \begin{tikzpicture}[
   font=\sffamily\tiny,
-  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
   clase/.style={rectangle split, rectangle split parts=2, draw=black!55, rounded corners=1.5pt,
                 align=left, inner sep=2pt, line width=0.5pt, text=tinta,
                 rectangle split part fill={#1, white}},
@@ -1762,91 +1763,95 @@ Cada componente que puede reemplazarse se define como una interfaz de Python, es
   usa/.style={-{Stealth[length=1.6mm, open]}, dashed, line width=0.5pt, tinta!75},
   rotulo/.style={font=\sffamily\tiny, text=black!60, inner sep=1pt}
 ]
+% Sin guiones de partición dentro de los nombres de clases y métodos
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \lefthyphenmin=64
 \newcommand{\cabecera}[2]{\makebox[\linewidth][c]{\color{black!60}#1}\\\makebox[\linewidth][c]{\textbf{\scriptsize #2}}}
 \newcommand{\interfaz}[1]{\cabecera{«interfaz»}{#1}}
+\newcommand{\sangria}{\hspace*{2.5mm}}
+\def\xA{2.3} \def\xB{6.95} \def\xC{11.55}
 
 % Fila 1: raíz de composición, motor y canales
-\node[clase=capausuarios, text width=33mm] (fabrica) at (2.3,0.3)
+\node[clase=capausuarios, text width=32mm] (fabrica) at (\xA,0.2)
   {\cabecera{función}{crear\_app()}\nodepart{two}crea las implementaciones según la configuración y las inyecta (raíz de composición)};
-\node[clase, text width=44mm] (motor) at (6.95,0)
+\node[clase, text width=40mm] (motor) at (\xB,0)
   {\cabecera{clase}{MotorConversacional}\nodepart{two}
-   + responder(negocio\_id, texto, canal, conversacion\_id, imagen) : Resultado\\
-   + conversacion\_externa(negocio\_id, canal, ref\_externa, nueva) : str};
-\node[clase=capacanales, text width=33mm] (canales) at (11.55,0.3)
+   + responder(negocio\_id, texto, canal,\\ \sangria conversacion\_id, imagen) : Resultado\\
+   + conversacion\_externa(negocio\_id,\\ \sangria canal, ref\_externa, nueva) : str};
+\node[clase=capacanales, text width=32mm] (canales) at (\xC,0.2)
   {\cabecera{rutas FastAPI}{Canales}\nodepart{two}chat web (/chat), API de mensajes (/api) y panel (/panel)};
 
-% Fila 2: puertos del motor
-\node[clase=capaia, text width=38mm, anchor=north] (proveedor) at (2.3,-1.55)
+% Fila 2: las tres dependencias del motor
+\node[clase=capaia, text width=38mm, anchor=north] (proveedor) at (\xA,-1.6)
   {\interfaz{ProveedorLLM}\nodepart{two}
-   + generar(sistema, turnos, modelo, temperatura, max\_tokens) : RespuestaLLM\\
-   + generar\_json\_con\_imagen(instrucciones, imagen, tipo\_mime, esquema, \ldots, resolucion) : RespuestaLLM};
-\node[clase=capaia, text width=36mm, anchor=north] (recuperador) at (6.95,-1.55)
+   + generar(sistema, turnos, modelo,\\ \sangria temperatura, max\_tokens)\\ \sangria : RespuestaLLM\\
+   + generar\_json\_con\_imagen(\\ \sangria instrucciones, imagen, tipo\_mime,\\ \sangria esquema, \ldots) : RespuestaLLM};
+\node[clase=capaia, text width=38mm, anchor=north] (recuperador) at (\xB,-1.6)
   {\interfaz{Recuperador}\nodepart{two}
-   + recuperar(sesion, negocio\_id, consulta, tipo, top\_k, umbral) : list[Recuperado]};
-\node[clase, text width=38mm, anchor=north] (vision) at (11.55,-1.55)
+   + recuperar(sesion, negocio\_id,\\ \sangria consulta, tipo, top\_k, umbral)\\ \sangria : list[Recuperado]};
+\node[clase, text width=38mm, anchor=north] (vision) at (\xC,-1.6)
   {\cabecera{clase}{ComponenteVision}\nodepart{two}
    estrategia: clip | descripcion | fusion\\
-   + analizar(imagen, tipo\_mime)\\\hspace*{3mm}: AnalisisFoto};
+   + analizar(imagen, tipo\_mime)\\ \sangria : AnalisisFoto};
 
-% Implementaciones del proveedor
-\node[impl, text width=11mm] (gemini) at (0.85,-5.0) {Proveedor\\Gemini};
-\node[impl, text width=11mm] (openai) at (2.3,-5.0) {Proveedor\\OpenAI};
-\node[impl, text width=11mm] (pfalso) at (3.75,-5.0) {Proveedor\\Falso};
-\coordinate (nudoP) at (2.3,-4.3);
-
-% Recuperación y codificador de texto
-\node[impl, text width=34mm, anchor=north] (vectorial) at (6.95,-3.6)
-  {\textbf{RecuperadorVectorial}\\ búsqueda exacta por coseno (\texttt{<=>})};
-\node[clase=capaia, text width=36mm, anchor=north] (codtexto) at (6.95,-5.15)
-  {\interfaz{CodificadorTexto}\nodepart{two}
-   + codificar\_consultas(textos) : list[vector]\\
-   + codificar\_pasajes(textos) : list[vector]};
-\node[impl, text width=15mm] (e5) at (6.0,-7.55) {CodificadorE5\\ (768 dim.)};
-\node[impl, text width=15mm] (tfalso) at (7.9,-7.55) {Codificador\\Falso};
-
-% Visión
-\node[clase=capaia, text width=38mm, anchor=north] (analizador) at (11.55,-3.6)
-  {\interfaz{AnalizadorImagen}\nodepart{two}
-   + describir(imagen, tipo\_mime) : DescripcionImagen\\
-   + proponer\_producto(imagen, tipo\_mime) : PropuestaProducto};
-\node[impl, text width=36mm, anchor=north] (analizadorllm) at (11.55,-5.55)
-  {\textbf{AnalizadorLLM}\\ usa ProveedorLLM y valida el JSON};
-\node[clase=capaia, text width=38mm, anchor=north] (codimagen) at (11.55,-6.75)
-  {\interfaz{CodificadorImagen}\nodepart{two}
-   + codificar(imagenes) : list[vector]};
-\node[impl, text width=15mm] (clip) at (10.6,-8.75) {CodificadorClip\\ (512 dim.)};
-\node[impl, text width=15mm] (ifalso) at (12.5,-8.75) {Codificador\\ImagenFalso};
-
-% Indexador
-\node[clase, text width=38mm, anchor=north] (indexador) at (2.3,-6.15)
+% Columna A: implementaciones del proveedor e indexador
+\coordinate (nudoP) at ($(proveedor.south)+(0,-0.42)$);
+\node[impl, text width=11mm, anchor=north] (gemini) at ($(proveedor.south)+(-1.45,-0.85)$) {Proveedor\\Gemini};
+\node[impl, text width=11mm, anchor=north] (openai) at ($(proveedor.south)+(0,-0.85)$) {Proveedor\\OpenAI};
+\node[impl, text width=11mm, anchor=north] (pfalso) at ($(proveedor.south)+(1.45,-0.85)$) {Proveedor\\Falso};
+\node[clase, text width=38mm, anchor=north] (indexador) at ($(openai.south)+(0,-0.7)$)
   {\cabecera{clase}{Indexador}\nodepart{two}
    + indexar\_producto(sesion, producto)\\
-   + indexar\_imagen(sesion, imagen, contenido)\\
-   + reindexar\_negocio(sesion, negocio\_id)};
+   + indexar\_imagen(sesion, imagen,\\ \sangria contenido)\\
+   + reindexar\_negocio(sesion,\\ \sangria negocio\_id)};
 
-% Relaciones
+% Columna B: recuperador vectorial y codificador de texto
+\node[impl, text width=36mm, anchor=north] (vectorial) at ($(recuperador.south)+(0,-0.75)$)
+  {\textbf{RecuperadorVectorial}\\ búsqueda exacta por coseno en pgvector};
+\node[clase=capaia, text width=38mm, anchor=north] (codtexto) at ($(vectorial.south)+(0,-0.65)$)
+  {\interfaz{CodificadorTexto}\nodepart{two}
+   + codificar\_consultas(textos)\\ \sangria : list[vector]\\
+   + codificar\_pasajes(textos)\\ \sangria : list[vector]};
+\coordinate (nudoT) at ($(codtexto.south)+(0,-0.42)$);
+\node[impl, text width=15mm, anchor=north] (e5) at ($(codtexto.south)+(-1.0,-0.85)$) {CodificadorE5\\ (768 dim.)};
+\node[impl, text width=15mm, anchor=north] (tfalso) at ($(codtexto.south)+(1.0,-0.85)$) {Codificador\\Falso};
+
+% Columna C: análisis e imagen
+\node[clase=capaia, text width=38mm, anchor=north] (analizador) at ($(vision.south)+(0,-0.65)$)
+  {\interfaz{AnalizadorImagen}\nodepart{two}
+   + describir(imagen, tipo\_mime)\\ \sangria : DescripcionImagen\\
+   + proponer\_producto(imagen,\\ \sangria tipo\_mime) : PropuestaProducto};
+\node[impl, text width=36mm, anchor=north] (analizadorllm) at ($(analizador.south)+(0,-0.75)$)
+  {\textbf{AnalizadorLLM}\\ usa ProveedorLLM y valida el JSON};
+\node[clase=capaia, text width=38mm, anchor=north] (codimagen) at ($(analizadorllm.south)+(0,-0.65)$)
+  {\interfaz{CodificadorImagen}\nodepart{two}
+   + codificar(imagenes) : list[vector]};
+\coordinate (nudoI) at ($(codimagen.south)+(0,-0.42)$);
+\node[impl, text width=15mm, anchor=north] (clip) at ($(codimagen.south)+(-1.0,-0.85)$) {CodificadorClip\\ (512 dim.)};
+\node[impl, text width=15mm, anchor=north] (ifalso) at ($(codimagen.south)+(1.0,-0.85)$) {Codificador\\ImagenFalso};
+
+% Relaciones de la fila 1
 \draw[usa] (fabrica) -- node[rotulo, above=1.5pt] {crea} (motor);
 \draw[asocia] (canales) -- node[rotulo, above=1.5pt] {invoca} (motor);
-\draw[asocia] (motor.south) ++(-1.6,0) |- ++(0,-0.35) -| (proveedor.north);
+\draw[asocia] ([xshift=-12mm]motor.south) -- ++(0,-0.42) -| (proveedor.north);
 \draw[asocia] (motor.south) -- (recuperador.north);
-\draw[asocia] (motor.south) ++(1.6,0) |- ++(0,-0.35) -| (vision.north);
-% Realizaciones del proveedor (triángulo compartido)
-\draw[realiza] (gemini.north) |- (nudoP); \draw[realiza] (pfalso.north) |- (nudoP);
-\draw[realiza] (openai.north) -- (nudoP);
+\draw[asocia] ([xshift=12mm]motor.south) -- ++(0,-0.42) -| (vision.north);
+% Realizaciones (línea discontinua con triángulo hacia la interfaz)
+\foreach \n in {gemini, openai, pfalso} \draw[realiza] (\n.north) |- (nudoP);
 \draw[triangulo] (nudoP) -- (proveedor.south);
 \draw[triangulo] (vectorial.north) -- (recuperador.south);
-\draw[usa] (vectorial.south) -- (codtexto.north);
-\draw[realiza] (e5.north) |- ++(0,0.3) -| (6.95,-6.7);
-\draw[realiza] (tfalso.north) |- ++(0,0.3) -| (6.95,-6.7);
-\draw[triangulo] (6.95,-6.7) -- (codtexto.south);
-\draw[usa] (vision.south) -- (analizador.north);
+\foreach \n in {e5, tfalso} \draw[realiza] (\n.north) |- (nudoT);
+\draw[triangulo] (nudoT) -- (codtexto.south);
 \draw[triangulo] (analizadorllm.north) -- (analizador.south);
-\draw[usa] (vision.east) -- ++(0.2,0) |- (codimagen.east);
-\draw[realiza] (clip.north) |- ++(0,0.3) -| (11.55,-8.05);
-\draw[realiza] (ifalso.north) |- ++(0,0.3) -| (11.55,-8.05);
-\draw[triangulo] (11.55,-8.05) -- (codimagen.south);
-\draw[usa] (indexador.east) -- ++(0.35,0) |- ([yshift=-1mm]codtexto.west);
-\draw[usa] (indexador.south) |- (9.22,-9.45) |- (codimagen.west);
+\foreach \n in {clip, ifalso} \draw[realiza] (\n.north) |- (nudoI);
+\draw[triangulo] (nudoI) -- (codimagen.south);
+% Dependencias de uso
+\draw[usa] (vectorial.south) -- (codtexto.north);
+\draw[usa] (vision.south) -- (analizador.north);
+\draw[usa] (vision.east) -- ++(0.22,0) |- (codimagen.east);
+\draw[usa] (indexador.east) -- ++(0.3,0) |- (codtexto.west);
+\coordinate (carril) at (9.25,0);
+\coordinate (fondo) at ($(e5.south)+(0,-0.35)$);
+\draw[usa] (indexador.south) -- (indexador.south |- fondo) -- (carril |- fondo) |- (codimagen.west);
 \end{tikzpicture}
 \notafig{Notación del diagrama de clases: la línea discontinua con triángulo indica que la clase implementa la interfaz; la flecha discontinua, que la usa; y la flecha continua, que la invoca. Los nombres corresponden a las clases del código fuente. Las implementaciones ``falsas'' responden de forma determinista, sin red ni modelos, y son las que usan las pruebas automatizadas.}{Elaboración propia.}
 \end{figure}
@@ -2246,56 +2251,63 @@ Cuando el cliente envía una fotografía, la plataforma verifica su formato por 
 \begin{tikzpicture}[
   font=\sffamily\tiny,
   every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  caja/.style={draw=black!35, fill=white, rounded corners=3pt, minimum width=22mm, minimum height=18mm,
+  caja/.style={draw=black!35, fill=white, rounded corners=3pt, minimum width=25mm, minimum height=23mm,
                line width=0.5pt},
-  texto/.style={align=center, text width=21mm, anchor=north, inner sep=0pt, text=tinta},
+  texto/.style={align=center, text width=23mm, anchor=north, inner sep=0pt, text=tinta},
   ruta/.style={rounded corners=5pt, line width=0.5pt},
   flujo/.style={-{Stealth[length=1.6mm]}, line width=0.7pt, tinta!80},
-  dato/.style={font=\sffamily\tiny, text=black!65, align=center, inner sep=1pt},
-  titulo/.style={font=\sffamily\scriptsize\bfseries, text=tinta, anchor=north west}
+  dato/.style={font=\sffamily\tiny, text=black!65, align=center, inner sep=1.5pt},
+  titulo/.style={font=\sffamily\scriptsize\bfseries, text=tinta, anchor=north west, inner sep=0pt}
 ]
-% etapa{nombre}{x}{y}{pictograma}{título}{detalle}
+% etapa{nombre}{x}{y}{pictograma}{título}{detalle}: caja de 25 x 23 mm centrada en (x,y)
 \newcommand{\etapa}[6]{%
   \node[caja] (#1) at (#2,#3) {};
-  \pic at (#2,#3+0.52) {#4};
-  \node[texto] at (#2,#3+0.15) {{\bfseries\scriptsize #5}\\[1pt]{\color{black!60}#6}};
+  \pic at (#2,#3+0.78) {#4};
+  \node[texto] at (#2,#3+0.4) {{\bfseries\scriptsize #5}\\[2pt]{\color{black!60}#6}};
 }
-% Rutas
-\fill[capaia, ruta] (2.45,0.6) rectangle (9.85,3.2);
-\node[titulo] at (2.53,3.15) {Ruta textual};
-\fill[capacanales, ruta] (2.45,-3.2) rectangle (9.85,-0.6);
-\node[titulo] at (2.53,-0.65) {Ruta visual};
+\def\xF{1.3} \def\xA{4.05} \def\xB{6.8} \def\xC{9.55} \def\xL{11.3} \def\xR{12.85}
+\def\yT{1.95} \def\yV{-1.95}
+
+% Rutas (bandas): 0.15 cm debajo de las cajas y 0.5 cm arriba para el título
+\fill[capaia, ruta] (2.68,\yT-1.3) rectangle (10.92,\yT+1.65);
+\node[titulo] at (2.8,\yT+1.53) {Ruta textual};
+\fill[capacanales, ruta] (2.68,\yV-1.3) rectangle (10.92,\yV+1.65);
+\node[titulo] at (2.8,\yV+1.53) {Ruta visual};
 
 % Entradas
-\etapa{foto}{1.1}{0}{foto}{Foto del cliente}{JPG, PNG o WEBP (hasta 5 MB)}
-\etapa{texto}{6.15}{4.35}{burbuja}{Mensaje}{texto del cliente, si lo hay}
+\etapa{foto}{\xF}{0}{foto}{Foto del cliente}{JPG, PNG o WEBP,\\ hasta 5 MB}
+\node[caja, minimum height=17mm] (texto) at (\xB,4.95) {};
+\pic at (\xB,5.4) {burbuja};
+\node[texto] at (\xB,5.05) {{\bfseries\scriptsize Mensaje}\\[2pt]{\color{black!60}texto del cliente,\\ si lo hay}};
 % Ruta textual
-\etapa{mm}{3.7}{1.8}{nube}{Modelo multimodal}{descripción JSON validada}
-\etapa{e5}{6.15}{1.8}{red}{E5 (consulta)}{mensaje + descripción, vector de 768 dim.}
-\etapa{bt}{8.6}{1.8}{bd}{Búsqueda textual}{10 productos más cercanos por coseno}
+\etapa{mm}{\xA}{\yT}{nube}{Modelo\\ multimodal}{descripción en\\ JSON validada}
+\etapa{e5}{\xB}{\yT}{red}{E5 (consulta)}{mensaje + descripción\\ $\rightarrow$ vector de 768 dim.}
+\etapa{bt}{\xC}{\yT}{bd}{Búsqueda\\ textual}{10 productos más\\ cercanos por coseno}
 % Ruta visual
-\etapa{clip}{3.7}{-1.9}{red}{CLIP ViT-B/32}{vector normalizado de 512 dim.}
-\etapa{bv}{8.6}{-1.9}{bd}{Búsqueda visual}{10 productos (la foto más parecida de cada uno)}
+\etapa{clip}{\xA}{\yV}{red}{CLIP ViT-B/32}{vector normalizado\\ de 512 dim.}
+\etapa{bv}{\xC}{\yV}{bd}{Búsqueda\\ visual}{10 productos, cada uno\\ por su foto más parecida}
 % Fusión y salida
-\etapa{rrf}{12.68}{0.3}{engranaje}{Fusión RRF}{constante $k = 60$}
-\etapa{top}{12.68}{3.15}{etiqueta}{5 productos}{al contexto, con precio y stock vigentes}
+\etapa{rrf}{\xR}{0}{engranaje}{Fusión RRF}{constante $k = 60$}
+\etapa{top}{\xR}{3.15}{etiqueta}{5 productos}{al contexto, con precio\\ y stock vigentes}
 
+% Flujos
 \draw[flujo] (foto.north) |- (mm.west);
 \draw[flujo] (foto.south) |- (clip.west);
 \draw[flujo] (texto.south) -- (e5.north);
 \draw[flujo] (mm) -- (e5);
 \draw[flujo] (e5) -- (bt);
-\draw[flujo] (clip) -- node[dato, above=1.5mm] {vector de la foto} (bv);
-\draw[flujo] (bt.east) -- node[dato, above] {$R_t$} ([yshift=-1.5mm]rrf.west |- bt.east) -- ([yshift=4mm]rrf.west);
-\draw[flujo] (bv.east) -- node[dato, below] {$R_v$} ++(1.15,0) |- ([yshift=-4mm]rrf.west);
+\draw[flujo] (clip) -- node[dato, above] {vector de la foto} (bv);
+\draw[flujo] (bt.east) -- node[dato, above] {$R_t$} (\xL,\yT) |- ([yshift=4mm]rrf.west);
+\draw[flujo] (bv.east) -- node[dato, below] {$R_v$} (\xL,\yV) |- ([yshift=-4mm]rrf.west);
 \draw[flujo] (rrf) -- (top);
 
 % Estrategias
-\node[anchor=north west, align=left, text width=28mm, font=\sffamily\tiny, text=tinta] at (10.95,-0.85)
+\node[anchor=north west, align=left, text width=26mm, font=\sffamily\tiny, text=tinta, inner sep=0pt]
+  at (\xL+0.35,-1.45)
   {\textbf{Estrategias}\\[2pt]
-   \texttt{clip}: solo $R_v$\\[1pt]
-   \texttt{descripcion}: solo $R_t$\\[1pt]
-   \texttt{fusion}: RRF de $R_t$ y $R_v$\\[3pt]
+   clip: solo $R_v$\\[1pt]
+   descripcion: solo $R_t$\\[1pt]
+   fusion: RRF de $R_t$ y $R_v$\\[3pt]
    \textcolor{black!60}{Sin foto o con la visión desactivada, la ruta textual busca solo el mensaje.}};
 \end{tikzpicture}
 \notafig{$R_t$ y $R_v$ son los rankings de la ruta textual y de la ruta visual. La descripción generada por el modelo multimodal se entrega también al modelo que genera la respuesta. dim. = dimensiones.}{Elaboración propia.}
@@ -2469,74 +2481,75 @@ El PMV se despliega en un solo servidor con Docker (Merkel, 2014), mediante un a
 \begin{tikzpicture}[
   font=\sffamily\tiny,
   every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  cont/.style={draw=black!40, fill=white, rounded corners=3pt, minimum width=34mm,
-               minimum height=27mm, line width=0.6pt},
-  texto/.style={align=center, text width=33mm, anchor=north, inner sep=0pt, text=tinta},
-  ext/.style={draw=black!40, dashed, fill=capaexterna, rounded corners=3pt, minimum width=30mm,
+  cont/.style={draw=black!40, fill=white, rounded corners=3pt, minimum width=37mm,
+               minimum height=29mm, line width=0.6pt},
+  texto/.style={align=center, text width=35mm, anchor=north, inner sep=0pt, text=tinta},
+  ext/.style={draw=black!40, dashed, fill=capaexterna, rounded corners=3pt, minimum width=33mm,
               minimum height=15mm, line width=0.5pt},
   vol/.style={cylinder, shape border rotate=90, aspect=0.25, draw=black!45, fill=capadatos,
-              minimum width=27mm, minimum height=10mm, align=center, text width=25mm,
+              minimum width=26mm, minimum height=11mm, align=center, text width=25mm,
               inner sep=1pt, text=tinta, line width=0.5pt},
   doble/.style={{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, line width=0.7pt, tinta!75},
   flujo/.style={-{Stealth[length=1.5mm]}, line width=0.7pt, tinta!75},
   monta/.style={line width=0.6pt, dashed, tinta!55},
-  rotulo/.style={font=\sffamily\tiny, text=black!65, align=center, inner sep=1pt, fill=white,
-                 fill opacity=0.9, text opacity=1}
+  rotulo/.style={font=\sffamily\tiny, text=black!65, align=center, inner sep=1.5pt}
 ]
+\def\xA{2.1} \def\xB{7.0} \def\xC{11.9} \def\yS{-5.3} \def\yV{-9.0}
 % contenedor{nombre}{x}{y}{título}{líneas}
 \newcommand{\contenedor}[5]{%
   \node[cont] (#1) at (#2,#3) {};
-  \pic at (#2,#3+0.88) {contenedor};
-  \node[texto] at (#2,#3+0.5) {{\bfseries\scriptsize #4}\\[2pt]#5};
+  \pic at (#2,#3+1.0) {contenedor};
+  \node[texto] at (#2,#3+0.62) {{\bfseries\scriptsize #4}\\[3pt]#5};
 }
 % externo{nombre}{x}{y}{pictograma}{título}{detalle}
 \newcommand{\externo}[6]{%
   \node[ext] (#1) at (#2,#3) {};
   \pic at (#2,#3+0.38) {#4};
-  \node[texto, text width=28mm] at (#2,#3+0.02) {{\bfseries #5}\\{\color{black!60}#6}};
+  \node[texto, text width=31mm] at (#2,#3+0.02) {{\bfseries #5}\\[1pt]{\color{black!60}#6}};
 }
+
 % Exterior
-\node[align=center, text=tinta, font=\sffamily\tiny\bfseries] (cli) at (2.2,1.65) {Cliente en Telegram};
-\pic at (0.95,1.65) {telefono};
-\externo{tg}{2.2}{0}{avion}{API de bots de Telegram}{HTTPS · sondeo largo}
-\node[align=center, text=tinta, font=\sffamily\tiny\bfseries] (nav) at (6.9,0.2)
-  {Navegador web\\[-1pt]{\mdseries\color{black!60}cliente y}\\[-1pt]{\mdseries\color{black!60}microemprendedor}};
-\pic at (6.9,0.9) {navegador};
-\externo{llm}{11.6}{0}{nube}{API del modelo multimodal}{Gemini u OpenAI · HTTPS}
-\externo{hf}{11.6}{-1.9}{nube}{Hugging Face Hub}{descarga única de E5 y CLIP}
+\node[text=tinta, font=\sffamily\tiny\bfseries] (cli) at (\xA+0.3,1.75) {Cliente en Telegram};
+\pic at (\xA-1.0,1.75) {telefono};
+\externo{tg}{\xA}{0}{avion}{API de bots de Telegram}{HTTPS, sondeo largo}
+\pic at (\xB,0.75) {navegador};
+\node[align=center, text=tinta, font=\sffamily\tiny\bfseries, anchor=north] (nav) at (\xB,0.38)
+  {Navegador web\\[1pt]{\mdseries\color{black!60}cliente y}\\{\mdseries\color{black!60}microemprendedor}};
+\externo{llm}{\xC}{0}{nube}{API del modelo multimodal}{Gemini u OpenAI, HTTPS}
+\externo{hf}{\xC}{-2.0}{nube}{Hugging Face Hub}{descarga única de E5 y CLIP}
 
 % Servidor
-\fill[capaaplicacion!45, rounded corners=6pt, draw=black!40, line width=0.6pt] (0,-2.95) rectangle (13.78,-10.55);
-\node[anchor=north west, font=\sffamily\scriptsize\bfseries, text=tinta] at (0.12,-3.0) {Servidor con Docker Engine (docker compose up)};
+\fill[capaaplicacion!45, rounded corners=6pt, draw=black!40, line width=0.6pt] (0,-3.15) rectangle (14.0,-10.75);
+\node[anchor=north west, font=\sffamily\scriptsize\bfseries, text=tinta] at (0.12,-3.2) {Servidor con Docker Engine (docker compose up)};
 
-\contenedor{bot}{2.2}{-5.25}{telegram}{imagen vende-pmv:local\\ módulo app.canales.telegram\\ cliente HTTP (httpx), sin modelos\\ se reinicia si falla}
-\contenedor{app}{6.9}{-5.25}{app}{imagen vende-pmv:local\\ (base python:3.12-slim)\\ migraciones con Alembic, luego\\ uvicorn + FastAPI, puerto 8000\\ E5 y CLIP en CPU (PyTorch)}
-\contenedor{db}{11.6}{-5.25}{db}{imagen pgvector/pgvector:pg16\\ PostgreSQL 16 + pgvector\\ puerto 5432\\ salud: pg\_isready}
+\contenedor{bot}{\xA}{\yS}{telegram}{imagen vende-pmv:local\\ módulo app.canales.telegram\\ cliente HTTP (httpx), sin modelos\\ se reinicia si falla}
+\contenedor{app}{\xB}{\yS}{app}{imagen vende-pmv:local\\ (base python:3.12-slim)\\ migraciones con Alembic\\ uvicorn + FastAPI, puerto 8000\\ E5 y CLIP en CPU (PyTorch)}
+\contenedor{db}{\xC}{\yS}{db}{imagen pgvector/pgvector:pg16\\ PostgreSQL 16 + pgvector\\ puerto 5432\\ salud: pg\_isready}
 
-% Volúmenes y secretos
-\node[draw=black!45, fill=white, rounded corners=2pt, minimum width=29mm, minimum height=11mm, line width=0.5pt] (env) at (2.2,-9.15) {};
-\pic at (1.15,-9.15) {documento};
-\node[align=left, text width=19mm, text=tinta] at (2.6,-9.15) {\textbf{.env} (secretos)\\ claves de API y token del bot};
-\node[vol] (cache) at (5.35,-9.15) {\textbf{cache\_modelos}\\ /cache/huggingface};
-\node[vol] (medios) at (8.45,-9.15) {\textbf{medios}\\ /datos/medios};
-\node[vol] (datos) at (11.6,-9.15) {\textbf{datos\_db}\\ /var/lib/postgresql/data};
+% Volúmenes y secretos, debajo de su contenedor
+\node[draw=black!45, fill=white, rounded corners=2pt, minimum width=30mm, minimum height=11mm, line width=0.5pt] (env) at (\xA,\yV) {};
+\pic at (\xA-1.0,\yV) {documento};
+\node[align=left, text width=21mm, text=tinta] at (\xA+0.35,\yV) {\textbf{.env} (secretos)\\ claves de API y token del bot};
+\node[vol] (cache) at (\xB-1.55,\yV) {\textbf{cache\_modelos}\\ /cache/huggingface};
+\node[vol] (medios) at (\xB+1.55,\yV) {\textbf{medios}\\ /datos/medios};
+\node[vol] (datos) at (\xC,\yV) {\textbf{datos\_db}\\ /var/lib/postgresql/data};
 
 % Comunicación
-\draw[doble] (cli.south) -- (tg.north);
-\draw[doble] (tg) -- node[rotulo] {getUpdates\\ sendMessage} (bot);
-\draw[doble] (nav.south) -- node[rotulo, pos=0.62] {HTTP, puerto 8000\\ /panel y /chat} (app);
-\draw[flujo] (bot) -- node[rotulo, above=1pt] {API de\\ mensajes} (app);
-\draw[doble] (app) -- node[rotulo, above=1pt] {SQL y\\ pgvector} (db);
-\draw[flujo] ([xshift=12.5mm]app.north) |- node[rotulo, pos=0.8] {HTTPS} (llm.west);
-\draw[flujo, dashed] ([xshift=15.5mm]app.north) |- node[rotulo, pos=0.86] {primer arranque} (hf.west);
-% Montajes
+\draw[doble] (\xA,1.45) -- (tg.north);
+\draw[doble] (tg) -- node[rotulo, fill=white] {getUpdates\\ sendMessage} (bot);
+\draw[doble] (nav.south) -- node[rotulo, fill=white, pos=0.55] {HTTP, puerto 8000\\ /panel y /chat} (app);
+\draw[flujo] (bot) -- node[rotulo, above=2pt] {API de\\ mensajes} (app);
+\draw[doble] (app) -- node[rotulo, above=2pt] {SQL y\\ pgvector} (db);
+\draw[flujo] ([xshift=13.5mm]app.north) |- node[rotulo, above, pos=0.75] {HTTPS} (llm.west);
+\draw[flujo, dashed] ([xshift=16.5mm]app.north) |- node[rotulo, above, pos=0.75] {primer arranque} (hf.west);
+% Montajes: líneas verticales hacia cada contenedor
 \draw[monta] (env.north) -- (bot.south);
-\draw[monta] (env.north east) -- ([xshift=-12mm]app.south);
-\draw[monta] (cache.north) -- ([xshift=-5mm]app.south);
-\draw[monta] (medios.north) -- ([xshift=8mm]app.south);
+\draw[monta] (cache.north) -- (cache.north |- app.south);
+\draw[monta] (medios.north) -- (medios.north |- app.south);
 \draw[monta] (datos.north) -- (db.south);
-\node[font=\sffamily\tiny, text=black!60, align=left, anchor=north west, text width=130mm] at (0.15,-10.05)
-  {Arranque: db sano $\rightarrow$ app sana (GET /salud) $\rightarrow$ telegram. Discontinuas: volúmenes y archivo montados.};
+\draw[monta] (env.south) -- ++(0,-0.4) -| (app.south);
+\node[font=\sffamily\tiny, text=black!60, anchor=south west, inner sep=0pt] at (0.15,-10.62)
+  {Arranque: db sano $\rightarrow$ app sana (GET /salud) $\rightarrow$ telegram. Líneas discontinuas: volúmenes y archivo montados.};
 \end{tikzpicture}
 \notafig{Los recuadros con línea discontinua son servicios externos. Los volúmenes conservan los datos, las fotografías y los modelos descargados cuando los contenedores se reconstruyen; el archivo de secretos no forma parte del repositorio.}{Elaboración propia.}
 \end{figure}
