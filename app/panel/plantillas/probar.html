@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Probar asistente · {{ negocio.nombre }}{% endblock %}
+{% block contenido %}
+<h1>Prueba tu asistente</h1>
+<section>
+  <p class="ayuda">Escríbele como lo haría un cliente: pregunta por un producto, una talla o un
+    precio, o envíale una foto. Responde con tu catálogo y tu stock actuales.</p>
+  <iframe src="/chat/{{ negocio.slug }}" title="Chat de prueba del asistente"></iframe>
+</section>
+<section>
+  <h2>Enlace para tus clientes</h2>
+  <p class="ayuda">Comparte este enlace para que te escriban por el chat web.</p>
+  <input type="text" id="enlace" value="{{ url_chat }}" readonly onclick="this.select()">
+  <div class="acciones">
+    <button type="button" class="secundario" onclick="navigator.clipboard.writeText(document.getElementById('enlace').value).then(() => this.textContent = 'Enlace copiado')">Copiar enlace</button>
+    <a href="/chat/{{ negocio.slug }}" target="_blank" rel="noopener">Abrir en otra pestaña</a>
+  </div>
+</section>
+{% endblock %}

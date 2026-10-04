@@ -1,59 +1,42 @@
 {% extends "base.html" %}
-{% block titulo %}{{ negocio.nombre }}{% endblock %}
+{% block titulo %}Mi negocio · {{ negocio.nombre }}{% endblock %}
 {% block contenido %}
-<h1>{{ negocio.nombre }}</h1>
-{% if guardado %}<p class="ok">Cambios guardados.</p>{% endif %}
+<h1>Mi negocio</h1>
+{% if guardado %}<p class="ok">Cambios guardados. Tu asistente ya los usa.</p>{% endif %}
+{% if error == "nombre" %}<p class="error">Escribe el nombre del negocio.</p>{% endif %}
 
 <section>
-  <h2>Productos</h2>
-  {% if negocio.productos %}
-  <div class="tabla"><table>
-    <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Variantes</th><th>Stock total</th></tr>
-    {% for p in negocio.productos %}
-    <tr>
-      <td><a href="/panel/{{ negocio.slug }}/productos/{{ p.id }}">{{ p.nombre }}</a></td>
-      <td>{{ p.categoria }}</td>
-      <td class="precio">S/ {{ "%.2f"|format(p.precio) }}</td>
-      <td>{{ p.variantes|length }}</td>
-      <td>{{ p.variantes|sum(attribute="stock") }}</td>
-    </tr>
-    {% endfor %}
-  </table></div>
-  {% else %}<p>Aún no hay productos.</p>{% endif %}
-  <div class="acciones">
-    <a class="boton" href="/panel/{{ negocio.slug }}/productos/desde-foto">Agregar desde una foto</a>
-    <a class="boton secundario" href="/panel/{{ negocio.slug }}/productos/nuevo">Agregar manualmente</a>
-  </div>
+  <h2>Nombre</h2>
+  <form method="post" action="/panel/{{ negocio.slug }}/nombre">
+    <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+    <label for="nombre">Nombre del negocio <span class="ayuda">Así se presenta el asistente con tus clientes.</span></label>
+    <input type="text" id="nombre" name="nombre" required maxlength="120" value="{{ negocio.nombre }}">
+    <div class="acciones"><button type="submit">Guardar nombre</button></div>
+  </form>
 </section>
 
-<section>
-  <h2>Tono de comunicación</h2>
+<section id="tono">
+  <h2>Cómo habla tu asistente</h2>
   <form method="post" action="/panel/{{ negocio.slug }}/tono">
     <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
-    <label for="tono">¿Cómo quieres que el asistente hable con tus clientes?
+    <label for="tono-texto">Tono de comunicación
       <span class="ayuda">Ejemplo: cercano y alegre, tutea, usa emojis con moderación.</span></label>
-    <textarea id="tono" name="tono" maxlength="500">{{ negocio.tono }}</textarea>
+    <textarea id="tono-texto" name="tono" maxlength="500">{{ negocio.tono }}</textarea>
     <div class="acciones"><button type="submit">Guardar tono</button></div>
   </form>
 </section>
 
 <section>
-  <h2>Políticas del negocio</h2>
+  <h2>Envíos, horario y pagos</h2>
+  <p class="ayuda">El asistente usa estos textos para responder. Escribe como se lo dirías a un
+    cliente; deja en blanco lo que no aplique.</p>
   <form method="post" action="/panel/{{ negocio.slug }}/politicas">
     <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
     {% for tipo, etiqueta in etiquetas.items() %}
     <label for="pol-{{ tipo }}">{{ etiqueta }}</label>
-    <textarea id="pol-{{ tipo }}" name="{{ tipo }}" maxlength="2000">{{ politicas.get(tipo, "") }}</textarea>
+    <textarea id="pol-{{ tipo }}" name="{{ tipo }}" maxlength="2000" placeholder="{{ ejemplos.get(tipo, '') }}">{{ politicas.get(tipo, "") }}</textarea>
     {% endfor %}
-    <p class="ayuda">Deja en blanco lo que no aplique.</p>
-    <div class="acciones"><button type="submit">Guardar políticas</button></div>
+    <div class="acciones"><button type="submit">Guardar</button></div>
   </form>
-</section>
-
-<section>
-  <h2>Prueba tu asistente</h2>
-  <p class="ayuda">Así responderá a tus clientes con tu catálogo actual.
-    <a href="/chat/{{ negocio.slug }}" target="_blank">Abrir en otra pestaña</a></p>
-  <iframe src="/chat/{{ negocio.slug }}" title="Vista previa del asistente"></iframe>
 </section>
 {% endblock %}

@@ -1,4 +1,5 @@
 import re
+from decimal import Decimal
 
 import pytest
 from fastapi.testclient import TestClient
@@ -110,8 +111,9 @@ def test_panel_flujo_completo(cliente, sesiones):
     assert r.status_code == 303
     url_producto = r.headers["location"].split("?")[0]
 
-    pagina = cliente.get("/panel/moda-demo").text
-    assert "Casaca jean" in pagina and "Delivery en Lima" in pagina and "alegre, tutea" in pagina
+    assert "Casaca jean" in cliente.get("/panel/moda-demo").text
+    pagina = cliente.get("/panel/moda-demo/negocio").text
+    assert "Delivery en Lima" in pagina and "alegre, tutea" in pagina
 
     with sesiones() as s:
         negocio = s.scalar(select(Negocio).where(Negocio.slug == "moda-demo"))
@@ -265,3 +267,77 @@ def test_precarga_los_modelos_al_arrancar(config, sesiones, tmp_path):
     assert cargados == []
     with TestClient(app):
         assert cargados == ["texto", "imagen"]
+
+
+# Secciones del panel para la prueba de usabilidad -----------------------------------------
+def test_panel_pasos_pendientes(panel, sesiones, tienda):
+    pagina = panel.get("/panel/tienda-prueba").text
+    # La tienda de prueba tiene productos sin foto, envío, sin horario y con tono.
+    assert "Prepara tu asistente" in pagina and "(3 de 5 listos)" in pagina
+    assert "Sube una foto de cada producto (faltan 3)" in pagina
+    assert 'href="/panel/tienda-prueba/negocio#pol-horario"' in pagina
+    panel.post("/panel/tienda-prueba/politicas", data={"envio": "x", "horario": "9 a 6"})
+    assert "(4 de 5 listos)" in panel.get("/panel/tienda-prueba").text
+
+
+def test_panel_lista_productos_con_stock(panel):
+    pagina = panel.get("/panel/tienda-prueba").text
+    assert 'id="buscar"' in pagina
+    assert 'data-buscar="jean skinny tiro alto jeans"' in pagina
+    # Jean: 2 + 1 en stock; vestido: 4.
+    assert "3 en stock" in pagina and "4 en stock" in pagina and "Quedan pocas" not in pagina
+    assert 'aria-current="page">Productos' in pagina
+
+
+def test_panel_stock_rapido(panel, sesiones):
+    from app.datos.modelos import Variante
+
+    pagina = panel.get("/panel/tienda-prueba/stock").text
+    assert "Guardar stock" in pagina and 'aria-current="page">Stock' in pagina
+    with sesiones() as s:
+        ids = s.scalars(select(Variante.id).order_by(Variante.id)).all()
+    datos = {f"stock-{ids[0]}": "10", f"stock-{ids[1]}": " 0 ", "stock-99999": "7"}
+    r = panel.post("/panel/tienda-prueba/stock", data=datos, follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"].endswith("/stock?guardado=1")
+    with sesiones() as s:
+        stocks = {v.id: v.stock for v in s.scalars(select(Variante))}
+    assert stocks[ids[0]] == 10 and stocks[ids[1]] == 0 and stocks[ids[2]] == 5
+
+    r = panel.post("/panel/tienda-prueba/stock", data={f"stock-{ids[0]}": "-1"})
+    assert r.status_code == 422 and "Polo básico cuello redondo (M · negro)" in r.text
+    assert 'value="-1"' in r.text
+    with sesiones() as s:
+        assert s.get(Variante, ids[0]).stock == 10
+
+
+def test_panel_stock_de_otro_negocio_no_cambia(panel, sesiones, catalogo):
+    from app.catalogo.servicio import DatosProducto, DatosVariante
+    from app.datos.modelos import Variante
+
+    with sesiones() as s:
+        otro = catalogo.crear_negocio(s, "Otra Tienda")
+        producto = catalogo.guardar_producto(
+            s, otro, DatosProducto("Gorra", Decimal("10"), variantes=[DatosVariante("U", "", 3)])
+        )
+        s.commit()
+        ajena = producto.variantes[0].id
+    panel.post("/panel/tienda-prueba/stock", data={f"stock-{ajena}": "0"})
+    with sesiones() as s:
+        assert s.get(Variante, ajena).stock == 3
+
+
+def test_panel_cambiar_nombre(panel, sesiones):
+    r = panel.post("/panel/tienda-prueba/nombre", data={"nombre": "Tienda Nueva"})
+    assert "Cambios guardados" in r.text and 'value="Tienda Nueva"' in r.text
+    r = panel.post("/panel/tienda-prueba/nombre", data={"nombre": " "})
+    assert "Escribe el nombre del negocio" in r.text
+    with sesiones() as s:
+        negocio = s.scalar(select(Negocio))
+        # El slug (dirección del chat) no cambia.
+        assert negocio.nombre == "Tienda Nueva" and negocio.slug == "tienda-prueba"
+
+
+def test_panel_probar_asistente(panel):
+    pagina = panel.get("/panel/tienda-prueba/probar").text
+    assert '<iframe src="/chat/tienda-prueba"' in pagina
+    assert 'value="http://testserver/chat/tienda-prueba"' in pagina

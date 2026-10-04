@@ -282,3 +282,21 @@ al PMV solo si Miller lo pide.
     manifiesto con la semilla y las huellas SHA-256 de entrada y salida.
   - *`config/evaluacion.yaml` aparte:* la partición y las repeticiones no cambian las
     respuestas del agente, así que no entran en la huella de la configuración.
+
+- **2026-10-04 — Panel para la prueba de usabilidad (sprint 3, D2).**
+  - *Secciones:* el panel pasó de una sola página larga (20 productos empujaban el tono y las
+    políticas fuera de la vista en el celular) a cuatro secciones con navegación fija:
+    Productos, Stock, Mi negocio y Probar. Cada tarea de configuración de la prueba de
+    usabilidad (D2.2–D2.4) empieza en una sección con nombre propio.
+  - *Revisión de D2.1 (parámetros configurables sin código):* catálogo (productos, variantes,
+    fotos, características, alta desde foto con IA), precios (del producto y por variante),
+    envío, horario, pagos, cambios, tono y nombre del negocio se editan en el panel. A = 0
+    parámetros que requieran código; el nombre del negocio no se podía cambiar tras el registro
+    y se agregó.
+  - *Stock rápido:* una página con todas las variantes y un solo botón para guardar; no
+    reindexa porque el stock se lee vigente al responder.
+  - *Ayudas:* lista "Prepara tu asistente" con lo que falta (productos, fotos, envío, horario,
+    tono) y enlaces directos; ejemplos en cada política; búsqueda de productos sin tildes.
+  - *Celular:* productos como tarjetas con miniatura, precio y stock (aviso de agotado o de
+    pocas unidades) y variantes del formulario como tarjetas con etiqueta en cada campo;
+    revisado en un viewport de 375 × 812.

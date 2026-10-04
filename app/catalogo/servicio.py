@@ -114,6 +114,14 @@ class ServicioCatalogo:
         return negocio
 
     @staticmethod
+    def actualizar_nombre(negocio: Negocio, nombre: str) -> None:
+        """Cambia el nombre visible; el slug (la dirección del chat) se mantiene."""
+        nombre = nombre.strip()
+        if not nombre:
+            raise ErrorValidacion("Falta el nombre del negocio.")
+        negocio.nombre = nombre[:120]
+
+    @staticmethod
     def actualizar_tono(negocio: Negocio, tono: str) -> None:
         negocio.tono = tono.strip()
 

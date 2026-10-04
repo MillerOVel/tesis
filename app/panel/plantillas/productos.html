@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block titulo %}{{ negocio.nombre }}{% endblock %}
+{% block contenido %}
+<h1>{{ negocio.nombre }}</h1>
+
+{% set faltan = pasos|rejectattr("listo")|list %}
+{% if faltan %}
+<section aria-labelledby="titulo-pasos">
+  <h2 id="titulo-pasos">Prepara tu asistente <span class="ayuda">({{ pasos|length - faltan|length }} de {{ pasos|length }} listos)</span></h2>
+  <ul class="pasos">
+    {% for paso in pasos %}
+    <li class="{{ 'hecho' if paso.listo else '' }}">
+      {% if paso.listo %}<span aria-hidden="true">✓</span> {{ paso.texto }}
+      {% else %}<span aria-hidden="true">○</span> <a href="{{ paso.url }}">{{ paso.texto }}</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section>
+  <h2>Productos <span class="ayuda">({{ negocio.productos|length }})</span></h2>
+  <div class="acciones">
+    <a class="boton" href="/panel/{{ negocio.slug }}/productos/desde-foto">+ Agregar desde una foto</a>
+    <a class="boton secundario" href="/panel/{{ negocio.slug }}/productos/nuevo">Agregar sin foto</a>
+  </div>
+  <p class="ayuda">Con una foto, la inteligencia artificial completa el nombre, la categoría y los
+    colores; tú solo revisas y pones el precio y el stock.</p>
+  {% if negocio.productos %}
+  <label for="buscar">Buscar producto</label>
+  <input type="search" id="buscar" placeholder="Nombre o categoría, por ejemplo «jean»" autocomplete="off">
+  <ul class="tarjetas" id="lista-productos">
+    {% for p in negocio.productos %}
+    {% set stock = p.variantes|sum(attribute="stock") %}
+    <li data-buscar="{{ (p.nombre ~ ' ' ~ p.categoria)|lower }}">
+      <a href="/panel/{{ negocio.slug }}/productos/{{ p.id }}">
+        {% if p.imagenes %}<img src="/medios/{{ p.imagenes[0].ruta }}" alt="" loading="lazy">
+        {% else %}<span class="sin-foto">Sin foto</span>{% endif %}
+        <span class="datos">
+          <strong>{{ p.nombre }}</strong>
+          <span class="ayuda">{{ p.categoria or "Sin categoría" }} · {{ p.variantes|length }} variante{{ "s" if p.variantes|length != 1 }}</span>
+          <span><span class="precio">S/ {{ "%.2f"|format(p.precio) }}</span> ·
+            {% if p.variantes and stock == 0 %}<span class="etiqueta agotado">Agotado</span>
+            {% elif p.variantes %}{{ stock }} en stock{% if stock <= 2 %} <span class="etiqueta pocas">Quedan pocas</span>{% endif %}
+            {% else %}<span class="ayuda">sin tallas ni colores</span>{% endif %}
+          </span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <p id="sin-resultados" class="ayuda" hidden>Ningún producto coincide con la búsqueda.</p>
+  {% else %}
+  <p>Aún no tienes productos. Empieza subiendo la foto de uno.</p>
+  {% endif %}
+</section>
+
+<style>
+  .pasos { list-style: none; padding: 0; margin: 0; }
+  .pasos li { padding: 6px 0; }
+  .pasos li.hecho { color: var(--ok); }
+  .tarjetas { list-style: none; padding: 0; margin: 12px 0 0; }
+  .tarjetas li { border-bottom: 1px solid var(--borde); }
+  .tarjetas a { display: flex; gap: 12px; padding: 10px 0; color: inherit; text-decoration: none; align-items: center; }
+  .tarjetas img, .sin-foto { width: 64px; height: 64px; flex: none; border-radius: 6px; object-fit: cover; border: 1px solid var(--borde); }
+  .sin-foto { display: flex; align-items: center; justify-content: center; font-size: .75rem; color: var(--texto2); background: var(--suave); }
+  .datos { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .datos strong { color: var(--acento); }
+</style>
+<script>
+  // Búsqueda en la lista, sin distinguir tildes ni mayúsculas.
+  const quitarTildes = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const buscar = document.getElementById("buscar");
+  if (buscar) {
+    buscar.addEventListener("input", () => {
+      const q = quitarTildes(buscar.value.trim());
+      let visibles = 0;
+      for (const li of document.querySelectorAll("#lista-productos li")) {
+        const coincide = quitarTildes(li.dataset.buscar).includes(q);
+        li.hidden = !coincide;
+        visibles += coincide;
+      }
+      document.getElementById("sin-resultados").hidden = visibles > 0;
+    });
+  }
+</script>
+{% endblock %}

@@ -58,6 +58,7 @@ async def obtener_negocio(
         if not cuentas.csrf_valido(abierta, enviado):
             raise HTTPException(403, "El formulario venció. Recarga la página y reintenta.")
     request.state.csrf = abierta.csrf
+    request.state.slug = negocio.slug
     return negocio
 
 
@@ -151,22 +152,125 @@ def salir(request: Request, sesion: Session = Depends(obtener_sesion)):
     return respuesta
 
 
-# Negocio ----------------------------------------------------------------------------------
-
-
+# Productos (inicio del panel) -------------------------------------------------------------
 @router.get("/{slug}", response_class=HTMLResponse)
+def ver_productos(request: Request, negocio: Negocio = Depends(obtener_negocio)):
+    return plantillas.TemplateResponse(
+        request,
+        "productos.html",
+        {"negocio": negocio, "pasos": pasos_configuracion(negocio)},
+    )
+
+
+def pasos_configuracion(negocio: Negocio) -> list[dict]:
+    """Lista de lo que falta para que el asistente responda bien (ayuda para el dueño)."""
+    politicas = {p.tipo for p in negocio.politicas}
+    sin_foto = sum(not p.imagenes for p in negocio.productos)
+    base = f"/panel/{negocio.slug}"
+    return [
+        {"listo": bool(negocio.productos), "texto": "Agrega tus productos",
+         "url": f"{base}/productos/desde-foto"},
+        {"listo": bool(negocio.productos) and sin_foto == 0,
+         "texto": "Sube una foto de cada producto"
+         + (f" (faltan {sin_foto})" if negocio.productos and sin_foto else ""),
+         "url": base},
+        {"listo": "envio" in politicas, "texto": "Escribe cómo haces los envíos",
+         "url": f"{base}/negocio#pol-envio"},
+        {"listo": "horario" in politicas, "texto": "Indica tu horario de atención",
+         "url": f"{base}/negocio#pol-horario"},
+        {"listo": bool(negocio.tono), "texto": "Elige cómo habla tu asistente",
+         "url": f"{base}/negocio#tono"},
+    ]  # fmt: skip
+
+
+# Stock rápido -----------------------------------------------------------------------------
+def _form_stock(request, negocio, error=None, enviado=None, status_code=200):
+    return plantillas.TemplateResponse(
+        request,
+        "stock.html",
+        {
+            "negocio": negocio,
+            "error": error,
+            "enviado": enviado or {},
+            "guardado": request.query_params.get("guardado"),
+        },
+        status_code=status_code,
+    )
+
+
+@router.get("/{slug}/stock", response_class=HTMLResponse)
+def ver_stock(request: Request, negocio: Negocio = Depends(obtener_negocio)):
+    return _form_stock(request, negocio)
+
+
+@router.post("/{slug}/stock")
+async def guardar_stock(
+    request: Request,
+    negocio: Negocio = Depends(obtener_negocio),
+    sesion: Session = Depends(obtener_sesion),
+):
+    """Actualiza el stock de todas las variantes en un solo envío. El stock se lee vigente al
+    responder, así que no hace falta reindexar."""
+    formulario = await request.form()
+    enviado = {k: str(v) for k, v in formulario.items() if k.startswith("stock-")}
+    nuevos, errores = {}, []
+    for producto in negocio.productos:
+        for variante in producto.variantes:
+            texto = enviado.get(f"stock-{variante.id}")
+            if texto is None:
+                continue
+            try:
+                nuevos[variante] = leer_stock(texto)
+            except ErrorValidacion as exc:
+                detalle = " · ".join(x for x in (variante.talla, variante.color) if x)
+                errores.append(f"{producto.nombre} ({detalle}): {exc}")
+    if errores:
+        return _form_stock(request, negocio, " ".join(errores), enviado, 422)
+    for variante, stock in nuevos.items():
+        variante.stock = stock
+    sesion.commit()
+    return ir(f"/panel/{negocio.slug}/stock?guardado=1")
+
+
+# Mi negocio: nombre, tono y políticas -----------------------------------------------------
+EJEMPLOS_POLITICA = {
+    "envio": "Ejemplo: Delivery en Lima en 24 a 48 horas, S/ 10. Provincias por Shalom, "
+    "pago al recoger.",
+    "horario": "Ejemplo: Lunes a sábado de 9:00 a 19:00.",
+    "pago": "Ejemplo: Yape, Plin y transferencia BCP.",
+    "cambios": "Ejemplo: Cambios de talla dentro de los 7 días, con etiqueta.",
+    "otro": "Cualquier otra cosa que tus clientes suelan preguntar.",
+}
+
+
+@router.get("/{slug}/negocio", response_class=HTMLResponse)
 def ver_negocio(request: Request, negocio: Negocio = Depends(obtener_negocio)):
-    politicas = {p.tipo: p.texto for p in negocio.politicas}
     return plantillas.TemplateResponse(
         request,
         "negocio.html",
         {
             "negocio": negocio,
-            "politicas": politicas,
+            "politicas": {p.tipo: p.texto for p in negocio.politicas},
             "etiquetas": ETIQUETAS_POLITICA,
+            "ejemplos": EJEMPLOS_POLITICA,
             "guardado": request.query_params.get("guardado"),
+            "error": request.query_params.get("error"),
         },
     )
+
+
+@router.post("/{slug}/nombre")
+def guardar_nombre(
+    nombre: str = Form(""),
+    negocio: Negocio = Depends(obtener_negocio),
+    sesion: Session = Depends(obtener_sesion),
+):
+    try:
+        ServicioCatalogo.actualizar_nombre(negocio, nombre)
+    except ErrorValidacion:
+        return ir(f"/panel/{negocio.slug}/negocio?error=nombre")
+    sesion.commit()
+    return ir(f"/panel/{negocio.slug}/negocio?guardado=nombre")
 
 
 @router.post("/{slug}/tono")
@@ -177,7 +281,7 @@ def guardar_tono(
 ):
     ServicioCatalogo.actualizar_tono(negocio, tono)
     sesion.commit()
-    return ir(f"/panel/{negocio.slug}?guardado=tono")
+    return ir(f"/panel/{negocio.slug}/negocio?guardado=tono")
 
 
 @router.post("/{slug}/politicas")
@@ -191,7 +295,20 @@ async def guardar_politicas(
     for tipo in TIPOS_POLITICA:
         catalogo.guardar_politica(sesion, negocio, tipo, str(formulario.get(tipo, "")))
     sesion.commit()
-    return ir(f"/panel/{negocio.slug}?guardado=politicas")
+    return ir(f"/panel/{negocio.slug}/negocio?guardado=politicas")
+
+
+# Probar el asistente ----------------------------------------------------------------------
+@router.get("/{slug}/probar", response_class=HTMLResponse)
+def probar(request: Request, negocio: Negocio = Depends(obtener_negocio)):
+    return plantillas.TemplateResponse(
+        request,
+        "probar.html",
+        {
+            "negocio": negocio,
+            "url_chat": str(request.base_url).rstrip("/") + f"/chat/{negocio.slug}",
+        },
+    )
 
 
 # Productos --------------------------------------------------------------------------------
