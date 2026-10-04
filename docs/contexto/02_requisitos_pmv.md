@@ -56,5 +56,13 @@ No cambiar fórmulas ni criterios sin actualizar la tesis.
 
 ## Formato de datos sugerido para el corpus (anonimizado)
 
-`id, negocio_id, tipo_consulta, texto, ruta_imagen (opcional), respuesta_referencia,
-productos_esperados, particion (desarrollo|evaluacion)`
+`id, negocio, tipo_consulta, texto, ruta_imagen, respuesta_referencia, productos_esperados,
+particion` (CSV UTF-8). Implementado en `app/evaluacion/corpus.py`:
+
+- `negocio`: slug del negocio en el PMV; `tipo_consulta`: disponibilidad, caracteristicas,
+  precio, recomendacion o imagen.
+- `ruta_imagen`: relativa a la carpeta del CSV, obligatoria si y solo si el tipo es imagen.
+- `productos_esperados`: nombres de productos del catálogo separados por `;` (vacío si lo
+  correcto es responder que no hay un producto así).
+- `particion`: desarrollo o evaluacion, la llena `python -m scripts.corpus particionar`.
+- El corpus real va en `datos_locales/corpus/` (fuera del repositorio).

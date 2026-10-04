@@ -1,0 +1,11 @@
+# Parámetros del protocolo de evaluación (docs/contexto/02_requisitos_pmv.md).
+# No cambian las respuestas del agente, por eso no entran en la huella de la configuración.
+
+particion:
+  # 20 % desarrollo / 80 % evaluación, estratificada por tipo de consulta (Raschka, 2018).
+  fraccion_desarrollo: 0.2
+  # Semilla fija: la misma partición en cualquier equipo.
+  semilla: 20261004
+
+# Ejecuciones por consulta; se reportan media y desviación estándar (Ouyang et al., 2025).
+repeticiones: 5

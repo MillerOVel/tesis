@@ -85,6 +85,20 @@ docker compose exec app python -m scripts.probar_fotos --estrategia clip --pausa
 docker compose exec app python -m scripts.probar_fotos --sin-vision --pausa 8
 ```
 
+### Corpus de consultas
+
+El corpus real (M2) va en `datos_locales/corpus/`, que no se sube al repositorio. Mientras se
+reúne, `datos_demo/corpus_sintetico/` tiene 60 consultas ficticias para desarrollo.
+
+```bash
+uv run python -m scripts.corpus validar datos_demo/corpus_sintetico/consultas.csv --catalogo
+uv run python -m scripts.corpus particionar datos_locales/corpus/consultas.csv
+```
+
+`validar` revisa el formato y, con `--catalogo`, que los negocios y productos esperados existan
+en la base. `particionar` aplica la partición 20/80 estratificada por tipo con la semilla de
+`config/evaluacion.yaml` y guarda un manifiesto con las huellas SHA-256; no rehace una partición.
+
 Para comparar modelos de embeddings (p. ej., `multilingual-e5-small`), cambiar
 `modelo_embeddings_texto` en `config/recuperacion.yaml` (o `modelo_embeddings_imagen` en
 `config/vision.yaml`) y ejecutar `uv run python -m scripts.reindexar`; cada modelo guarda su

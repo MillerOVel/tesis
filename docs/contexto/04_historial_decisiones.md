@@ -262,3 +262,23 @@ al PMV solo si Miller lo pide.
     hasta 5 MB como en el chat web).
   - *Token:* los registros de `httpx` se silencian en el bot porque incluyen la URL con el token,
     y los errores propios no la incluyen (hay una prueba para eso).
+
+- **2026-10-04 — Corpus: formato, partición y corpus sintético (sprint 3).**
+  - *Corpus sintético mientras se reúne M2:* Miller decidió avanzar con datos sintéticos. Las 60
+    consultas de `datos_demo/corpus_sintetico/` (12 por tipo) se escribieron sobre el catálogo
+    ficticio y solo sirven para construir y probar el cargador, la partición y el arnés. No se
+    usan para indicadores: la tesis exige consultas reales de M1, anonimizadas y con respuesta
+    de referencia confirmada por el dueño. Los conjuntos de datos publicados que cita la tesis
+    (U-NEED, VOGUE, MMD, Fashion IQ) no sirven como M2: otro idioma, otros catálogos y, en la
+    mayoría, datos de laboratorio, que la propia tesis señala como limitación.
+  - *Productos esperados por nombre:* se identifican por el nombre del producto en el catálogo
+    (comparación sin tildes ni mayúsculas) en lugar de un código, que el panel no pide. Si el
+    dueño renombra un producto, `scripts.corpus validar --catalogo` lo detecta.
+  - *Partición:* estratificada por tipo de consulta (Raschka, 2018), con el tipo "imagen" como
+    estrato, lo que conserva la proporción de consultas con imagen. En cada tipo se ordenan los
+    ids, se barajan con la semilla de `config/evaluacion.yaml` y van a desarrollo
+    round(n × 0.2) consultas, con la mitad redondeada hacia arriba. No se rehace: el script se
+    niega si el corpus ya tiene partición o si existe el archivo de salida, y guarda un
+    manifiesto con la semilla y las huellas SHA-256 de entrada y salida.
+  - *`config/evaluacion.yaml` aparte:* la partición y las repeticiones no cambian las
+    respuestas del agente, así que no entran en la huella de la configuración.

@@ -1,0 +1,42 @@
+{
+  "entrada": "consultas.csv",
+  "sha256_entrada": "d098d11105cfaae40f832522d7b342bda872bbe08035a9508ca35c6f30aadee4",
+  "salida": "consultas_particionado.csv",
+  "sha256_salida": "462491815112ad1f3b97040aaee2f925ad563c69a95c6dd1b70ce60b57853e70",
+  "fraccion_desarrollo": 0.2,
+  "semilla": 20261004,
+  "estratificada_por": "tipo_consulta",
+  "fecha": "2026-10-04T01:32:23+00:00",
+  "conteos": {
+    "disponibilidad": {
+      "total": 12,
+      "desarrollo": 2,
+      "evaluacion": 10
+    },
+    "caracteristicas": {
+      "total": 12,
+      "desarrollo": 2,
+      "evaluacion": 10
+    },
+    "precio": {
+      "total": 12,
+      "desarrollo": 2,
+      "evaluacion": 10
+    },
+    "recomendacion": {
+      "total": 12,
+      "desarrollo": 2,
+      "evaluacion": 10
+    },
+    "imagen": {
+      "total": 12,
+      "desarrollo": 2,
+      "evaluacion": 10
+    },
+    "total": {
+      "total": 60,
+      "desarrollo": 10,
+      "evaluacion": 50
+    }
+  }
+}
