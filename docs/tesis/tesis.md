@@ -47,7 +47,122 @@
 \usepackage[table]{xcolor}
 \usepackage{pdflscape}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,shapes.geometric,decorations.pathreplacing,calc,fit,backgrounds}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.multipart,decorations.pathreplacing,calc,fit,backgrounds,babel}
+% Pictogramas y colores de capa de los diagramas de arquitectura (Capítulo III)
+%---------------------------------------------- Pictogramas de los diagramas (Capitulo III)
+% Uso: \pic at (x,y) {usuario}; con color opcional: \pic {bd=capadatos!70!black};
+\definecolor{capausuarios}{RGB}{241,242,245}
+\definecolor{capacanales}{RGB}{226,236,250}
+\definecolor{capaaplicacion}{RGB}{234,231,252}
+\definecolor{capaia}{RGB}{252,240,222}
+\definecolor{capadatos}{RGB}{225,243,233}
+\definecolor{capaexterna}{RGB}{246,246,246}
+\definecolor{tinta}{RGB}{52,58,72}
+\tikzset{
+  pics/usuario/.style={code={
+    \fill[#1] (0,0.17) circle (0.11);
+    \fill[#1] (-0.2,-0.2) .. controls (-0.2,0.06) and (0.2,0.06) .. (0.2,-0.2) -- cycle;}},
+  pics/usuario/.default=tinta,
+  pics/navegador/.style={code={
+    \draw[#1, line width=0.7pt, fill=white, rounded corners=1.2pt] (-0.27,-0.2) rectangle (0.27,0.2);
+    \fill[#1] (-0.27,0.1) rectangle (0.27,0.2);
+    \foreach \x in {-0.21,-0.15,-0.09} \fill[white] (\x,0.15) circle (0.018);
+    \draw[#1!60, line width=0.6pt] (-0.18,0.01) -- (0.18,0.01) (-0.18,-0.08) -- (0.08,-0.08);}},
+  pics/navegador/.default=tinta,
+  pics/telefono/.style={code={
+    \draw[#1, line width=0.7pt, fill=white, rounded corners=2pt] (-0.14,-0.24) rectangle (0.14,0.24);
+    \fill[#1] (0,-0.19) circle (0.02);
+    \draw[#1!60, line width=0.5pt] (-0.08,0.13) -- (0.08,0.13) (-0.08,0.05) -- (0.05,0.05);}},
+  pics/telefono/.default=tinta,
+  pics/avion/.style={code={
+    \fill[#1] (-0.26,0.0) -- (0.27,0.21) -- (0.12,-0.21) -- (0.01,-0.04) -- cycle;
+    \draw[white, line width=0.6pt] (0.01,-0.04) -- (0.27,0.21);
+    \fill[#1!70!black] (0.01,-0.04) -- (0.0,-0.18) -- (0.07,-0.09) -- cycle;}},
+  pics/avion/.default=tinta,
+  pics/api/.style={code={
+    \node[text=#1, font=\sffamily\bfseries\large, inner sep=0pt] at (0,0) {\{\,\}};}},
+  pics/api/.default=tinta,
+  pics/panel/.style={code={
+    \draw[#1, line width=0.7pt, fill=white, rounded corners=1.2pt] (-0.27,-0.2) rectangle (0.27,0.2);
+    \fill[#1!25] (-0.27,-0.2) rectangle (-0.12,0.2);
+    \foreach \y in {0.09,-0.01,-0.11} {\draw[#1!55, line width=0.6pt] (-0.06,\y) -- (0.2,\y); \fill[#1] (0.06+\y*0.4,\y) circle (0.03);}}},
+  pics/panel/.default=tinta,
+  pics/burbuja/.style={code={
+    \fill[#1, rounded corners=2pt] (-0.25,-0.12) rectangle (0.25,0.2);
+    \fill[#1] (-0.15,-0.12) -- (-0.2,-0.24) -- (-0.04,-0.12) -- cycle;
+    \foreach \x in {-0.1,0,0.1} \fill[white] (\x,0.04) circle (0.025);}},
+  pics/burbuja/.default=tinta,
+  pics/etiqueta/.style={code={
+    \fill[#1, rounded corners=1pt] (-0.24,-0.13) -- (0.12,-0.13) -- (0.25,0) -- (0.12,0.13) -- (-0.24,0.13) -- cycle;
+    \fill[white] (0.11,0) circle (0.035);}},
+  pics/etiqueta/.default=tinta,
+  pics/candado/.style={code={
+    \draw[#1, line width=1.1pt] (-0.1,0.02) -- (-0.1,0.1) arc (180:0:0.1) -- (0.1,0.02);
+    \fill[#1, rounded corners=1pt] (-0.17,-0.2) rectangle (0.17,0.04);
+    \fill[white] (0,-0.08) circle (0.03);}},
+  pics/candado/.default=tinta,
+  pics/barras/.style={code={
+    \fill[#1] (-0.2,-0.18) rectangle (-0.1,0.0) (-0.05,-0.18) rectangle (0.05,0.16) (0.1,-0.18) rectangle (0.2,0.06);
+    \draw[#1, line width=0.6pt] (-0.25,-0.18) -- (0.25,-0.18);}},
+  pics/barras/.default=tinta,
+  pics/red/.style={code={
+    \foreach \a in {-0.12,0.12} \foreach \b in {-0.18,0,0.18} \draw[#1!55, line width=0.4pt] (-0.24,\a) -- (0,\b);
+    \foreach \b in {-0.18,0,0.18} \draw[#1!55, line width=0.4pt] (0,\b) -- (0.24,0);
+    \foreach \p in {(-0.24,-0.12),(-0.24,0.12),(0,-0.18),(0,0),(0,0.18),(0.24,0)} \fill[#1] \p circle (0.045);}},
+  pics/red/.default=tinta,
+  pics/ojo/.style={code={
+    \draw[#1, line width=0.9pt, fill=white] (-0.27,0) .. controls (-0.1,0.19) and (0.1,0.19) .. (0.27,0) .. controls (0.1,-0.19) and (-0.1,-0.19) .. cycle;
+    \fill[#1] (0,0) circle (0.085); \fill[white] (0.03,0.03) circle (0.02);}},
+  pics/ojo/.default=tinta,
+  pics/foto/.style={code={
+    \draw[#1, line width=0.7pt, fill=white, rounded corners=1pt] (-0.25,-0.19) rectangle (0.25,0.19);
+    \fill[#1!70] (-0.21,-0.15) -- (-0.05,0.04) -- (0.05,-0.06) -- (0.11,0.0) -- (0.21,-0.15) -- cycle;
+    \fill[#1!70] (0.12,0.1) circle (0.04);}},
+  pics/foto/.default=tinta,
+  pics/vector/.style={code={
+    \foreach \i/\t in {0/80,1/35,2/60,3/15,4/45} \fill[#1!\t] (-0.25+\i*0.1,-0.07) rectangle ++(0.09,0.14);
+    \draw[#1, line width=0.4pt] (-0.25,-0.07) rectangle (0.25,0.07);}},
+  pics/vector/.default=tinta,
+  pics/bd/.style={code={
+    \fill[#1!18] (-0.2,-0.17) rectangle (0.2,0.17);
+    \fill[#1!18] (0,-0.17) ellipse (0.2 and 0.06);
+    \draw[#1, line width=0.7pt] (-0.2,0.17) -- (-0.2,-0.17) arc (180:360:0.2 and 0.06) -- (0.2,0.17);
+    \draw[#1, line width=0.7pt, fill=#1!8] (0,0.17) ellipse (0.2 and 0.06);
+    \draw[#1, line width=0.5pt] (-0.2,0.0) arc (180:360:0.2 and 0.06);}},
+  pics/bd/.default=tinta,
+  pics/documento/.style={code={
+    \draw[#1, line width=0.7pt, fill=white] (-0.16,-0.21) -- (-0.16,0.21) -- (0.07,0.21) -- (0.16,0.12) -- (0.16,-0.21) -- cycle;
+    \draw[#1, line width=0.6pt] (0.07,0.21) -- (0.07,0.12) -- (0.16,0.12);
+    \foreach \y in {0.04,-0.04,-0.12} \draw[#1!60, line width=0.5pt] (-0.1,\y) -- (0.1,\y);}},
+  pics/documento/.default=tinta,
+  pics/carpeta/.style={code={
+    \fill[#1!70] (-0.24,-0.16) -- (-0.24,0.16) -- (-0.08,0.16) -- (-0.03,0.1) -- (0.24,0.1) -- (0.24,-0.16) -- cycle;
+    \fill[#1] (-0.24,-0.16) -- (-0.2,0.04) -- (0.27,0.04) -- (0.24,-0.16) -- cycle;}},
+  pics/carpeta/.default=tinta,
+  pics/nube/.style={code={
+    \fill[#1] (-0.16,-0.1) circle (0.11) (0.0,0.02) circle (0.15) (0.16,-0.08) circle (0.12);
+    \fill[#1] (-0.16,-0.21) rectangle (0.16,-0.08);}},
+  pics/nube/.default=tinta,
+  pics/contenedor/.style={code={
+    \foreach \x in {-0.18,-0.06,0.06} \draw[#1, line width=0.6pt, fill=#1!15] (\x,0.0) rectangle ++(0.11,0.1);
+    \foreach \x in {-0.12,0.0} \draw[#1, line width=0.6pt, fill=#1!15] (\x,0.1) rectangle ++(0.11,0.1);
+    \fill[#1] (-0.26,-0.03) .. controls (-0.24,-0.2) and (0.2,-0.22) .. (0.27,-0.03) -- cycle;}},
+  pics/contenedor/.default=tinta,
+  pics/engranaje/.style={code={
+    \fill[#1] (0,0) circle (0.15);
+    \foreach \a in {0,45,...,315} \fill[#1, rotate=\a] (-0.04,0.13) rectangle (0.04,0.22);
+    \fill[white] (0,0) circle (0.065);}},
+  pics/engranaje/.default=tinta,
+}
+\usepackage{amsmath}
+\usepackage{algpseudocode}
+\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+\algrenewcommand\algorithmicensure{\textbf{Salida:}}
+\algrenewcommand\algorithmicfor{\textbf{para}}
+\algrenewcommand\algorithmicdo{\textbf{hacer}}
+\algrenewcommand\algorithmicend{\textbf{fin}}
+\algrenewcommand\algorithmicreturn{\textbf{devolver}}
+\algrenewcommand{\algorithmiccomment}[1]{\hfill\textcolor{black!60}{$\triangleright$ #1}}
 \definecolor{encabezado}{RGB}{255,255,255}
 \definecolor{general}{RGB}{255,255,255}
 \usepackage[font=normalsize,labelfont=bf,textfont=it,labelsep=newline,justification=raggedright,%
@@ -70,6 +185,11 @@
 \renewcommand{\thesubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}}
 \counterwithout{figure}{chapter}
 \counterwithout{table}{chapter}
+\counterwithout{equation}{chapter}
+% Las páginas que solo tienen figuras o tablas empiezan arriba, no centradas.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{2}
 
@@ -139,6 +259,7 @@
   \noindent\parbox{\linewidth}{%
     \setstretch{1.0}\small\raggedright\setlength{\parindent}{0pt}%
     \textit{Nota.} #1 #2\par}%
+  \par\vspace{0.6\baselineskip}%
 }
 
 % Marcador de contenido pendiente de desarrollo (borrar en la version final)
@@ -1440,7 +1561,7 @@ Las entrevistas se analizarán mediante codificación temática (Braun y Clarke,
 ```
 # Desarrollo del trabajo de investigación
 
-Este capítulo presenta el desarrollo del diseño de la plataforma, siguiendo las fases descritas en el marco metodológico. Cada sección corresponde a uno de los objetivos específicos planteados en el Capítulo~I: la especificación de requisitos y la arquitectura general (OE1), el módulo de personalización sin código (OE2), el componente multimodal de análisis de imágenes (OE3) y la construcción del producto mínimo viable funcional que implementa la arquitectura.
+Este capítulo presenta el desarrollo del diseño de la plataforma, siguiendo las fases descritas en el marco metodológico. Cada sección corresponde a uno de los objetivos específicos planteados en el Capítulo~I: la especificación de requisitos y la arquitectura general (OE1), el módulo de personalización sin código (OE2), el componente multimodal de análisis de imágenes (OE3) y la construcción del producto mínimo viable (PMV) funcional que implementa la arquitectura. Además de las decisiones de diseño, se especifican la pila tecnológica, el modelo de datos, las interfaces entre componentes, los algoritmos de recuperación y fusión, y el despliegue, con el detalle necesario para reproducir el artefacto.
 
 ```latex
 %------------------------------------------------------------------------------
@@ -1498,105 +1619,448 @@ RC07 & Protección de datos: cada negocio accede solo a su información, el corp
 ```
 ## Diseño de la arquitectura general de la plataforma (OE1)
 
-### Visión general de la arquitectura
+### Estilo arquitectónico y vista de capas
 
-La plataforma se diseñó como un monolito modular: una sola aplicación, desplegada en un único servidor, organizada en módulos con responsabilidades separadas que se comunican mediante interfaces explícitas. Esta forma permite operar la plataforma con los recursos de un servidor modesto, sin la infraestructura que exigiría distribuir los componentes en servicios independientes, y conserva a la vez la separación que requiere el requisito de modificabilidad (RC04).
+La plataforma se diseñó como un monolito modular: una sola aplicación, desplegada en un único servidor, organizada en módulos con responsabilidades separadas que se comunican mediante interfaces explícitas. Esta forma permite operar la plataforma con los recursos de un servidor modesto, sin la infraestructura que exigiría distribuir los componentes en servicios independientes, y conserva a la vez la separación que requiere el requisito de modificabilidad (RC04). Las dependencias hacia servicios externos o reemplazables, es decir, el proveedor del modelo de lenguaje y los modelos de representación de textos e imágenes, se declaran como interfaces y se resuelven con adaptadores intercambiables, de modo que la lógica del agente no depende de ninguna implementación concreta.
 
-La división en módulos sigue los dos marcos que sustentan los componentes del artefacto. Del sistema de recomendación conversacional se toman sus tres componentes desacoplados (Gao et al., 2021): los canales cumplen el papel de la interfaz con el usuario; el motor conversacional, el de la estrategia conversacional; y la recuperación sobre el catálogo, junto con el componente de visión, el del motor de recomendación. Del enfoque RAG se toma la secuencia de recuperación, aumento del contexto y generación (Gao et al., 2023), que el motor conversacional ejecuta en cada respuesta. A estos módulos se suman el panel de configuración, por el que el negocio aporta el conocimiento que el motor recupera, y el registro de métricas. La Figura~\ref{fig:arquitectura} muestra los módulos y sus dependencias.
+La división en módulos sigue los dos marcos que sustentan los componentes del artefacto. Del sistema de recomendación conversacional se toman sus tres componentes desacoplados (Gao et al., 2021): los canales cumplen el papel de la interfaz con el usuario; el motor conversacional, el de la estrategia conversacional; y la recuperación sobre el catálogo, junto con el componente multimodal, el del motor de recomendación. Del enfoque RAG se toma la secuencia de recuperación, aumento del contexto y generación (Gao et al., 2023), que el motor conversacional ejecuta en cada respuesta. A estos módulos se suman el panel de configuración, por el que el negocio aporta el conocimiento que el motor recupera; las cuentas y sesiones, que aíslan la información de cada negocio; y el registro de métricas.
+
+La Figura~\ref{fig:arquitectura} organiza estos módulos en cinco capas. Cada capa usa solo los servicios de la capa inmediatamente inferior, y el rótulo entre capas indica el mecanismo de comunicación: los usuarios llegan por HTTPS o por Telegram; los canales invocan a los servicios mediante rutas HTTP de FastAPI; los servicios usan los componentes de inteligencia artificial a través de interfaces de Python; y todos los componentes persisten su información en la base de datos o en archivos.
 
 ```latex
 \begin{figure}[!htbp]
 \centering
-\caption{Vista de componentes de la arquitectura de la plataforma}
+\caption{Arquitectura en capas de la plataforma}
 \label{fig:arquitectura}
 \begin{tikzpicture}[
   font=\sffamily\scriptsize,
   every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  comp/.style={draw=black!70, fill=black!7, rounded corners=2pt, align=center,
-               text width=27mm, minimum height=12mm, inner sep=2pt, line width=0.6pt},
-  ext/.style={draw=black!60, dashed, rounded corners=2pt, align=center,
-              text width=27mm, minimum height=10mm, inner sep=2pt},
-  actor/.style={align=center, font=\sffamily\scriptsize\bfseries},
-  flecha/.style={-{Stealth[length=1.8mm]}, line width=0.55pt, black!75},
-  punteada/.style={-{Stealth[length=1.6mm]}, dashed, line width=0.5pt, black!60}
+  banda/.style={rounded corners=5pt, draw=black!25, line width=0.5pt},
+  ficha/.style={draw=black!30, fill=white, rounded corners=3pt, minimum width=30mm,
+                minimum height=18.5mm, line width=0.5pt},
+  texto/.style={align=center, text width=29mm, anchor=north, inner sep=0pt, text=tinta},
+  titulo/.style={font=\sffamily\scriptsize\bfseries, text=tinta, anchor=north west},
+  enlace/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, line width=0.8pt, tinta!70},
+  rotulo/.style={font=\sffamily\tiny, text=black!65, anchor=west}
 ]
-% Columnas: 0, 3.35, 6.7 y 10.05 cm; filas de arriba hacia abajo.
-\node[actor] (cliente) at (0, 0) {Cliente};
-\node[actor] (dueno) at (10.05, 0) {Microemprendedor};
-\node[comp] (canales) at (0, -1.45) {\textbf{Canales}\\chat web, bot de Telegram y API de mensajes};
-\node[ext] (config) at (3.35, -1.45) {Configuración versionada (archivos)};
-\node[comp] (panel) at (10.05, -1.45) {\textbf{Panel de configuración} sin código};
-\node[comp] (motor) at (0, -3.45) {\textbf{Motor conversacional}\\recuperación, contexto, generación y registro de métricas};
-\node[comp] (vision) at (3.35, -3.45) {\textbf{Componente multimodal}\\análisis de imágenes y fusión};
-\node[comp] (catalogo) at (10.05, -3.45) {\textbf{Catálogo}\\productos, variantes, fotos y políticas};
-\node[comp] (recup) at (0, -5.45) {\textbf{Recuperación}\\representaciones de texto (E5) e imagen (CLIP)};
-\node[comp] (proveedor) at (3.35, -5.45) {\textbf{Proveedor de modelos}\\adaptadores Gemini y GPT-4o};
-\node[ext] (api) at (6.7, -5.45) {API del modelo multimodal (externa)};
-\node[comp] (indexador) at (10.05, -5.45) {\textbf{Indexador}\\actualiza las representaciones};
-\node[draw=black!70, fill=white, rounded corners=2pt, align=center, minimum width=127mm,
-      minimum height=10mm, line width=0.6pt] (bd) at (5.025, -7.3)
-      {\textbf{Base de datos relacional y vectorial}\\catálogo, conversaciones, métricas y representaciones};
+% ficha{x}{y}{pictograma}{nombre}{técnica}
+\newcommand{\ficha}[5]{%
+  \node[ficha] at (#1,#2) {};
+  \pic at (#1,#2+0.52) {#3};
+  \node[texto] at (#1,#2+0.14) {{\bfseries #4}\\[1pt]{\tiny\color{black!60}#5}};
+}
+\def\cA{1.87} \def\cB{5.21} \def\cC{8.56} \def\cD{11.9}
+\def\an{13.78}
 
-\draw[flecha] (cliente) -- (canales);
-\draw[flecha] (dueno) -- (panel);
-\draw[flecha] (canales) -- (motor);
-\draw[punteada] (config.south) -- (motor.north east);
-\draw[flecha] (panel) -- (catalogo);
-\draw[flecha] (catalogo) -- (indexador);
-\draw[flecha] (motor) -- (vision);
-\draw[flecha] (motor) -- (recup);
-\draw[flecha] (motor.south east) -- (proveedor.north west);
-\draw[flecha] (vision) -- (proveedor);
-\draw[flecha] (proveedor) -- (api);
-\draw[flecha] (recup) -- (recup |- bd.north);
-\draw[flecha] (indexador) -- (indexador |- bd.north);
-\draw[flecha] (motor.west) -- ++(-3.5mm, 0) |- (bd.west);
+% Capas (de abajo hacia arriba): alto 2.5 cm, separación 0.45 cm.
+\fill[capadatos, banda] (0,0) rectangle (\an,2.5);
+\node[titulo] at (0.12,2.45) {5. Datos};
+\fill[capaia, banda] (0,2.95) rectangle (\an,5.45);
+\node[titulo] at (0.12,5.4) {4. Inteligencia artificial};
+\fill[capaaplicacion, banda] (0,5.9) rectangle (\an,8.4);
+\node[titulo] at (0.12,8.35) {3. Servicios de la aplicación (FastAPI)};
+\fill[capacanales, banda] (0,8.85) rectangle (\an,11.35);
+\node[titulo] at (0.12,11.3) {2. Canales y presentación};
+\fill[capausuarios, banda] (0,11.8) rectangle (\an,14.3);
+\node[titulo] at (0.12,14.25) {1. Usuarios};
+
+% 1. Usuarios
+\ficha{\cB}{12.88}{usuario}{Cliente}{teléfono o navegador web}
+\pic at (\cB+0.95,12.88+0.52) {telefono};
+\ficha{\cC}{12.88}{usuario}{Microemprendedor}{navegador (escritorio o móvil)}
+\pic at (\cC+0.95,12.88+0.52) {navegador};
+% 2. Canales
+\ficha{\cA}{9.93}{navegador}{Chat web}{HTML + HTMX}
+\ficha{\cB}{9.93}{avion}{Bot de Telegram}{sondeo de la API de bots}
+\ficha{\cC}{9.93}{api}{API de mensajes}{HTTP · JSON (bot y pruebas)}
+\ficha{\cD}{9.93}{panel}{Panel sin código}{plantillas Jinja2 + HTMX}
+% 3. Servicios
+\ficha{\cA}{6.98}{burbuja}{Motor conversacional}{RAG e historial}
+\ficha{\cB}{6.98}{etiqueta}{Catálogo e indexador}{productos, fotos y políticas}
+\ficha{\cC}{6.98}{candado}{Cuentas y sesiones}{scrypt, sesiones y CSRF}
+\ficha{\cD}{6.98}{barras}{Registro de métricas}{tiempos, tokens, costo y huella}
+% 4. Inteligencia artificial
+\ficha{\cA}{4.03}{ojo}{Componente multimodal}{dos rutas y fusión RRF}
+\ficha{\cB}{4.03}{red}{Representación de textos}{multilingual-E5 · 768 dim.}
+\ficha{\cC}{4.03}{foto}{Representación de imágenes}{CLIP ViT-B/32 · 512 dim.}
+\ficha{\cD}{4.03}{nube}{Proveedor de modelos}{API de Gemini o GPT-4o}
+% 5. Datos
+\ficha{3.56}{1.08}{bd}{PostgreSQL + pgvector}{datos relacionales y vectores}
+\ficha{6.92}{1.08}{carpeta}{Archivos de medios}{fotos del catálogo y de clientes}
+\ficha{10.28}{1.08}{documento}{Configuración versionada}{YAML · prompts · SHA-256}
+
+% Comunicación entre capas
+\draw[enlace] (6.92,11.82) -- (6.92,11.33) node[midway, rotulo, xshift=1mm] {HTTPS · Telegram};
+\draw[enlace] (6.92,8.87) -- (6.92,8.38) node[midway, rotulo, xshift=1mm] {HTTP (rutas de FastAPI)};
+\draw[enlace] (6.92,5.92) -- (6.92,5.43) node[midway, rotulo, xshift=1mm] {interfaces de Python};
+\draw[enlace] (6.92,2.97) -- (6.92,2.48) node[midway, rotulo, xshift=1mm] {SQLAlchemy · pgvector · archivos};
 \end{tikzpicture}
-\notafig{Las flechas indican dependencias de uso; la flecha discontinua indica que el motor lee su configuración de archivos versionados. Los recuadros con línea discontinua son elementos fuera de la aplicación. El catálogo se guarda en la base de datos, de la que el motor lee el precio y el stock vigentes al responder, y el indexador mantiene las representaciones vectoriales de productos, fotos y políticas. E5 = modelo multilingüe de representación de textos (Wang et al., 2024); CLIP = modelo de representación conjunta de imágenes y textos (Radford et al., 2021).}{Elaboración propia.}
+\notafig{Cada ficha muestra un componente y, debajo de su nombre, la técnica o tecnología que lo implementa. El proveedor de modelos es el único componente externo: la generación de respuestas y el análisis de imágenes se realizan en la API del proveedor, mientras que los modelos de representación E5 (Wang et al., 2024) y CLIP (Radford et al., 2021) se ejecutan en el propio servidor. HTMX = biblioteca que actualiza fragmentos de una página web sin recargarla; CSRF = falsificación de peticiones en sitios cruzados; RRF = fusión por rango recíproco.}{Elaboración propia.}
 \end{figure}
 ```
 
-Toda la información del catálogo pertenece a un negocio, y cada consulta a la base de datos se filtra por ese negocio, de modo que varios microemprendimientos comparten la plataforma sin acceder a la información de los demás (RC07). La configuración que afecta a las respuestas, es decir, el modelo y su versión, la temperatura, las instrucciones, los parámetros de recuperación y los de visión, se guarda en archivos versionados y no en el código. Al iniciar, la plataforma calcula una huella SHA-256 del contenido de esos archivos y la registra con cada respuesta, lo que permite comprobar que las ejecuciones de una evaluación usan exactamente la misma configuración (RC06), condición necesaria porque fijar la temperatura en cero reduce, pero no elimina, la variación de las respuestas de un modelo de lenguaje (Ouyang et al., 2025).
+Toda la información del catálogo pertenece a un negocio, y cada consulta a la base de datos se filtra por ese negocio, de modo que varios microemprendimientos comparten la plataforma sin acceder a la información de los demás (RC07). El panel verifica además, en cada petición, que el negocio solicitado sea el de la cuenta que inició la sesión.
 
-### Diseño del motor conversacional basado en RAG
+### Pila tecnológica
 
-El motor conversacional atiende cada mensaje del cliente mediante la secuencia de recuperación, aumento del contexto y generación que caracteriza a los sistemas RAG (Gao et al., 2023; Lewis et al., 2020). Para cada mensaje ejecuta los siguientes pasos:
-
-<!-- lista: enumerate [leftmargin=1.2cm,itemsep=4pt] -->
-1. **Contexto de la conversación.** Recupera la conversación a la que pertenece el mensaje y sus últimos diez turnos, que forman el historial que recibe el modelo.
-2. **Análisis de la imagen.** Si el mensaje incluye una fotografía y el componente de visión está activado, la analiza según la sección~\ref{sec:multimodal}.
-3. **Recuperación.** Forma la consulta con el mensaje actual y el mensaje anterior del cliente, de modo que las preguntas que continúan una conversación (``¿y en negro?'') conserven su referente, y la representa con el modelo multilingüe E5, que distingue las consultas de los documentos mediante prefijos (Wang et al., 2024). La búsqueda calcula la similitud coseno con las representaciones de los productos del negocio y devuelve los cinco más cercanos. Las políticas del negocio, que son pocas y breves, se entregan siempre al modelo.
-4. **Datos vigentes.** Las representaciones del índice contienen solo la descripción de los productos; el precio y el stock de cada variante se leen de la base de datos en el momento de responder. Así, un cambio de stock se refleja de inmediato en las respuestas sin reconstruir el índice.
-5. **Aumento del contexto y generación.** Construye las instrucciones del sistema con las reglas del agente, el tono configurado por el negocio, los productos recuperados con sus variantes, precios y existencias, y las políticas, y las entrega al modelo junto con el historial. La generación se realiza con temperatura cero.
-6. **Registro.** Guarda el mensaje del cliente, la respuesta y una fila de métricas con el tiempo total, desde la recepción hasta el envío, el tiempo de cada etapa (análisis de imagen, recuperación y generación), los tokens de entrada y salida, el costo estimado en soles, el modelo y la versión que reportó el proveedor, y los productos recuperados (RF08).
-<!-- fin de lista -->
-
-Las instrucciones del sistema restringen al agente a la información del catálogo y de las políticas que recibe, con el fin de reducir las alucinaciones, es decir, las respuestas plausibles pero falsas (Gao et al., 2023). Si el proveedor del modelo falla, el cliente recibe un mensaje de disculpa y la falla queda registrada, de modo que también se contabiliza en las pruebas. La Tabla~\ref{tab:parametros} resume los parámetros con los que se configuró el motor y el componente multimodal en el PMV.
+La Tabla~\ref{tab:stack} detalla las tecnologías que implementan cada capa, con la versión fijada en el PMV. La selección siguió tres criterios derivados de los requisitos: ejecutar los modelos de representación en el procesador de un servidor sin tarjeta gráfica, para contener el costo de operación (RC03); reunir los datos relacionales y los vectores en una sola base de datos, para no operar un servicio adicional; y fijar la versión de cada dependencia, para que las corridas de evaluación se repitan sobre el mismo software (RC06).
 
 ```latex
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.75cm}
+                  >{\raggedright\arraybackslash}p{3.6cm}
+                  >{\raggedright\arraybackslash}p{6.85cm}}
+\caption{Pila tecnológica del PMV}
+\label{tab:stack}\\
+\hline
+\textbf{Capa o función} & \textbf{Tecnología y versión} & \textbf{Uso en la plataforma} \\
+\hline
+\endfirsthead
+\caption[]{Pila tecnológica del PMV (continuación)}\\
+\hline
+\textbf{Capa o función} & \textbf{Tecnología y versión} & \textbf{Uso en la plataforma} \\
+\hline
+\endhead
+\hline
+\endfoot
+Lenguaje y dependencias & Python 3.12; uv con archivo de bloqueo & Lenguaje de toda la plataforma, elegido por su ecosistema de modelos de representación. El archivo de bloqueo fija la versión exacta de cada dependencia y permite reconstruir el mismo entorno. \\
+Servidor web & FastAPI 0.142 sobre Starlette 1.7; uvicorn 0.54 & Rutas HTTP del panel, del chat web y de la API de mensajes; validación de formularios y archivos; ciclo de vida que precarga los modelos de representación antes de atender al primer cliente. \\
+Presentación & Jinja2 3.1; htmx 2.0; hojas de estilo propias & Páginas generadas en el servidor. htmx reemplaza fragmentos de la página, como la lista de stock o los mensajes del chat, sin construir una aplicación de una sola página ni un paso de compilación del cliente. \\
+Acceso a datos & SQLAlchemy 2.1; Alembic 1.20; psycopg 3.3 & Mapeo objeto-relacional del modelo de datos, migraciones versionadas del esquema y controlador de PostgreSQL. \\
+Base de datos & PostgreSQL 16 con la extensión pgvector & Datos relacionales y vectores en una sola base, con el operador de distancia coseno de pgvector. \\
+Modelos de representación & sentence-transformers 6.1; transformers 5.18; PyTorch 2.14 para CPU; Pillow 12.3 & Ejecución local de multilingual-E5 base (textos, 768 dimensiones) y CLIP ViT-B/32 (imágenes, 512 dimensiones). \\
+Modelos de lenguaje & API de Gemini; API de OpenAI como alternativa; cliente HTTP httpx 0.28 & Generación de respuestas y análisis de imágenes con salida JSON conforme a un esquema. httpx es también el cliente del bot con la API de bots de Telegram. \\
+Configuración & YAML; pydantic 2.13 & Parámetros versionados en archivos y validación de sus tipos y rangos al iniciar la aplicación. \\
+Contenedores & Docker; Docker Compose & Imagen de la aplicación y orquestación de los servicios, sus volúmenes y su orden de arranque. \\
+Calidad & pytest 9.1; Ruff 0.16; GitHub Actions & Pruebas automatizadas, verificación del estilo del código e integración continua sobre SQLite y PostgreSQL. \\
+\end{longtable}
+\notatab{Versiones del archivo de bloqueo del repositorio al cierre del sprint~4. Referencias: Python (Python Software Foundation, s.~f.), FastAPI (Ramírez, s.~f.), SQLAlchemy (Bayer, 2012), PostgreSQL (PostgreSQL Global Development Group, 2023), pgvector (Kane, 2021), sentence-transformers (Reimers y Gurevych, 2019), transformers (Wolf et al., 2020), PyTorch (Paszke et al., 2019) y Docker (Merkel, 2014).}{Elaboración propia.}
+```
+
+La biblioteca PyTorch se instala desde su repositorio de paquetes para procesador, sin las bibliotecas de cálculo en tarjetas gráficas, lo que reduce la imagen del contenedor en unos 4~GB. La presentación se resolvió con páginas generadas en el servidor y actualizaciones parciales con htmx, en lugar de una aplicación de una sola página, porque el panel y el chat se usan principalmente desde teléfonos móviles y así reciben páginas livianas que funcionan sin descargar ni ejecutar una aplicación completa en el navegador.
+
+### Componentes e interfaces
+
+Cada componente que puede reemplazarse se define como una interfaz de Python, es decir, un protocolo con las operaciones que otros componentes pueden invocar, y cuenta con una o más implementaciones. La Figura~\ref{fig:clases} muestra estas interfaces y sus implementaciones con la notación del diagrama de clases. El motor conversacional depende solo de tres abstracciones: el proveedor del modelo de lenguaje, el recuperador y el componente multimodal; a su vez, el recuperador depende de un codificador de textos y el componente multimodal, de un analizador y un codificador de imágenes.
+
+```latex
+\begin{figure}[!htbp]
+\centering
+\caption{Diagrama de clases de las interfaces y sus implementaciones}
+\label{fig:clases}
+\begin{tikzpicture}[
+  font=\sffamily\tiny,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  clase/.style={rectangle split, rectangle split parts=2, draw=black!55, rounded corners=1.5pt,
+                align=left, inner sep=2pt, line width=0.5pt, text=tinta,
+                rectangle split part fill={#1, white}},
+  clase/.default=capaaplicacion,
+  impl/.style={draw=black!45, fill=white, rounded corners=1.5pt, align=center, inner sep=2pt,
+               text=tinta, line width=0.5pt, minimum height=7mm},
+  realiza/.style={dashed, line width=0.5pt, tinta!75},
+  triangulo/.style={-{Triangle[open, length=2.2mm, width=2.4mm]}, dashed, line width=0.5pt, tinta!75},
+  asocia/.style={-{Stealth[length=1.6mm]}, line width=0.6pt, tinta!80},
+  usa/.style={-{Stealth[length=1.6mm, open]}, dashed, line width=0.5pt, tinta!75},
+  rotulo/.style={font=\sffamily\tiny, text=black!60, inner sep=1pt}
+]
+\newcommand{\cabecera}[2]{\makebox[\linewidth][c]{\color{black!60}#1}\\\makebox[\linewidth][c]{\textbf{\scriptsize #2}}}
+\newcommand{\interfaz}[1]{\cabecera{«interfaz»}{#1}}
+
+% Fila 1: raíz de composición, motor y canales
+\node[clase=capausuarios, text width=33mm] (fabrica) at (2.3,0.3)
+  {\cabecera{función}{crear\_app()}\nodepart{two}crea las implementaciones según la configuración y las inyecta (raíz de composición)};
+\node[clase, text width=44mm] (motor) at (6.95,0)
+  {\cabecera{clase}{MotorConversacional}\nodepart{two}
+   + responder(negocio\_id, texto, canal, conversacion\_id, imagen) : Resultado\\
+   + conversacion\_externa(negocio\_id, canal, ref\_externa, nueva) : str};
+\node[clase=capacanales, text width=33mm] (canales) at (11.55,0.3)
+  {\cabecera{rutas FastAPI}{Canales}\nodepart{two}chat web (/chat), API de mensajes (/api) y panel (/panel)};
+
+% Fila 2: puertos del motor
+\node[clase=capaia, text width=38mm, anchor=north] (proveedor) at (2.3,-1.55)
+  {\interfaz{ProveedorLLM}\nodepart{two}
+   + generar(sistema, turnos, modelo, temperatura, max\_tokens) : RespuestaLLM\\
+   + generar\_json\_con\_imagen(instrucciones, imagen, tipo\_mime, esquema, \ldots, resolucion) : RespuestaLLM};
+\node[clase=capaia, text width=36mm, anchor=north] (recuperador) at (6.95,-1.55)
+  {\interfaz{Recuperador}\nodepart{two}
+   + recuperar(sesion, negocio\_id, consulta, tipo, top\_k, umbral) : list[Recuperado]};
+\node[clase, text width=38mm, anchor=north] (vision) at (11.55,-1.55)
+  {\cabecera{clase}{ComponenteVision}\nodepart{two}
+   estrategia: clip | descripcion | fusion\\
+   + analizar(imagen, tipo\_mime)\\\hspace*{3mm}: AnalisisFoto};
+
+% Implementaciones del proveedor
+\node[impl, text width=11mm] (gemini) at (0.85,-5.0) {Proveedor\\Gemini};
+\node[impl, text width=11mm] (openai) at (2.3,-5.0) {Proveedor\\OpenAI};
+\node[impl, text width=11mm] (pfalso) at (3.75,-5.0) {Proveedor\\Falso};
+\coordinate (nudoP) at (2.3,-4.3);
+
+% Recuperación y codificador de texto
+\node[impl, text width=34mm, anchor=north] (vectorial) at (6.95,-3.6)
+  {\textbf{RecuperadorVectorial}\\ búsqueda exacta por coseno (\texttt{<=>})};
+\node[clase=capaia, text width=36mm, anchor=north] (codtexto) at (6.95,-5.15)
+  {\interfaz{CodificadorTexto}\nodepart{two}
+   + codificar\_consultas(textos) : list[vector]\\
+   + codificar\_pasajes(textos) : list[vector]};
+\node[impl, text width=15mm] (e5) at (6.0,-7.55) {CodificadorE5\\ (768 dim.)};
+\node[impl, text width=15mm] (tfalso) at (7.9,-7.55) {Codificador\\Falso};
+
+% Visión
+\node[clase=capaia, text width=38mm, anchor=north] (analizador) at (11.55,-3.6)
+  {\interfaz{AnalizadorImagen}\nodepart{two}
+   + describir(imagen, tipo\_mime) : DescripcionImagen\\
+   + proponer\_producto(imagen, tipo\_mime) : PropuestaProducto};
+\node[impl, text width=36mm, anchor=north] (analizadorllm) at (11.55,-5.55)
+  {\textbf{AnalizadorLLM}\\ usa ProveedorLLM y valida el JSON};
+\node[clase=capaia, text width=38mm, anchor=north] (codimagen) at (11.55,-6.75)
+  {\interfaz{CodificadorImagen}\nodepart{two}
+   + codificar(imagenes) : list[vector]};
+\node[impl, text width=15mm] (clip) at (10.6,-8.75) {CodificadorClip\\ (512 dim.)};
+\node[impl, text width=15mm] (ifalso) at (12.5,-8.75) {Codificador\\ImagenFalso};
+
+% Indexador
+\node[clase, text width=38mm, anchor=north] (indexador) at (2.3,-6.15)
+  {\cabecera{clase}{Indexador}\nodepart{two}
+   + indexar\_producto(sesion, producto)\\
+   + indexar\_imagen(sesion, imagen, contenido)\\
+   + reindexar\_negocio(sesion, negocio\_id)};
+
+% Relaciones
+\draw[usa] (fabrica) -- node[rotulo, above=1.5pt] {crea} (motor);
+\draw[asocia] (canales) -- node[rotulo, above=1.5pt] {invoca} (motor);
+\draw[asocia] (motor.south) ++(-1.6,0) |- ++(0,-0.35) -| (proveedor.north);
+\draw[asocia] (motor.south) -- (recuperador.north);
+\draw[asocia] (motor.south) ++(1.6,0) |- ++(0,-0.35) -| (vision.north);
+% Realizaciones del proveedor (triángulo compartido)
+\draw[realiza] (gemini.north) |- (nudoP); \draw[realiza] (pfalso.north) |- (nudoP);
+\draw[realiza] (openai.north) -- (nudoP);
+\draw[triangulo] (nudoP) -- (proveedor.south);
+\draw[triangulo] (vectorial.north) -- (recuperador.south);
+\draw[usa] (vectorial.south) -- (codtexto.north);
+\draw[realiza] (e5.north) |- ++(0,0.3) -| (6.95,-6.7);
+\draw[realiza] (tfalso.north) |- ++(0,0.3) -| (6.95,-6.7);
+\draw[triangulo] (6.95,-6.7) -- (codtexto.south);
+\draw[usa] (vision.south) -- (analizador.north);
+\draw[triangulo] (analizadorllm.north) -- (analizador.south);
+\draw[usa] (vision.east) -- ++(0.2,0) |- (codimagen.east);
+\draw[realiza] (clip.north) |- ++(0,0.3) -| (11.55,-8.05);
+\draw[realiza] (ifalso.north) |- ++(0,0.3) -| (11.55,-8.05);
+\draw[triangulo] (11.55,-8.05) -- (codimagen.south);
+\draw[usa] (indexador.east) -- ++(0.35,0) |- ([yshift=-1mm]codtexto.west);
+\draw[usa] (indexador.south) |- (9.22,-9.45) |- (codimagen.west);
+\end{tikzpicture}
+\notafig{Notación del diagrama de clases: la línea discontinua con triángulo indica que la clase implementa la interfaz; la flecha discontinua, que la usa; y la flecha continua, que la invoca. Los nombres corresponden a las clases del código fuente. Las implementaciones ``falsas'' responden de forma determinista, sin red ni modelos, y son las que usan las pruebas automatizadas.}{Elaboración propia.}
+\end{figure}
+```
+
+Las implementaciones se eligen en un único punto, la función que crea la aplicación, según los archivos de configuración: el proveedor de modelos se instancia a partir del nombre configurado, y los codificadores, a partir del nombre del modelo de representación. Esta función, que actúa como raíz de composición, entrega cada implementación a los componentes que la usan, de modo que ningún componente crea sus propias dependencias. Así, cambiar de Gemini a GPT-4o requiere modificar una línea de configuración, y sustituir el modelo de representación de textos requiere, además, reconstruir el índice vectorial. Las mismas interfaces permiten que las pruebas automatizadas reemplacen el proveedor y los codificadores por implementaciones falsas, sin consumir la API del proveedor ni descargar los modelos.
+
+### Modelo de datos
+
+La Figura~\ref{fig:datos} presenta el modelo de datos de la plataforma, organizado en cuatro grupos: las cuentas de acceso, el catálogo del negocio, el índice vectorial y las conversaciones con su registro de métricas. El negocio es la entidad raíz: cada tabla del catálogo, del índice y de las conversaciones lo referencia, directa o indirectamente, lo que permite filtrar cualquier consulta por negocio.
+
+```latex
+\begin{figure}[!htbp]
+\centering
+\caption{Modelo entidad-relación de la plataforma}
+\label{fig:datos}
+\begin{tikzpicture}[
+  font=\sffamily\tiny,
+  tabla/.style={rectangle split, rectangle split parts=2, draw=black!50, rounded corners=2pt,
+                text width=29mm, align=left, inner sep=2pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}, line width=0.5pt, anchor=north,
+                rectangle split part fill={#1, white}},
+  rel/.style={line width=0.6pt, tinta!75},
+  card/.style={font=\sffamily\tiny\bfseries, text=tinta, inner sep=1pt}
+]
+\newcommand{\entidad}[6]{% id, nombre, x, y, color, atributos
+  \node[tabla=#5] (#1) at (#3,#4) {\textbf{\scriptsize #2}\nodepart{two}#6};
+}
+\def\pk{\textbf{PK}~} \def\fk{\textit{FK}~}
+% Columna 1: cuentas e índice
+\entidad{usuario}{usuario}{1.65}{0}{capaaplicacion}{\pk id\\ \fk negocio\_id (único)\\ usuario (único)\\ clave\_hash (scrypt)}
+\entidad{sesion}{sesion\_panel}{1.65}{-2.75}{capaaplicacion}{\pk token\_hash (SHA-256)\\ \fk usuario\_id\\ csrf\\ expira\_en}
+\entidad{fragmento}{fragmento\_indexado}{1.65}{-5.5}{capaia}{\pk id\\ \fk negocio\_id\\ tipo (producto, política o imagen)\\ ref\_id\\ modelo\\ texto\\ vector (pgvector)}
+% Columna 2: negocio y políticas
+\entidad{negocio}{negocio}{5.2}{0}{capausuarios}{\pk id\\ slug (único)\\ nombre\\ tono}
+\entidad{politica}{politica}{5.2}{-2.75}{capadatos}{\pk id\\ \fk negocio\_id\\ tipo (envío, horario, pago, cambios u otro)\\ texto}
+% Columna 3: catálogo
+\entidad{producto}{producto}{8.75}{0}{capadatos}{\pk id\\ \fk negocio\_id\\ nombre, categoría\\ descripción\\ precio\\ atributos (JSON)}
+\entidad{variante}{variante}{8.75}{-3.05}{capadatos}{\pk id\\ \fk producto\_id\\ talla, color\\ stock\\ precio (opcional)}
+\entidad{imagen}{imagen\_producto}{8.75}{-5.5}{capadatos}{\pk id\\ \fk producto\_id\\ ruta\\ tipo\_mime}
+% Columna 4: conversaciones y métricas
+\entidad{conversacion}{conversacion}{12.3}{0}{capacanales}{\pk id (UUID)\\ \fk negocio\_id\\ canal\\ ref\_externa (HMAC)}
+\entidad{mensaje}{mensaje}{12.3}{-2.25}{capacanales}{\pk id\\ \fk conversacion\_id\\ rol (cliente o agente)\\ texto\\ imagen\_ruta}
+\entidad{registro}{registro\_respuesta}{12.3}{-4.75}{capacanales}{\pk id\\ \fk conversacion\_id, negocio\_id\\ \fk mensaje\_cliente\_id\\ \fk mensaje\_agente\_id\\ tiempos en ms: total, imagen, recuperación y generación\\ tokens de entrada y salida\\ costo\_pen\\ modelo, version\_modelo\\ estrategia\_vision\\ fragmentos\_recuperados\\ huella\_config, resultado}
+
+% Relaciones (1 a N salvo indicación)
+\draw[rel] (negocio.west) -- node[card, above, pos=0.15] {1} node[card, above, pos=0.85] {1} (usuario.east |- negocio.west);
+\draw[rel] (usuario.south) -- node[card, right, pos=0.2] {1} node[card, right, pos=0.8] {N} (sesion.north);
+\draw[rel] (negocio.south) -- node[card, right, pos=0.2] {1} node[card, right, pos=0.8] {N} (politica.north);
+\draw[rel] ($(negocio.west)+(0,-0.5)$) -- ++(-0.25,0) |- node[card, above, pos=0.8] {N} ([yshift=-4mm]fragmento.east |- fragmento.north);
+\node[card, above left] at ($(negocio.west)+(0,-0.5)$) {1};
+\draw[rel] (negocio.east) -- node[card, above, pos=0.15] {1} node[card, above, pos=0.85] {N} (producto.west |- negocio.east);
+\draw[rel] (producto.south) -- node[card, right, pos=0.2] {1} node[card, right, pos=0.8] {N} (variante.north);
+\draw[rel] ($(producto.east)+(0,-0.5)$) -- ++(0.25,0) |- node[card, above, pos=0.8] {N} ([yshift=-4mm]imagen.east |- imagen.north);
+\node[card, above right] at ($(producto.east)+(0,-0.5)$) {1};
+\draw[rel] (negocio.north) -- ++(0,0.35) -| node[card, above, pos=0.05] {1} node[card, right, pos=0.95] {N} (conversacion.north);
+\draw[rel] (conversacion.south) -- node[card, right, pos=0.2] {1} node[card, right, pos=0.8] {N} (mensaje.north);
+\draw[rel] (mensaje.south) -- node[card, right, pos=0.2] {1} node[card, right, pos=0.8] {1} (registro.north);
+\end{tikzpicture}
+\notafig{PK = clave primaria; FK = clave foránea. Los números en los extremos de cada relación indican su cardinalidad. Los colores agrupan las tablas por función: cuentas (lila), catálogo (verde), índice vectorial (ámbar) y conversaciones y métricas (azul). Se omiten las columnas de fecha de creación y de actualización.}{Elaboración propia.}
+\end{figure}
+```
+
+Tres decisiones del modelo responden directamente a los requisitos. Primero, el stock se registra en la variante y no en el producto, porque el cliente pregunta por una talla y un color concretos (RF02). Segundo, la tabla *fragmento\_indexado* guarda, para cada producto, política o fotografía, el texto que se representó, el nombre del modelo que lo representó y el vector resultante; la columna del modelo permite que coexistan en la base las representaciones de dos modelos, por ejemplo durante una comparación, y cada búsqueda filtra por el modelo vigente. Tercero, la tabla *registro\_respuesta* guarda una fila por cada respuesta del agente, con los tiempos de cada etapa, los tokens, el costo, el modelo y su versión, la estrategia de visión, los productos recuperados con su puntaje y la huella de la configuración, que son los datos de los que se calculan los indicadores D1.3, D1.5 y D3 (RF08).
+
+El esquema se crea y se modifica mediante migraciones versionadas: el PMV acumula cinco, una por cada ampliación del modelo (esquema inicial, catálogo e índice, visión, cuentas y conversaciones de canales externos). La aplicación aplica las migraciones pendientes al arrancar, y la integración continua comprueba que el esquema que generan coincide con el que declara el código. El tipo de la columna del vector se adapta a la base de datos: en PostgreSQL usa el tipo *vector* de pgvector y, en las pruebas locales sobre SQLite, se almacena como JSON.
+
+### Configuración versionada y trazabilidad
+
+La configuración que afecta a las respuestas no se escribe en el código, sino en cinco archivos YAML versionados en el repositorio, más las plantillas de instrucciones del agente y del análisis de imágenes: los modelos de generación (proveedor, identificador, versión, temperatura, máximo de tokens de salida y tiempo de espera), los precios por millón de tokens con su fuente y fecha, los parámetros de recuperación, los de visión y los del agente. Al iniciar, la aplicación valida los tipos y rangos de cada parámetro y se detiene si el modelo configurado no tiene un precio registrado, porque sin él no podría calcular el indicador D1.5.
+
+Para comprobar qué configuración produjo cada respuesta, la aplicación calcula una huella del contenido de esos archivos:
+
+```latex
+\begin{equation}
+h = \mathrm{SHA256}\Big(\big\Vert_{f \in F} \; \mathit{ruta}(f) \,\Vert\, \texttt{0x00} \,\Vert\, \mathit{contenido}(f) \,\Vert\, \texttt{0x00}\Big),
+\label{eq:huella}
+\end{equation}
+
+\noindent donde $F$ es la lista ordenada de archivos de configuración y de plantillas de instrucciones, y $\Vert$ denota la concatenación de bytes. La huella se registra en cada fila de métricas, de modo que dos corridas de evaluación son comparables solo si comparten la misma huella. Esta trazabilidad es necesaria porque fijar la temperatura en cero reduce, pero no elimina, la variación de las respuestas de un modelo de lenguaje (Ouyang et al., 2025), y cualquier cambio en las instrucciones o en los parámetros debe quedar a la vista (RC06). La Tabla~\ref{tab:parametros} resume los parámetros con los que se configuró el PMV.
+
 \begin{table}[!htbp]
 \centering
 \caption{Parámetros versionados del motor conversacional y del componente multimodal}
 \label{tab:parametros}
-\begin{tabular}{>{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{8.1cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{8.0cm}}
 \hline
 \textbf{Parámetro} & \textbf{Valor en el PMV} \\
 \hline
-Modelo de generación y de análisis de imágenes & Modelo multimodal de la familia Gemini (Gemini Team, 2023), con versión fija; adaptador alternativo para la familia GPT-4o (OpenAI, 2024) \\
-Temperatura & 0 \\
+Modelo de generación y de análisis de imágenes & Modelo multimodal de la familia Gemini (Gemini Team, 2023), con identificador y versión fijos; adaptador alternativo para la familia GPT-4o (OpenAI, 2024) \\
+Temperatura y máximo de tokens de salida & 0 y 1024 \\
+Tiempo máximo de espera de la API & 30~s \\
 Historial entregado al modelo & 10 turnos \\
-Modelo de representación de textos & multilingual-E5 base (Wang et al., 2024) \\
-Productos recuperados (\textit{top-k}) & 5 \\
+Mensajes del cliente en la consulta de recuperación & 2 (el actual y el anterior) \\
+Modelo de representación de textos & multilingual-E5 base, 768 dimensiones (Wang et al., 2024) \\
+Productos entregados al modelo (\textit{top-k}) & 5 \\
+Umbral de similitud & 0 (no descarta productos) \\
 Políticas del negocio & Siempre incluidas en el contexto \\
-Modelo de representación de imágenes & CLIP ViT-B/32 (Radford et al., 2021) \\
-Estrategia de recuperación por imagen & Fusión de rankings con RRF, constante $k = 60$ (Cormack et al., 2009) \\
-Resolución del análisis de imágenes & Media \\
-Componente de visión & Activado o desactivado por configuración \\
+Modelo de representación de imágenes & CLIP ViT-B/32, 512 dimensiones (Radford et al., 2021) \\
+Estrategia de recuperación por imagen & Fusión con RRF, constante $k = 60$ (Cormack et al., 2009) \\
+Candidatos por ruta antes de la fusión & 10 \\
+Resolución del análisis de imágenes & Media (529 tokens por imagen) \\
+Componente multimodal & Activado o desactivado por configuración \\
 \hline
 \end{tabular}
-\notatab{RRF = fusión por rango recíproco. El modelo, la estrategia de visión y la resolución se eligen con el subconjunto de desarrollo del corpus, según la sección~\ref{sec:metodologia}; los valores de la tabla son los de la configuración inicial.}{Elaboración propia.}
+\notatab{RRF = fusión por rango recíproco. Los tokens por imagen se midieron con Gemini 3.5 Flash-Lite: 256, 529 y 1089 en resolución baja, media y alta. El modelo, la estrategia de visión y la resolución se eligen con el subconjunto de desarrollo del corpus, según la sección~\ref{sec:metodologia}; los valores de la tabla son los de la configuración inicial.}{Elaboración propia.}
 \end{table}
 
+```
+### Diseño del motor conversacional basado en RAG {#subsec:motor}
+
+El motor conversacional atiende cada mensaje del cliente mediante la secuencia de recuperación, aumento del contexto y generación que caracteriza a los sistemas RAG (Gao et al., 2023; Lewis et al., 2020). La Figura~\ref{fig:secuencia} muestra, con un diagrama de secuencia, las interacciones entre componentes para un mensaje con fotografía y la estrategia de fusión; los fragmentos marcados como opcionales solo se ejecutan cuando el mensaje incluye una fotografía y el componente multimodal está activado.
+
+```latex
+\begin{figure}[!htbp]
+\centering
+\caption{Diagrama de secuencia de la respuesta a un mensaje con fotografía}
+\label{fig:secuencia}
+\begin{tikzpicture}[
+  font=\sffamily\tiny,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  cabeza/.style={draw=black!35, fill=white, rounded corners=2pt, minimum width=17mm,
+                 minimum height=12mm, align=center, text width=17mm, inner sep=1pt, line width=0.5pt},
+  vida/.style={black!35, dashed, line width=0.5pt},
+  llamada/.style={-{Stealth[length=1.5mm]}, line width=0.6pt, tinta},
+  retorno/.style={-{Stealth[length=1.5mm, open]}, dashed, line width=0.5pt, tinta!70},
+  activa/.style={fill=capaaplicacion, draw=tinta!60, line width=0.4pt},
+  etiqueta/.style={above, inner sep=1.2pt, align=center, fill=white, fill opacity=0.85, text opacity=1},
+  paso/.style={circle, fill=tinta, text=white, inner sep=0.6pt, font=\sffamily\tiny\bfseries, minimum size=3mm}
+]
+% Participantes: x de cada línea de vida
+\def\xC{0.9} \def\xK{2.85} \def\xM{4.95} \def\xV{6.97} \def\xR{8.95} \def\xB{10.93} \def\xP{12.84}
+\def\fin{-11.15}
+\foreach \x/\p/\t in {\xC/usuario/Cliente, \xK/navegador/Canal (chat web o API), \xM/burbuja/Motor conversacional,
+                      \xV/ojo/Componente multimodal, \xR/red/Recuperación (E5), \xB/bd/PostgreSQL + pgvector,
+                      \xP/nube/Proveedor de modelos} {
+  \node[cabeza] at (\x,0.75) {\vspace{4.5mm}\\\bfseries \t};
+  \pic at (\x,1.07) {\p};
+  \draw[vida] (\x,0.14) -- (\x,\fin);
+}
+% Activación del motor
+\fill[activa] (\xM-0.08,-0.75) rectangle (\xM+0.08,-10.6);
+
+% Fragmentos opcionales (solo con foto y visión activada)
+\newcommand{\fragmento}[5]{%
+  \draw[black!45, line width=0.5pt] (#1,#2) rectangle (#3,#4);
+  \fill[black!45] (#1,#2) -- ++(0.55,0) -- ++(0,-0.18) -- ++(-0.13,-0.13) -- (#1,#2-0.31) -- cycle;
+  \node[text=white, font=\sffamily\tiny\bfseries, anchor=west] at (#1+0.02,#2-0.155) {opt};
+  \node[anchor=west, text=black!65] at (#1+0.6,#2-0.16) {#5};
+}
+\fragmento{4.5}{-2.0}{13.8}{-4.35}{[foto adjunta y visión activada]}
+\fragmento{4.5}{-5.92}{11.5}{-7.4}{[hay vector CLIP]}
+
+% Mensajes (y decrece hacia abajo)
+\draw[llamada] (\xC,-0.35) -- node[etiqueta] {texto y foto} (\xK,-0.35);
+\draw[llamada] (\xK,-0.8) -- node[etiqueta] {responder(negocio, texto, canal, conversación, imagen)} (\xM-0.08,-0.8);
+\draw[llamada] (\xM+0.08,-1.3) -- node[etiqueta, pos=0.75] {conversación y últimos 10 turnos} (\xB,-1.3);
+\draw[retorno] (\xB,-1.65) -- node[etiqueta, pos=0.75] {historial} (\xM+0.08,-1.65);
+\draw[llamada] (\xM+0.08,-2.65) -- node[etiqueta] {analizar(imagen)} (\xV,-2.65);
+\draw[llamada] (\xV,-3.0) -- node[etiqueta, pos=0.6] {imagen + esquema JSON} (\xP,-3.0);
+\draw[retorno] (\xP,-3.35) -- node[etiqueta, pos=0.6] {descripción estructurada} (\xV,-3.35);
+\draw[llamada] (\xV,-3.62) -- ++(0.45,0) -- ++(0,-0.22) node[right, pos=0.5, text=tinta] {vector CLIP (512 dim.)} -- (\xV,-3.84);
+\draw[retorno] (\xV,-4.12) -- node[etiqueta] {descripción + vector} (\xM+0.08,-4.12);
+\draw[llamada] (\xM+0.08,-4.75) -- node[etiqueta, pos=0.4] {consulta = mensajes del cliente + descripción} (\xR,-4.75);
+\draw[llamada] (\xR,-5.1) -- node[etiqueta] {k vecinos por coseno (E5)} (\xB,-5.1);
+\draw[retorno] (\xB,-5.42) -- node[etiqueta] {ranking textual} (\xR,-5.42);
+\draw[retorno] (\xR,-5.72) -- (\xM+0.08,-5.72);
+\draw[llamada] (\xM+0.08,-6.4) -- node[etiqueta, pos=0.65] {fotos más parecidas (CLIP)} (\xB,-6.4);
+\draw[retorno] (\xB,-6.72) -- node[etiqueta, pos=0.65] {ranking visual} (\xM+0.08,-6.72);
+\draw[llamada] (\xM+0.08,-6.98) -- ++(0.45,0) -- ++(0,-0.25) node[right, pos=0.5, text=tinta] {fusión RRF y 5 primeros} -- (\xM+0.08,-7.23);
+\draw[llamada] (\xM+0.08,-7.7) -- node[etiqueta, pos=0.65] {precio y stock vigentes} (\xB,-7.7);
+\draw[retorno] (\xB,-8.02) -- node[etiqueta, pos=0.65] {fichas de producto y políticas} (\xM+0.08,-8.02);
+\draw[llamada] (\xM+0.08,-8.5) -- node[etiqueta, pos=0.5] {instrucciones del sistema + historial (temperatura 0)} (\xP,-8.5);
+\draw[retorno] (\xP,-8.85) -- node[etiqueta, pos=0.5] {respuesta, tokens y versión del modelo} (\xM+0.08,-8.85);
+\draw[llamada] (\xM+0.08,-9.3) -- node[etiqueta, pos=0.65] {mensajes y registro de métricas} (\xB,-9.3);
+\draw[retorno] (\xM-0.08,-9.85) -- node[etiqueta] {respuesta y métricas} (\xK,-9.85);
+\draw[retorno] (\xK,-10.3) -- node[etiqueta] {respuesta} (\xC,-10.3);
+\end{tikzpicture}
+\notafig{Notación del diagrama de secuencia: las flechas continuas son llamadas; las discontinuas, sus respuestas; la barra vertical del motor indica el tiempo en que está activo. ``opt'' marca un fragmento que se ejecuta solo si se cumple la condición indicada entre corchetes. Sin fotografía, el motor omite el primer fragmento y busca solo el mensaje del cliente.}{Elaboración propia.}
+\end{figure}
+```
+
+Para cada mensaje, el motor ejecuta los siguientes pasos dentro de una única transacción de la base de datos:
+
+```latex
+\begin{enumerate}[leftmargin=1.2cm,itemsep=4pt]
+  \item \textbf{Contexto de la conversación.} Obtiene la conversación indicada por el canal, o crea una nueva, y recupera sus últimos diez turnos, que forman el historial que recibe el modelo. Guarda el mensaje del cliente y, si la configuración lo permite, su fotografía en el almacenamiento local.
+  \item \textbf{Análisis de la imagen.} Si el mensaje incluye una fotografía y el componente multimodal está activado, la analiza según la sección~\ref{sec:multimodal}.
+  \item \textbf{Recuperación.} Forma la consulta concatenando el mensaje anterior y el actual del cliente, $q_t = m_{t-1} \Vert m_t$, de modo que las preguntas que continúan una conversación (``¿y en negro?'') conserven su referente; si hay una descripción de la fotografía, también la concatena. La consulta se representa con multilingual-E5, que distingue las consultas de los documentos mediante los prefijos \textit{query:} y \textit{passage:} (Wang et al., 2024), y la representación se normaliza a norma uno. Como los vectores del índice también están normalizados, la similitud coseno entre la consulta $q$ y un producto $d$ se reduce a un producto escalar, que PostgreSQL calcula a partir del operador de distancia coseno de pgvector:
+  \begin{equation}
+  \mathrm{sim}(q, d) = \frac{\mathbf{e}_q \cdot \mathbf{e}_d}{\lVert \mathbf{e}_q \rVert \, \lVert \mathbf{e}_d \rVert} = \mathbf{e}_q \cdot \mathbf{e}_d = 1 - \delta_{\cos}(\mathbf{e}_q, \mathbf{e}_d),
+  \label{eq:coseno}
+  \end{equation}
+  donde $\mathbf{e}_q$ y $\mathbf{e}_d$ son las representaciones de la consulta y del producto, y $\delta_{\cos}$ es la distancia coseno. La búsqueda es exacta, sin índice aproximado, porque el catálogo de un microemprendimiento tiene decenas o cientos de productos y la búsqueda exacta es determinista, lo que favorece la reproducibilidad. Los empates se resuelven por el identificador del producto. Sin fotografía, el motor entrega al modelo los cinco productos más similares; con fotografía, aplica la estrategia de la sección~\ref{subsec:fusion}. Las políticas del negocio, que son pocas y breves, se entregan siempre.
+  \item \textbf{Datos vigentes.} El texto indexado de cada producto contiene solo su descripción; el precio y el stock de cada variante se leen de la base de datos en el momento de responder, en el orden de la recuperación. Así, un cambio de stock se refleja de inmediato en las respuestas sin reconstruir el índice.
+  \item \textbf{Aumento del contexto.} Construye las instrucciones del sistema a partir de una plantilla versionada con cinco variables: el nombre del negocio, el tono configurado, la sección de la fotografía, las fichas de los productos recuperados y las políticas. Cada ficha incluye un código interno del producto, su nombre, precio, categoría, descripción, características y la lista de variantes con su stock o la marca ``agotado'' y su precio propio, si lo tiene.
+  \item \textbf{Generación.} Envía al proveedor las instrucciones y el historial, más el mensaje actual, con temperatura cero y un máximo de 1024 tokens de salida.
+  \item \textbf{Registro.} Guarda la respuesta y una fila de métricas con el tiempo total, desde la recepción hasta el envío, y el de cada etapa (análisis de imagen, recuperación y generación), medidos con el reloj monotónico del sistema; los tokens de entrada, de salida y de razonamiento, separando los del análisis de la imagen; el costo estimado; el modelo y la versión que reportó el proveedor; los productos recuperados con su puntaje; y la huella de la configuración (RF08).
+\end{enumerate}
+```
+
+El costo de cada respuesta suma los tokens de todas las llamadas al modelo que la produjeron, es decir, la del análisis de la imagen, si la hubo, y la de la generación:
+
+```latex
+\begin{equation}
+C = \frac{T_{\mathrm{ent}} \, p_{\mathrm{ent}} + T_{\mathrm{sal}} \, p_{\mathrm{sal}}}{10^{6}} \cdot \mathit{tc},
+\label{eq:costo}
+\end{equation}
+
+\noindent donde $T_{\mathrm{ent}}$ y $T_{\mathrm{sal}}$ son los tokens de entrada y de salida, incluidos en estos últimos los de razonamiento, que el proveedor cobra como salida; $p_{\mathrm{ent}}$ y $p_{\mathrm{sal}}$ son los precios en dólares por millón de tokens del modelo configurado; y $\mathit{tc}$ es el tipo de cambio en soles por dólar, registrado con su fecha y fuente. El indicador D1.5 agrega estos costos por conversación.
+```
+
+Las instrucciones del sistema restringen al agente a la información del catálogo y de las políticas que recibe, con el fin de reducir las alucinaciones, es decir, las respuestas plausibles pero falsas (Gao et al., 2023). Además, le indican ofrecer alternativas con stock cuando una variante está agotada, no mostrar los códigos internos de los productos y derivar al dueño del negocio las consultas que la información no cubre o que implican concretar una compra. Si el proveedor del modelo falla, ya sea por un error de red, por exceder el tiempo de espera o por una respuesta vacía o bloqueada, el cliente recibe un mensaje de disculpa y la falla queda registrada con su detalle, de modo que también se contabiliza en las pruebas.
+
+```latex
 %------------------------------------------------------------------------------
 ```
 ## Diseño del módulo de personalización sin código (OE2)
@@ -1624,11 +2088,15 @@ Tono de comunicación & Tono del negocio & Mi negocio \\
 \end{tabular}
 \notatab{Los parámetros requeridos son los que definen el indicador D2.1 (Tabla~\ref{tab:operacionalizacion}); el horario, los pagos, los cambios y las existencias completan la información que el agente necesita para la preventa.}{Elaboración propia.}
 \end{table}
+
 ```
+### Indexación del catálogo
 
-Cada vez que el microemprendedor guarda un producto, una fotografía o una política, el indexador actualiza su representación vectorial, de modo que el agente usa el cambio desde la siguiente respuesta. Los cambios de stock no requieren esta actualización, porque las existencias se leen de la base de datos al responder.
+El indexador mantiene sincronizado el índice vectorial con el catálogo. Para cada producto construye un texto con su nombre, su categoría, su descripción, sus características y los colores y tallas de sus variantes, por ejemplo: ``Polo básico cuello redondo. Categoría: polos. Polo clásico de manga corta\ldots. material: algodón peinado 30/1; cuello: redondo. Colores: negro, blanco. Tallas: S, M, L''. El texto excluye a propósito el precio y el stock, que cambian con frecuencia y se leen de la base al responder. El texto se representa con multilingual-E5 con el prefijo de documento; cada política se representa como su tipo seguido de su texto; y cada fotografía del catálogo se representa con CLIP.
 
-### Prototipo navegable y panel de configuración
+La actualización del índice es incremental y ocurre en la misma transacción que el cambio que la origina: guardar un producto vuelve a representar su texto, subir una fotografía la representa, y eliminar un producto o una fotografía elimina sus vectores. Por ello, el agente usa cualquier cambio desde la siguiente respuesta. Los cambios de stock no requieren esta actualización. Cuando se cambia el modelo de representación, una orden de mantenimiento reconstruye el índice completo del negocio.
+
+### Prototipo navegable
 
 El flujo de configuración se representó primero en bocetos de baja fidelidad y luego en un prototipo navegable de alta fidelidad, una representación interactiva de la interfaz que permite recorrer sus pantallas sin que la funcionalidad esté implementada (Rudd et al., 1996). Los bocetos fijan la distribución de los elementos en la pantalla de un teléfono móvil, dado que el microemprendedor suele gestionar su negocio desde este dispositivo; la Figura~\ref{fig:bocetos} muestra los de las cuatro pantallas centrales del flujo.
 
@@ -1696,7 +2164,7 @@ El flujo de configuración se representó primero en bocetos de baja fidelidad y
 \end{figure}
 ```
 
-El prototipo navegable reproduce, con el diseño visual definitivo y datos de ejemplo, el recorrido completo del microemprendedor: el registro de su negocio, la página de inicio, el alta de un producto desde una fotografía, la revisión de los datos que propone el componente multimodal, el catálogo, la actualización del stock, la configuración del negocio y la vista previa del agente. Se recorre en un navegador web, tanto en escritorio como en un teléfono móvil, y permite revisar el flujo de configuración con el grupo de validación sin depender del servidor del PMV. La Figura~\ref{fig:prototipo} muestra cuatro de sus pantallas.
+El prototipo navegable reproduce, con el diseño visual definitivo y datos de ejemplo, el recorrido completo del microemprendedor: el registro de su negocio, la página de inicio, el alta de un producto desde una fotografía, la revisión de los datos que propone el componente multimodal, el catálogo, la actualización del stock, la configuración del negocio y la vista previa del agente. Se recorre en un navegador web, tanto en escritorio como en un teléfono móvil, y permite revisar el flujo de configuración con el grupo de validación sin depender del servidor del PMV. La Figura~\ref{fig:prototipo} muestra cuatro de sus pantallas en la versión para teléfono móvil.
 
 ```latex
 \begin{figure}[!htbp]
@@ -1717,17 +2185,44 @@ El prototipo navegable reproduce, con el diseño visual definitivo y datos de ej
 \end{minipage}
 \notafig{(a) Página de inicio de un negocio recién registrado, con los pasos pendientes; (b) datos propuestos por el componente multimodal a partir de la fotografía, que el microemprendedor revisa antes de guardar; (c) stock con variantes agotadas y un cambio sin guardar; (d) vista previa del agente respondiendo una consulta con imagen. Los datos son de ejemplo.}{Elaboración propia.}
 \end{figure}
-```
 
-El panel de configuración del PMV implementa el flujo del prototipo. El microemprendedor crea su cuenta y su negocio desde el propio panel, sin intervención de un técnico (RF01), y accede con un usuario y una contraseña que la plataforma almacena derivada con la función scrypt (Percival y Josefsson, 2016). El panel se organiza en cinco secciones:
+```
+### Panel de configuración del PMV
+
+El panel de configuración del PMV implementa el flujo del prototipo. El microemprendedor crea su cuenta y su negocio desde el propio panel, sin intervención de un técnico (RF01), y accede con un usuario y una contraseña. El panel se organiza en cinco secciones:
 
 <!-- lista: itemize [leftmargin=1.2cm,itemsep=4pt] -->
-- **Inicio:** resume el estado del negocio (productos, variantes agotadas, conversaciones de los últimos siete días y tiempo medio de respuesta) y presenta una lista de los pasos que faltan para que el agente responda correctamente, con un enlace a cada uno.
+- **Inicio:** resume el estado del negocio (productos, variantes agotadas, conversaciones de los últimos siete días y tiempo medio de respuesta), grafica las conversaciones por día, lista las últimas consultas de los clientes y presenta los pasos que faltan para que el agente responda correctamente, con un enlace a cada uno.
 - **Productos:** muestra el catálogo con su fotografía, precio y stock, con búsqueda y filtros por categoría, productos agotados y productos sin foto. El alta de un producto puede partir de una fotografía: el componente multimodal propone el nombre, la categoría, los colores y las características, y el microemprendedor los revisa, los corrige y completa el precio y el stock (RF03).
 - **Stock:** reúne todas las variantes del catálogo para actualizar sus existencias en una sola operación.
 - **Mi negocio:** permite editar el nombre del negocio, el tono de comunicación y las políticas de envío, horario, pagos y cambios, con ejemplos de redacción en cada campo.
 - **Probar asistente:** ofrece una vista previa del chat con el catálogo vigente, que muestra además el tiempo y el costo de cada respuesta, y el enlace del chat para compartirlo con los clientes.
 <!-- fin de lista -->
+
+La Figura~\ref{fig:panel} muestra las pantallas del panel en funcionamiento, capturadas en un navegador de escritorio con el negocio de demostración, junto con el chat web que usa el cliente. El diseño es adaptable: en un teléfono móvil, el menú lateral se convierte en una barra de navegación inferior y las tarjetas se reorganizan en una columna.
+
+```latex
+\begin{figure}[p]
+\centering
+\caption{Pantallas del PMV en funcionamiento en un navegador de escritorio}
+\label{fig:panel}
+\newcommand{\captura}[2]{%
+  \begin{minipage}[t]{0.488\linewidth}\centering
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fbox{\includegraphics[width=\dimexpr\linewidth-0.8pt\relax,height=4.1cm,keepaspectratio]{figuras/#1}}}\\[2pt]{\scriptsize #2}
+  \end{minipage}}
+\captura{panel_registro.png}{(a) Registro del negocio}\hfill
+\captura{panel_inicio.png}{(b) Inicio}\\[8pt]
+\captura{panel_productos.png}{(c) Productos}\hfill
+\captura{panel_producto.png}{(d) Edición de un producto}\\[8pt]
+\captura{panel_desde_foto.png}{(e) Alta desde una fotografía}\hfill
+\captura{panel_stock.png}{(f) Stock}\\[8pt]
+\captura{panel_negocio.png}{(g) Mi negocio}\hfill
+\captura{chat_cliente_recorte.png}{(h) Chat web del cliente}
+\notafig{Capturas del PMV en ejecución con el catálogo ficticio de demostración, a 1366 × 860 píxeles. En (b), los indicadores y el gráfico se calculan del registro de métricas; en (h), debajo de la respuesta, la vista previa muestra el tiempo, los tokens, el costo y el modelo de esa respuesta.}{Elaboración propia.}
+\end{figure}
+```
+
+Las contraseñas se almacenan derivadas con la función scrypt (Percival y Josefsson, 2016), con un costo de $N = 2^{14}$, $r = 8$ y $p = 1$ y una sal aleatoria por cuenta, y se comparan en tiempo constante. Al ingresar, la plataforma genera un testigo de sesión aleatorio de 256 bits, que entrega al navegador en una cookie inaccesible desde JavaScript y restringida al mismo sitio, y guarda en la base solo su resumen SHA-256, de modo que una copia de la base no permite suplantar una sesión. Cada sesión expira a los siete días y tiene además un testigo propio contra la falsificación de peticiones en sitios cruzados (CSRF), que el panel exige en cada operación que modifica datos.
 
 ```latex
 %------------------------------------------------------------------------------
@@ -1736,124 +2231,329 @@ El panel de configuración del PMV implementa el flujo del prototipo. El microem
 
 ### Procesamiento de las imágenes enviadas por el cliente
 
-Cuando el cliente envía una fotografía, el componente multimodal verifica que se trate de una imagen JPG, PNG o WEBP de hasta 5~MB y la analiza por dos vías complementarias:
+Cuando el cliente envía una fotografía, la plataforma verifica su formato por la firma de los primeros bytes del archivo, sin confiar en el tipo que declara el navegador, y acepta solo imágenes JPG, PNG o WEBP de hasta 5~MB. Luego, el componente multimodal la analiza por dos rutas complementarias, que la Figura~\ref{fig:multimodal} representa:
 
 <!-- lista: itemize [leftmargin=1.2cm,itemsep=4pt] -->
-- **Descripción estructurada.** El modelo multimodal describe la imagen en un formato JSON validado con un esquema: categoría del producto, colores, una descripción breve, sus características y si corresponde a un artículo de moda. La resolución con que el modelo procesa la imagen se fija por configuración, porque determina los tokens que consume el análisis y, con ellos, su costo.
-- **Representación visual.** El modelo CLIP proyecta la imagen en un espacio compartido de imágenes y textos (Radford et al., 2021), en el que se compara con las representaciones de las fotografías del catálogo, que el indexador calcula cuando el microemprendedor las sube. Un producto con varias fotografías se ubica según la más parecida a la del cliente.
+- **Ruta textual: descripción estructurada.** El modelo multimodal describe la imagen y devuelve un objeto JSON que cumple el esquema de la Tabla~\ref{tab:esquema}. El esquema se envía al proveedor como restricción de la salida, con temperatura cero, y la respuesta se valida antes de usarla. La descripción, la categoría, los colores y las características se convierten en un texto que se concatena a la consulta y se busca con multilingual-E5. La resolución con que el modelo procesa la imagen se fija por configuración, porque determina los tokens que consume el análisis y, con ellos, su costo.
+- **Ruta visual: representación con CLIP.** El modelo CLIP ViT-B/32 proyecta la imagen en un vector normalizado de 512 dimensiones, en el espacio compartido de imágenes y textos en que fue entrenado (Radford et al., 2021). El vector se compara con los de las fotografías del catálogo, que el indexador calcula cuando el microemprendedor las sube.
 <!-- fin de lista -->
 
-El mismo análisis estructurado se reutiliza en el panel para proponer los datos de un producto a partir de su fotografía (RF03), con un esquema que añade el nombre y la talla. Las fotografías de los clientes se guardan solo en el almacenamiento local del servidor, y su conservación puede desactivarse por configuración.
+```latex
+\begin{figure}[!htbp]
+\centering
+\caption{Rutas de análisis de la fotografía y fusión de rankings}
+\label{fig:multimodal}
+\begin{tikzpicture}[
+  font=\sffamily\tiny,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  caja/.style={draw=black!35, fill=white, rounded corners=3pt, minimum width=22mm, minimum height=18mm,
+               line width=0.5pt},
+  texto/.style={align=center, text width=21mm, anchor=north, inner sep=0pt, text=tinta},
+  ruta/.style={rounded corners=5pt, line width=0.5pt},
+  flujo/.style={-{Stealth[length=1.6mm]}, line width=0.7pt, tinta!80},
+  dato/.style={font=\sffamily\tiny, text=black!65, align=center, inner sep=1pt},
+  titulo/.style={font=\sffamily\scriptsize\bfseries, text=tinta, anchor=north west}
+]
+% etapa{nombre}{x}{y}{pictograma}{título}{detalle}
+\newcommand{\etapa}[6]{%
+  \node[caja] (#1) at (#2,#3) {};
+  \pic at (#2,#3+0.52) {#4};
+  \node[texto] at (#2,#3+0.15) {{\bfseries\scriptsize #5}\\[1pt]{\color{black!60}#6}};
+}
+% Rutas
+\fill[capaia, ruta] (2.45,0.6) rectangle (9.85,3.2);
+\node[titulo] at (2.53,3.15) {Ruta textual};
+\fill[capacanales, ruta] (2.45,-3.2) rectangle (9.85,-0.6);
+\node[titulo] at (2.53,-0.65) {Ruta visual};
 
-### Estrategia de fusión visual--textual
+% Entradas
+\etapa{foto}{1.1}{0}{foto}{Foto del cliente}{JPG, PNG o WEBP (hasta 5 MB)}
+\etapa{texto}{6.15}{4.35}{burbuja}{Mensaje}{texto del cliente, si lo hay}
+% Ruta textual
+\etapa{mm}{3.7}{1.8}{nube}{Modelo multimodal}{descripción JSON validada}
+\etapa{e5}{6.15}{1.8}{red}{E5 (consulta)}{mensaje + descripción, vector de 768 dim.}
+\etapa{bt}{8.6}{1.8}{bd}{Búsqueda textual}{10 productos más cercanos por coseno}
+% Ruta visual
+\etapa{clip}{3.7}{-1.9}{red}{CLIP ViT-B/32}{vector normalizado de 512 dim.}
+\etapa{bv}{8.6}{-1.9}{bd}{Búsqueda visual}{10 productos (la foto más parecida de cada uno)}
+% Fusión y salida
+\etapa{rrf}{12.68}{0.3}{engranaje}{Fusión RRF}{constante $k = 60$}
+\etapa{top}{12.68}{3.15}{etiqueta}{5 productos}{al contexto, con precio y stock vigentes}
 
-Las dos vías producen sendos rankings de productos. La ruta textual busca la descripción generada, junto con el mensaje del cliente, mediante las representaciones E5 del catálogo; la ruta visual ordena los productos por la similitud de sus fotografías con la del cliente. La descripción aporta atributos explícitos, como el color o el tipo de prenda, que pueden contrastarse con el texto del catálogo, mientras que la representación visual capta la apariencia del producto aunque el catálogo no la describa con palabras. El componente admite tres estrategias:
+\draw[flujo] (foto.north) |- (mm.west);
+\draw[flujo] (foto.south) |- (clip.west);
+\draw[flujo] (texto.south) -- (e5.north);
+\draw[flujo] (mm) -- (e5);
+\draw[flujo] (e5) -- (bt);
+\draw[flujo] (clip) -- node[dato, above=1.5mm] {vector de la foto} (bv);
+\draw[flujo] (bt.east) -- node[dato, above] {$R_t$} ([yshift=-1.5mm]rrf.west |- bt.east) -- ([yshift=4mm]rrf.west);
+\draw[flujo] (bv.east) -- node[dato, below] {$R_v$} ++(1.15,0) |- ([yshift=-4mm]rrf.west);
+\draw[flujo] (rrf) -- (top);
+
+% Estrategias
+\node[anchor=north west, align=left, text width=28mm, font=\sffamily\tiny, text=tinta] at (10.95,-0.85)
+  {\textbf{Estrategias}\\[2pt]
+   \texttt{clip}: solo $R_v$\\[1pt]
+   \texttt{descripcion}: solo $R_t$\\[1pt]
+   \texttt{fusion}: RRF de $R_t$ y $R_v$\\[3pt]
+   \textcolor{black!60}{Sin foto o con la visión desactivada, la ruta textual busca solo el mensaje.}};
+\end{tikzpicture}
+\notafig{$R_t$ y $R_v$ son los rankings de la ruta textual y de la ruta visual. La descripción generada por el modelo multimodal se entrega también al modelo que genera la respuesta. dim. = dimensiones.}{Elaboración propia.}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Esquema JSON de la descripción estructurada de una fotografía}
+\label{tab:esquema}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{6.7cm}}
+\hline
+\textbf{Campo} & \textbf{Tipo} & \textbf{Contenido} \\
+\hline
+categoria & Texto & Tipo de prenda o artículo (por ejemplo, casaca o zapatillas) \\
+colores & Lista de textos & Colores visibles, del predominante al secundario \\
+descripcion & Texto & Descripción breve del artículo: forma, material aparente y estilo \\
+es\_moda & Lógico & Si la imagen muestra ropa, calzado o accesorios \\
+atributos & Lista de pares (nombre, valor) & Características visibles, como el cuello, la manga o el estampado \\
+\hline
+\end{tabular}
+\notatab{Todos los campos son obligatorios. Las características se piden como lista de pares y no como objeto libre, porque los esquemas de salida estructurada de los proveedores exigen propiedades conocidas. Para el alta de productos desde una fotografía (RF03) se usa un segundo esquema que añade el nombre propuesto y la talla, si es visible.}{Elaboración propia.}
+\end{table}
+```
+
+Un producto puede tener varias fotografías en el catálogo. Para obtener un ranking de productos y no de fotografías, la ruta visual ubica cada producto según su fotografía más parecida a la del cliente:
+
+```latex
+\begin{equation}
+s_v(p) = \max_{i \in I(p)} \; \mathbf{c}_q \cdot \mathbf{c}_i,
+\label{eq:visual}
+\end{equation}
+
+\noindent donde $I(p)$ es el conjunto de fotografías del producto $p$, y $\mathbf{c}_q$ y $\mathbf{c}_i$ son las representaciones CLIP normalizadas de la fotografía del cliente y de la fotografía $i$ del catálogo. En la práctica, la búsqueda pide a la base de datos las $3n$ fotografías más parecidas, donde $n$ es el número de candidatos por ruta, y conserva la primera aparición de cada producto hasta completar $n$ productos.
+```
+
+Si alguna de las dos rutas falla, por ejemplo porque el proveedor no responde, el componente registra el error en la fila de métricas y continúa con la otra ruta; si ambas fallan, el motor responde solo con el texto del cliente. El mismo análisis estructurado se reutiliza en el panel para proponer los datos de un producto a partir de su fotografía (RF03). Las fotografías de los clientes se guardan solo en el almacenamiento local del servidor, y su conservación puede desactivarse por configuración.
+
+### Estrategias de fusión visual--textual {#subsec:fusion}
+
+Las dos rutas aportan información distinta: la descripción contiene atributos explícitos, como el color o el tipo de prenda, que pueden contrastarse con el texto del catálogo, mientras que la representación visual capta la apariencia del producto aunque el catálogo no la describa con palabras. Sean $q$ la consulta formada por los mensajes del cliente, $d$ la descripción generada de la fotografía, $R_t^{\,n}(x)$ los $n$ productos más similares al texto $x$ según la ecuación~\ref{eq:coseno} y $R_v^{\,n}$ los $n$ productos con mayor $s_v$ según la ecuación~\ref{eq:visual}. El componente admite tres estrategias para obtener los $k = 5$ productos que recibe el modelo:
 
 <!-- lista: itemize [leftmargin=1.2cm,itemsep=4pt] -->
-- **Solo visual:** ordena los productos únicamente por la similitud de sus fotografías con la del cliente.
-- **Solo descripción:** busca los productos con la descripción generada por el modelo multimodal.
-- **Fusión:** combina ambos rankings mediante la fusión por rango recíproco (RRF), que asigna a cada producto $d$ la puntuación
+- **Solo visual** (*clip*): $\mathcal{P} = R_v^{\,k}$. La fotografía se busca únicamente por imagen; el texto del cliente llega al modelo que responde, pero no a la búsqueda, porque un texto genérico, como ``¿tienen algo así?'', añadiría productos sin relación con la fotografía.
+- **Solo descripción** (*descripcion*): $\mathcal{P} = R_t^{\,k}(q \Vert d)$. Se busca la consulta del cliente junto con la descripción generada.
+- **Fusión** (*fusion*): $\mathcal{P} = \mathrm{primeros}_k\big(\mathrm{RRF}(R_t^{\,n}(q \Vert d),\, R_v^{\,n})\big)$, con $n = 10$ candidatos por ruta. La fusión por rango recíproco asigna a cada producto $p$ la puntuación
 <!-- fin de lista -->
 
 ```latex
 \begin{equation}
-\mathrm{RRF}(d) = \sum_{r \in R} \frac{1}{k + r(d)},
+\mathrm{RRF}(p) = \sum_{r \in R} \frac{1}{k_{\mathrm{RRF}} + \mathrm{pos}_r(p)},
+\label{eq:rrf}
 \end{equation}
 
-\noindent donde $R$ es el conjunto de rankings, $r(d)$ es la posición del producto $d$ en el ranking $r$ y $k$ es una constante que atenúa el peso de las primeras posiciones, para la que se adoptó el valor de 60 propuesto por sus autores (Cormack et al., 2009). Como la combinación se realiza sobre los resultados de cada modalidad y no sobre sus representaciones, corresponde a una fusión tardía (Baltrušaitis et al., 2019), que no exige entrenar un modelo conjunto y permite medir por separado el aporte de cada ruta.
+\noindent donde $R$ es el conjunto de rankings, $\mathrm{pos}_r(p)$ es la posición, contada desde uno, del producto $p$ en el ranking $r$, y un producto ausente de un ranking no suma por él. La constante $k_{\mathrm{RRF}}$ atenúa la ventaja de las primeras posiciones; se adoptó el valor de 60 propuesto por sus autores (Cormack et al., 2009). La fusión opera sobre las posiciones y no sobre los puntajes, por lo que no requiere que las similitudes de E5 y de CLIP, que tienen distribuciones distintas, estén en la misma escala. Como la combinación se realiza sobre los resultados de cada modalidad y no sobre sus representaciones, corresponde a una fusión tardía (Baltrušaitis et al., 2019), que no exige entrenar un modelo conjunto y permite medir por separado el aporte de cada ruta. La Figura~\ref{fig:rrf} especifica el procedimiento, incluida la regla de desempate que hace determinista el resultado.
+
+\begin{figure}[!htbp]
+\centering
+\caption{Procedimiento de fusión de rankings con RRF}
+\label{fig:rrf}
+\begin{minipage}{0.9\linewidth}
+\hrule\vspace{4pt}
+\small
+\begin{algorithmic}[1]
+\Require rankings $R = (r_1, \ldots, r_m)$ de productos; constante $k_{\mathrm{RRF}}$
+\Ensure lista de productos ordenada por puntuación RRF
+\State $S \gets$ diccionario vacío \Comment{puntuación acumulada}
+\State $B \gets$ diccionario vacío \Comment{mejor posición alcanzada}
+\For{cada ranking $r \in R$}
+  \For{cada producto $p$ en la posición $j = 1, 2, \ldots$ de $r$}
+    \State $S[p] \gets S[p] + 1/(k_{\mathrm{RRF}} + j)$ \Comment{$S[p] = 0$ si es nuevo}
+    \State $B[p] \gets \min(B[p], j)$
+  \EndFor
+\EndFor
+\State ordenar los productos por $S[p]$ descendente; desempatar por $B[p]$ ascendente y luego por identificador ascendente
+\State \Return la lista ordenada
+\end{algorithmic}
+\vspace{2pt}\hrule
+\end{minipage}
+\notafig{El motor toma los $k = 5$ primeros productos de la lista. El desempate por la mejor posición favorece al producto que alguna ruta ubicó más arriba; el desempate final por identificador garantiza el mismo resultado en cada ejecución.}{Elaboración propia, a partir de Cormack et al. (2009).}
+\end{figure}
 ```
 
-La descripción de la imagen se entrega también al modelo que genera la respuesta, junto con los productos recuperados, para que pueda señalar diferencias entre lo que el cliente busca y lo que ofrece el catálogo. El componente se activa o desactiva por configuración: desactivado, la fotografía se ignora y el agente responde solo con el texto del cliente, lo que permite medir la ganancia multimodal D3.3 sobre las mismas consultas. La estrategia definitiva se elige con el subconjunto de desarrollo del corpus, junto con el modelo y la resolución, según el procedimiento de la sección~\ref{sec:metodologia}.
+La Tabla~\ref{tab:rrf} ilustra el cálculo con dos rankings de cinco productos. El producto P7, segundo en la ruta textual y primero en la visual, supera a P3, que encabeza la ruta textual pero es tercero en la visual: aparecer arriba en ambas rutas pesa más que liderar una sola. P2, que solo aparece en la ruta visual, queda en cuarto lugar; P5 y P9 empatan en puntuación y mejor posición, y el desempate por identificador deja a P9 fuera de los cinco productos entregados al modelo.
+
+```latex
+\begin{table}[!htbp]
+\centering
+\caption{Ejemplo del cálculo de la fusión RRF con $k_{\mathrm{RRF}} = 60$}
+\label{tab:rrf}
+\small
+\begin{tabular}{>{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{1.7cm} >{\centering\arraybackslash}p{1.7cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.4cm} >{\centering\arraybackslash}p{1.3cm}}
+\hline
+\textbf{Producto} & \textbf{Posición en $\boldsymbol{R_t}$} & \textbf{Posición en $\boldsymbol{R_v}$} & \textbf{Aporte $\boldsymbol{R_t}$} & \textbf{Aporte $\boldsymbol{R_v}$} & \textbf{RRF} & \textbf{Puesto} \\
+\hline
+P7 & 2 & 1 & 16.129 & 16.393 & 32.522 & 1 \\
+P3 & 1 & 3 & 16.393 & 15.873 & 32.266 & 2 \\
+P1 & 3 & 5 & 15.873 & 15.385 & 31.258 & 3 \\
+P2 & -- & 2 & -- & 16.129 & 16.129 & 4 \\
+P5 & -- & 4 & -- & 15.625 & 15.625 & 5 \\
+P9 & 4 & -- & 15.625 & -- & 15.625 & 6 \\
+P4 & 5 & -- & 15.385 & -- & 15.385 & 7 \\
+\hline
+\end{tabular}
+\notatab{El aporte de cada ranking es $1/(60 + \mathrm{pos})$; aportes y puntuaciones multiplicados por $10^{3}$. Rankings de ejemplo: $R_t = (\mathrm{P3}, \mathrm{P7}, \mathrm{P1}, \mathrm{P9}, \mathrm{P4})$ y $R_v = (\mathrm{P7}, \mathrm{P2}, \mathrm{P3}, \mathrm{P5}, \mathrm{P1})$. Valores obtenidos con la función de fusión del PMV.}{Elaboración propia.}
+\end{table}
+
+```
+### Integración con la generación de la respuesta
+
+La sección de la fotografía en las instrucciones del sistema depende del resultado del análisis. Si hay descripción, el modelo recibe la descripción automática, con una advertencia cuando la fotografía no parece mostrar un artículo de moda; si solo se ejecutó la ruta visual, recibe la indicación de que los productos están ordenados por parecido visual y de que no debe afirmar detalles de la fotografía que no conoce; y si el componente está desactivado, recibe la indicación de que el cliente envió una fotografía que no puede ver, para que le pida describirla. Las instrucciones le piden comparar la fotografía con los productos listados y ofrecer solo los que de verdad se parezcan.
+
+El componente se activa o desactiva por configuración: desactivado, la fotografía se ignora y el agente responde solo con el texto del cliente, lo que permite medir la ganancia multimodal D3.3 sobre las mismas consultas. La estrategia definitiva se elige con el subconjunto de desarrollo del corpus, junto con el modelo y la resolución, según el procedimiento de la sección~\ref{sec:metodologia}.
 
 ```latex
 %------------------------------------------------------------------------------
 ```
 ## Construcción del producto mínimo viable funcional
 
-### Interfaces entre componentes
+### Canales e interfaz de mensajes
 
-Cada componente expone una interfaz que oculta su implementación, de modo que la implementación puede reemplazarse sin modificar a quienes la usan (RC04). La Tabla~\ref{tab:interfaces} describe las interfaces del PMV y las implementaciones disponibles para cada una. Además de las implementaciones reales, cada interfaz cuenta con una implementación simulada que no llama a servicios externos, con la que se ejecutan las pruebas automatizadas.
+Los canales son la única vía por la que los clientes y el microemprendedor llegan a la plataforma. La Tabla~\ref{tab:rutas} resume las rutas HTTP que exponen. El chat web y el panel son páginas HTML; la API de mensajes recibe un formulario con el texto, la fotografía opcional y el identificador de la conversación, y devuelve en JSON la respuesta, el identificador de la conversación y las métricas de la respuesta.
 
 ```latex
-\begin{longtable}{>{\raggedright\arraybackslash}p{3.0cm}
-                  >{\raggedright\arraybackslash}p{5.6cm}
-                  >{\raggedright\arraybackslash}p{4.1cm}}
-\caption{Interfaces entre los componentes del PMV}
-\label{tab:interfaces}\\
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.75cm}
+                  >{\raggedright\arraybackslash}p{4.75cm}
+                  >{\raggedright\arraybackslash}p{6.7cm}}
+\caption{Rutas HTTP de la plataforma}
+\label{tab:rutas}\\
 \hline
-\textbf{Componente} & \textbf{Operaciones de la interfaz} & \textbf{Implementaciones} \\
+\textbf{Método} & \textbf{Ruta} & \textbf{Función} \\
 \hline
 \endfirsthead
-\caption[]{Interfaces entre los componentes del PMV (continuación)}\\
+\caption[]{Rutas HTTP de la plataforma (continuación)}\\
 \hline
-\textbf{Componente} & \textbf{Operaciones de la interfaz} & \textbf{Implementaciones} \\
+\textbf{Método} & \textbf{Ruta} & \textbf{Función} \\
 \hline
 \endhead
 \hline
 \endfoot
-Proveedor de modelos & Generar una respuesta a partir de instrucciones e historial; analizar una imagen y devolver JSON conforme a un esquema & Gemini; GPT-4o \\
-Codificadores & Representar consultas y documentos de texto; representar imágenes & multilingual-E5; CLIP \\
-Recuperación & Devolver los productos o políticas de un negocio más cercanos a una consulta & Búsqueda exacta por similitud coseno en la base vectorial \\
-Componente multimodal & Analizar una imagen y devolver su descripción, su representación visual y el consumo del modelo & Estrategias solo visual, solo descripción y fusión \\
-Motor conversacional & Responder un mensaje (texto y, opcionalmente, imagen) de un negocio en una conversación y canal dados, y registrar sus métricas & Única \\
-Canales & Enviar el mensaje de un cliente y recibir la respuesta & Chat web; API de mensajes en JSON, usada por el bot de Telegram y por la prueba de carga \\
+GET, POST & /chat/\{negocio\} & Chat web del cliente: muestra la conversación y responde cada mensaje con un fragmento HTML que htmx inserta en la página. \\
+POST & /api/\{negocio\}/mensajes & API de mensajes: responde un mensaje de un canal y devuelve JSON. La usan el bot de Telegram y la prueba de carga. \\
+GET & /salud & Indica que la aplicación cargó los modelos y responde; la usa la comprobación de salud del contenedor. \\
+GET, POST & /panel/registro, /panel/ingresar y /panel/salir & Creación de la cuenta y del negocio, inicio y cierre de sesión. \\
+GET & /panel/\{negocio\} y sus secciones /productos, /stock, /negocio y /probar & Páginas del panel. \\
+POST & /panel/\{negocio\} seguido de /productos, /imagenes, /stock, /nombre, /tono o /politicas & Operaciones que modifican el catálogo o la configuración; exigen sesión y testigo CSRF. \\
+POST & /panel/\{negocio\}/\allowbreak productos/desde-foto & Propuesta de un producto a partir de su fotografía. \\
 \end{longtable}
-\notatab{JSON = notación de objetos de JavaScript. La interfaz del canal es HTTP; las demás son interfaces internas de la aplicación.}{Elaboración propia.}
+\notatab{\{negocio\} es el identificador corto del negocio en la dirección web. Las rutas del panel verifican que el negocio corresponda a la cuenta de la sesión.}{Elaboración propia.}
 ```
 
-El bot de Telegram no invoca al motor directamente, sino a la API de mensajes, igual que cualquier otro canal. Así, el bot se ejecuta como un proceso liviano que no carga los modelos de representación, y la misma API permite generar conversaciones simultáneas en la prueba de carga. El bot identifica cada conversación mediante un código de autenticación de mensajes HMAC del identificador del chat (Krawczyk et al., 1997), de modo que la plataforma mantiene el contexto de cada cliente sin almacenar su identidad en Telegram (RC07).
+El bot de Telegram no invoca al motor directamente, sino a la API de mensajes, igual que cualquier otro canal. Se ejecuta como un proceso independiente que consulta la API de bots de Telegram por sondeo largo, es decir, con peticiones que el servidor mantiene abiertas hasta 30~segundos mientras no hay mensajes nuevos (Telegram, s.~f.); descarga la fotografía de mayor resolución de cada mensaje y reenvía el texto y la fotografía a la API de mensajes. Así, el bot no carga los modelos de representación, y la misma API permite generar conversaciones simultáneas en la prueba de carga. Para mantener el contexto de cada cliente sin almacenar su identidad en Telegram (RC07), el bot identifica cada conversación con un seudónimo:
 
-### Modelo de despliegue propuesto
+```latex
+\begin{equation}
+\mathit{ref} = \mathrm{HMAC\text{-}SHA256}\big(K,\; \texttt{telegram:} \Vert \mathit{chat\_id}\big)_{1..40},
+\label{eq:hmac}
+\end{equation}
 
-El PMV se despliega en un solo servidor mediante contenedores que se describen en un archivo de composición, lo que permite reproducir el entorno completo con una sola orden. La Figura~\ref{fig:despliegue} muestra sus tres contenedores: la aplicación web, que reúne el panel, los canales web, el motor conversacional y los modelos de representación; la base de datos PostgreSQL (PostgreSQL Global Development Group, 2023) con la extensión pgvector (Kane, 2021), que almacena el catálogo, las conversaciones, el registro de métricas y las representaciones vectoriales; y el bot de Telegram. Los modelos E5 y CLIP se ejecutan en el procesador del servidor, sin requerir una tarjeta gráfica, y se cargan al iniciar la aplicación para que la primera consulta no sufra la demora de su carga. La generación de respuestas y el análisis de imágenes se delegan a la API del proveedor del modelo multimodal, que se paga por consumo.
+\noindent es decir, los primeros 40 caracteres hexadecimales del código de autenticación de mensajes HMAC (Krawczyk et al., 1997) del identificador del chat, calculado con la clave secreta $K$ del bot. Sin la clave no es posible recuperar el identificador del chat a partir del seudónimo ni calcular el seudónimo de otro chat. La orden \textit{/start} inicia una conversación nueva para el mismo seudónimo.
+
+```
+### Despliegue con contenedores
+
+El PMV se despliega en un solo servidor con Docker (Merkel, 2014), mediante un archivo de composición que describe sus tres servicios, sus volúmenes y su orden de arranque, de modo que el entorno completo se reproduce con una sola orden. La Figura~\ref{fig:despliegue} muestra el despliegue.
 
 ```latex
 \begin{figure}[!htbp]
 \centering
-\caption{Modelo de despliegue del PMV}
+\caption{Diagrama de despliegue del PMV}
 \label{fig:despliegue}
 \begin{tikzpicture}[
-  font=\sffamily\scriptsize,
+  font=\sffamily\tiny,
   every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  cont/.style={draw=black!70, fill=black!7, rounded corners=2pt, align=center,
-               text width=31mm, minimum height=15mm, inner sep=2.5pt, line width=0.6pt},
-  ext/.style={draw=black!60, dashed, rounded corners=2pt, align=center,
-              text width=31mm, minimum height=9mm, inner sep=2pt},
-  vol/.style={draw=black!60, fill=white, cylinder, shape border rotate=90, aspect=0.2,
-              align=center, text width=22mm, minimum height=9mm, inner sep=1.5pt},
-  actor/.style={align=center, text width=34mm, font=\sffamily\scriptsize\bfseries},
-  doble/.style={{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, line width=0.55pt, black!75}
+  cont/.style={draw=black!40, fill=white, rounded corners=3pt, minimum width=34mm,
+               minimum height=27mm, line width=0.6pt},
+  texto/.style={align=center, text width=33mm, anchor=north, inner sep=0pt, text=tinta},
+  ext/.style={draw=black!40, dashed, fill=capaexterna, rounded corners=3pt, minimum width=30mm,
+              minimum height=15mm, line width=0.5pt},
+  vol/.style={cylinder, shape border rotate=90, aspect=0.25, draw=black!45, fill=capadatos,
+              minimum width=27mm, minimum height=10mm, align=center, text width=25mm,
+              inner sep=1pt, text=tinta, line width=0.5pt},
+  doble/.style={{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, line width=0.7pt, tinta!75},
+  flujo/.style={-{Stealth[length=1.5mm]}, line width=0.7pt, tinta!75},
+  monta/.style={line width=0.6pt, dashed, tinta!55},
+  rotulo/.style={font=\sffamily\tiny, text=black!65, align=center, inner sep=1pt, fill=white,
+                 fill opacity=0.9, text opacity=1}
 ]
-\node[actor] (cliente) at (-4.4, 0) {Cliente en Telegram};
-\node[actor] (navegador) at (0, 0) {Navegador del cliente y del microemprendedor};
-\node[ext] (tg) at (-4.4, -1.5) {API de Telegram};
-\node[ext] (llm) at (4.4, -1.5) {API del modelo multimodal};
-\node[cont] (bot) at (-4.4, -3.7) {\textbf{Bot de Telegram}\\sondeo de mensajes};
-\node[cont] (app) at (0, -3.7) {\textbf{Aplicación web}\\panel, chat web, API de mensajes, motor, E5 y CLIP};
-\node[cont] (db) at (4.4, -3.7) {\textbf{Base de datos}\\PostgreSQL con pgvector};
-\node[vol] (cache) at (-4.4, -5.6) {Modelos E5 y CLIP};
-\node[vol] (medios) at (0, -5.6) {Fotografías};
-\node[vol] (datos) at (4.4, -5.6) {Datos};
-\begin{scope}[on background layer]
-\node[draw=black!70, rounded corners=4pt, fit=(bot)(app)(db)(cache)(medios)(datos),
-      inner xsep=3mm, inner ysep=5mm] (srv) {};
-\end{scope}
-\node[anchor=north west, font=\sffamily\scriptsize\bfseries] at (srv.north west) {Servidor del PMV (contenedores)};
+% contenedor{nombre}{x}{y}{título}{líneas}
+\newcommand{\contenedor}[5]{%
+  \node[cont] (#1) at (#2,#3) {};
+  \pic at (#2,#3+0.88) {contenedor};
+  \node[texto] at (#2,#3+0.5) {{\bfseries\scriptsize #4}\\[2pt]#5};
+}
+% externo{nombre}{x}{y}{pictograma}{título}{detalle}
+\newcommand{\externo}[6]{%
+  \node[ext] (#1) at (#2,#3) {};
+  \pic at (#2,#3+0.38) {#4};
+  \node[texto, text width=28mm] at (#2,#3+0.02) {{\bfseries #5}\\{\color{black!60}#6}};
+}
+% Exterior
+\node[align=center, text=tinta, font=\sffamily\tiny\bfseries] (cli) at (2.2,1.65) {Cliente en Telegram};
+\pic at (0.95,1.65) {telefono};
+\externo{tg}{2.2}{0}{avion}{API de bots de Telegram}{HTTPS · sondeo largo}
+\node[align=center, text=tinta, font=\sffamily\tiny\bfseries] (nav) at (6.9,0.2)
+  {Navegador web\\[-1pt]{\mdseries\color{black!60}cliente y}\\[-1pt]{\mdseries\color{black!60}microemprendedor}};
+\pic at (6.9,0.9) {navegador};
+\externo{llm}{11.6}{0}{nube}{API del modelo multimodal}{Gemini u OpenAI · HTTPS}
+\externo{hf}{11.6}{-1.9}{nube}{Hugging Face Hub}{descarga única de E5 y CLIP}
 
-\draw[doble] (cliente) -- (tg);
-\draw[doble] (tg) -- (bot);
-\draw[doble] (navegador) -- (app);
-\draw[doble] (app.north east) -- (llm.south west);
-\draw[doble] (bot) -- (app);
-\draw[doble] (app) -- (db);
-\draw[doble] (app) -- (medios);
-\draw[doble] (db) -- (datos);
-\draw[doble] (app.south west) -- (cache.north east);
+% Servidor
+\fill[capaaplicacion!45, rounded corners=6pt, draw=black!40, line width=0.6pt] (0,-2.95) rectangle (13.78,-10.55);
+\node[anchor=north west, font=\sffamily\scriptsize\bfseries, text=tinta] at (0.12,-3.0) {Servidor con Docker Engine (docker compose up)};
+
+\contenedor{bot}{2.2}{-5.25}{telegram}{imagen vende-pmv:local\\ módulo app.canales.telegram\\ cliente HTTP (httpx), sin modelos\\ se reinicia si falla}
+\contenedor{app}{6.9}{-5.25}{app}{imagen vende-pmv:local\\ (base python:3.12-slim)\\ migraciones con Alembic, luego\\ uvicorn + FastAPI, puerto 8000\\ E5 y CLIP en CPU (PyTorch)}
+\contenedor{db}{11.6}{-5.25}{db}{imagen pgvector/pgvector:pg16\\ PostgreSQL 16 + pgvector\\ puerto 5432\\ salud: pg\_isready}
+
+% Volúmenes y secretos
+\node[draw=black!45, fill=white, rounded corners=2pt, minimum width=29mm, minimum height=11mm, line width=0.5pt] (env) at (2.2,-9.15) {};
+\pic at (1.15,-9.15) {documento};
+\node[align=left, text width=19mm, text=tinta] at (2.6,-9.15) {\textbf{.env} (secretos)\\ claves de API y token del bot};
+\node[vol] (cache) at (5.35,-9.15) {\textbf{cache\_modelos}\\ /cache/huggingface};
+\node[vol] (medios) at (8.45,-9.15) {\textbf{medios}\\ /datos/medios};
+\node[vol] (datos) at (11.6,-9.15) {\textbf{datos\_db}\\ /var/lib/postgresql/data};
+
+% Comunicación
+\draw[doble] (cli.south) -- (tg.north);
+\draw[doble] (tg) -- node[rotulo] {getUpdates\\ sendMessage} (bot);
+\draw[doble] (nav.south) -- node[rotulo, pos=0.62] {HTTP, puerto 8000\\ /panel y /chat} (app);
+\draw[flujo] (bot) -- node[rotulo, above=1pt] {API de\\ mensajes} (app);
+\draw[doble] (app) -- node[rotulo, above=1pt] {SQL y\\ pgvector} (db);
+\draw[flujo] ([xshift=12.5mm]app.north) |- node[rotulo, pos=0.8] {HTTPS} (llm.west);
+\draw[flujo, dashed] ([xshift=15.5mm]app.north) |- node[rotulo, pos=0.86] {primer arranque} (hf.west);
+% Montajes
+\draw[monta] (env.north) -- (bot.south);
+\draw[monta] (env.north east) -- ([xshift=-12mm]app.south);
+\draw[monta] (cache.north) -- ([xshift=-5mm]app.south);
+\draw[monta] (medios.north) -- ([xshift=8mm]app.south);
+\draw[monta] (datos.north) -- (db.south);
+\node[font=\sffamily\tiny, text=black!60, align=left, anchor=north west, text width=130mm] at (0.15,-10.05)
+  {Arranque: db sano $\rightarrow$ app sana (GET /salud) $\rightarrow$ telegram. Discontinuas: volúmenes y archivo montados.};
 \end{tikzpicture}
-\notafig{Las flechas indican comunicación entre elementos; los recuadros con línea discontinua son servicios externos. Los volúmenes conservan los datos, las fotografías y los modelos descargados cuando los contenedores se reconstruyen.}{Elaboración propia.}
+\notafig{Los recuadros con línea discontinua son servicios externos. Los volúmenes conservan los datos, las fotografías y los modelos descargados cuando los contenedores se reconstruyen; el archivo de secretos no forma parte del repositorio.}{Elaboración propia.}
 \end{figure}
 
 ```
+<!-- lista: itemize [leftmargin=1.2cm,itemsep=4pt] -->
+- **app:** contenedor de la aplicación web, construido sobre la imagen oficial de Python 3.12 en su variante reducida. La imagen instala las dependencias desde el archivo de bloqueo, con PyTorch para procesador, y copia el código, la configuración, las migraciones y los datos de demostración. Al arrancar aplica las migraciones pendientes y luego inicia el servidor uvicorn con FastAPI en el puerto 8000. Los modelos E5 y CLIP se descargan en el primer arranque y se guardan en un volumen, y se precargan en memoria antes de atender al primer cliente, para que la primera consulta no sufra la demora de su carga. Su comprobación de salud consulta la ruta /salud.
+- **db:** PostgreSQL 16 con la extensión pgvector, a partir de la imagen publicada por el proyecto pgvector. Almacena el catálogo, las conversaciones, el registro de métricas y las representaciones vectoriales en un volumen persistente.
+- **telegram:** el bot, que reutiliza la imagen de la aplicación con otra orden de inicio y se comunica con ella por la red interna. Si no se configuró el testigo del bot, termina sin error y no se reinicia.
+<!-- fin de lista -->
+
+El orden de arranque se garantiza con condiciones de salud: la aplicación espera a que la base de datos acepte conexiones, y el bot, a que la aplicación responda. Las claves de la API del proveedor y el testigo del bot se leen de un archivo de variables de entorno excluido del repositorio. La generación de respuestas y el análisis de imágenes se delegan a la API del proveedor del modelo multimodal, que se paga por consumo; el resto del procesamiento, incluidos los modelos de representación, se ejecuta en el servidor.
+
+### Aseguramiento de la calidad
+
+Cada cambio al código se integra mediante una solicitud de cambios que dispara un flujo de integración continua en GitHub Actions con cuatro etapas: la verificación del estilo y del formato del código con Ruff; las pruebas automatizadas sobre SQLite; la aplicación de todas las migraciones sobre una base PostgreSQL con pgvector, seguida de la comprobación de que el esquema resultante coincide con el modelo declarado en el código; y la repetición de las pruebas sobre esa base, que ejercita el operador de distancia de pgvector. Al cierre del sprint~4, el PMV cuenta con 189 pruebas automatizadas, que cubren el motor, la recuperación, la fusión, la visión, los adaptadores de los proveedores, las cuentas, los canales, el panel y las herramientas de evaluación. Ninguna prueba llama a la API del proveedor ni descarga los modelos de representación, porque usan las implementaciones falsas de las interfaces; así, las pruebas son rápidas, deterministas y no generan costo.
+
 ### Desarrollo del PMV con Scrum Solo
 
 El PMV se construyó en cinco sprints, siguiendo el marco de trabajo descrito en la sección~\ref{sec:metodologia}. La pila del producto se ordenó para contar desde el primer sprint con el registro de métricas, de modo que todas las respuestas del agente, desde la primera, registran los datos que alimentan los indicadores D1.3 y D1.5. La Tabla~\ref{tab:sprints} resume el objetivo y el incremento de cada sprint.
@@ -1991,6 +2691,8 @@ Balachandran, A., y Masum, M. (2025b). VisioRAG: A multimodal framework for enha
 
 Baltrušaitis, T., Ahuja, C., y Morency, L.-P. (2019). Multimodal machine learning: A survey and taxonomy. \textit{IEEE Transactions on Pattern Analysis and Machine Intelligence, 41}(2), 423--443. \url{https://doi.org/10.1109/TPAMI.2018.2798607}
 
+Bayer, M. (2012). SQLAlchemy. En A. Brown y G. Wilson (Eds.), \textit{The architecture of open source applications} (Vol. 2). \url{https://aosabook.org/en/v2/sqlalchemy.html}
+
 Braun, V., y Clarke, V. (2006). Using thematic analysis in psychology. \textit{Qualitative Research in Psychology, 3}(2), 77--101. \url{https://doi.org/10.1191/1478088706qp063oa}
 
 Brooke, J. (1996). SUS: A ``quick and dirty'' usability scale. En P. W. Jordan, B. Thomas, B. A. Weerdmeester y I. L. McClelland (Eds.), \textit{Usability evaluation in industry} (pp. 189--194). Taylor \& Francis.
@@ -2087,6 +2789,8 @@ Lynn, M. R. (1986). Determination and quantification of content validity. \texti
 
 Malvin, Dylan, C., y Rangkuti, A. H. (2022). WhatsApp chatbot customer service using natural language processing and support vector machine. \textit{International Journal of Emerging Technology and Advanced Engineering, 12}(3), 130--136. \url{https://doi.org/10.46338/ijetae0322_15}
 
+Merkel, D. (2014). Docker: Lightweight Linux containers for consistent development and deployment. \textit{Linux Journal, 2014}(239), 2.
+
 Ministerio de la Producción --- Programa Nacional Tu Empresa. (2020, 22 de junio). \textit{Produce presentó alianza estratégica que impulsará la digitalización de 100\,000 MYPE peruanas}. Plataforma del Estado Peruano. \url{https://www.gob.pe/institucion/produce/noticias/187854-produce-presento-alianza-estrategica-que-impulsara-digitalizacion-de-100-000-mypes-peruanas}
 
 Ministerio de la Producción (PRODUCE). (2025). \textit{Las Mipyme en Cifras 2024}. Observatorio PRODUCEmpresarial. \url{https://www.gob.pe/institucion/produce/noticias/1299194-numero-de-mipyme-en-peru-ascendio-a-2-33-millones-al-cierre-del-2024-alcanzando-un-crecimiento-de-1-6}
@@ -2103,9 +2807,13 @@ Pagotto, T., Fabri, J. A., Lerario, A., y Gonçalves, J. A. (2016). Scrum solo: 
 
 Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., Shamseer, L., Tetzlaff, J. M., Akl, E. A., Brennan, S. E., y otros. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. \textit{BMJ, 372}, n71. \url{https://doi.org/10.1136/bmj.n71}
 
+Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., y otros. (2019). PyTorch: An imperative style, high-performance deep learning library. En \textit{Advances in Neural Information Processing Systems} (Vol. 32, pp. 8026--8037). \url{https://doi.org/10.48550/arXiv.1912.01703}
+
 Percival, C., y Josefsson, S. (2016). \textit{The scrypt password-based key derivation function} (RFC 7914). Internet Engineering Task Force. \url{https://doi.org/10.17487/RFC7914}
 
 PostgreSQL Global Development Group. (2023). \textit{PostgreSQL} (Versión 16) [Software]. \url{https://www.postgresql.org}
+
+Python Software Foundation. (s.~f.). \textit{Python} (Versión 3.12) [Software]. \url{https://www.python.org}
 
 Programa de las Naciones Unidas para el Desarrollo --- PNUD Perú. (2024). \textit{La transformación digital de las MYPES es clave para impulsar la competitividad y la sostenibilidad en mercados globales}. \url{https://www.undp.org/es/peru/noticias/la-transformacion-digital-de-las-mypes-es-clave-para-impulsar-la-competitividad-y-la-sostenibilidad-en-mercados-globales}
 
@@ -2113,7 +2821,11 @@ Quiles, Á., Guerra, E., y de Lara, J. (2026). An intelligent low-code platform 
 
 Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., Krueger, G., y Sutskever, I. (2021). Learning transferable visual models from natural language supervision. En \textit{Proceedings of the 38th International Conference on Machine Learning (ICML)} (Vol. 139, pp. 8748--8763). PMLR. \url{https://doi.org/10.48550/arXiv.2103.00020}
 
+Ramírez, S. (s.~f.). \textit{FastAPI} [Software]. \url{https://fastapi.tiangolo.com}
+
 Raschka, S. (2018). \textit{Model evaluation, model selection, and algorithm selection in machine learning} (arXiv:1811.12808). arXiv. \url{https://doi.org/10.48550/arXiv.1811.12808}
+
+Reimers, N., y Gurevych, I. (2019). Sentence-BERT: Sentence embeddings using Siamese BERT-networks. En \textit{Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)} (pp. 3982--3992). Association for Computational Linguistics. \url{https://doi.org/10.18653/v1/D19-1410}
 
 Ricci, F., Rokach, L., y Shapira, B. (Eds.). (2022). \textit{Recommender systems handbook} (3.ª ed.). Springer. \url{https://doi.org/10.1007/978-1-0716-2197-4}
 
@@ -2139,6 +2851,8 @@ Sundberg, L., y Holmström, J. (2023). Democratizing artificial intelligence: Ho
 
 Szeliski, R. (2022). \textit{Computer vision: Algorithms and applications} (2.ª ed.). Springer. \url{https://doi.org/10.1007/978-3-030-34372-9}
 
+Telegram. (s.~f.). \textit{Telegram Bot API}. Recuperado el 3 de octubre de 2026, de \url{https://core.telegram.org/bots/api}
+
 Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., y Polosukhin, I. (2017). Attention is all you need. En \textit{Advances in Neural Information Processing Systems} (Vol. 30, pp. 5998--6008). \url{https://doi.org/10.48550/arXiv.1706.03762}
 
 Venkatesh, V., Morris, M. G., Davis, G. B., y Davis, F. D. (2003). User acceptance of information technology: Toward a unified view. \textit{MIS Quarterly, 27}(3), 425--478. \url{https://doi.org/10.2307/30036540}
@@ -2148,6 +2862,8 @@ Vu, B., Barai, S., Chandna, S., y Jalali, M. (2026). An auditable no-code platfo
 Vy, H. N. T., Phat, N. T., Huy, N. H. M., Nhut, N. M., y Thuan, N. D. (2025). A dialogue-based multimodal retrieval framework for Vietnamese e-commerce RAG system. En \textit{2025 RIVF International Conference on Computing and Communication Technologies (RIVF)}. IEEE. \url{https://doi.org/10.1109/RIVF68649.2025.11365190}
 
 Wang, L., Yang, N., Huang, X., Yang, L., Majumder, R., y Wei, F. (2024). \textit{Multilingual E5 text embeddings: A technical report} (arXiv:2402.05672). arXiv. \url{https://doi.org/10.48550/arXiv.2402.05672}
+
+Wolf, T., Debut, L., Sanh, V., Chaumond, J., Delangue, C., Moi, A., y otros. (2020). Transformers: State-of-the-art natural language processing. En \textit{Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations} (pp. 38--45). Association for Computational Linguistics. \url{https://doi.org/10.18653/v1/2020.emnlp-demos.6}
 
 Wu, Y. (2024). \textit{Effective multi-modal conversational recommendation} [Tesis doctoral, University of Glasgow]. \url{https://doi.org/10.5525/gla.thesis.84149}
 
