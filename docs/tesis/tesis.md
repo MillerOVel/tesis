@@ -57,6 +57,7 @@
 \definecolor{capaia}{RGB}{252,240,222}
 \definecolor{capadatos}{RGB}{225,243,233}
 \definecolor{capaexterna}{RGB}{246,246,246}
+\definecolor{guinda}{RGB}{122,28,44}
 \definecolor{tinta}{RGB}{52,58,72}
 \tikzset{
   pics/usuario/.style={code={
@@ -1233,8 +1234,48 @@ La adopción de una tecnología depende de su capacidad técnica y también de c
 \centering
 \caption{Modelo de la teoría unificada de aceptación y uso de la tecnología (UTAUT)}
 \label{fig:utaut}
-\includegraphics[width=0.85\textwidth]{figuras/utaut.jpg}
-\notafig{El modelo integra cuatro constructos determinantes de la intención de uso y del uso efectivo de la tecnología, moderados por el género, la edad, la experiencia y la voluntariedad de uso.}{Elaboración propia, adaptada de Venkatesh et al. (2003).}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  constructo/.style={draw=guinda, fill=guinda!4, line width=0.7pt, rounded corners=1.5pt, align=center,
+                     text width=27mm, minimum height=10mm, inner sep=2pt, text=black!90, font=\sffamily\footnotesize\bfseries},
+  resultado/.style={constructo, fill=guinda!14},
+  moderador/.style={draw=guinda, fill=white, line width=0.6pt, rounded corners=1.5pt, align=center,
+                    text width=22mm, minimum height=9mm, inner sep=2pt, text=black!85},
+  efecto/.style={-{Stealth[length=2mm]}, line width=0.9pt, guinda},
+  modera/.style={-{Stealth[length=1.6mm]}, line width=0.5pt, guinda!70},
+  punto/.style={circle, fill=guinda, inner sep=0pt, minimum size=1.6mm}
+]
+% Constructos determinantes
+\node[constructo] (pe) at (1.5,5.0) {Expectativa de desempeño};
+\node[constructo] (ee) at (1.5,3.8) {Expectativa de esfuerzo};
+\node[constructo] (si) at (1.5,2.6) {Influencia social};
+\node[constructo] (fc) at (1.5,1.4) {Condiciones facilitadoras};
+\node[resultado, text width=22mm] (bi) at (9.6,3.8) {Intención de uso};
+\node[resultado, text width=29mm] (ub) at (12.95,3.8) {Comportamiento de uso};
+
+% Efectos directos
+\draw[efecto] (pe.east) -- (8.0,5.0) |- ([yshift=3mm]bi.west);
+\draw[efecto] (ee.east) -- (bi.west);
+\draw[efecto] (si.east) -- (8.0,2.6) |- ([yshift=-3mm]bi.west);
+\draw[efecto] (bi) -- (ub);
+\draw[efecto] (fc.east) -- (12.95,1.4) -- (ub.south);
+
+% Moderadores
+\node[moderador] (g) at (2.3,-0.45) {Género};
+\node[moderador] (a) at (4.75,-0.45) {Edad};
+\node[moderador] (x) at (7.2,-0.45) {Experiencia};
+\node[moderador] (v) at (9.65,-0.45) {Voluntariedad de uso};
+% Cada flecha termina en el efecto que modera (Venkatesh et al., 2003)
+\foreach \o/\px/\py in {-0.3/3.15/5.0, 0/3.45/3.8, 0.3/3.75/2.6}
+  {\node[punto] at (\px,\py) {}; \draw[modera] ([xshift=\o cm]g.north) -- (\px,\py);}
+\foreach \o/\px/\py in {-0.45/4.45/5.0, -0.15/4.75/3.8, 0.15/5.05/2.6, 0.45/5.35/1.4}
+  {\node[punto] at (\px,\py) {}; \draw[modera] ([xshift=\o cm]a.north) -- (\px,\py);}
+\foreach \o/\px/\py in {-0.3/6.35/3.8, 0/6.65/2.6, 0.3/6.95/1.4}
+  {\node[punto] at (\px,\py) {}; \draw[modera] ([xshift=\o cm]x.north) -- (\px,\py);}
+\node[punto] at (7.6,2.6) {}; \draw[modera] (v.north) -- (7.6,2.6);
+\end{tikzpicture}
+\notafig{El modelo integra cuatro constructos determinantes de la intención de uso y del uso efectivo de la tecnología, moderados por el género, la edad, la experiencia y la voluntariedad de uso. Cada punto marca el efecto que modera la variable de la que parte la flecha; las condiciones facilitadoras influyen directamente en el comportamiento de uso.}{Elaboración propia, adaptada de Venkatesh et al. (2003).}
 \end{figure}
 ```
 
@@ -1257,8 +1298,36 @@ El rasgo distintivo de un CRS es la elicitación dinámica de preferencias a tra
 \centering
 \caption{Ciclo de interacción de un sistema de recomendación conversacional}
 \label{fig:crs}
-\includegraphics[width=0.9\textwidth]{figuras/crs.jpg}
-\notafig{El sistema alterna entre preguntar por atributos y recomendar ítems, y actualiza su estimación de la preferencia del usuario en cada turno.}{Elaboración propia, adaptada de Gao et al. (2021).}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  paso/.style={draw=guinda, line width=0.6pt, rounded corners=2pt, align=center, text width=27mm,
+               minimum height=15mm, inner sep=3pt, text=black!85},
+  usuario/.style={paso, fill=white},
+  sistema/.style={paso, fill=guinda!8},
+  flecha/.style={-{Stealth[length=1.9mm]}, line width=0.7pt, guinda},
+  rotulo/.style={font=\sffamily\footnotesize\itshape, text=black!65, inner sep=2pt}
+]
+\node[usuario] (p1) at (1.45,0) {\textbf{1. El usuario} expresa una necesidad inicial};
+\node[sistema] (p2) at (5.05,0) {\textbf{2. El sistema} actualiza su estimación de la preferencia};
+\node[sistema] (p3) at (9.9,0) {\textbf{3. El sistema} pregunta por un atributo o recomienda un ítem};
+\node[usuario] (p4) at (7.5,-2.75) {\textbf{4. El usuario} da su realimentación};
+\node[draw=guinda, line width=0.6pt, rounded corners=4mm, fill=white, align=center, text width=27mm, inner sep=3pt,
+      minimum height=15mm, text=black!85] (fin) at (12.6,-2.75) {\textbf{Fin:} el usuario acepta una recomendación};
+
+\draw[flecha] (p1) -- (p2);
+\draw[flecha] (p2.north) -- ++(0,0.7) -| node[rotulo, pos=0.25, above] {siguiente acción} (p3.north);
+\draw[flecha] (p3.south) |- (p4.east);
+\draw[flecha] (p4.west) -| node[rotulo, pos=0.75, left] {nuevo turno} (p2.south);
+\draw[flecha] (p4.south) -- ++(0,-0.5) -| node[rotulo, pos=0.25, below] {aceptación} (fin.south);
+
+% Leyenda
+\node[usuario, text width=4mm, minimum height=4mm, inner sep=0pt] (lu) at (0.25,-2.4) {};
+\node[anchor=west] at (lu.east) {acción del usuario};
+\node[sistema, text width=4mm, minimum height=4mm, inner sep=0pt] (ls) at (0.25,-3.0) {};
+\node[anchor=west] at (ls.east) {acción del sistema};
+\end{tikzpicture}
+\notafig{El sistema alterna entre preguntar por atributos y recomendar ítems, y actualiza su estimación de la preferencia del usuario en cada turno; el ciclo se repite hasta que el usuario acepta una recomendación.}{Elaboración propia, adaptada de Gao et al. (2021).}
 \end{figure}
 ```
 
@@ -1279,8 +1348,74 @@ El procesamiento del lenguaje natural (PLN) es la rama de la inteligencia artifi
 \centering
 \caption{Arquitectura Transformer de codificador y decodificador}
 \label{fig:transformer}
-\includegraphics[width=0.6\textwidth]{figuras/transformer.jpg}
-\notafig{La arquitectura combina bloques de atención multicabeza y redes feed-forward, tanto en el codificador como en el decodificador.}{Elaboración propia, adaptada de Vaswani et al. (2017).}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  caja/.style={draw=guinda, fill=guinda!4, line width=0.6pt, rounded corners=1.5pt, align=center,
+               text width=36mm, minimum height=7mm, inner sep=2pt, text=black!85},
+  norma/.style={caja, fill=guinda!12},
+  externa/.style={caja, fill=white},
+  flecha/.style={-{Stealth[length=1.7mm]}, line width=0.6pt, guinda},
+  salto/.style={-{Stealth[length=1.7mm]}, line width=0.6pt, guinda, rounded corners=3pt},
+  suma/.style={circle, draw=guinda, fill=white, line width=0.6pt, inner sep=0pt, minimum size=4.2mm,
+               path picture={\draw[guinda, line width=0.6pt]
+                 (path picture bounding box.north) -- (path picture bounding box.south)
+                 (path picture bounding box.west) -- (path picture bounding box.east);}},
+  region/.style={draw=guinda, line width=0.6pt, rounded corners=4pt, fill=guinda!2},
+  titulo/.style={font=\sffamily\small\bfseries},
+  rotulo/.style={font=\sffamily\scriptsize, text=black!65, inner sep=1.5pt, align=center}
+]
+\def\xE{4.4} \def\xD{9.55}
+% Regiones de las N capas idénticas (fondo)
+\draw[region] (\xE-2.3,2.4) rectangle (\xE+2.1,6.75);
+\draw[region] (\xD-2.1,2.4) rectangle (\xD+2.3,8.85);
+\node[titulo] at (\xE-2.95,4.6) {$N\times$};
+\node[titulo] at (\xD+2.95,5.6) {$N\times$};
+\node[titulo] at (\xE,-0.9) {Codificador};
+\node[titulo] at (\xD,-0.9) {Decodificador};
+
+% ------------------------------------------------------------ Codificador
+\node[externa] (ein) at (\xE,0) {Entrada};
+\node[caja] (eemb) at (\xE,1.0) {Embedding de entrada};
+\node[suma] (esum) at (\xE,1.85) {};
+\node[externa, text width=19mm] (epos) at (\xE-3.4,1.85) {Codificación posicional};
+\node[caja] (eatt) at (\xE,3.2) {Atención multicabeza};
+\node[norma] (en1) at (\xE,4.15) {Suma y normalización};
+\node[caja] (eff) at (\xE,5.25) {Red feed-forward};
+\node[norma] (en2) at (\xE,6.2) {Suma y normalización};
+\draw[flecha] (ein) -- (eemb); \draw[flecha] (eemb) -- (esum); \draw[flecha] (epos) -- (esum);
+\draw[flecha] (esum) -- (eatt); \draw[flecha] (eatt) -- (en1); \draw[flecha] (en1) -- (eff);
+\draw[flecha] (eff) -- (en2);
+\draw[salto] (\xE,2.65) -- (\xE-2.15,2.65) |- (en1.west);
+\draw[salto] (\xE,4.7) -- (\xE-2.15,4.7) |- (en2.west);
+
+% ------------------------------------------------------------ Decodificador
+\node[externa] (din) at (\xD,0) {Salidas (desplazadas a la derecha)};
+\node[caja] (demb) at (\xD,1.0) {Embedding de salida};
+\node[suma] (dsum) at (\xD,1.85) {};
+\node[externa, text width=19mm] (dpos) at (\xD+3.4,1.85) {Codificación posicional};
+\node[caja] (datt1) at (\xD,3.2) {Atención multicabeza enmascarada};
+\node[norma] (dn1) at (\xD,4.15) {Suma y normalización};
+\node[caja] (datt2) at (\xD,5.25) {Atención multicabeza};
+\node[norma] (dn2) at (\xD,6.2) {Suma y normalización};
+\node[caja] (dff) at (\xD,7.3) {Red feed-forward};
+\node[norma] (dn3) at (\xD,8.25) {Suma y normalización};
+\node[caja] (lin) at (\xD,9.65) {Capa lineal};
+\node[caja] (smx) at (\xD,10.5) {Softmax};
+\node[externa] (prob) at (\xD,11.35) {Probabilidades de salida};
+\draw[flecha] (din) -- (demb); \draw[flecha] (demb) -- (dsum); \draw[flecha] (dpos) -- (dsum);
+\draw[flecha] (dsum) -- (datt1); \draw[flecha] (datt1) -- (dn1); \draw[flecha] (dn1) -- (datt2);
+\draw[flecha] (datt2) -- (dn2); \draw[flecha] (dn2) -- (dff); \draw[flecha] (dff) -- (dn3);
+\draw[flecha] (dn3) -- (lin); \draw[flecha] (lin) -- (smx); \draw[flecha] (smx) -- (prob);
+\draw[salto] (\xD,2.65) -- (\xD+2.15,2.65) |- (dn1.east);
+\draw[salto] (\xD,4.7) -- (\xD+2.15,4.7) |- (dn2.east);
+\draw[salto] (\xD,6.75) -- (\xD+2.15,6.75) |- (dn3.east);
+
+% Salida del codificador: claves y valores de la atención del decodificador
+\draw[flecha] (en2.north) -- (\xE,7.35) -| (6.98,5.25) -- (datt2.west);
+\node[rotulo, anchor=south] at (5.7,7.35) {claves y valores};
+\end{tikzpicture}
+\notafig{La arquitectura combina bloques de atención multicabeza y redes feed-forward, tanto en el codificador como en el decodificador. Las flechas laterales son conexiones residuales, cuyo resultado se suma y normaliza; $N$ es el número de capas idénticas. El decodificador recibe del codificador las claves y los valores de su segunda capa de atención.}{Elaboración propia, adaptada de Vaswani et al. (2017).}
 \end{figure}
 
 ```
@@ -1315,8 +1450,54 @@ El funcionamiento de un sistema RAG se organiza en cuatro etapas (véase la Figu
 \centering
 \caption{Flujo general de un sistema de generación aumentada por recuperación (RAG)}
 \label{fig:rag}
-\includegraphics[width=0.9\textwidth]{figuras/rag.jpg}
-\notafig{El flujo comprende la indexación de la base de conocimiento, la recuperación de fragmentos relevantes, su incorporación al prompt y la generación de la respuesta.}{Elaboración propia, adaptada de Gao et al. (2023).}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  caja/.style={draw=guinda, fill=guinda!4, line width=0.6pt, rounded corners=1.5pt, align=center,
+               text width=24mm, minimum height=12mm, inner sep=2pt, text=black!85},
+  datos/.style={caja, fill=white},
+  etapa/.style={draw=guinda, line width=0.6pt, rounded corners=3pt},
+  titulo/.style={font=\sffamily\small\bfseries, anchor=north west, inner sep=0pt},
+  subtitulo/.style={font=\sffamily\scriptsize\itshape, text=black!60, inner sep=0pt},
+  flecha/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, guinda},
+  rotulo/.style={font=\sffamily\scriptsize\itshape, text=black!65, align=center, inner sep=1.5pt}
+]
+% 1. Indexación: se ejecuta cuando cambia la base de conocimiento
+\draw[etapa] (0,0) rectangle (14.2,-2.9);
+\node[titulo] at (0.15,-0.15) {1. Indexación};
+\node[subtitulo, anchor=north east] at (14.05,-0.2) {cada vez que cambia la base de conocimiento};
+\node[datos, text width=30mm] (k) at (1.95,-1.75) {Base de conocimiento: catálogo, precios y políticas};
+\node[caja] (f) at (5.6,-1.75) {Fragmentación en chunks};
+\node[caja] (e) at (8.95,-1.75) {Modelo de embeddings};
+\node[datos] (db) at (12.3,-1.75) {Base de datos vectorial};
+\draw[flecha] (k) -- (f); \draw[flecha] (f) -- (e); \draw[flecha] (e) -- (db);
+
+% 2 a 4: se ejecutan por cada consulta
+\node[subtitulo, anchor=north west] at (0.15,-3.1) {por cada consulta del cliente};
+\draw[etapa] (0,-3.5) rectangle (6.0,-8.4);
+\node[titulo] at (0.15,-3.65) {2. Recuperación};
+\draw[etapa] (6.25,-3.5) rectangle (9.9,-8.4);
+\node[titulo] at (6.4,-3.65) {3. Aumentación};
+\draw[etapa] (10.15,-3.5) rectangle (14.2,-8.4);
+\node[titulo] at (10.3,-3.65) {4. Generación};
+
+\node[datos] (q) at (1.6,-4.85) {Consulta del cliente};
+\node[caja] (vq) at (1.6,-7.05) {Vectorización de la consulta};
+\node[caja] (top) at (4.45,-7.05) {Fragmentos relevantes (top-$k$)};
+\node[caja, minimum height=18mm] (p) at (8.075,-6.5) {Prompt = consulta + fragmentos recuperados};
+\node[caja] (llm) at (12.175,-4.85) {Modelo de lenguaje (LLM)};
+\node[datos] (r) at (12.175,-7.05) {Respuesta fundamentada};
+
+\draw[flecha] (q) -- (vq);
+\draw[flecha] (vq) -- (top);
+\draw[flecha] (db.south) |- (4.45,-3.3) -- (top.north);
+\node[rotulo, above] at (8.2,-3.3) {búsqueda por similitud del coseno};
+\draw[flecha] (q.east) -| ([xshift=-5mm]p.north);
+\draw[flecha] (top.east) -- (top.east -| p.west);
+\draw[flecha] (p.east) -- ++(0.4,0) |- (llm.west);
+\draw[flecha] (llm) -- (r);
+\end{tikzpicture}
+\notafig{El flujo comprende la indexación de la base de conocimiento, la recuperación de fragmentos relevantes, su incorporación al prompt y la generación de la respuesta. La indexación se repite cuando cambia la base de conocimiento; las etapas 2 a 4 se ejecutan con cada consulta, que se vectoriza con el mismo modelo de embeddings usado en la indexación.}{Elaboración propia, adaptada de Gao et al. (2023).}
 \end{figure}
 
 ```
@@ -1343,8 +1524,71 @@ Una evolución reciente es el Vision Transformer (ViT), propuesto por Dosovitski
 \centering
 \caption{Extracción de características visuales: red convolucional frente a Vision Transformer}
 \label{fig:vit}
-\includegraphics[width=0.95\textwidth]{figuras/cnn_vit.jpg}
-\notafig{La red convolucional extrae características mediante bloques residuales, mientras que el Vision Transformer divide la imagen en parches y aplica autoatención sobre la secuencia resultante.}{Elaboración propia, adaptada de He et al. (2016) y Dosovitskiy et al. (2021).}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  caja/.style={draw=guinda, fill=guinda!4, line width=0.6pt, rounded corners=1.5pt, align=center,
+               minimum height=7.5mm, inner sep=2pt, text=black!85},
+  flecha/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, guinda},
+  salto/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, guinda, rounded corners=4pt},
+  suma/.style={circle, draw=guinda, fill=white, line width=0.6pt, inner sep=0pt, minimum size=4.2mm,
+               path picture={\draw[guinda, line width=0.6pt]
+                 (path picture bounding box.north) -- (path picture bounding box.south)
+                 (path picture bounding box.west) -- (path picture bounding box.east);}},
+  region/.style={draw=guinda, dashed, line width=0.6pt, rounded corners=3pt},
+  titulo/.style={font=\sffamily\small\bfseries},
+  rotulo/.style={font=\sffamily\scriptsize, text=black!60}
+]
+\def\xR{3.45} \def\xV{10.95} \def\ancho{64mm} \def\interno{52mm}
+
+% ---------------------------------------------------------------- ResNet
+\node[titulo] at (\xR,0) {Red convolucional residual (ResNet)};
+\node[caja, minimum width=\ancho] (r1) at (\xR,-0.9) {Imagen de entrada};
+\node[caja, minimum width=\ancho] (r2) at (\xR,-2.0) {Convolución 7\,$\times$\,7\\ + normalización + ReLU};
+\node[caja, minimum width=\ancho] (r3) at (\xR,-3.1) {Pooling máximo};
+\draw[region] (\xR-3.2,-3.75) rectangle (\xR+3.2,-8.35);
+\node[titulo] at (\xR,-4.1) {Bloque residual ($\times N$)};
+\node[caja, minimum width=\interno] (r4) at (\xR,-5.1) {Convolución 3\,$\times$\,3\\ + normalización + ReLU};
+\node[caja, minimum width=\interno] (r5) at (\xR,-6.3) {Convolución 3\,$\times$\,3\\ + normalización};
+\node[suma] (rs) at (\xR,-7.2) {};
+\node[caja, minimum width=20mm] (r6) at (\xR,-7.85) {ReLU};
+\node[caja, minimum width=\ancho] (r7) at (\xR,-9.05) {Pooling promedio global};
+\node[caja, minimum width=\ancho] (r8) at (\xR,-9.95) {Capa totalmente conectada};
+\node[caja, minimum width=\ancho] (r9) at (\xR,-10.85) {Predicción de clase};
+\draw[flecha] (r1) -- (r2); \draw[flecha] (r2) -- (r3); \draw[flecha] (r3) -- (r4);
+\draw[flecha] (r4) -- (r5); \draw[flecha] (r5) -- (rs); \draw[flecha] (rs) -- (r6);
+\draw[flecha] (r6) -- (r7); \draw[flecha] (r7) -- (r8); \draw[flecha] (r8) -- (r9);
+% Conexión de salto: la entrada del bloque se suma a la salida de las convoluciones
+\draw[salto] (\xR,-4.45) -- (\xR-2.95,-4.45) |- (rs.west);
+
+% ---------------------------------------------------------------- ViT
+\node[titulo] at (\xV,0) {Vision Transformer (ViT)};
+\node[caja, minimum width=\ancho] (v1) at (\xV,-0.9) {Imagen de entrada};
+\node[caja, minimum width=\ancho] (v2) at (\xV,-1.95) {División en parches de 16\,$\times$\,16 píxeles};
+\node[caja, minimum width=\ancho, minimum height=10.5mm] (v3) at (\xV,-3.15)
+  {Proyección lineal de los parches\\ + token [CLS] + embedding posicional};
+\draw[region] (\xV-3.2,-3.95) rectangle (\xV+3.2,-9.3);
+\node[titulo] at (\xV,-4.3) {Codificador Transformer ($\times L$)};
+\node[caja, minimum width=\interno] (v4) at (\xV,-5.1) {Normalización de capa};
+\node[caja, minimum width=\interno] (v5) at (\xV,-6.0) {Autoatención multicabeza};
+\node[suma] (vs1) at (\xV,-6.8) {};
+\node[caja, minimum width=\interno] (v6) at (\xV,-7.6) {Normalización de capa};
+\node[caja, minimum width=\interno] (v7) at (\xV,-8.5) {MLP};
+\node[suma] (vs2) at (\xV,-9.3) {};
+\node[caja, minimum width=\ancho] (v8) at (\xV,-9.95) {Cabeza MLP sobre el token [CLS]};
+\node[caja, minimum width=\ancho] (v9) at (\xV,-10.85) {Predicción de clase};
+\draw[flecha] (v1) -- (v2); \draw[flecha] (v2) -- (v3); \draw[flecha] (v3) -- (v4);
+\draw[flecha] (v4) -- (v5); \draw[flecha] (v5) -- (vs1); \draw[flecha] (vs1) -- (v6);
+\draw[flecha] (v6) -- (v7); \draw[flecha] (v7) -- (vs2); \draw[flecha] (vs2) -- (v8);
+\draw[flecha] (v8) -- (v9);
+% Conexiones residuales del bloque
+\draw[salto] (\xV,-4.6) -- (\xV+2.95,-4.6) |- (vs1.east);
+\draw[salto] (\xV,-7.1) -- (\xV+2.95,-7.1) |- (vs2.east);
+
+% Separador
+\draw[black!35, line width=0.6pt] (7.2,0.2) -- (7.2,-11.25);
+\end{tikzpicture}
+\notafig{La red convolucional extrae características mediante bloques residuales, mientras que el Vision Transformer divide la imagen en parches y aplica autoatención sobre la secuencia resultante. Las flechas laterales son conexiones de salto, cuya salida se suma ($\oplus$) a la del bloque; $N$ y $L$ son los números de bloques. El tamaño de parche de 16~×~16 píxeles corresponde al modelo base de Dosovitskiy et al. (2021); el codificador de imágenes de CLIP ViT-B/32 emplea parches de 32~×~32 píxeles.}{Elaboración propia, adaptada de He et al. (2016) y Dosovitskiy et al. (2021).}
 \end{figure}
 
 ```
@@ -1363,8 +1607,61 @@ Una decisión de diseño importante es cómo combinar las modalidades. En la *fu
 \centering
 \caption{Estrategias de fusión de representaciones visuales y textuales}
 \label{fig:fusion}
-\includegraphics[width=0.95\textwidth]{figuras/fusion.jpg}
-\notafig{Se contrastan la fusión temprana, la fusión intermedia basada en mecanismos de atención y la fusión tardía por combinación de predicciones.}{Elaboración propia, adaptada de Baltrušaitis et al. (2019) y Yin et al. (2024).}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  caja/.style={draw=guinda, fill=guinda!4, line width=0.6pt, rounded corners=1.5pt, align=center,
+               text width=19mm, minimum height=10mm, inner sep=2pt, text=black!85},
+  ancha/.style={caja, text width=28mm},
+  entrada/.style={caja, fill=white},
+  union/.style={caja, fill=guinda!14, text width=28mm},
+  flecha/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, guinda},
+  titulo/.style={font=\sffamily\small\bfseries}
+]
+\def\yA{-1.0} \def\yB{-2.5} \def\yC{-4.0} \def\yD{-5.5} \def\yE{-6.9}
+% par{x}{prefijo}{y}{texto izquierdo}{texto derecho}: dos cajas, una por modalidad
+\newcommand{\pareja}[6]{%
+  \node[#6] (#2i) at (#1-1.15,#3) {#4};
+  \node[#6] (#2d) at (#1+1.15,#3) {#5};
+}
+% A) Fusión temprana: se unen los rasgos antes del modelo
+\node[titulo] at (2.35,0) {A) Fusión temprana};
+\pareja{2.35}{ta}{\yA}{Entrada\\ visual}{Entrada\\ textual}{entrada}
+\pareja{2.35}{tb}{\yB}{Rasgos\\ visuales}{Rasgos\\ textuales}{caja}
+\node[union] (tc) at (2.35,\yC) {Concatenación de rasgos};
+\node[ancha] (td) at (2.35,\yD) {Modelo único};
+\node[ancha, minimum height=8mm] (te) at (2.35,\yE) {Salida};
+% B) Fusión intermedia: se unen las representaciones dentro del modelo
+\node[titulo] at (7.25,0) {B) Fusión intermedia};
+\pareja{7.25}{ia}{\yA}{Entrada\\ visual}{Entrada\\ textual}{entrada}
+\pareja{7.25}{ib}{\yB}{Codificador\\ visual}{Codificador\\ textual}{caja}
+\node[union] (ic) at (7.25,\yC) {Atención cruzada entre modalidades};
+\node[ancha] (id) at (7.25,\yD) {Representación multimodal};
+\node[ancha, minimum height=8mm] (ie) at (7.25,\yE) {Salida};
+% C) Fusión tardía: se unen las predicciones de cada modalidad
+\node[titulo] at (12.15,0) {C) Fusión tardía};
+\pareja{12.15}{la}{\yA}{Entrada\\ visual}{Entrada\\ textual}{entrada}
+\pareja{12.15}{lb}{\yB}{Modelo\\ visual}{Modelo\\ textual}{caja}
+\pareja{12.15}{lc}{\yC}{Predicción\\ visual}{Predicción\\ textual}{caja}
+\node[union] (ld) at (12.15,\yD) {Combinación de predicciones};
+\node[ancha, minimum height=8mm] (le) at (12.15,\yE) {Salida};
+
+% Flujos
+\foreach \c in {t,i,l} {
+  \draw[flecha] (\c ai) -- (\c bi); \draw[flecha] (\c ad) -- (\c bd);
+}
+\draw[flecha] (tbi.south) -- (tc.north -| tbi.south); \draw[flecha] (tbd.south) -- (tc.north -| tbd.south);
+\draw[flecha] (tc) -- (td); \draw[flecha] (td) -- (te);
+\draw[flecha] (ibi.south) -- (ic.north -| ibi.south); \draw[flecha] (ibd.south) -- (ic.north -| ibd.south);
+\draw[flecha] (ic) -- (id); \draw[flecha] (id) -- (ie);
+\draw[flecha] (lbi) -- (lci); \draw[flecha] (lbd) -- (lcd);
+\draw[flecha] (lci.south) -- (ld.north -| lci.south); \draw[flecha] (lcd.south) -- (ld.north -| lcd.south);
+\draw[flecha] (ld) -- (le);
+% Separadores
+\draw[black!35, line width=0.6pt] (4.8,0.25) -- (4.8,-7.4);
+\draw[black!35, line width=0.6pt] (9.7,0.25) -- (9.7,-7.4);
+\end{tikzpicture}
+\notafig{Se contrastan la fusión temprana, la fusión intermedia basada en mecanismos de atención y la fusión tardía por combinación de predicciones. Los recuadros sombreados marcan el punto en que se unen las modalidades.}{Elaboración propia, adaptada de Baltrušaitis et al. (2019) y Yin et al. (2024).}
 \end{figure}
 
 ```
