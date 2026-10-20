@@ -399,3 +399,12 @@ al PMV solo si Miller lo pide.
     flujo completo funciona; el nivel gratuito corta la prueba por el límite de solicitudes por
     minuto y una conversación con foto superó los 10 s. D1.4 y D1.5 deben medirse en el nivel
     de pago.
+- **2026-10-20 — Entorno sin Docker local y despliegue.** El equipo del autor no puede correr
+  Docker, así que se agrega `.devcontainer/` para usar GitHub Codespaces (Python 3.12, uv y
+  Docker dentro de una máquina de 2 núcleos y 8 GB; el `.env` se arma con los secretos de
+  Codespaces). Sirve para desarrollar y hacer demostraciones, no como servidor permanente.
+  Se descarta Vercel: sus funciones arrancan en frío y tendrían que cargar E5 y CLIP en cada
+  arranque (afecta D1.3), no tienen disco permanente para las fotos y no admiten el proceso
+  continuo del bot de Telegram; además contradiría el despliegue en un servidor con Docker
+  Compose que describe el Capítulo III. El despliegue para M1, D1.4 y D1.5 será un VPS con
+  Docker (pendiente elegir proveedor y registrar su costo mensual en `config/evaluacion.yaml`).

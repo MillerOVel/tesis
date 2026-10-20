@@ -1,2 +1,5 @@
 # El manifiesto de la partición guarda el SHA-256 del CSV: sin conversión de fin de línea.
 *.csv text eol=lf
+
+# Scripts de shell: siempre LF (se ejecutan en Linux, p. ej. en Codespaces).
+*.sh text eol=lf

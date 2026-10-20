@@ -59,6 +59,32 @@ Ver las métricas registradas:
 docker compose exec db psql -U vende -c "select t_total_ms, t_recuperacion_ms, t_generacion_ms, tokens_entrada, tokens_salida, costo_pen, modelo, fragmentos_recuperados, resultado from registro_respuesta order by id desc limit 10"
 ```
 
+## Ejecutar en GitHub Codespaces (sin Docker en el equipo)
+
+Útil si el equipo no puede correr Docker. El repositorio trae la configuración en
+`.devcontainer/`: Python 3.12, uv y Docker dentro de una máquina de 2 núcleos y 8 GB.
+
+1. Una sola vez, guardar los secretos en GitHub (*Settings → Codespaces → Secrets*, con acceso
+   a este repositorio): `GEMINI_API_KEY` y `VENDE_DEMO_CLAVE`; opcionales
+   `TELEGRAM_BOT_TOKEN` y `OPENAI_API_KEY`. Al crear el codespace, `preparar.sh` escribe el
+   `.env` con ellos (sin mostrarlos). Si el codespace ya existía, completar el `.env` a mano.
+2. En el repositorio: *Code → Codespaces → Create codespace on main*.
+3. En la terminal del codespace, los mismos comandos de Docker:
+
+   ```bash
+   docker compose up --build
+   docker compose exec app python -m scripts.cargar_demo   # en otra terminal, la primera vez
+   ```
+
+4. Abrir el puerto 8000 desde la pestaña *Ports* (dirección `https://…-8000.app.github.dev`) y
+   entrar a `/panel` o `/chat/moda-demo`. El puerto es privado: para que otra persona use el
+   chat, cambiar su visibilidad a *Public* mientras dure la prueba.
+
+El plan gratuito incluye 120 horas-núcleo y 15 GB-mes de almacenamiento al mes (unas 60 horas
+con esta máquina). El codespace se detiene tras 30 minutos sin uso y, mientras no se elimine,
+conserva el catálogo, las fotos y los modelos descargados, pero ocupa almacenamiento: detenerlo
+al terminar y eliminarlo desde <https://github.com/codespaces> si no se usará por varias semanas.
+
 ## Desarrollo sin Docker
 
 Requiere Python 3.11+, [uv](https://docs.astral.sh/uv/) y un Postgres local.
