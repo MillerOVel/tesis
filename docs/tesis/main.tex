@@ -2802,7 +2802,7 @@ El arnés de evaluación ejecuta cada consulta del subconjunto elegido cinco vec
 \section{Pruebas técnicas y verificación del PMV}
 \label{sec:verificacion}
 
-Antes de evaluarlo con el corpus M2 y con los participantes, el PMV se verificó en cuatro niveles: las pruebas automatizadas de sus componentes, la verificación del despliegue en el servidor, el cálculo de los indicadores de diseño que no dependen del corpus ni de los usuarios (D1.1, D1.2 y D2.1) y una medición preliminar del tiempo de respuesta y del costo. Estas pruebas comprueban que el artefacto se construyó conforme a su especificación; su validación frente a los criterios de la sección~\ref{subsec:criterios} se presenta en el Capítulo~IV.
+Antes de evaluarlo con el corpus M2 y con los participantes, el PMV se verificó en cuatro niveles: las pruebas automatizadas de sus componentes, la verificación del despliegue en el servidor, el cálculo de los indicadores de diseño que no dependen del corpus ni de los usuarios (D1.1, D1.2 y D2.1) y una medición preliminar del tiempo de respuesta y del costo con los dos modelos candidatos. Estas pruebas comprueban que el artefacto se construyó conforme a su especificación; su validación frente a los criterios de la sección~\ref{subsec:criterios} se presenta en el Capítulo~IV.
 
 \subsection{Pruebas automatizadas e integración continua}
 
@@ -2875,7 +2875,7 @@ D1.1, D1.2 y D2.1 se calculan sobre el diseño y el PMV, sin el corpus ni los pa
 \hline
 \textbf{Componente} & \textbf{Implementaciones} & \textbf{Evidencia de sustitución} \\
 \hline
-Proveedor de modelos & Gemini, OpenAI y falsa & Cambio de proveedor solo en la configuración; motor y visión probados con la implementación falsa \\
+Proveedor de modelos & Gemini, OpenAI y falsa & Cambio de proveedor solo en la configuración, ejercido en el servidor con Gemini y GPT-6 Luna (Tabla~\ref{tab:preliminar}); motor y visión probados con la implementación falsa \\
 Codificador de textos & multilingual-E5 y falsa & Recuperación e indexación probadas con la implementación falsa \\
 Codificador de imágenes & CLIP y falsa & Visión e indexación probadas con la implementación falsa \\
 Analizador de imágenes & Modelo multimodal del proveedor configurado & Recibe el proveedor por su interfaz; componente multimodal probado con la implementación falsa \\
@@ -2890,9 +2890,33 @@ Canales & Chat web, API de mensajes y Telegram & El bot usa solo la API de mensa
 
 \subsection{Medición preliminar del tiempo de respuesta y del costo}
 
-Para verificar el arnés de evaluación y el registro de métricas sobre el despliegue, se ejecutó el subconjunto de desarrollo del corpus sintético de demostración, formado por diez consultas escritas sobre el catálogo ficticio, dos de ellas con imagen, con tres repeticiones cada una y la configuración vigente: Gemini 3.5 Flash-Lite, estrategia de fusión y visión activada. Las 30 respuestas se completaron sin errores. El tiempo medio de respuesta fue de 1.59~s (desviación estándar de 1.15~s): 1.13~s en las consultas de texto (máximo de 2.29~s) y 3.43~s en las consultas con imagen (máximo de 6.35~s), porque estas incluyen la llamada que analiza la foto, de 2.17~s en promedio. En promedio, la recuperación tomó 0.20~s y la generación 0.92~s, y cada respuesta consumió 1\,290 tokens de entrada y 100 de salida, con un costo estimado de S/~0.0022 a los precios del nivel de pago.
+Para verificar el arnés de evaluación y el registro de métricas sobre el despliegue, se ejecutó el subconjunto de desarrollo del corpus sintético de demostración, formado por diez consultas escritas sobre el catálogo ficticio, dos de ellas con imagen, con tres repeticiones cada una. Se ejecutó con los dos modelos candidatos, Gemini 3.5 Flash-Lite y GPT-6 Luna, ambos en el nivel de pago de sus API, con la estrategia de fusión y la visión activada. Para pasar de un modelo al otro solo se cambió la configuración, lo que confirma en el sistema desplegado la independencia del proveedor de modelos (D1.2). La Tabla~\ref{tab:preliminar} resume los resultados.
 
-Estos valores no son la medición de D1.3 ni de D1.5: provienen de consultas de demostración y no del corpus M2, y se obtuvieron en el nivel gratuito de la API, cuyos límites de uso pueden alterar los tiempos. Muestran que las herramientas de medición funcionan sobre el despliegue y que los tiempos están muy por debajo del criterio de 10 segundos de D1.3.
+\begin{table}[!htbp]
+\centering
+\caption{Medición preliminar con los modelos candidatos}
+\label{tab:preliminar}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.4cm} >{\centering\arraybackslash}p{3.0cm} >{\centering\arraybackslash}p{3.0cm}}
+\hline
+\textbf{Medida} & \textbf{Gemini 3.5 Flash-Lite} & \textbf{GPT-6 Luna} \\
+\hline
+Respuestas sin error & 30 de 30 & 30 de 30 \\
+Producto esperado entre los recuperados & 100\,\% & 100\,\% \\
+Tiempo medio de respuesta & 1.45~s & 2.15~s \\
+Tiempo medio en consultas de texto (máximo) & 1.15~s (3.06~s) & 1.77~s (2.57~s) \\
+Tiempo medio en consultas con imagen (máximo) & 2.66~s (4.69~s) & 3.63~s (4.52~s) \\
+Tiempo medio de generación & 0.77~s & 1.53~s \\
+Tiempo medio del análisis de la imagen & 1.62~s & 1.97~s \\
+Tokens por respuesta (entrada / salida) & 1\,291 / 100 & 1\,248 / 62 \\
+Costo por respuesta & S/~0.0022 & S/~0.00054 \\
+\hline
+\end{tabular}
+\notatab{Subconjunto de desarrollo del corpus sintético (10 consultas, 2 con imagen), 3 repeticiones por consulta, ejecutado en el servidor del PMV el 25 de octubre de 2026. GPT-6 Luna con el razonamiento desactivado (0 tokens de razonamiento). Costo con los precios del nivel de pago por millón de tokens de entrada y de salida: US\$~0.30 y 2.50 para Gemini 3.5 Flash-Lite (Google, 2026) y US\$~0.10 y 0.50 para GPT-6 Luna (OpenAI, 2026), y un tipo de cambio de S/~3.442 por dólar. El tiempo de las consultas con imagen incluye el análisis de la imagen.}{Elaboración propia.}
+\end{table}
+
+Gemini 3.5 Flash-Lite respondió en menos tiempo, sobre todo en la generación, mientras que GPT-6 Luna costó cerca de la cuarta parte por respuesta, en parte porque produjo respuestas más breves. En los dos casos, el tiempo máximo quedó por debajo de 5~s, lejos del criterio de 10 segundos de D1.3.
+
+Estos valores no son la medición de D1.3 ni de D1.5, ni deciden la selección del modelo, porque provienen de consultas de demostración y no del corpus M2. Además, recuperar el producto esperado no garantiza que la respuesta sea correcta; eso lo determina la calificación de los evaluadores. La selección se hará con el subconjunto de desarrollo del corpus M2, según la sección~\ref{sec:metodologia}.
 
 
 \iffalse
@@ -3041,6 +3065,8 @@ Gao, C., Lei, W., He, X., de Rijke, M., y Chua, T.-S. (2021). Advances and chall
 Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., Dai, Y., Sun, J., Wang, M., y Wang, H. (2023). \textit{Retrieval-augmented generation for large language models: A survey} (arXiv:2312.10997). arXiv. \url{https://doi.org/10.48550/arXiv.2312.10997}
 
 Gemini Team. (2023). \textit{Gemini: A family of highly capable multimodal models} (arXiv:2312.11805). arXiv. \url{https://doi.org/10.48550/arXiv.2312.11805}
+
+Google. (2026). \textit{Gemini Developer API pricing} [Documentación]. Recuperado el 25 de octubre de 2026, de \url{https://ai.google.dev/gemini-api/docs/pricing}
 
 Guo, D., Sun, M., Jiang, Y., Liang, J., y Sanner, S. (2026). VOGUE: A multimodal dataset for conversational recommendation in fashion. En \textit{Proceedings of the 34th ACM Conference on User Modeling, Adaptation and Personalization (UMAP '26)} (pp. 310--318). ACM. \url{https://doi.org/10.1145/3774935.3806177}
 

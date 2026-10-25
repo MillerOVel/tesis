@@ -432,3 +432,14 @@ al PMV solo si Miller lo pide.
     gratuito): 30/30 sin errores; 1.59 s de media (texto 1.13 s, imagen 3.43 s); S/ 0.0022 por
     respuesta. No es D1.3 ni D1.5.
   - *Entrevistas a M1 y corpus M2:* reprogramados para el siguiente entregable.
+- **2026-10-25 — Comparación preliminar Gemini frente a GPT-6 Luna (antecedente de la
+  selección, no es la selección).** Corpus sintético, subconjunto de desarrollo (10 consultas,
+  2 con imagen), 3 repeticiones, fusión, en el VPS y con ambas API en nivel de pago (clave de
+  Gemini rotada antes de activar la facturación). Gemini 3.5 Flash-Lite: 30/30 sin error,
+  1.45 s de media (texto 1.15 s, imagen 2.66 s; máximo 4.69 s), 1 291 / 100 tokens,
+  S/ 0.0022 por respuesta. GPT-6 Luna (razonamiento "none"): 30/30, 2.15 s (texto 1.77 s,
+  imagen 3.63 s; máximo 4.52 s), 1 248 / 62 tokens, S/ 0.00054. Gemini es ~0.7 s más rápido;
+  Luna cuesta ~1/4. Ambos recuperaron el producto esperado en el 100 %; la corrección de las
+  respuestas la decide la calificación con el corpus M2. Registrada en la tesis (Tabla de la
+  sección 3.6.4) como verificación del cambio de proveedor (D1.2). Créditos disponibles:
+  ~S/ 20 en Gemini; la prueba costó ~S/ 0.08.
