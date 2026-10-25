@@ -1,0 +1,10 @@
+# Proxy HTTPS delante de la aplicación. Caddy obtiene y renueva el certificado de
+# Let's Encrypt para el dominio indicado en DOMINIO (.env).
+{$DOMINIO} {
+	encode zstd gzip
+	# Las fotos se limitan a 5 MB en la aplicación; el margen cubre el resto del formulario.
+	request_body {
+		max_size 8MB
+	}
+	reverse_proxy app:8000
+}
