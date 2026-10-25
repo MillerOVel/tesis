@@ -31,12 +31,15 @@ ssh root@IP_DEL_SERVIDOR
 
 ## 2. Preparación del servidor (como root)
 
-Actualizar el sistema y crear el usuario `vende`, que es el que administrará la aplicación:
+Actualizar el sistema, fijar la zona horaria de Lima (registros y respaldos) y crear el usuario
+`vende`, que ejecuta la aplicación. `vende` no tiene `sudo`: la administración del servidor se
+hace como root, solo con la llave SSH.
 
 ```bash
 apt update && apt -y upgrade
-adduser --gecos "" vende            # pide una contraseña: la usarás para sudo
-usermod -aG sudo vende
+apt install -y ufw unattended-upgrades git curl
+timedatectl set-timezone America/Lima
+adduser --disabled-password --gecos "" vende
 mkdir -p /home/vende/.ssh
 cp ~/.ssh/authorized_keys /home/vende/.ssh/
 chown -R vende:vende /home/vende/.ssh
@@ -66,15 +69,17 @@ En **otra** ventana de PowerShell, confirma que entras como `vende` **(laptop)**
 ssh vende@IP_DEL_SERVIDOR
 ```
 
-Solo si eso funcionó, desactiva el acceso de root y por contraseña (de vuelta en la sesión de
-root):
+Solo si eso funcionó, permite entrar únicamente con llave (de vuelta en la sesión de root).
+El archivo se llama `01-…` a propósito: `sshd` usa el primer valor que encuentra, y la imagen
+de Contabo trae `50-cloud-init.conf`, que vuelve a permitir contraseñas.
 
 ```bash
-printf 'PermitRootLogin no\nPasswordAuthentication no\n' > /etc/ssh/sshd_config.d/99-vende.conf
-systemctl restart ssh
+printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin prohibit-password\n' > /etc/ssh/sshd_config.d/01-vende.conf
+sshd -t && systemctl reload ssh
+sshd -T | grep -E '^(passwordauthentication|permitrootlogin) '   # no / without-password
 ```
 
-A partir de aquí todo se hace como `vende`.
+La aplicación se instala y opera como `vende`.
 
 ## 3. Acceso al repositorio (privado)
 
@@ -91,6 +96,7 @@ Agrega esa clave pública en GitHub: repositorio → *Settings → Deploy keys �
 `gh repo deploy-key add archivo.pub -R MillerOVel/tesis -t vps-vende`. Luego:
 
 ```bash
+ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
 git clone git@github.com:MillerOVel/tesis.git ~/tesis
 cd ~/tesis
 ```
@@ -159,7 +165,7 @@ chmod +x ~/tesis/despliegue/respaldo.sh
 crontab -e
 ```
 
-En `crontab -e`, agrega la línea (todos los días a las 03:30 del servidor):
+En `crontab -e`, agrega la línea (todos los días a las 03:30, hora de Lima):
 
 ```
 30 3 * * * /home/vende/tesis/despliegue/respaldo.sh >> /home/vende/respaldos/respaldo.log 2>&1
@@ -190,7 +196,8 @@ gunzip -c ~/respaldos/ARCHIVO.sql.gz | dc exec -T db psql -U vende vende
 | Detener todo | `dc down` (los datos quedan en los volúmenes) |
 
 Ubuntu instala solo las actualizaciones de seguridad (`unattended-upgrades`). Conviene
-reiniciar el servidor de vez en cuando (`sudo reboot`); los servicios vuelven a arrancar solos.
+reiniciar el servidor de vez en cuando (`reboot` como root); los servicios vuelven a arrancar
+solos. Mantener Ubuntu 24.04 LTS (soporte hasta 2029): no hace falta `do-release-upgrade`.
 
 ## 8. Costo y cierre
 
