@@ -1,8 +1,11 @@
-"""Adaptador para la API de OpenAI (REST Chat Completions), familia GPT-4o.
+"""Adaptador para la API de OpenAI (REST Chat Completions).
 
 Misma interfaz que el adaptador de Gemini, así el motor y la visión no cambian al cambiar de
-proveedor (D1.2). Documentación verificada el 4 de octubre de 2026:
-https://developers.openai.com/api/docs/models/gpt-4o
+proveedor (D1.2). Modelo candidato: gpt-6-luna, que acepta texto e imágenes y es un modelo de
+razonamiento: la API acepta `temperature` solo con `reasoning_effort: "none"`. Documentación
+verificada el 25 de octubre de 2026:
+https://developers.openai.com/api/docs/models/gpt-6-luna
+https://developers.openai.com/api/docs/guides/latest-model
 """
 
 import base64
@@ -14,7 +17,7 @@ from app.motor.proveedor import ErrorProveedor, Resolucion, RespuestaLLM, Turno
 
 URL_BASE = "https://api.openai.com/v1"
 ROLES = {"cliente": "user", "agente": "assistant"}
-# GPT-4o no tiene resolución media: "auto" deja que la API elija según el tamaño de la foto.
+# OpenAI no tiene resolución media: "auto" deja que la API elija según el tamaño de la foto.
 DETALLES = {"baja": "low", "media": "auto", "alta": "high"}
 
 
@@ -22,12 +25,27 @@ class ProveedorOpenAI:
     nombre = "openai"
 
     def __init__(
-        self, clave_api: str, cliente: httpx.Client | None = None, tiempo_espera_s: float = 30
+        self,
+        clave_api: str,
+        cliente: httpx.Client | None = None,
+        tiempo_espera_s: float = 30,
+        esfuerzo_razonamiento: str | None = None,
     ) -> None:
         if not clave_api:
             raise ErrorProveedor("Falta OPENAI_API_KEY")
         self._clave = clave_api
         self._cliente = cliente or httpx.Client(timeout=tiempo_espera_s)
+        self._esfuerzo = esfuerzo_razonamiento
+
+    def _muestreo(self, temperatura: float) -> dict:
+        """Parámetros de muestreo y razonamiento. Con razonamiento activo la API rechaza
+        `temperature`, así que solo se envía sin razonamiento ("none") o en modelos que no
+        razonan (sin esfuerzo configurado)."""
+        if self._esfuerzo is None:
+            return {"temperature": temperatura}
+        if self._esfuerzo == "none":
+            return {"reasoning_effort": "none", "temperature": temperatura}
+        return {"reasoning_effort": self._esfuerzo}
 
     def generar(
         self,
@@ -45,7 +63,7 @@ class ProveedorOpenAI:
             {
                 "model": modelo,
                 "messages": mensajes,
-                "temperature": temperatura,
+                **self._muestreo(temperatura),
                 "max_completion_tokens": max_tokens_salida,
             }
         )
@@ -78,7 +96,7 @@ class ProveedorOpenAI:
                         ],
                     }
                 ],
-                "temperature": temperatura,
+                **self._muestreo(temperatura),
                 "max_completion_tokens": max_tokens_salida,
                 "response_format": {
                     "type": "json_schema",

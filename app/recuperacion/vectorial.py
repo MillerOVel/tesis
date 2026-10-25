@@ -75,6 +75,17 @@ class RecuperadorVectorial:
             )
         ]
 
+    def recuperar_por_imagen(
+        self,
+        sesion: Session,
+        negocio_id: int,
+        vector: list[float],
+        modelo: str,
+        top_k: int,
+        umbral: float,
+    ) -> list[Recuperado]:
+        return productos_por_imagen(sesion, negocio_id, vector, modelo, top_k, umbral)
+
 
 def productos_por_imagen(
     sesion: Session,

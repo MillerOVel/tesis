@@ -189,6 +189,6 @@ def test_variantes_del_repositorio_son_validas(config):
     for v in variantes:
         # Cada variante se puede aplicar (parámetros válidos y modelo con precio).
         arnes.aplicar_variante(config, v["cambios"])
-    assert [v["nombre"] for v in leer_variantes(ruta, ["gpt-4o-fusion"])] == ["gpt-4o-fusion"]
+    assert [v["nombre"] for v in leer_variantes(ruta, ["luna-fusion"])] == ["luna-fusion"]
     with pytest.raises(SystemExit, match="desconocidas"):
         leer_variantes(ruta, ["no-existe"])

@@ -14,7 +14,9 @@ def crear_proveedor(config: ConfigGeneracion) -> ProveedorLLM:
         )
     if config.proveedor == "openai":
         return ProveedorOpenAI(
-            os.environ.get("OPENAI_API_KEY", ""), tiempo_espera_s=config.tiempo_espera_s
+            os.environ.get("OPENAI_API_KEY", ""),
+            tiempo_espera_s=config.tiempo_espera_s,
+            esfuerzo_razonamiento=config.esfuerzo_razonamiento,
         )
     if config.proveedor == "falso":
         return ProveedorFalso()

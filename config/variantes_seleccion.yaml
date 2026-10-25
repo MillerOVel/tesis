@@ -22,17 +22,12 @@ variantes:
     cambios:
       vision: {resolucion_imagen: baja}
 
-  # Familia GPT-4o: requiere OPENAI_API_KEY en .env.
-  - nombre: gpt-4o-mini-fusion
+  # OpenAI gpt-6-luna (requiere OPENAI_API_KEY en .env). Razonamiento desactivado para que
+  # la API acepte temperatura 0, como el resto de las variantes.
+  - nombre: luna-fusion
     cambios:
       generacion:
         proveedor: openai
-        modelo: gpt-4o-mini-2024-07-18
-        version: gpt-4o-mini-2024-07-18
-
-  - nombre: gpt-4o-fusion
-    cambios:
-      generacion:
-        proveedor: openai
-        modelo: gpt-4o-2024-11-20
-        version: gpt-4o-2024-11-20
+        modelo: gpt-6-luna
+        version: gpt-6-luna
+        esfuerzo_razonamiento: none

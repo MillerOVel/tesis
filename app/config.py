@@ -26,6 +26,9 @@ class ConfigGeneracion(BaseModel):
     temperatura: float = Field(ge=0, le=2)
     max_tokens_salida: int = Field(gt=0)
     tiempo_espera_s: float = Field(default=30, gt=0)
+    # Solo modelos de razonamiento de OpenAI (p. ej. gpt-6-luna): "none" desactiva el
+    # razonamiento, condición para que la API acepte la temperatura configurada.
+    esfuerzo_razonamiento: Literal["none", "low", "medium", "high"] | None = None
 
 
 class Moneda(BaseModel):
