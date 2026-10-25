@@ -41,3 +41,15 @@ class Recuperador(Protocol):
         top_k: int,
         umbral: float,
     ) -> list[Recuperado]: ...
+
+    def recuperar_por_imagen(
+        self,
+        sesion: Session,
+        negocio_id: int,
+        vector: list[float],
+        modelo: str,
+        top_k: int,
+        umbral: float,
+    ) -> list[Recuperado]:
+        """Productos cuyas fotos se parecen más a una imagen ya representada (p. ej. con CLIP)."""
+        ...

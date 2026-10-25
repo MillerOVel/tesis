@@ -1,6 +1,6 @@
 %==============================================================================
 %  TESIS - UNIVERSIDAD NACIONAL DE INGENIERIA - FIIS
-%  "Diseño de una Plataforma para la Creación de Agentes Conversacionales de
+%  "Diseño y Validación de una Plataforma para la Creación de Agentes Conversacionales de
 %   Ventas Personalizados con Capacidades Multimodales para
 %   Microemprendimientos en Redes Sociales"
 %
@@ -184,6 +184,8 @@
 \counterwithout{figure}{chapter}
 \counterwithout{table}{chapter}
 \counterwithout{equation}{chapter}
+% Ancho de los números de página en los índices (más de 100 páginas)
+\makeatletter\renewcommand{\@pnumwidth}{2.2em}\makeatother
 % Separación entre filas de las tablas (las tablas con un valor propio lo conservan)
 \renewcommand{\arraystretch}{1.35}
 % Las páginas que solo tienen figuras o tablas empiezan arriba, no centradas.
@@ -300,7 +302,7 @@
 {\fontsize{12}{15}\selectfont TESIS PARA OPTAR EL GRADO ACADÉMICO DE BACHILLER EN\\ INGENIERÍA DE SISTEMAS\par}
 
 \vspace{1.5cm}
-{\fontsize{13}{16}\selectfont\bfseries ``Diseño de una Plataforma para la Creación de Agentes Conversacionales de Ventas Personalizados con Capacidades Multimodales para Microemprendimientos en Redes Sociales''\par}
+{\fontsize{13}{16}\selectfont\bfseries ``Diseño y Validación de una Plataforma para la Creación de Agentes Conversacionales de Ventas Personalizados con Capacidades Multimodales para Microemprendimientos en Redes Sociales''\par}
 
 \vspace{2cm}
 {\fontsize{12}{15}\selectfont AUTOR\par}
@@ -418,7 +420,7 @@ Esta necesidad coincide con lo que se ha llamado democratización de la intelige
 
 \subsection{Delimitación de la investigación}
 
-Este trabajo se circunscribe al diseño de una plataforma para la creación de agentes conversacionales de ventas con capacidades multimodales (texto e imagen), es decir, a su arquitectura y a la especificación de sus componentes, y a la construcción de un producto mínimo viable funcional que la implementa. La plataforma está orientada a los microemprendimientos peruanos que comercializan sus productos a través de redes sociales y aplicaciones de mensajería, principalmente Facebook, Instagram, WhatsApp y TikTok.
+Este trabajo se circunscribe al diseño y la validación de una plataforma para la creación de agentes conversacionales de ventas con capacidades multimodales (texto e imagen), es decir, a su arquitectura y a la especificación de sus componentes, a la construcción de un producto mínimo viable funcional que la implementa y a la validación de ambos frente a los criterios definidos. La plataforma está orientada a los microemprendimientos peruanos que comercializan sus productos a través de redes sociales y aplicaciones de mensajería, principalmente Facebook, Instagram, WhatsApp y TikTok.
 
 \subsubsection{Delimitación temática}
 
@@ -474,7 +476,7 @@ En resumen, los microemprendimientos peruanos que venden por redes sociales gest
 A partir de este diagnóstico, el problema general se formula de la siguiente manera:
 
 \begin{quote}
-\itshape ¿Cómo diseñar la arquitectura de una plataforma que permita a los microemprendimientos crear agentes conversacionales de ventas personalizados, capaces de procesar texto e imágenes, e implementarla en un producto mínimo viable funcional, para automatizar de manera eficiente y accesible la atención al cliente en redes sociales?
+\itshape ¿Cómo diseñar y validar la arquitectura de una plataforma que permita a los microemprendimientos crear agentes conversacionales de ventas personalizados, capaces de procesar texto e imágenes, mediante su implementación en un producto mínimo viable funcional, para automatizar de manera eficiente y accesible la atención al cliente en redes sociales?
 \end{quote}
 
 \subsubsection{Problemas específicos}
@@ -493,7 +495,7 @@ De la pregunta general se desprenden cuatro problemas específicos que orientan 
 
 \subsection{Objetivo general}
 
-Diseñar la arquitectura de una plataforma que permita a los microemprendimientos crear agentes conversacionales de ventas personalizados, capaces de procesar texto e imágenes, e implementarla en un producto mínimo viable funcional, con el fin de automatizar la atención al cliente en redes sociales de manera eficiente y accesible.
+Diseñar y validar la arquitectura de una plataforma que permita a los microemprendimientos crear agentes conversacionales de ventas personalizados, capaces de procesar texto e imágenes, mediante su implementación en un producto mínimo viable funcional, con el fin de automatizar la atención al cliente en redes sociales de manera eficiente y accesible.
 
 \subsection{Objetivos específicos}
 
@@ -687,10 +689,10 @@ D4.2 y D4.3: Kazman et al. (2000).
 %--------------------------------------------------------------- General
 \rowcolor{general}
 \textbf{Problema general}\newline
-¿Cómo diseñar la arquitectura de una plataforma que permita a los microemprendimientos crear agentes conversacionales de ventas personalizados, capaces de procesar texto e imágenes, e implementarla en un producto mínimo viable funcional, para automatizar de manera eficiente y accesible la atención al cliente en redes sociales?
+¿Cómo diseñar y validar la arquitectura de una plataforma que permita a los microemprendimientos crear agentes conversacionales de ventas personalizados, capaces de procesar texto e imágenes, mediante su implementación en un producto mínimo viable funcional, para automatizar de manera eficiente y accesible la atención al cliente en redes sociales?
 &
 \textbf{Objetivo general}\newline
-Diseñar la arquitectura de una plataforma que permita a los microemprendimientos crear agentes conversacionales de ventas personalizados, capaces de procesar texto e imágenes, e implementarla en un producto mínimo viable funcional, con el fin de automatizar la atención al cliente en redes sociales de manera eficiente y accesible.
+Diseñar y validar la arquitectura de una plataforma que permita a los microemprendimientos crear agentes conversacionales de ventas personalizados, capaces de procesar texto e imágenes, mediante su implementación en un producto mínimo viable funcional, con el fin de automatizar la atención al cliente en redes sociales de manera eficiente y accesible.
 &
 \textbf{Artefacto:} Arquitectura de una plataforma para la creación de agentes conversacionales de ventas personalizados con capacidades multimodales.
 &
@@ -1691,7 +1693,7 @@ En esta investigación, el tesista asume el desarrollo y la gestión del product
 
 \subsubsection{Modelos considerados para el PMV}
 
-El PMV usa modelos preentrenados, accesibles mediante interfaces de programación, y les entrega el conocimiento del negocio por recuperación, de modo que no hace falta reentrenarlos cada vez que cambia el catálogo (Gao et al., 2023). Para la generación de respuestas y el análisis de las imágenes se compararán modelos multimodales de visión y lenguaje de las familias Gemini (Gemini Team, 2023) y GPT-4o (OpenAI, 2024), que procesan texto e imagen en una misma consulta. Para la recuperación sobre el catálogo se considera el modelo de representaciones vectoriales multilingüe E5 (Wang et al., 2024), que admite consultas en español, y CLIP (Radford et al., 2021), que representa imágenes y textos en un mismo espacio y permite buscar productos a partir de una fotografía. La elección final se hará en la fase 2 con el subconjunto de desarrollo del corpus: cada combinación se compara por su tiempo de respuesta, su costo por conversación y la proporción de consultas que resuelve, que son los mismos indicadores de D1 y D3.
+El PMV usa modelos preentrenados, accesibles mediante interfaces de programación, y les entrega el conocimiento del negocio por recuperación, de modo que no hace falta reentrenarlos cada vez que cambia el catálogo (Gao et al., 2023). Para la generación de respuestas y el análisis de las imágenes se compararán modelos multimodales de visión y lenguaje de Google y de OpenAI, con versiones vigentes durante la evaluación: Gemini 3.5 Flash-Lite (Gemini Team, 2023) y GPT-6 Luna (OpenAI, 2026), que procesan texto e imagen en una misma consulta. Para la recuperación sobre el catálogo se considera el modelo de representaciones vectoriales multilingüe E5 (Wang et al., 2024), que admite consultas en español, y CLIP (Radford et al., 2021), que representa imágenes y textos en un mismo espacio y permite buscar productos a partir de una fotografía. La elección final se hará en la fase 2 con el subconjunto de desarrollo del corpus: cada combinación se compara por su tiempo de respuesta, su costo por conversación y la proporción de consultas que resuelve, que son los mismos indicadores de D1 y D3.
 
 \begin{figure}[!htbp]
 \centering
@@ -1920,7 +1922,7 @@ La Figura~\ref{fig:arquitectura} organiza estos módulos en cinco capas. Cada ca
 \ficha{\cA}{4.03}{ojo}{Componente multimodal}{dos rutas y fusión RRF}
 \ficha{\cB}{4.03}{red}{Representación de textos}{multilingual-E5 · 768 dim.}
 \ficha{\cC}{4.03}{foto}{Representación de imágenes}{CLIP ViT-B/32 · 512 dim.}
-\ficha{\cD}{4.03}{nube}{Proveedor de modelos}{API de Gemini o GPT-4o}
+\ficha{\cD}{4.03}{nube}{Proveedor de modelos}{API de Gemini u OpenAI}
 % 5. Datos
 \ficha{3.56}{1.08}{bd}{PostgreSQL + pgvector}{datos relacionales y vectores}
 \ficha{6.92}{1.08}{carpeta}{Archivos de medios}{fotos del catálogo y de clientes}
@@ -2018,7 +2020,8 @@ Cada componente que puede reemplazarse se define como una interfaz de Python, es
    + generar\_json\_con\_imagen(\\ \sangria instrucciones, imagen, tipo\_mime,\\ \sangria esquema, \ldots) : RespuestaLLM};
 \node[clase=capaia, text width=38mm, anchor=north] (recuperador) at (\xB,-1.6)
   {\interfaz{Recuperador}\nodepart{two}
-   + recuperar(sesion, negocio\_id,\\ \sangria consulta, tipo, top\_k, umbral)\\ \sangria : list[Recuperado]};
+   + recuperar(sesion, negocio\_id,\\ \sangria consulta, tipo, top\_k, umbral)\\ \sangria : list[Recuperado]\\
+   + recuperar\_por\_imagen(sesion,\\ \sangria negocio\_id, vector, modelo, top\_k,\\ \sangria umbral) : list[Recuperado]};
 \node[clase, text width=38mm, anchor=north] (vision) at (\xC,-1.6)
   {\cabecera{clase}{ComponenteVision}\nodepart{two}
    estrategia: clip | descripcion | fusion\\
@@ -2087,7 +2090,7 @@ Cada componente que puede reemplazarse se define como una interfaz de Python, es
 \notafig{Notación del diagrama de clases: la línea discontinua con triángulo indica que la clase implementa la interfaz; la flecha discontinua, que la usa; y la flecha continua, que la invoca. Los nombres corresponden a las clases del código fuente. Las implementaciones ``falsas'' responden de forma determinista, sin red ni modelos, y son las que usan las pruebas automatizadas.}{Elaboración propia.}
 \end{figure}
 
-Las implementaciones se eligen en un único punto, la función que crea la aplicación, según los archivos de configuración: el proveedor de modelos se instancia a partir del nombre configurado, y los codificadores, a partir del nombre del modelo de representación. Esta función, que actúa como raíz de composición, entrega cada implementación a los componentes que la usan, de modo que ningún componente crea sus propias dependencias. Así, cambiar de Gemini a GPT-4o requiere modificar una línea de configuración, y sustituir el modelo de representación de textos requiere, además, reconstruir el índice vectorial. Las mismas interfaces permiten que las pruebas automatizadas reemplacen el proveedor y los codificadores por implementaciones falsas, sin consumir la API del proveedor ni descargar los modelos.
+Las implementaciones se eligen en un único punto, la función que crea la aplicación, según los archivos de configuración: el proveedor de modelos se instancia a partir del nombre configurado, y los codificadores, a partir del nombre del modelo de representación. Esta función, que actúa como raíz de composición, entrega cada implementación a los componentes que la usan, de modo que ningún componente crea sus propias dependencias. Así, cambiar de Gemini a un modelo de OpenAI requiere modificar el proveedor y el modelo en la configuración, y sustituir el modelo de representación de textos requiere, además, reconstruir el índice vectorial. Las mismas interfaces permiten que las pruebas automatizadas reemplacen el proveedor y los codificadores por implementaciones falsas, sin consumir la API del proveedor ni descargar los modelos.
 
 \subsection{Modelo de datos}
 
@@ -2167,7 +2170,7 @@ h = \mathrm{SHA256}\Big(\big\Vert_{f \in F} \; \mathit{ruta}(f) \,\Vert\, \textt
 \hline
 \textbf{Parámetro} & \textbf{Valor en el PMV} \\
 \hline
-Modelo de generación y de análisis de imágenes & Modelo multimodal de la familia Gemini (Gemini Team, 2023), con identificador y versión fijos; adaptador alternativo para la familia GPT-4o (OpenAI, 2024) \\
+Modelo de generación y de análisis de imágenes & Modelo multimodal de la familia Gemini (Gemini Team, 2023), con identificador y versión fijos; adaptador alternativo para modelos de OpenAI, candidato GPT-6 Luna (OpenAI, 2026) \\
 Temperatura y máximo de tokens de salida & 0 y 1024 \\
 Tiempo máximo de espera de la API & 30~s \\
 Historial entregado al modelo & 10 turnos \\
@@ -2183,7 +2186,7 @@ Resolución del análisis de imágenes & Media (529 tokens por imagen) \\
 Componente multimodal & Activado o desactivado por configuración \\
 \hline
 \end{tabular}
-\notatab{RRF = fusión por rango recíproco. Los tokens por imagen se midieron con Gemini 3.5 Flash-Lite: 256, 529 y 1089 en resolución baja, media y alta. El modelo, la estrategia de visión y la resolución se eligen con el subconjunto de desarrollo del corpus, según la sección~\ref{sec:metodologia}; los valores de la tabla son los de la configuración inicial.}{Elaboración propia.}
+\notatab{RRF = fusión por rango recíproco. Los tokens por imagen se midieron con Gemini 3.5 Flash-Lite: 256, 529 y 1089 en resolución baja, media y alta. GPT-6 Luna es un modelo de razonamiento: se configura con el razonamiento desactivado, condición para que su API acepte la temperatura cero (OpenAI, 2026), y como no publica versiones con fecha, se registra la versión que informa la API en cada respuesta. El modelo, la estrategia de visión y la resolución se eligen con el subconjunto de desarrollo del corpus, según la sección~\ref{sec:metodologia}; los valores de la tabla son los de la configuración inicial.}{Elaboración propia.}
 \end{table}
 
 \subsection{Diseño del motor conversacional basado en RAG}
@@ -2785,7 +2788,7 @@ El PMV se construyó en cinco sprints, siguiendo el marco de trabajo descrito en
 0 & Base técnica y medición & Estructura de módulos, configuración versionada con huella, registro de métricas por respuesta, chat web e integración continua con pruebas automatizadas. \\
 1 & Catálogo y RAG de texto & Modelo de datos del catálogo multinegocio, panel inicial, índice vectorial con E5 y respuestas con precio y stock vigentes. \\
 2 & Componente multimodal & Análisis estructurado de imágenes, búsqueda por similitud visual con CLIP, estrategias de fusión con RRF, interruptor del componente y alta de productos desde una fotografía. \\
-3 & PMV funcional completo & Cuentas de acceso, bot de Telegram y API de mensajes; panel completo y adaptable al móvil; adaptador para la familia GPT-4o; carga, validación y partición del corpus; arnés de evaluación con repeticiones y planillas de calificación. \\
+3 & PMV funcional completo & Cuentas de acceso, bot de Telegram y API de mensajes; panel completo y adaptable al móvil; adaptador para modelos de OpenAI; carga, validación y partición del corpus; arnés de evaluación con repeticiones y planillas de calificación. \\
 4 & Instrumentos de medición & Cálculo del acuerdo entre evaluadores y de los indicadores D3, prueba de carga para D1.4 y cálculo del costo por conversación para D1.5. \\
 \end{longtable}
 \notatab{Cada incremento incluye sus pruebas automatizadas, que se ejecutan con cada cambio sobre SQLite y sobre PostgreSQL con pgvector.}{Elaboración propia.}
@@ -2793,6 +2796,103 @@ El PMV se construyó en cinco sprints, siguiendo el marco de trabajo descrito en
 Durante el desarrollo, mientras se reunía el corpus M2, el arnés de evaluación se probó con un conjunto de consultas escritas sobre un catálogo ficticio de demostración. Ese conjunto sirve solo para verificar el funcionamiento de las herramientas y no interviene en la medición de los indicadores, que exige consultas reales, porque los datos generados fuera del comercio real se parecen poco a las conversaciones entre clientes y vendedores (Liu et al., 2023).
 
 El arnés de evaluación ejecuta cada consulta del subconjunto elegido cinco veces, cada una en una conversación nueva, y resume el tiempo y el costo de las respuestas con su media, desviación estándar, mínimo y máximo. Además, exporta una planilla por evaluador para la calificación independiente de las respuestas. La partición del corpus aplica una semilla fija y se registra con la huella de los archivos de entrada y salida, y el arnés impide ejecutar más de una vez el subconjunto de evaluación, de modo que la evaluación final se realiza una sola vez con la versión final del PMV, como exige el protocolo de la sección~\ref{sec:metodologia}. La prueba de carga lanza conversaciones simultáneas en niveles crecientes por la API de mensajes; un nivel se considera atendido cuando todas sus conversaciones reciben todas sus respuestas sin error y en no más de 10~segundos, el criterio de D1.3 (Nielsen, 1993).
+
+
+%------------------------------------------------------------------------------
+\section{Pruebas técnicas y verificación del PMV}
+\label{sec:verificacion}
+
+Antes de evaluarlo con el corpus M2 y con los participantes, el PMV se verificó en cuatro niveles: las pruebas automatizadas de sus componentes, la verificación del despliegue en el servidor, el cálculo de los indicadores de diseño que no dependen del corpus ni de los usuarios (D1.1, D1.2 y D2.1) y una medición preliminar del tiempo de respuesta y del costo. Estas pruebas comprueban que el artefacto se construyó conforme a su especificación; su validación frente a los criterios de la sección~\ref{subsec:criterios} se presenta en el Capítulo~IV.
+
+\subsection{Pruebas automatizadas e integración continua}
+
+La Tabla~\ref{tab:pruebas} agrupa las pruebas automatizadas por el componente que verifican. Todas usan las implementaciones falsas del proveedor de modelos y de los codificadores, de modo que se ejecutan sin red, sin costo y con resultados deterministas; solo dos pruebas, que comparan las representaciones de E5 real, se ejecutan a pedido porque descargan el modelo.
+
+\begin{table}[!htbp]
+\centering
+\caption{Pruebas automatizadas del PMV por componente}
+\label{tab:pruebas}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{7.1cm} >{\centering\arraybackslash}p{1.7cm}}
+\hline
+\textbf{Componente} & \textbf{Qué se verifica} & \textbf{Pruebas} \\
+\hline
+Motor conversacional & Respuesta con historial, datos vigentes de precio y stock, registro de métricas, fallas del proveedor e instrucciones del sistema & 13 \\
+Recuperación & Búsqueda por similitud coseno, índice por negocio y por modelo, y representaciones de E5 & 10 \\
+Componente multimodal & Validación de imágenes, análisis estructurado, estrategias, fusión RRF, interruptor de visión y búsqueda por imagen a través de la interfaz & 20 \\
+Proveedores de modelos & Peticiones a las API de Gemini y OpenAI, esquema JSON estricto, razonamiento y temperatura & 14 \\
+Catálogo e indexación & Alta, edición y eliminación de productos, variantes, fotos y políticas, con la actualización del índice & 14 \\
+Panel y chat web & Rutas del panel, alta desde una foto, stock, configuración del negocio y chat del cliente & 28 \\
+Cuentas y seguridad & Registro, inicio de sesión, scrypt, sesiones, CSRF y aislamiento entre negocios & 21 \\
+Canales externos & API de mensajes y bot de Telegram con seudónimo HMAC & 17 \\
+Métricas y configuración & Cronómetro por etapa, costo por respuesta, huella de la configuración y validación de parámetros & 14 \\
+Herramientas de evaluación & Corpus y partición, arnés con repeticiones, indicadores D3, prueba de carga y costo por conversación & 42 \\
+\hline
+\textbf{Total} & & \textbf{193} \\
+\hline
+\end{tabular}
+\notatab{De las 193 pruebas, 191 se ejecutan en cada cambio y 2 se ejecutan a pedido porque descargan el modelo E5. Conteo al 25 de octubre de 2026.}{Elaboración propia.}
+\end{table}
+
+Hasta el 25 de octubre de 2026 se incorporaron al repositorio catorce solicitudes de cambio, y cada una superó antes las cuatro etapas de la integración continua descrita en la sección~3.5.3: verificación del estilo, pruebas sobre SQLite, aplicación y comprobación de las migraciones sobre PostgreSQL con pgvector, y repetición de las pruebas sobre esa base.
+
+\subsection{Verificación del despliegue}
+
+El PMV se desplegó en el servidor descrito en la sección~3.5.2, un servidor virtual con 6 núcleos, 12~GB de memoria y Ubuntu~24.04, con un costo de US\$~9.00 mensuales. La Tabla~\ref{tab:despliegue_verif} resume las verificaciones realizadas sobre el despliegue.
+
+\begin{table}[!htbp]
+\centering
+\caption{Verificación del despliegue del PMV}
+\label{tab:despliegue_verif}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{5.1cm}}
+\hline
+\textbf{Verificación} & \textbf{Procedimiento} & \textbf{Resultado} \\
+\hline
+Disponibilidad & Estado de los contenedores y ruta /salud & Aplicación y base de datos sanas; /salud responde \\
+Conexión cifrada & Certificado del dominio y acceso por HTTP & Certificado de Let's Encrypt con renovación automática; HTTP redirige a HTTPS \\
+Exposición de servicios & Conexión desde internet a los puertos de la base de datos y de la aplicación & Rechazadas: solo responden HTTP, HTTPS y SSH \\
+Acceso al servidor & Intento de ingreso por contraseña & Rechazado: solo se ingresa con llave SSH \\
+Respaldo & Ejecución del respaldo programado & Volcado de las 12 tablas; respaldo diario a las 03:30 \\
+Recursos & Memoria por contenedor durante la medición preliminar & Aplicación 2.1~GB, base de datos 43~MB, bot 23~MB, proxy 14~MB; 2.5 de 11.7~GB en uso \\
+Funcionamiento extremo a extremo & Consulta por la API pública y por Telegram & Respuesta con precio y stock correctos; bot atendiendo \\
+\hline
+\end{tabular}
+\notatab{Verificaciones realizadas el 25 de octubre de 2026.}{Elaboración propia.}
+\end{table}
+
+\subsection{Indicadores de diseño}
+
+D1.1, D1.2 y D2.1 se calculan sobre el diseño y el PMV, sin el corpus ni los participantes.
+
+\textbf{Completitud funcional de la arquitectura (D1.1).} Los ocho requisitos funcionales de la Tabla~\ref{tab:requisitos} están asignados a al menos un componente de la arquitectura. Con $A = 0$ y $B = 8$, D1.1 $= (1 - 0/8) \times 100 = 100$\,\%. El indicador se volverá a calcular cuando el levantamiento con M1 aporte requisitos adicionales.
+
+\textbf{Acoplamiento de componentes (D1.2).} Según el requisito RC04 y la Figura~\ref{fig:clases}, seis componentes se especificaron como independientes: el proveedor de modelos, el codificador de textos, el codificador de imágenes, el analizador de imágenes, el recuperador y los canales. En cada uno se revisaron las dependencias del código, para comprobar que el resto de la aplicación lo usa solo a través de su interfaz, y se verificó que puede sustituirse por las implementaciones alternativas o falsas de las pruebas automatizadas sin modificar a los demás. La primera medición encontró que el motor invocaba directamente la búsqueda por imagen de la base vectorial, de modo que cambiar el almacenamiento de vectores habría exigido modificar el motor: $A = 5$ y D1.2 $= 83.3$\,\%. Siguiendo el ciclo de construcción y evaluación del método (sección~\ref{sec:metodologia}), la búsqueda por imagen se incorporó a la interfaz del recuperador y una prueba automatizada verifica que el motor funciona con otro recuperador que cumple la misma interfaz. En la segunda medición $A = 6$ y D1.2 $= 100$\,\%. La Tabla~\ref{tab:acoplamiento} detalla la verificación.
+
+\begin{table}[!htbp]
+\centering
+\caption{Verificación de la independencia de los componentes (D1.2)}
+\label{tab:acoplamiento}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{5.2cm}}
+\hline
+\textbf{Componente} & \textbf{Implementaciones} & \textbf{Evidencia de sustitución} \\
+\hline
+Proveedor de modelos & Gemini, OpenAI y falsa & Cambio de proveedor solo en la configuración; motor y visión probados con la implementación falsa \\
+Codificador de textos & multilingual-E5 y falsa & Recuperación e indexación probadas con la implementación falsa \\
+Codificador de imágenes & CLIP y falsa & Visión e indexación probadas con la implementación falsa \\
+Analizador de imágenes & Modelo multimodal del proveedor configurado & Recibe el proveedor por su interfaz; componente multimodal probado con la implementación falsa \\
+Recuperador & Búsqueda vectorial en PostgreSQL & Tras el ajuste, el motor funciona con otro recuperador que cumple la interfaz \\
+Canales & Chat web, API de mensajes y Telegram & El bot usa solo la API de mensajes; ningún canal depende de otro \\
+\hline
+\end{tabular}
+\notatab{Implementación falsa: implementación determinista, sin red ni modelos, usada por las pruebas automatizadas.}{Elaboración propia.}
+\end{table}
+
+\textbf{Completitud funcional del módulo de personalización (D2.1).} Los cuatro parámetros requeridos por la definición del indicador, es decir, el catálogo, los precios, las políticas de envío y el tono de comunicación, se configuran desde el panel sin escribir código (Tabla~\ref{tab:configuracion} y Figura~\ref{fig:panel}): $A = 0$, $B = 4$ y D2.1 $= 100$\,\%. El panel permite configurar además las existencias y las políticas de horario, pagos y cambios.
+
+\subsection{Medición preliminar del tiempo de respuesta y del costo}
+
+Para verificar el arnés de evaluación y el registro de métricas sobre el despliegue, se ejecutó el subconjunto de desarrollo del corpus sintético de demostración, formado por diez consultas escritas sobre el catálogo ficticio, dos de ellas con imagen, con tres repeticiones cada una y la configuración vigente: Gemini 3.5 Flash-Lite, estrategia de fusión y visión activada. Las 30 respuestas se completaron sin errores. El tiempo medio de respuesta fue de 1.59~s (desviación estándar de 1.15~s): 1.13~s en las consultas de texto (máximo de 2.29~s) y 3.43~s en las consultas con imagen (máximo de 6.35~s), porque estas incluyen la llamada que analiza la foto, de 2.17~s en promedio. En promedio, la recuperación tomó 0.20~s y la generación 0.92~s, y cada respuesta consumió 1\,290 tokens de entrada y 100 de salida, con un costo estimado de S/~0.0022 a los precios del nivel de pago.
+
+Estos valores no son la medición de D1.3 ni de D1.5: provienen de consultas de demostración y no del corpus M2, y se obtuvieron en el nivel gratuito de la API, cuyos límites de uso pueden alterar los tiempos. Muestran que las herramientas de medición funcionan sobre el despliegue y que los tiempos están muy por debajo del criterio de 10 segundos de D1.3.
 
 
 \iffalse
@@ -3004,7 +3104,7 @@ Ministerio de Trabajo y Promoción del Empleo. (2026, 28 de setiembre). \textit{
 
 Nielsen, J. (1993). \textit{Usability engineering}. Academic Press.
 
-OpenAI. (2024). \textit{GPT-4o system card} (arXiv:2410.21276). arXiv. \url{https://doi.org/10.48550/arXiv.2410.21276}
+OpenAI. (2026). \textit{GPT-6 Luna} [Documentación del modelo]. Recuperado el 25 de octubre de 2026, de \url{https://developers.openai.com/api/docs/models/gpt-6-luna}
 
 Ouyang, S., Zhang, J. M., Harman, M., y Wang, M. (2025). An empirical study of the non-determinism of ChatGPT in code generation. \textit{ACM Transactions on Software Engineering and Methodology, 34}(2), 1--28. \url{https://doi.org/10.1145/3697010}
 

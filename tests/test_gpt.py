@@ -10,7 +10,7 @@ from app.motor.proveedor import ErrorProveedor, Turno
 from app.vision.analizador import ESQUEMA_DESCRIPCION, ESQUEMA_PRODUCTO
 
 RESPUESTA = {
-    "model": "gpt-4o-2024-11-20",
+    "model": "gpt-6-luna",
     "choices": [
         {"message": {"role": "assistant", "content": " ¡Hola! ¿En qué te ayudo? "},
          "finish_reason": "stop"}
@@ -34,13 +34,13 @@ def test_genera_texto_con_tokens_y_version():
     r = proveedor(lambda req: httpx.Response(200, json=RESPUESTA), peticiones).generar(
         "sistema",
         [Turno("cliente", "hola"), Turno("agente", "¡Hola!"), Turno("cliente", "¿precio?")],
-        modelo="gpt-4o-2024-11-20",
+        modelo="gpt-6-luna",
         temperatura=0,
         max_tokens_salida=50,
     )
     assert r.texto == "¡Hola! ¿En qué te ayudo?"
     assert (r.tokens_entrada, r.tokens_salida, r.tokens_razonamiento) == (40, 12, 0)
-    assert r.version_reportada == "gpt-4o-2024-11-20"
+    assert r.version_reportada == "gpt-6-luna"
     req = peticiones[0]
     assert req.url.path == "/v1/chat/completions"
     assert req.headers["authorization"] == "Bearer clave"
@@ -57,7 +57,7 @@ def test_imagen_con_json_estricto(resolucion, detalle):
     r = proveedor(lambda req: httpx.Response(200, json=respuesta), peticiones)
     r = r.generar_json_con_imagen(
         "describe", b"\x89PNG", "image/png", ESQUEMA_DESCRIPCION,
-        modelo="gpt-4o-mini-2024-07-18", temperatura=0, max_tokens_salida=200,
+        modelo="gpt-6-luna", temperatura=0, max_tokens_salida=200,
         resolucion=resolucion,
     )  # fmt: skip
     assert json.loads(r.texto) == {"es_moda": True}
@@ -108,7 +108,40 @@ def test_errores():
 def test_fabrica_crea_openai(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "clave")
     config = ConfigGeneracion(
-        proveedor="openai", modelo="gpt-4o-2024-11-20", version="gpt-4o-2024-11-20",
-        temperatura=0, max_tokens_salida=100,
+        proveedor="openai", modelo="gpt-6-luna", version="gpt-6-luna",
+        temperatura=0, max_tokens_salida=100, esfuerzo_razonamiento="none",
     )  # fmt: skip
-    assert crear_proveedor(config).nombre == "openai"
+    creado = crear_proveedor(config)
+    assert creado.nombre == "openai" and creado._esfuerzo == "none"
+
+
+@pytest.mark.parametrize(
+    ("esfuerzo", "esperado"),
+    [
+        (None, {"temperature": 0}),
+        ("none", {"reasoning_effort": "none", "temperature": 0}),
+        # Con razonamiento activo la API rechaza la temperatura: no se envía.
+        ("low", {"reasoning_effort": "low"}),
+    ],
+)
+def test_razonamiento_y_temperatura(esfuerzo, esperado):
+    peticiones = []
+    p = ProveedorOpenAI(
+        "clave",
+        cliente=httpx.Client(
+            transport=httpx.MockTransport(
+                lambda req: peticiones.append(req) or httpx.Response(200, json=RESPUESTA)
+            )
+        ),
+        esfuerzo_razonamiento=esfuerzo,
+    )
+    p.generar("s", [Turno("cliente", "hola")], modelo="gpt-6-luna", temperatura=0,
+              max_tokens_salida=5)  # fmt: skip
+    p.generar_json_con_imagen(
+        "describe", b"PNG", "image/png", ESQUEMA_DESCRIPCION,
+        modelo="gpt-6-luna", temperatura=0, max_tokens_salida=5, resolucion="media",
+    )  # fmt: skip
+    for req in peticiones:
+        cuerpo = json.loads(req.content)
+        claves = {k: cuerpo[k] for k in ("temperature", "reasoning_effort") if k in cuerpo}
+        assert claves == esperado

@@ -205,6 +205,37 @@ def test_consulta_con_foto_en_modo_fusion(sesiones, tienda, tienda_con_fotos, cr
     assert reg.fragmentos_recuperados[0]["ref_id"] == tienda_con_fotos["polo"]
 
 
+def test_motor_busca_por_imagen_a_traves_de_la_interfaz(
+    config, sesiones, tienda, tienda_con_fotos, codificador_imagen, tmp_path
+):
+    """El motor no depende de la búsqueda concreta en pgvector (D1.2): un recuperador con la
+    misma interfaz recibe la consulta por imagen."""
+
+    class RecuperadorEspia:
+        nombre_modelo = "falso"
+
+        def __init__(self):
+            self.por_imagen = []
+
+        def recuperar(self, sesion, negocio_id, consulta, tipo, top_k, umbral):
+            return []
+
+        def recuperar_por_imagen(self, sesion, negocio_id, vector, modelo, top_k, umbral):
+            self.por_imagen.append((negocio_id, modelo, top_k))
+            return [Recuperado("producto", tienda_con_fotos["jean"], 0.9)]
+
+    espia = RecuperadorEspia()
+    cfg = config.model_copy(
+        update={"vision": config.vision.model_copy(update={"estrategia": "clip"})}
+    )
+    proveedor = ProveedorFalso()
+    componente = ComponenteVision(cfg.vision, AnalizadorLLM(cfg, proveedor), codificador_imagen)
+    motor = MotorConversacional(cfg, proveedor, sesiones, espia, componente, tmp_path / "m")
+    motor.responder(tienda, "", "web", imagen=foto(2, ruido=5))
+    assert espia.por_imagen == [(tienda, codificador_imagen.nombre, cfg.vision.candidatos_por_ruta)]
+    assert _registro(sesiones).fragmentos_recuperados[0]["ref_id"] == tienda_con_fotos["jean"]
+
+
 def test_estrategia_clip_busca_solo_por_imagen(sesiones, tienda, tienda_con_fotos,
                                                 crear_motor):  # fmt: skip
     motor, proveedor = crear_motor(estrategia="clip")

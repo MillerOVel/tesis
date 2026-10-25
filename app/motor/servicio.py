@@ -25,7 +25,6 @@ from app.motor.contexto import construir_instrucciones, texto_foto
 from app.motor.proveedor import ErrorProveedor, ProveedorLLM, RespuestaLLM, Turno
 from app.recuperacion.base import Recuperado, Recuperador
 from app.recuperacion.fusion import fusionar_rrf
-from app.recuperacion.vectorial import productos_por_imagen
 from app.vision.base import UsoModelo
 from app.vision.imagenes import tipo_imagen
 from app.vision.servicio import AnalisisFoto, ComponenteVision
@@ -205,7 +204,7 @@ class MotorConversacional:
             estado.rutas["texto"] = [x.ref_id for x in ranking_texto]
         # Ruta de imagen (CLIP).
         if foto and foto.vector is not None:
-            ranking_clip = productos_por_imagen(
+            ranking_clip = self.recuperador.recuperar_por_imagen(
                 sesion, negocio.id, foto.vector, self.vision.codificador_imagen.nombre,
                 v.candidatos_por_ruta, v.umbral_clip,
             )  # fmt: skip

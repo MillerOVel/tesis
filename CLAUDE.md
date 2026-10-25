@@ -1,8 +1,8 @@
 # Proyecto: PMV de la tesis de Miller Obispo (UNI, FIIS)
 
 Este repositorio contiene el **producto mínimo viable (PMV) funcional** de la tesis de bachiller
-"Diseño de una plataforma para la creación de agentes conversacionales de ventas personalizados
-con capacidades multimodales para microemprendimientos en redes sociales".
+"Diseño y validación de una plataforma para la creación de agentes conversacionales de ventas
+personalizados con capacidades multimodales para microemprendimientos en redes sociales".
 Autor: Miller Joaquin Obispo Velasquez. Periodo de ejecución: octubre a diciembre de 2026.
 Idioma de trabajo: español (Perú). Responde y documenta en español.
 
@@ -49,7 +49,8 @@ ajuste fino (fine-tuning) de modelos.
 
 ## Modelos candidatos (decisión final en la fase 2 con el subconjunto de desarrollo)
 
-- Generación y visión: modelos multimodales de las familias Gemini y GPT-4o (vía API).
+- Generación y visión: modelos multimodales vigentes de Google y OpenAI (vía API): Gemini 3.5
+  Flash-Lite y GPT-6 Luna. GPT-4o se descartó porque OpenAI lo retira el 14 de enero de 2027.
 - Embeddings de texto: multilingual-E5. Embeddings de imagen/texto: CLIP.
 - Elegir por tiempo de respuesta, costo por conversación y consultas resueltas (D1 y D3).
 - Antes de fijar versiones o precios, verificar la documentación vigente del proveedor.
@@ -79,7 +80,7 @@ ajuste fino (fine-tuning) de modelos.
 - Para revisar redacción, convertir con `docs/herramientas/tex2md.py` y volver con `md2tex.py`
   (la ida y vuelta es exacta).
 
-## Pendiente con el profesor
+## Observaciones del profesor
 
-- Si el título, el problema y el objetivo general pasan a "Diseñar **y validar**…": no cambiarlo
-  hasta que Miller lo confirme.
+- "Diseñar **y validar**…" en el título, el problema y el objetivo general: confirmado por Miller
+  y aplicado el 25 de octubre de 2026 (EP2).
