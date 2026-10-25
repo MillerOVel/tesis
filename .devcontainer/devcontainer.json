@@ -6,7 +6,9 @@
   // instalación de Docker (ver Dockerfile).
   "build": { "dockerfile": "Dockerfile" },
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    // Permite "gh codespace ssh" y "gh codespace logs" desde la terminal local.
+    "ghcr.io/devcontainers/features/sshd:1": {}
   },
   // Máquina de 2 núcleos y 8 GB: alcanza para la app (E5, CLIP y Postgres) y gasta la mitad de
   // horas incluidas que una de 4 núcleos.
