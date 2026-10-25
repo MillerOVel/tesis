@@ -408,3 +408,11 @@ al PMV solo si Miller lo pide.
   continuo del bot de Telegram; además contradiría el despliegue en un servidor con Docker
   Compose que describe el Capítulo III. El despliegue para M1, D1.4 y D1.5 será un VPS con
   Docker (pendiente elegir proveedor y registrar su costo mensual en `config/evaluacion.yaml`).
+- **2026-10-25 — Servidor del PMV.** Contabo Cloud VPS 6 (6 vCPU, 12 GB de RAM, 200 GB SSD,
+  Ubuntu 24.04, región Unión Europea), US$ 9.00 al mes sin permanencia ni costo de
+  instalación. Se eligió por precio entre los VPS con 8 GB o más (la app usa unos 2.4 GB y la
+  prueba de carga necesita margen); la región UE no tiene recargo y la latencia extra desde
+  Lima es pequeña frente a la generación. Costo registrado para D1.5:
+  `infraestructura_pen_mes: 30.98` (US$ 9.00 × 3.442). Despliegue con
+  `docker-compose.prod.yml`: Caddy con HTTPS automático, base de datos y aplicación sin
+  puertos públicos, contraseña de Postgres propia y respaldo diario (`docs/despliegue.md`).

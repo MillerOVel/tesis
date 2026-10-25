@@ -59,6 +59,11 @@ Ver las métricas registradas:
 docker compose exec db psql -U vende -c "select t_total_ms, t_recuperacion_ms, t_generacion_ms, tokens_entrada, tokens_salida, costo_pen, modelo, fragmentos_recuperados, resultado from registro_respuesta order by id desc limit 10"
 ```
 
+## Despliegue en un servidor
+
+Para dejar la plataforma disponible todo el día con HTTPS en un VPS, ver
+[`docs/despliegue.md`](docs/despliegue.md) (usa `docker-compose.prod.yml`).
+
 ## Ejecutar en GitHub Codespaces (sin Docker en el equipo)
 
 Útil si el equipo no puede correr Docker. El repositorio trae la configuración en

@@ -1,0 +1,49 @@
+# Despliegue en un servidor (VPS). Se usa junto con docker-compose.yml:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Diferencias con el entorno local:
+# - Caddy recibe el tráfico de internet (80/443) y obtiene el certificado HTTPS solo.
+# - La base de datos y la aplicación dejan de publicar sus puertos: solo se alcanzan por la
+#   red interna de Docker.
+# - La contraseña de Postgres sale del .env (POSTGRES_CLAVE) en lugar del valor de desarrollo.
+# - Los servicios vuelven a arrancar si el servidor se reinicia.
+# - Cookies de sesión solo por HTTPS.
+
+services:
+  db:
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_CLAVE:?Falta POSTGRES_CLAVE en .env}
+    ports: !reset []
+    restart: unless-stopped
+
+  app:
+    environment:
+      DATABASE_URL: postgresql+psycopg://vende:${POSTGRES_CLAVE}@db:5432/vende
+      VENDE_COOKIE_SEGURA: "1"
+      # uvicorn confía en los encabezados X-Forwarded-* de Caddy (HTTPS y dirección del
+      # cliente); sin esto el enlace del chat del panel saldría con http://.
+      FORWARDED_ALLOW_IPS: "*"
+    ports: !reset []
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    environment:
+      DOMINIO: ${DOMINIO:?Falta DOMINIO en .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./despliegue/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_datos:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  caddy_datos:
+  caddy_config:
