@@ -765,11 +765,11 @@ D4.3 Riesgos arquitectónicos identificados (n)
 \subsection{Definición de los indicadores}
 \label{subsec:indicadores}
 
-Las Tablas~\ref{tab:operacionalizacion} y~\ref{tab:matriz} resumen los indicadores. A continuación se define cada uno: qué mide, cómo se obtiene el dato y cómo se interpreta.
+Las Tablas~\ref{tab:operacionalizacion} y~\ref{tab:matriz} resumen los indicadores, y la Tabla~\ref{tab:operacionalizacion} presenta su fórmula. A continuación se describe cada uno: qué mide, de dónde se obtiene el dato y cómo se interpreta.
 
 \subsubsection{D1. Arquitectura y motor conversacional basado en RAG}
 
-\textbf{D1.1 Completitud funcional de la arquitectura.} Mide qué proporción de los requisitos funcionales obtenidos en el levantamiento de requisitos queda asignada a al menos un componente de la arquitectura. Se calcula con la medida FCp-1-G de la ISO/IEC 25023 (ISO, 2016b) sobre una matriz de trazabilidad entre requisitos y componentes, donde A es el número de requisitos sin componente asignado y B el total de requisitos especificados. Un valor de 100\% indica que ningún requisito queda sin atender en el diseño.
+\textbf{D1.1 Completitud funcional de la arquitectura.} Mide qué proporción de los requisitos funcionales obtenidos en el levantamiento de requisitos queda asignada a al menos un componente de la arquitectura. Se calcula con la medida FCp-1-G de la ISO/IEC 25023 (ISO, 2016b) sobre una matriz de trazabilidad entre requisitos y componentes. Un valor de 100\% indica que ningún requisito queda sin atender en el diseño.
 
 \textbf{D1.2 Acoplamiento de componentes.} Evalúa la modularidad de la arquitectura: qué proporción de los componentes que deben ser independientes puede modificarse sin afectar a otros. Se aplica la medida MMo-1-G (ISO, 2016b) sobre la vista de componentes y sus interfaces. Interesa sobre todo en el motor conversacional y en el componente de visión, cuyos modelos pueden cambiar de versión o de proveedor, una dificultad que Yang et al. (2025) identificaron al mantener su asistente basado en RAG.
 
@@ -777,7 +777,7 @@ Las Tablas~\ref{tab:operacionalizacion} y~\ref{tab:matriz} resumen los indicador
 
 \textbf{D1.4 Capacidad de acceso simultáneo.} Mide cuántas conversaciones puede atender el PMV al mismo tiempo con el modelo de despliegue propuesto. Sigue la medida PCa-2-G (ISO, 2016b): en cada escenario de la prueba de carga se registra el máximo de conversaciones simultáneas que el PMV atiende, y el indicador es el promedio entre escenarios. El resultado se compara con la demanda pico del negocio, que según la ley de Little equivale a la tasa de llegada de conversaciones multiplicada por su duración media (Little, 1961).
 
-\textbf{D1.5 Costo por conversación.} Expresa el costo operativo de atender una conversación, métrica que Vu et al. (2026) emplean para comparar configuraciones de agentes conversacionales. Se obtiene al dividir el costo de infraestructura y de uso de modelos registrado durante las pruebas del PMV entre el número de conversaciones atendidas. El resultado se contrasta con los volúmenes mensuales de un microemprendimiento típico, registrados en el levantamiento de requisitos, y con el costo de atender la misma conversación a mano, calculado a partir de la remuneración mínima vital, para juzgar si la solución es asequible para este segmento.
+\textbf{D1.5 Costo por conversación.} Expresa el costo operativo de atender una conversación, métrica que Vu et al. (2026) emplean para comparar configuraciones de agentes conversacionales. Considera el costo de infraestructura y de uso de modelos registrado durante las pruebas del PMV. El resultado se contrasta con los volúmenes mensuales de un microemprendimiento típico, registrados en el levantamiento de requisitos, y con el costo de atender la misma conversación a mano, calculado a partir de la remuneración mínima vital, para juzgar si la solución es asequible para este segmento.
 
 \subsubsection{D2. Personalización sin código}
 
@@ -869,9 +869,7 @@ Q6 & L6. Comercio social y conversacional en pequeños negocios &
 
 Las líneas L5 y L6 se incluyeron para cubrir, respectivamente, la personalización sin código que plantea el segundo objetivo específico y el contexto de venta por redes sociales en el que se sitúa el problema.
 
-\subsubsection{Reformulación de dos consultas}
-
-Las versiones iniciales de las consultas de las líneas L4 y L5 resultaron demasiado amplias. La consulta Q4 original, que aceptaba el término ``inteligencia artificial'' en general, devolvió 2\,021 registros tras filtros en las cuatro bases, en su mayoría referidos a usos de la inteligencia artificial ajenos a la atención al cliente, como la gestión de cadenas de suministro, las finanzas o la ciberseguridad de las pequeñas empresas; entre los registros con resumen, solo alrededor del 15\% mencionaba chatbots o inteligencia artificial generativa. La consulta Q5 original devolvió 857 registros, porque el término \textit{chatbot platform} recuperaba cualquier chatbot aplicado, aunque no tuviera relación con el desarrollo sin código. Ambas se reformularon antes de revisar los resultados: Q4b exige un término referido a chatbots o a inteligencia artificial generativa, y Q5b elimina \textit{chatbot platform} y exige un término de desarrollo sin código o de bajo código. Las consultas originales y sus resultados se conservan en el registro de búsqueda, pero sus registros no pasaron a la depuración.
+Las consultas de las líneas L4 y L5 se reformularon antes de revisar los resultados, porque sus versiones iniciales eran demasiado amplias: Q4 aceptaba cualquier uso de la inteligencia artificial en pequeñas empresas y Q5 recuperaba cualquier chatbot aplicado. Las versiones definitivas, Q4b y Q5b, exigen un término referido a chatbots o a inteligencia artificial generativa y uno de desarrollo sin código o de bajo código, respectivamente; los registros de las consultas iniciales no pasaron a la depuración.
 
 \subsubsection{Registro de la búsqueda}
 
@@ -1171,7 +1169,7 @@ Define de antemano indicadores, fórmulas y criterios de validación (Tabla~\ref
 \notatab{Las brechas se clasifican en teóricas, metodológicas, empíricas, tecnológicas y contextuales.}{Elaboración propia.}
 \vspace{8pt}
 
-En síntesis, la literatura muestra que combinar información visual y textual mejora la búsqueda y la recomendación de productos, que los asistentes basados en RAG pueden ofrecerse a pequeños negocios con recursos limitados y que las plataformas sin código permiten crear agentes con una usabilidad aceptable. Estos resultados, sin embargo, se obtienen por separado, con imágenes de catálogo y en contextos distintos al de los microemprendimientos que venden por redes sociales, donde la única experiencia documentada emplea respuestas fijas (Malvin et al., 2022). Esta investigación diseñará una plataforma que integra la recuperación sobre el catálogo del negocio, el análisis de las imágenes que envían los compradores y una configuración sin código, la implementará en un PMV funcional y la evaluará con consultas reales de microemprendimientos peruanos.
+En síntesis, la literatura muestra que combinar información visual y textual mejora la búsqueda y la recomendación de productos, que los asistentes basados en RAG pueden ofrecerse a pequeños negocios con recursos limitados y que las plataformas sin código permiten crear agentes con una usabilidad aceptable. Estos resultados, sin embargo, se obtienen por separado, con imágenes de catálogo y en contextos distintos al de los microemprendimientos que venden por redes sociales, donde la única experiencia documentada emplea respuestas fijas (Malvin et al., 2022). Esta investigación diseña una plataforma que integra la recuperación sobre el catálogo del negocio, el análisis de las imágenes que envían los compradores y una configuración sin código, la implementa en un PMV funcional y la evalúa con consultas reales de microemprendimientos peruanos.
 
 %==============================================================================
 %  CAPITULO II
@@ -1859,6 +1857,48 @@ RC06 & Reproducibilidad: la versión del modelo, la temperatura, las instruccion
 RC07 & Protección de datos: cada negocio accede solo a su información, el corpus se anonimiza y los canales no conservan la identidad del cliente. & Arquitectura & D4.2 \\
 \end{longtable}
 \notatab{RF = requisito funcional; RC = requisito de calidad. Los indicadores se definen en la Tabla~\ref{tab:operacionalizacion}. RC06 responde a la variabilidad de las respuestas de los modelos de lenguaje aun con temperatura cero (Ouyang et al., 2025), y RC07, a la Ley N.º~29733 (Congreso de la República del Perú, 2011) y al requisito de proteger los datos de cada negocio en servicios compartidos (Xie et al., 2026).}{Elaboración propia.}
+
+Para la evaluación del artefacto, los requisitos de calidad se expresan como escenarios de calidad, siguiendo el método ATAM (Kazman et al., 2000). Cada escenario describe la fuente y el estímulo que recibe el sistema, el entorno en que ocurre, el artefacto afectado, la respuesta esperada y la medida con que se comprueba, que coincide con un indicador del artefacto. La Tabla~\ref{tab:escenarios} presenta los siete escenarios con una prioridad inicial, expresada como el par (importancia, dificultad), con los niveles alto (A), medio (M) y bajo (B). El árbol de utilidad definitivo, con la prioridad acordada, y la verificación de cada escenario forman parte de la evaluación del artefacto (indicadores D4.2 y D4.3).
+
+\newgeometry{left=1.5cm,right=1.5cm,top=2.5cm,bottom=2.5cm,footskip=0.8cm}
+\begin{landscape}
+\begingroup
+\setstretch{1.0}\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.0cm}
+                  >{\raggedright\arraybackslash}p{4.0cm}
+                  >{\raggedright\arraybackslash}p{3.6cm}
+                  >{\raggedright\arraybackslash}p{2.65cm}
+                  >{\raggedright\arraybackslash}p{4.0cm}
+                  >{\raggedright\arraybackslash}p{4.3cm}
+                  >{\centering\arraybackslash}p{1.55cm}}
+\caption{Escenarios de calidad de la plataforma}
+\label{tab:escenarios}\\
+\hline
+\textbf{Requisito} & \textbf{Fuente y estímulo} & \textbf{Entorno} & \textbf{Artefacto} & \textbf{Respuesta} & \textbf{Medida de la respuesta} & \textbf{Prioridad} \\
+\hline
+\endfirsthead
+\caption[]{Escenarios de calidad de la plataforma (continuación)}\\
+\hline
+\textbf{Requisito} & \textbf{Fuente y estímulo} & \textbf{Entorno} & \textbf{Artefacto} & \textbf{Respuesta} & \textbf{Medida de la respuesta} & \textbf{Prioridad} \\
+\hline
+\endhead
+\hline
+\endfoot
+RC01 Eficiencia temporal & Un cliente envía una consulta de preventa, con texto o con una fotografía & Operación normal, con el catálogo del negocio cargado & Motor conversacional y componente multimodal & El agente responde con la información vigente del catálogo & Tiempo medio de respuesta $\leq$ 10~s (D1.3) & (A, M) \\
+RC02 Capacidad & Los clientes de un negocio abren conversaciones simultáneas & Hora de mayor demanda, en el servidor del PMV & Plataforma desplegada & El PMV atiende todas las conversaciones del nivel de demanda & Conversaciones simultáneas atendidas sin error y en $\leq$ 10~s, iguales o mayores que la demanda pico (D1.4) & (A, A) \\
+RC03 Costo & El negocio atiende con el agente las conversaciones de un periodo & Operación normal, con los precios vigentes de los modelos y del servidor & Plataforma desplegada & Se registran los costos de uso de modelos e infraestructura & Costo por conversación menor que el de la atención manual (D1.5) & (A, M) \\
+RC04 Modificabilidad & Un desarrollador reemplaza el proveedor de modelos, un modelo de representación o un canal & Mantenimiento de la plataforma & Componente reemplazado & El cambio se realiza sin modificar los demás componentes & Componentes reemplazables sin impacto en otros: 100\,\% (D1.2) & (A, M) \\
+RC05 Usabilidad & Un microemprendedor sin formación técnica configura su negocio y su catálogo & Primer uso del panel, desde un teléfono móvil o una computadora & Panel de configuración & Completa las tareas de configuración sin ayuda & Puntaje SUS promedio $\geq$ 68 (D2.5) & (A, M) \\
+RC06 Reproducibilidad & Un evaluador repite una corrida de evaluación & Evaluación con el corpus, con la configuración versionada & Motor conversacional y configuración & Cada respuesta se genera con la configuración fijada y registra su huella & El 100\,\% de las respuestas de una corrida comparten la huella de la configuración & (M, B) \\
+RC07 Protección de datos & Un usuario de un negocio intenta acceder a los datos de otro; un cliente escribe por un canal externo & Operación normal, con varios negocios en la plataforma & Panel, base de datos y canales & Se deniega el acceso; el canal registra un seudónimo y no la identidad del cliente & Cero accesos a datos de otro negocio; identificadores de chat almacenados solo como seudónimo & (A, B) \\
+\end{longtable}
+\endgroup
+\vspace{-6pt}
+\notatab{Prioridad = (importancia para el negocio, dificultad de lograrla con la arquitectura), con niveles A = alto, M = medio y B = bajo. Es una propuesta inicial del autor, que se ajusta al construir el árbol de utilidad en la evaluación del artefacto. Los escenarios de importancia alta son el denominador de D4.2.}{Elaboración propia, con la estructura de escenarios de Kazman et al. (2000).}
+\end{landscape}
+\restoregeometry
 
 %------------------------------------------------------------------------------
 \section{Diseño de la arquitectura general de la plataforma (OE1)}

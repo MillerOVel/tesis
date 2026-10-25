@@ -70,6 +70,16 @@ descargan modelos (proveedores y codificadores falsos); `tests/test_e5.py` usa E
 8. Confirmar con el asesor: horas mensuales del costo manual (208 h con 48 h/semana o 240 h) y la
    definición de "nivel atendido" de la prueba de carga (ver historial de decisiones).
 
+## Pendientes de redacción para la versión final
+
+- Pasar a pasado los verbos en futuro de los Capítulos I y II que describen actividades aún
+  no realizadas al EP2 (entrevistas, comparación final de modelos, evaluación, análisis de
+  datos y juicio de expertos), cuando se hayan realizado.
+- Restaurar la sección 3.1.1 (comentada) con la codificación de las entrevistas a M1 y el
+  corpus M2, y el encabezado de la subsección de requisitos.
+- Prioridad de los escenarios de calidad (Tabla de escenarios, sección 3.1): es propuesta del
+  autor; ajustarla al construir el árbol de utilidad en la evaluación (D4.2).
+
 ## Cómo correrlo
 
 ```bash
