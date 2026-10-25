@@ -1807,16 +1807,20 @@ Las entrevistas se analizarán mediante codificación temática (Braun y Clarke,
 %==============================================================================
 \chapter{Desarrollo del trabajo de investigación}
 
-Este capítulo presenta el desarrollo del diseño de la plataforma, siguiendo las fases descritas en el marco metodológico. Cada sección corresponde a uno de los objetivos específicos planteados en el Capítulo~I: la especificación de requisitos y la arquitectura general (OE1), el módulo de personalización sin código (OE2), el componente multimodal de análisis de imágenes (OE3) y la construcción del producto mínimo viable (PMV) funcional que implementa la arquitectura. Además de las decisiones de diseño, se especifican la pila tecnológica, el modelo de datos, las interfaces entre componentes, los algoritmos de recuperación y fusión, y el despliegue, con el detalle necesario para reproducir el artefacto.
+Este capítulo presenta el desarrollo del diseño de la plataforma, siguiendo las fases descritas en el marco metodológico. Cada sección corresponde a uno de los objetivos específicos planteados en el Capítulo~I: la especificación de requisitos y la arquitectura general (OE1), el módulo de personalización sin código (OE2), el componente multimodal de análisis de imágenes (OE3) y la construcción del producto mínimo viable (PMV) funcional que implementa la arquitectura. Además de las decisiones de diseño, se especifican la pila tecnológica, el modelo de datos, las interfaces entre componentes, los algoritmos de recuperación y fusión, y el despliegue, con el detalle necesario para reproducir el artefacto, y se presentan las pruebas técnicas con las que se verificó el PMV.
 
 %------------------------------------------------------------------------------
 \section{Análisis y especificación de requisitos}
 
+% Subsección comentada hasta contar con las entrevistas a M1 y el corpus M2 (siguiente
+% entregable). Al restaurarla, restaurar también el encabezado de la subsección de requisitos.
+\iffalse
 \subsection{Caracterización del proceso actual de atención}
 
 \pendiente{codificación temática de las entrevistas a los microemprendimientos de M1 y descripción del corpus M2 por tipo de consulta, con frecuencias y porcentajes.}
 
 \subsection{Requisitos funcionales y de calidad de la plataforma}
+\fi
 
 Los requisitos de la plataforma se obtienen de dos fuentes. Los requisitos funcionales concretan el alcance del estudio: la atención de consultas de preventa con información del catálogo, la interpretación de las imágenes que envía el cliente, la configuración del agente sin conocimientos técnicos y la atención por canales de prueba. Los requisitos de calidad trasladan a la plataforma los criterios de validación de la sección~\ref{subsec:criterios}, de modo que cada uno puede verificarse con un indicador del artefacto. La Tabla~\ref{tab:requisitos} los presenta junto con el componente que los atiende y el indicador que los verifica.
 
@@ -2802,7 +2806,7 @@ El arnés de evaluación ejecuta cada consulta del subconjunto elegido cinco vec
 \section{Pruebas técnicas y verificación del PMV}
 \label{sec:verificacion}
 
-Antes de evaluarlo con el corpus M2 y con los participantes, el PMV se verificó en cuatro niveles: las pruebas automatizadas de sus componentes, la verificación del despliegue en el servidor, el cálculo de los indicadores de diseño que no dependen del corpus ni de los usuarios (D1.1, D1.2 y D2.1) y una medición preliminar del tiempo de respuesta y del costo con los dos modelos candidatos. Estas pruebas comprueban que el artefacto se construyó conforme a su especificación; su validación frente a los criterios de la sección~\ref{subsec:criterios} se presenta en el Capítulo~IV.
+Antes de evaluarlo con el corpus M2 y con los participantes, el PMV se verificó en cuatro niveles: las pruebas automatizadas de sus componentes, la verificación del despliegue en el servidor, el cálculo de los indicadores de diseño que no dependen del corpus ni de los usuarios (D1.1, D1.2 y D2.1) y una medición preliminar del tiempo de respuesta y del costo con los dos modelos candidatos. Estas pruebas comprueban que el artefacto se construyó conforme a su especificación; su validación frente a los criterios de la sección~\ref{subsec:criterios} se realizará con el corpus M2, la prueba de usabilidad y el juicio de expertos, según el procedimiento de la sección~\ref{sec:metodologia}.
 
 \subsection{Pruebas automatizadas e integración continua}
 
