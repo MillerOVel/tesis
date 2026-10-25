@@ -3,8 +3,11 @@
 Documento de traspaso entre sesiones de trabajo. Actualizarlo al cerrar cada sprint. Las
 razones de cada decisión están en `04_historial_decisiones.md`.
 
-Última actualización: 4 de octubre de 2026, sprint 4 (herramientas de medición) en la rama
-`sprint-4`. Las mediciones esperan el corpus real y el nivel de pago de la API.
+Última actualización: 25 de octubre de 2026, segundo avance (EP2). PMV desplegado en el VPS
+(<https://vende.158-220-101-204.sslip.io>; guía en `docs/despliegue.md`). Tesis: título y
+objetivo "diseñar y validar", sección 3.6 de verificación técnica (D1.1 = D1.2 = D2.1 = 100 %
+y medición preliminar) e informe del avance en `docs/avances/ep2_informe.pdf`. Las mediciones
+de la evaluación esperan el corpus real, las entrevistas a M1 y el nivel de pago de la API.
 
 ## Qué está hecho
 
@@ -27,8 +30,8 @@ descargan modelos (proveedores y codificadores falsos); `tests/test_e5.py` usa E
 - Generación y análisis de imagen: `gemini-3.5-flash-lite` (versión `3.5-flash-lite-07-2026`),
   temperatura 0. Provisional hasta la selección con el subconjunto de desarrollo del corpus real.
 - Precios verificados: Gemini 3.5 Flash-Lite US$ 0.30 / 2.50 por millón de tokens de entrada /
-  salida (nivel de pago); `gpt-4o-2024-11-20` US$ 2.50 / 10.00; `gpt-4o-mini-2024-07-18`
-  US$ 0.15 / 0.60. Tipo de cambio SBS venta S/ 3.442 (3 oct 2026). Actualizar antes de medir.
+  salida (nivel de pago); `gpt-6-luna` US$ 0.10 / 0.50 (25 oct 2026; variante `luna-fusion`,
+  con razonamiento desactivado para usar temperatura 0). Tipo de cambio SBS venta S/ 3.442 (3 oct 2026). Actualizar antes de medir.
 - Recuperación: E5 base, top-k 5, políticas siempre en el contexto.
 - Visión: `fusion`, resolución media, CLIP ViT-B/32.
 - Evaluación (`config/evaluacion.yaml`): partición 0.2 con semilla 20261004; 5 repeticiones;

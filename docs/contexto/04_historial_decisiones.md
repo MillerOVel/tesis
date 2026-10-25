@@ -416,3 +416,19 @@ al PMV solo si Miller lo pide.
   `infraestructura_pen_mes: 30.98` (US$ 9.00 × 3.442). Despliegue con
   `docker-compose.prod.yml`: Caddy con HTTPS automático, base de datos y aplicación sin
   puertos públicos, contraseña de Postgres propia y respaldo diario (`docs/despliegue.md`).
+- **2026-10-25 — Segundo avance (EP2).**
+  - *Título y objetivo:* Miller confirmó la observación del primer avance; título, problema
+    general, objetivo general, delimitación y matriz pasan a "diseñar y validar".
+  - *GPT-4o → GPT-6 Luna:* OpenAI retira las instantáneas de GPT-4o el 14 de enero de 2027 y
+    recomienda `gpt-6-luna` (texto e imágenes, US$ 0.10 / 0.50 por millón de tokens). Es un
+    modelo de razonamiento: la API acepta `temperature` solo con `reasoning_effort: "none"`, así
+    que la configuración admite `esfuerzo_razonamiento` y la variante `luna-fusion` lo fija en
+    "none". No publica instantáneas con fecha: se registra la versión que reporta la API.
+  - *D1.2:* la primera medición dio 5/6 (83.3 %): el motor importaba la búsqueda por imagen de
+    pgvector (`productos_por_imagen`) en lugar de usarla por la interfaz. Se agregó
+    `recuperar_por_imagen` a `Recuperador` y una prueba con un recuperador espía; segunda
+    medición 6/6 (100 %). D1.1 = 8/8 RF y D2.1 = 4/4 parámetros (100 %).
+  - *Medición preliminar en el VPS* (corpus sintético, desarrollo, 3 repeticiones, nivel
+    gratuito): 30/30 sin errores; 1.59 s de media (texto 1.13 s, imagen 3.43 s); S/ 0.0022 por
+    respuesta. No es D1.3 ni D1.5.
+  - *Entrevistas a M1 y corpus M2:* reprogramados para el siguiente entregable.

@@ -21,3 +21,6 @@ docs/tesis/*.toc
 docs/tesis/*.lof
 docs/tesis/*.lot
 docs/tesis/main.pdf
+docs/avances/*.aux
+docs/avances/*.log
+docs/avances/*.out
