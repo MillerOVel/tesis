@@ -2198,7 +2198,7 @@ La biblioteca PyTorch se instala desde su repositorio de paquetes para procesado
 
 ### Componentes e interfaces {#subsec:componentes}
 
-Cada componente que puede reemplazarse se define como una interfaz de Python, es decir, un protocolo con las operaciones que otros componentes pueden invocar, y cuenta con una o más implementaciones. La Figura~\ref{fig:clases} muestra estas interfaces y sus implementaciones con la notación del diagrama de clases, y el Anexo~I reproduce su código. El motor conversacional depende solo de tres abstracciones: el proveedor del modelo de lenguaje, el recuperador y el componente multimodal; a su vez, el recuperador depende de un codificador de textos y el componente multimodal, de un analizador y un codificador de imágenes.
+Cada componente que puede reemplazarse se define como una interfaz de Python, es decir, un protocolo con las operaciones que otros componentes pueden invocar, y cuenta con una o más implementaciones. La Figura~\ref{fig:clases} muestra estas interfaces y sus implementaciones con la notación del diagrama de clases, y el Anexo~H reproduce su código. El motor conversacional depende solo de tres abstracciones: el proveedor del modelo de lenguaje, el recuperador y el componente multimodal; a su vez, el recuperador depende de un codificador de textos y el componente multimodal, de un analizador y un codificador de imágenes.
 
 ```latex
 \begin{figure}[!htbp]
@@ -2318,7 +2318,7 @@ Las implementaciones se eligen en un único punto, la función que crea la aplic
 
 ### Modelo de datos {#subsec:datos}
 
-La Figura~\ref{fig:datos} presenta el modelo de datos de la plataforma, organizado en cuatro grupos: las cuentas de acceso, el catálogo del negocio, el índice vectorial y las conversaciones con su registro de métricas. El negocio es la entidad raíz: cada tabla del catálogo, del índice y de las conversaciones lo referencia, directa o indirectamente, lo que permite filtrar cualquier consulta por negocio. El Anexo~H describe cada campo de las once tablas.
+La Figura~\ref{fig:datos} presenta el modelo de datos de la plataforma, organizado en cuatro grupos: las cuentas de acceso, el catálogo del negocio, el índice vectorial y las conversaciones con su registro de métricas. El negocio es la entidad raíz: cada tabla del catálogo, del índice y de las conversaciones lo referencia, directa o indirectamente, lo que permite filtrar cualquier consulta por negocio.
 
 ```latex
 \begin{figure}[!htbp]
@@ -2375,6 +2375,142 @@ Tres decisiones del modelo responden directamente a los requisitos. Primero, el 
 
 El esquema se crea y se modifica mediante migraciones versionadas: el PMV acumula cinco, una por cada ampliación del modelo (esquema inicial, catálogo e índice, visión, cuentas y conversaciones de canales externos). La aplicación aplica las migraciones pendientes al arrancar, y la integración continua comprueba que el esquema que generan coincide con el que declara el código. El tipo de la columna del vector se adapta a la base de datos: en PostgreSQL usa el tipo *vector* de pgvector y, en las pruebas locales sobre SQLite, se almacena como JSON.
 
+La Tabla~\ref{tab:diccionario} es el diccionario de datos: describe los campos de las once tablas de la Figura~\ref{fig:datos}, tal como están declarados en el código del PMV. Los tipos corresponden a PostgreSQL; el tipo *vector* es el de la extensión pgvector.
+
+```latex
+\begingroup
+\setstretch{1.0}\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.9cm}
+                  >{\raggedright\arraybackslash}p{2.4cm}
+                  >{\raggedright\arraybackslash}p{2.2cm}
+                  >{\raggedright\arraybackslash}p{4.5cm}}
+\caption{Diccionario de datos de la plataforma}
+\label{tab:diccionario}\\
+\hline
+\textbf{Campo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\endfirsthead
+\caption[]{Diccionario de datos de la plataforma (continuación)}\\
+\hline
+\textbf{Campo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\multicolumn{4}{@{}p{14.1cm}@{}}{\rule{0pt}{14pt}\setstretch{1.0}\small\textit{Nota.} PK = clave primaria; FK = clave foránea; obligatorio = no admite nulos; nulo = admite nulos; opcional = admite texto vacío. Elaboración propia, a partir del modelo de datos del PMV.} \\
+\endlastfoot
+\multicolumn{4}{l}{\textbf{negocio}: microemprendimiento registrado en la plataforma} \\
+id & entero & PK & Identificador del negocio \\
+slug & texto (60) & único & Identificador corto usado en las direcciones del chat y del panel \\
+nombre & texto (120) & obligatorio & Nombre comercial \\
+tono & texto & opcional & Tono de comunicación configurado por el dueño \\
+creado\_en & fecha y hora & obligatorio & Fecha de registro \\
+\hline
+\multicolumn{4}{l}{\textbf{usuario}: cuenta del dueño en el panel (una por negocio)} \\
+id & entero & PK & Identificador de la cuenta \\
+negocio\_id & entero & FK, único & Negocio de la cuenta \\
+usuario & texto (60) & único & Correo o nombre de usuario, en minúsculas \\
+clave\_hash & texto (255) & obligatorio & Derivación scrypt de la contraseña con su sal; nunca la contraseña \\
+creado\_en & fecha y hora & obligatorio & Fecha de creación \\
+\hline
+\multicolumn{4}{l}{\textbf{sesion\_panel}: sesión abierta en el panel} \\
+token\_hash & texto (64) & PK & Resumen SHA-256 del testigo de la cookie \\
+usuario\_id & entero & FK & Cuenta de la sesión \\
+csrf & texto (64) & obligatorio & Testigo contra la falsificación de peticiones \\
+creada\_en & fecha y hora & obligatorio & Inicio de la sesión \\
+expira\_en & fecha y hora & obligatorio & Vencimiento (siete días después del inicio) \\
+\hline
+\multicolumn{4}{l}{\textbf{producto}: producto del catálogo} \\
+id & entero & PK & Identificador del producto \\
+negocio\_id & entero & FK & Negocio al que pertenece \\
+nombre & texto (160) & obligatorio & Nombre del producto \\
+descripcion & texto & opcional & Descripción libre \\
+categoria & texto (80) & opcional & Categoría \\
+precio & decimal (10, 2) & obligatorio & Precio base en soles \\
+atributos & JSON & opcional & Características en pares nombre: valor \\
+actualizado\_en & fecha y hora & obligatorio & Última modificación \\
+\hline
+\multicolumn{4}{l}{\textbf{variante}: combinación de talla y color de un producto} \\
+id & entero & PK & Identificador de la variante \\
+producto\_id & entero & FK & Producto al que pertenece \\
+talla & texto (20) & opcional & Talla \\
+color & texto (40) & opcional & Color \\
+stock & entero & obligatorio & Unidades disponibles \\
+precio & decimal (10, 2) & nulo & Precio propio; si es nulo, se usa el del producto \\
+\hline
+\multicolumn{4}{l}{\textbf{imagen\_producto}: fotografía de un producto} \\
+id & entero & PK & Identificador de la foto \\
+producto\_id & entero & FK & Producto al que pertenece \\
+ruta & texto (255) & obligatorio & Ruta del archivo en la carpeta de medios \\
+tipo\_mime & texto (40) & obligatorio & Formato de la imagen (JPG, PNG o WEBP) \\
+creado\_en & fecha y hora & obligatorio & Fecha de carga \\
+\hline
+\multicolumn{4}{l}{\textbf{politica}: política del negocio (una por tipo)} \\
+id & entero & PK & Identificador de la política \\
+negocio\_id & entero & FK; único con tipo & Negocio al que pertenece \\
+tipo & texto (30) & obligatorio & Envío, horario, pago, cambios u otro \\
+texto & texto & obligatorio & Contenido de la política \\
+\hline
+\multicolumn{4}{l}{\textbf{fragmento\_indexado}: texto o foto representado en el índice vectorial} \\
+id & entero & PK & Identificador del fragmento \\
+negocio\_id & entero & FK & Negocio al que pertenece \\
+tipo & texto (20) & único con ref\_id y modelo & Producto, política o imagen \\
+ref\_id & entero & obligatorio & Identificador del producto, la política o la foto \\
+modelo & texto (120) & obligatorio & Modelo de representación que generó el vector \\
+texto & texto & obligatorio & Texto representado (sin precio ni stock) \\
+vector & vector & obligatorio & Representación normalizada (768 dimensiones con E5; 512 con CLIP) \\
+actualizado\_en & fecha y hora & obligatorio & Última actualización \\
+\hline
+\multicolumn{4}{l}{\textbf{conversacion}: conversación de un cliente por un canal} \\
+id & texto (36) & PK & Identificador UUID \\
+negocio\_id & entero & FK, nulo & Negocio que atiende \\
+canal & texto (20) & obligatorio & Web, API, Telegram, evaluación o carga \\
+ref\_externa & texto (64) & nulo & Seudónimo HMAC del chat en un canal externo \\
+creada\_en & fecha y hora & obligatorio & Inicio de la conversación \\
+\hline
+\multicolumn{4}{l}{\textbf{mensaje}: mensaje de una conversación} \\
+id & entero & PK & Identificador del mensaje \\
+conversacion\_id & texto (36) & FK & Conversación a la que pertenece \\
+rol & texto (10) & obligatorio & Cliente o agente \\
+texto & texto & obligatorio & Contenido del mensaje \\
+tiene\_imagen & lógico & obligatorio & Si el cliente adjuntó una foto \\
+imagen\_ruta & texto (255) & nulo & Ruta de la foto del cliente, si se conserva \\
+creado\_en & fecha y hora & obligatorio & Fecha del mensaje \\
+\hline
+\multicolumn{4}{l}{\textbf{registro\_respuesta}: métricas de cada respuesta del agente} \\
+id & entero & PK & Identificador del registro \\
+conversacion\_id & texto (36) & FK & Conversación \\
+negocio\_id & entero & FK, nulo & Negocio \\
+mensaje\_cliente\_id & entero & FK & Mensaje que se respondió \\
+mensaje\_agente\_id & entero & FK, nulo & Respuesta; nula si la respuesta falló \\
+canal & texto (20) & obligatorio & Canal de la conversación \\
+creado\_en & fecha y hora & obligatorio & Fecha de la respuesta \\
+t\_total\_ms & real & obligatorio & Tiempo desde la recepción hasta el envío, en ms (D1.3) \\
+t\_imagen\_ms,\newline t\_recuperacion\_ms,\newline t\_generacion\_ms & real & nulo & Tiempo de cada etapa, en ms \\
+tokens\_entrada,\newline tokens\_salida & entero & obligatorio & Tokens de todas las llamadas al modelo \\
+tokens\_razonamiento & entero & obligatorio & Parte de la salida que corresponde a razonamiento \\
+tokens\_entrada\_vision,\newline tokens\_salida\_vision & entero & obligatorio & Parte de los tokens que corresponde al análisis de la imagen \\
+costo\_usd,\newline costo\_pen & real & obligatorio & Costo estimado en dólares y soles (D1.5) \\
+pen\_por\_usd & real & obligatorio & Tipo de cambio aplicado \\
+proveedor,\newline modelo & texto (30),\newline texto (80) & obligatorio & Proveedor y modelo configurados \\
+version\_modelo,\newline version\_reportada & texto (80) & reportada nula & Versión configurada y versión que informó la API \\
+temperatura & real & obligatorio & Temperatura de la generación \\
+vision\_habilitada & lógico & obligatorio & Estado del interruptor de visión \\
+tiene\_imagen & lógico & obligatorio & Si la consulta tuvo foto (D3.2) \\
+estrategia\_vision & texto (20) & nulo & Clip, descripción o fusión \\
+vision\_detalle & JSON & nulo & Descripción de la foto, productos de cada ruta y errores \\
+\pagebreak % Las últimas filas pasan junto con la nota (el pie final es más alto que el de continuación).
+modelo\_embeddings & texto (120) & nulo & Modelo de representación de textos usado \\
+fragmentos\_recuperados & JSON & nulo & Productos y políticas entregados al modelo, con su puntaje \\
+huella\_config & texto (64) & obligatorio & Huella SHA-256 de la configuración \\
+resultado & texto (10) & obligatorio & Ok o error \\
+detalle\_error & texto & nulo & Descripción de la falla, si la hubo \\
+\end{longtable}
+\endgroup
+
+```
 ### Configuración versionada y trazabilidad {#subsec:configuracion}
 
 La configuración que afecta a las respuestas no se escribe en el código, sino en cinco archivos YAML versionados en el repositorio, más las plantillas de instrucciones del agente y del análisis de imágenes: los modelos de generación (proveedor, identificador, versión, temperatura, máximo de tokens de salida y tiempo de espera), los precios por millón de tokens con su fuente y fecha, los parámetros de recuperación, los de visión y los del agente. Al iniciar, la aplicación valida los tipos y rangos de cada parámetro y se detiene si el modelo configurado no tiene un precio registrado, porque sin él no podría calcular el indicador D1.5.
@@ -2818,7 +2954,7 @@ Las dos rutas aportan información distinta: la descripción contiene atributos 
 \label{eq:rrf}
 \end{equation}
 
-\noindent donde $R$ es el conjunto de rankings, $\mathrm{pos}_r(p)$ es la posición, contada desde uno, del producto $p$ en el ranking $r$, y un producto ausente de un ranking no suma por él. La constante $k_{\mathrm{RRF}}$ atenúa la ventaja de las primeras posiciones; se adoptó el valor de 60 propuesto por sus autores (Cormack et al., 2009). La fusión opera sobre las posiciones y no sobre los puntajes, por lo que no requiere que las similitudes de E5 y de CLIP, que tienen distribuciones distintas, estén en la misma escala. Como la combinación se realiza sobre los resultados de cada modalidad y no sobre sus representaciones, corresponde a una fusión tardía (Baltrušaitis et al., 2019), que no exige entrenar un modelo conjunto y permite medir por separado el aporte de cada ruta. La Figura~\ref{fig:rrf} especifica el procedimiento, incluida la regla de desempate que hace determinista el resultado, y el Anexo~I presenta su implementación.
+\noindent donde $R$ es el conjunto de rankings, $\mathrm{pos}_r(p)$ es la posición, contada desde uno, del producto $p$ en el ranking $r$, y un producto ausente de un ranking no suma por él. La constante $k_{\mathrm{RRF}}$ atenúa la ventaja de las primeras posiciones; se adoptó el valor de 60 propuesto por sus autores (Cormack et al., 2009). La fusión opera sobre las posiciones y no sobre los puntajes, por lo que no requiere que las similitudes de E5 y de CLIP, que tienen distribuciones distintas, estén en la misma escala. Como la combinación se realiza sobre los resultados de cada modalidad y no sobre sus representaciones, corresponde a una fusión tardía (Baltrušaitis et al., 2019), que no exige entrenar un modelo conjunto y permite medir por separado el aporte de cada ruta. La Figura~\ref{fig:rrf} especifica el procedimiento, incluida la regla de desempate que hace determinista el resultado, y el Anexo~H presenta su implementación.
 
 \begin{figure}[!htbp]
 \centering
@@ -3026,7 +3162,7 @@ Cada cambio al código se integra mediante una solicitud de cambios que dispara 
 
 ### Desarrollo del PMV con Scrum Solo
 
-El PMV se construyó en cinco sprints, siguiendo el marco de trabajo descrito en la sección~\ref{sec:metodologia}. La pila del producto se ordenó para contar desde el primer sprint con el registro de métricas, de modo que todas las respuestas del agente, desde la primera, registran los datos que alimentan los indicadores D1.3 y D1.5. La Tabla~\ref{tab:sprints} resume el objetivo y el incremento de cada sprint, y el Anexo~J documenta, para cada uno, los elementos de la pila que atendió, sus pruebas, la evidencia en el repositorio y lo aprendido.
+El PMV se construyó en cinco sprints, siguiendo el marco de trabajo descrito en la sección~\ref{sec:metodologia}. La pila del producto se ordenó para contar desde el primer sprint con el registro de métricas, de modo que todas las respuestas del agente, desde la primera, registran los datos que alimentan los indicadores D1.3 y D1.5. La Tabla~\ref{tab:sprints} resume el objetivo y el incremento de cada sprint, y el Anexo~I documenta, para cada uno, los elementos de la pila que atendió, sus pruebas, la evidencia en el repositorio y lo aprendido.
 
 ```latex
 \begin{longtable}{>{\raggedright\arraybackslash}p{1.3cm}
@@ -3051,7 +3187,7 @@ El PMV se construyó en cinco sprints, siguiendo el marco de trabajo descrito en
 3 & PMV funcional completo & Cuentas de acceso, bot de Telegram y API de mensajes; panel completo y adaptable al móvil; adaptador para modelos de OpenAI; carga, validación y partición del corpus; arnés de evaluación con repeticiones y planillas de calificación. \\
 4 & Instrumentos de medición & Cálculo del acuerdo entre evaluadores y de los indicadores D3, prueba de carga para D1.4 y cálculo del costo por conversación para D1.5. \\
 \end{longtable}
-\notatab{Cada incremento incluye sus pruebas automatizadas, que se ejecutan con cada cambio sobre SQLite y sobre PostgreSQL con pgvector. El detalle de cada sprint está en el Anexo~J.}{Elaboración propia.}
+\notatab{Cada incremento incluye sus pruebas automatizadas, que se ejecutan con cada cambio sobre SQLite y sobre PostgreSQL con pgvector. El detalle de cada sprint está en el Anexo~I.}{Elaboración propia.}
 ```
 
 Durante el desarrollo, mientras se reunía el corpus M2, el arnés de evaluación se probó con un conjunto de consultas escritas sobre un catálogo ficticio de demostración. Ese conjunto sirve solo para verificar el funcionamiento de las herramientas y no interviene en la medición de los indicadores, que exige consultas reales, porque los datos generados fuera del comercio real se parecen poco a las conversaciones entre clientes y vendedores (Liu et al., 2023).
@@ -4011,7 +4147,7 @@ E5 & En una consulta con imagen, ofrece productos que no se parecen a la foto o 
 Arquitectura en capas y sus componentes (sección~\ref{subsec:capas}) & & & & & \\
 Pila tecnológica (sección~\ref{subsec:pila}) & & & & & \\
 Interfaces entre componentes (sección~\ref{subsec:componentes}) & & & & & \\
-Modelo de datos (sección~\ref{subsec:datos} y Anexo~H) & & & & & \\
+Modelo de datos (sección~\ref{subsec:datos}) & & & & & \\
 Motor conversacional basado en RAG (sección~\ref{subsec:motor}) & & & & & \\
 Módulo de personalización sin código (sección~\ref{sec:personalizacion}) & & & & & \\
 Componente multimodal y fusión de rutas (sección~\ref{sec:multimodal}) & & & & & \\
@@ -4163,148 +4299,8 @@ SpringerLink & Q6 & \texttt{(\textquotedbl{}social commerce\textquotedbl{} OR \t
 
 %------------------------------------------------------------------------------
 \clearpage
-\section*{Anexo H. Diccionario de datos}
-\addcontentsline{toc}{section}{Anexo H. Diccionario de datos}
-\label{anx:diccionario}
-```
-
-La Tabla~\ref{tab:diccionario} describe los campos de las once tablas del modelo de datos de la Figura~\ref{fig:datos}, tal como están declarados en el código del PMV. Los tipos corresponden a PostgreSQL; el tipo *vector* es el de la extensión pgvector.
-
-```latex
-\begingroup
-\setstretch{1.0}\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{3.9cm}
-                  >{\raggedright\arraybackslash}p{2.4cm}
-                  >{\raggedright\arraybackslash}p{2.2cm}
-                  >{\raggedright\arraybackslash}p{4.5cm}}
-\caption{Diccionario de datos de la plataforma}
-\label{tab:diccionario}\\
-\hline
-\textbf{Campo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
-\hline
-\endfirsthead
-\caption[]{Diccionario de datos de la plataforma (continuación)}\\
-\hline
-\textbf{Campo} & \textbf{Tipo} & \textbf{Restricción} & \textbf{Descripción} \\
-\hline
-\endhead
-\hline
-\endfoot
-\multicolumn{4}{l}{\textbf{negocio}: microemprendimiento registrado en la plataforma} \\
-id & entero & PK & Identificador del negocio \\
-slug & texto (60) & único & Identificador corto usado en las direcciones del chat y del panel \\
-nombre & texto (120) & obligatorio & Nombre comercial \\
-tono & texto & opcional & Tono de comunicación configurado por el dueño \\
-creado\_en & fecha y hora & obligatorio & Fecha de registro \\
-\hline
-\multicolumn{4}{l}{\textbf{usuario}: cuenta del dueño en el panel (una por negocio)} \\
-id & entero & PK & Identificador de la cuenta \\
-negocio\_id & entero & FK, único & Negocio de la cuenta \\
-usuario & texto (60) & único & Correo o nombre de usuario, en minúsculas \\
-clave\_hash & texto (255) & obligatorio & Derivación scrypt de la contraseña con su sal; nunca la contraseña \\
-creado\_en & fecha y hora & obligatorio & Fecha de creación \\
-\hline
-\multicolumn{4}{l}{\textbf{sesion\_panel}: sesión abierta en el panel} \\
-token\_hash & texto (64) & PK & Resumen SHA-256 del testigo de la cookie \\
-usuario\_id & entero & FK & Cuenta de la sesión \\
-csrf & texto (64) & obligatorio & Testigo contra la falsificación de peticiones \\
-creada\_en & fecha y hora & obligatorio & Inicio de la sesión \\
-expira\_en & fecha y hora & obligatorio & Vencimiento (siete días después del inicio) \\
-\hline
-\multicolumn{4}{l}{\textbf{producto}: producto del catálogo} \\
-id & entero & PK & Identificador del producto \\
-negocio\_id & entero & FK & Negocio al que pertenece \\
-nombre & texto (160) & obligatorio & Nombre del producto \\
-descripcion & texto & opcional & Descripción libre \\
-categoria & texto (80) & opcional & Categoría \\
-precio & decimal (10, 2) & obligatorio & Precio base en soles \\
-atributos & JSON & opcional & Características en pares nombre: valor \\
-actualizado\_en & fecha y hora & obligatorio & Última modificación \\
-\hline
-\multicolumn{4}{l}{\textbf{variante}: combinación de talla y color de un producto} \\
-id & entero & PK & Identificador de la variante \\
-producto\_id & entero & FK & Producto al que pertenece \\
-talla & texto (20) & opcional & Talla \\
-color & texto (40) & opcional & Color \\
-stock & entero & obligatorio & Unidades disponibles \\
-precio & decimal (10, 2) & nulo & Precio propio; si es nulo, se usa el del producto \\
-\hline
-\multicolumn{4}{l}{\textbf{imagen\_producto}: fotografía de un producto} \\
-id & entero & PK & Identificador de la foto \\
-producto\_id & entero & FK & Producto al que pertenece \\
-ruta & texto (255) & obligatorio & Ruta del archivo en la carpeta de medios \\
-tipo\_mime & texto (40) & obligatorio & Formato de la imagen (JPG, PNG o WEBP) \\
-creado\_en & fecha y hora & obligatorio & Fecha de carga \\
-\hline
-\multicolumn{4}{l}{\textbf{politica}: política del negocio (una por tipo)} \\
-id & entero & PK & Identificador de la política \\
-negocio\_id & entero & FK; único con tipo & Negocio al que pertenece \\
-tipo & texto (30) & obligatorio & Envío, horario, pago, cambios u otro \\
-texto & texto & obligatorio & Contenido de la política \\
-\hline
-\multicolumn{4}{l}{\textbf{fragmento\_indexado}: texto o foto representado en el índice vectorial} \\
-id & entero & PK & Identificador del fragmento \\
-negocio\_id & entero & FK & Negocio al que pertenece \\
-tipo & texto (20) & único con ref\_id y modelo & Producto, política o imagen \\
-ref\_id & entero & obligatorio & Identificador del producto, la política o la foto \\
-modelo & texto (120) & obligatorio & Modelo de representación que generó el vector \\
-texto & texto & obligatorio & Texto representado (sin precio ni stock) \\
-vector & vector & obligatorio & Representación normalizada (768 dimensiones con E5; 512 con CLIP) \\
-actualizado\_en & fecha y hora & obligatorio & Última actualización \\
-\hline
-\multicolumn{4}{l}{\textbf{conversacion}: conversación de un cliente por un canal} \\
-id & texto (36) & PK & Identificador UUID \\
-negocio\_id & entero & FK, nulo & Negocio que atiende \\
-canal & texto (20) & obligatorio & Web, API, Telegram, evaluación o carga \\
-ref\_externa & texto (64) & nulo & Seudónimo HMAC del chat en un canal externo \\
-creada\_en & fecha y hora & obligatorio & Inicio de la conversación \\
-\hline
-\multicolumn{4}{l}{\textbf{mensaje}: mensaje de una conversación} \\
-id & entero & PK & Identificador del mensaje \\
-conversacion\_id & texto (36) & FK & Conversación a la que pertenece \\
-rol & texto (10) & obligatorio & Cliente o agente \\
-texto & texto & obligatorio & Contenido del mensaje \\
-tiene\_imagen & lógico & obligatorio & Si el cliente adjuntó una foto \\
-imagen\_ruta & texto (255) & nulo & Ruta de la foto del cliente, si se conserva \\
-creado\_en & fecha y hora & obligatorio & Fecha del mensaje \\
-\hline
-\multicolumn{4}{l}{\textbf{registro\_respuesta}: métricas de cada respuesta del agente} \\
-id & entero & PK & Identificador del registro \\
-conversacion\_id & texto (36) & FK & Conversación \\
-negocio\_id & entero & FK, nulo & Negocio \\
-mensaje\_cliente\_id & entero & FK & Mensaje que se respondió \\
-mensaje\_agente\_id & entero & FK, nulo & Respuesta; nula si la respuesta falló \\
-canal & texto (20) & obligatorio & Canal de la conversación \\
-creado\_en & fecha y hora & obligatorio & Fecha de la respuesta \\
-t\_total\_ms & real & obligatorio & Tiempo desde la recepción hasta el envío, en ms (D1.3) \\
-t\_imagen\_ms,\newline t\_recuperacion\_ms,\newline t\_generacion\_ms & real & nulo & Tiempo de cada etapa, en ms \\
-tokens\_entrada,\newline tokens\_salida & entero & obligatorio & Tokens de todas las llamadas al modelo \\
-tokens\_razonamiento & entero & obligatorio & Parte de la salida que corresponde a razonamiento \\
-tokens\_entrada\_vision,\newline tokens\_salida\_vision & entero & obligatorio & Parte de los tokens que corresponde al análisis de la imagen \\
-costo\_usd,\newline costo\_pen & real & obligatorio & Costo estimado en dólares y soles (D1.5) \\
-pen\_por\_usd & real & obligatorio & Tipo de cambio aplicado \\
-proveedor,\newline modelo & texto (30),\newline texto (80) & obligatorio & Proveedor y modelo configurados \\
-version\_modelo,\newline version\_reportada & texto (80) & reportada nula & Versión configurada y versión que informó la API \\
-temperatura & real & obligatorio & Temperatura de la generación \\
-vision\_habilitada & lógico & obligatorio & Estado del interruptor de visión \\
-tiene\_imagen & lógico & obligatorio & Si la consulta tuvo foto (D3.2) \\
-estrategia\_vision & texto (20) & nulo & Clip, descripción o fusión \\
-vision\_detalle & JSON & nulo & Descripción de la foto, productos de cada ruta y errores \\
-modelo\_embeddings & texto (120) & nulo & Modelo de representación de textos usado \\
-fragmentos\_recuperados & JSON & nulo & Productos y políticas entregados al modelo, con su puntaje \\
-huella\_config & texto (64) & obligatorio & Huella SHA-256 de la configuración \\
-resultado & texto (10) & obligatorio & Ok o error \\
-detalle\_error & texto & nulo & Descripción de la falla, si la hubo \\
-\end{longtable}
-\endgroup
-\vspace{-6pt}
-\notatab{PK = clave primaria; FK = clave foránea; obligatorio = no admite nulos; nulo = admite nulos; opcional = admite texto vacío.}{Elaboración propia, a partir del modelo de datos del PMV.}
-
-%------------------------------------------------------------------------------
-\clearpage
-\section*{Anexo I. Código de las interfaces y de la fusión RRF}
-\addcontentsline{toc}{section}{Anexo I. Código de las interfaces y de la fusión RRF}
+\section*{Anexo H. Código de las interfaces y de la fusión RRF}
+\addcontentsline{toc}{section}{Anexo H. Código de las interfaces y de la fusión RRF}
 \label{anx:codigo}
 ```
 
@@ -4419,8 +4415,8 @@ def fusionar_rrf(rankings: list[list[Recuperado]], k: int) -> list[Recuperado]:
 
 %------------------------------------------------------------------------------
 \clearpage
-\section*{Anexo J. Documentación de los sprints}
-\addcontentsline{toc}{section}{Anexo J. Documentación de los sprints}
+\section*{Anexo I. Documentación de los sprints}
+\addcontentsline{toc}{section}{Anexo I. Documentación de los sprints}
 \label{anx:sprints}
 ```
 

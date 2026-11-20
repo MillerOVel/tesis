@@ -458,7 +458,9 @@ al PMV solo si Miller lo pide.
     F SUS en español (Sevilla-Gonzalez et al., 2020; α = 0.812 con 88 usuarios). Por el tamaño de
     M1, la confiabilidad del SUS se sustenta en el valor publicado; el α de M1 se reporta solo como
     referencia.
-  - *Otros anexos:* G registro de la búsqueda, H diccionario de datos (11 tablas), I código de las
+  - *Otros anexos* (al 8 de noviembre; el 20 de noviembre el diccionario pasó a la sección 3.2.4,
+    Tabla 15, y el código y los sprints quedaron como Anexos H e I): G registro de la búsqueda,
+    H diccionario de datos (11 tablas), I código de las
     interfaces y de `fusionar_rrf` (solo eso, para no alargar), J documentación de los sprints.
   - *Capítulo III:* la sección 3.1 toma el nombre de la fase 1 y la introducción indica qué fase
     cubre cada sección (3.5 y 3.6 = fase 5); nueva tabla de capas; todas las ecuaciones se citan en
