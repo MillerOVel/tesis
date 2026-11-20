@@ -1,0 +1,116 @@
+%==============================================================================
+%  Informe del tercer avance parcial (EP3)
+%  Compilar dentro de docs/avances/: pdflatex -interaction=nonstopmode ep3_informe.tex (2 pasadas)
+%==============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{array,longtable,booktabs,enumitem,setspace}
+\usepackage[table]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.3}
+
+\begin{document}
+
+{\large\bfseries Tercer avance parcial (EP3)\par}
+{\bfseries Diseño y validación de una plataforma para la creación de agentes conversacionales de ventas personalizados con capacidades multimodales para microemprendimientos en redes sociales\par}
+\smallskip
+Miller Joaquin Obispo Velasquez · Facultad de Ingeniería Industrial y de Sistemas, UNI · 20 de noviembre de 2026
+
+\begin{center}
+\fbox{\begin{minipage}{0.94\textwidth}\setstretch{1.05}\small
+\textbf{Sobre los datos de este avance.} Los valores de la sección 3.1.1 y del Capítulo IV son ilustrativos. Se generaron con los mismos scripts de cálculo de indicadores del PMV para revisar, antes del cierre, la forma de presentar, analizar y contrastar los resultados. Las entrevistas a M1 se realizan entre el 19 y el 21 de noviembre; con ellas, el corpus M2 y las pruebas con usuarios y expertos, los valores se reemplazan sin cambiar la estructura de tablas, figuras ni discusión, y se retira la nota que lo indica en la tesis.
+\end{minipage}}
+\end{center}
+
+\section*{1. Resumen del avance}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item \textbf{Artefacto verificado:} el PMV está desplegado y verificado (sección 3.6): pruebas automatizadas aprobadas, completitud funcional de la arquitectura (D1.1) y del módulo de personalización (D2.1) y acoplamiento (D1.2) de 100\,\%.
+  \item \textbf{Caracterización y datos (sección 3.1.1):} perfil de los seis microemprendimientos de M1 con los datos de demanda que alimentan D1 ($\lambda$, $W$ y tiempo de atención manual), codificación temática de las entrevistas en cinco temas vinculados a los requisitos, y composición del corpus M2 con su partición estratificada 20/80.
+  \item \textbf{Resultados (Capítulo IV):} selección del modelo y de la estrategia de visión con el subconjunto de desarrollo; evaluación final de D1 (tiempo, prueba de carga y costo por conversación) y D3 (acuerdo entre evaluadores, consultas resueltas, ganancia multimodal y tipología de errores); prueba de usabilidad (D2); juicio de expertos con V de Aiken y evaluación de escenarios de calidad y riesgos con ATAM (D4).
+  \item \textbf{Contrastación y cumplimiento de objetivos (sección 4.4):} como la investigación no plantea hipótesis, la contrastación consiste en comparar cada uno de los dieciséis indicadores con su criterio de validación (sección 1.4.3), responder los cuatro problemas específicos y contrastar los resultados con los antecedentes; se añaden las limitaciones del estudio.
+\end{itemize}
+
+\section*{2. Levantamiento de observaciones del segundo avance}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.05cm}
+                  >{\raggedright\arraybackslash}p{3.8cm}
+                  >{\raggedright\arraybackslash}p{5.75cm}
+                  >{\raggedright\arraybackslash}p{3.4cm}}
+\toprule
+\textbf{Pág.} & \textbf{Observación} & \textbf{Cambio realizado} & \textbf{Ubicación en la tesis} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Pág.} & \textbf{Observación} & \textbf{Cambio realizado} & \textbf{Ubicación en la tesis} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+8 & Formato APA cuando un autor institucional se cita por primera vez. & Primera cita con el nombre completo y la sigla (PRODUCE, CAPECE, PNUD); luego, solo la sigla. & Cap.~I \\
+21 & Quitar ``Arquitectura de una'' del artefacto. & El artefacto es la plataforma, especificada en su arquitectura e implementada en el PMV, en todo el documento. & Tabla~1, matriz, delimitación y metodología \\
+24 & PE1: ``¿Cómo diseñar la arquitectura\ldots?''. & PE1 redactado como ``¿Cómo diseñar la arquitectura de la plataforma e implementarla en un PMV\ldots?'', alineado con OE1. & Sección 1.2.4; Tabla~2 \\
+24 & Quitar ``Arquitectura'' en la matriz de consistencia. & La columna indica el artefacto (la plataforma) y sus componentes. & Tabla~2 \\
+47 & Incluir el diagrama PRISMA. & Diagrama de flujo PRISMA 2020 (Page et al., 2021) en lugar de la tabla de etapas; registro de la búsqueda en anexo. & Sección 1.5; Figura~1; Anexo~G \\
+71--72 & Presentar los instrumentos en anexos. & Guía de entrevista, ficha de codificación de consultas, casos de prueba y ficha de evaluación, ficha de juicio de expertos, plantilla de escenarios y árbol de utilidad, y cuestionario SUS. & Anexos A a F \\
+72 & Confiabilidad del SUS; considerar el alfa en recomendaciones si es necesario. & La confiabilidad se sustenta en la versión validada en español ($\alpha = 0.812$; Sevilla-Gonzalez et al., 2020); el alfa de M1 se informa solo como referencia por el tamaño de la muestra. & Sección 2.3.5; Anexo~F \\
+73 & Mantener el nombre del paso del flujo o explicar la correspondencia. & La sección 3.1 toma el nombre de la fase 1, y la introducción del capítulo indica qué fase cubre cada sección. & Cap.~III, introducción y sección 3.1 \\
+79 & Presentar cada capa; en datos, entidad-relación y diccionario. & Tabla de capas con sus componentes; diagrama entidad-relación y diccionario de datos de las once tablas. & Secciones 3.2.1 y 3.2.4; Anexo~H \\
+83 & Presentar el código en anexos. & Código de las interfaces entre componentes y de la fusión RRF. & Anexo~I \\
+85 & Mencionar en el texto las ecuaciones, tablas y figuras. & Todas se citan en el texto antes de aparecer. & Todo el documento \\
+104 & Documentación de cada sprint. & Objetivo, elementos de la pila, integración y evidencia de cada sprint, con sus fechas reales. & Anexo~J \\
+106 & Resultados de las pruebas según la tabla. & La tabla de pruebas informa pruebas ejecutadas, aprobadas y fallidas por módulo. & Sección 3.6 \\
+\end{longtable}
+
+Queda pendiente precisar la redacción de la delimitación del estudio, que se ajusta al cerrar la evaluación de campo para que describa el alcance realmente evaluado.
+
+\section*{3. Resultados principales}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.2cm}
+                  >{\raggedright\arraybackslash}p{6.2cm}
+                  >{\centering\arraybackslash}p{2.4cm}
+                  >{\centering\arraybackslash}p{2.4cm}
+                  >{\centering\arraybackslash}p{1.4cm}}
+\toprule
+\textbf{Ind.} & \textbf{Descripción} & \textbf{Criterio} & \textbf{Resultado} & \textbf{Cumple} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ind.} & \textbf{Descripción} & \textbf{Criterio} & \textbf{Resultado} & \textbf{Cumple} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+D1.3 & Tiempo medio de respuesta & $\leq$ 10 s & 1.72 s & Sí \\
+D1.4 & Capacidad de acceso simultáneo & $\geq$ 1.98 & 13.33 & Sí \\
+D1.5 & Costo por conversación & $<$ S/ 0.621 & S/ 0.0089 & Sí \\
+D2.5 & Usabilidad percibida (SUS) & $\geq$ 68 & 82.9 & Sí \\
+D3.1 & Consultas resueltas sin intervención & $\geq$ 65\,\% & 79.7\,\% & Sí \\
+D3.2 & Consultas con imagen resueltas & $\geq$ 65\,\% & 71.1\,\% & Sí \\
+D3.3 & Ganancia frente a solo texto & $>$ 0 pp & 38.0 pp & Sí \\
+D4.1 & V de Aiken por criterio (mínimo) & $\geq$ 0.80 & 0.80 & Sí \\
+D4.2 & Escenarios de importancia alta satisfechos & 100\,\% & 100\,\% & Sí \\
+\end{longtable}
+
+La Tabla~36 de la tesis presenta los dieciséis indicadores, incluidos los de referencia (D2.2 a D2.4 y D4.3). Los valores son ilustrativos, como se indica al inicio.
+
+\section*{4. Próximo entregable}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item Reemplazar los valores ilustrativos por los de campo: entrevistas a M1 (19 a 21 de noviembre), corpus M2 anonimizado con respuestas de referencia, selección del modelo, evaluación final con y sin visión, prueba de carga, prueba de usabilidad y juicio de expertos.
+  \item Pasar a pasado los verbos de los Capítulos I y II que describen actividades ya realizadas.
+  \item Redactar las conclusiones y recomendaciones con los resultados de campo.
+  \item Completar el Anexo~F con los diez ítems del SUS en español y precisar la delimitación del estudio.
+\end{enumerate}
+
+\end{document}

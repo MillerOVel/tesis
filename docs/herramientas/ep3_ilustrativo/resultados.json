@@ -1,0 +1,599 @@
+{
+ "negocios": [
+  [
+   "N1",
+   "Ropa de mujer",
+   "Instagram y WhatsApp",
+   38,
+   11,
+   9,
+   7.0,
+   28
+  ],
+  [
+   "N2",
+   "Calzado",
+   "WhatsApp y Facebook",
+   26,
+   8,
+   8,
+   6.0,
+   31
+  ],
+  [
+   "N3",
+   "Ropa urbana",
+   "Instagram y TikTok",
+   45,
+   14,
+   10,
+   6.5,
+   22
+  ],
+  [
+   "N4",
+   "Accesorios",
+   "Instagram",
+   19,
+   6,
+   7,
+   5.0,
+   35
+  ],
+  [
+   "N5",
+   "Ropa infantil",
+   "WhatsApp y Facebook",
+   22,
+   7,
+   9,
+   7.5,
+   18
+  ],
+  [
+   "N6",
+   "Ropa deportiva",
+   "Instagram y WhatsApp",
+   31,
+   9,
+   8,
+   6.0,
+   24
+  ]
+ ],
+ "lambda": 14,
+ "w_min": 8.5,
+ "t_manual_min": 6.3,
+ "demanda_pico": 1.98,
+ "demanda_pico_entera": 2,
+ "corpus": {
+  "total": 486,
+  "conteo": {
+   "disponibilidad": 132,
+   "caracteristicas": 86,
+   "precio": 98,
+   "recomendacion": 46,
+   "imagen": 124
+  },
+  "desarrollo": {
+   "disponibilidad": 26,
+   "caracteristicas": 17,
+   "precio": 20,
+   "recomendacion": 9,
+   "imagen": 25
+  },
+  "evaluacion": {
+   "disponibilidad": 106,
+   "caracteristicas": 69,
+   "precio": 78,
+   "recomendacion": 37,
+   "imagen": 99
+  }
+ },
+ "kappa": 0.855,
+ "acuerdo": 95.3,
+ "desacuerdos": 91,
+ "ejecuciones_calificadas": 1945,
+ "d31": {
+  "media": 79.7,
+  "de": 1.1,
+  "reps": [
+   80.2,
+   79.9,
+   81.0,
+   77.9,
+   79.4
+  ]
+ },
+ "d32": {
+  "media": 71.1,
+  "de": 2.1,
+  "reps": [
+   73.7,
+   72.7,
+   68.7,
+   69.7,
+   70.7
+  ]
+ },
+ "d32_sin": {
+  "media": 33.1,
+  "de": 3.9,
+  "reps": [
+   30.3,
+   33.3,
+   39.4,
+   33.3,
+   29.3
+  ]
+ },
+ "d33": {
+  "media": 38.0,
+  "de": 5.5,
+  "reps": [
+   43.4,
+   39.4,
+   29.3,
+   36.4,
+   41.4
+  ]
+ },
+ "por_tipo": {
+  "disponibilidad": {
+   "media": 82.5,
+   "de": 3.9,
+   "reps": [
+    80.2,
+    82.1,
+    86.8,
+    77.4,
+    85.8
+   ]
+  },
+  "caracteristicas": {
+   "media": 85.2,
+   "de": 2.8,
+   "reps": [
+    88.4,
+    85.5,
+    87.0,
+    81.2,
+    84.1
+   ]
+  },
+  "precio": {
+   "media": 86.9,
+   "de": 4.0,
+   "reps": [
+    91.0,
+    87.2,
+    85.9,
+    89.7,
+    80.8
+   ]
+  },
+  "recomendacion": {
+   "media": 69.2,
+   "de": 6.2,
+   "reps": [
+    59.5,
+    67.6,
+    75.7,
+    70.3,
+    73.0
+   ]
+  },
+  "imagen": {
+   "media": 71.1,
+   "de": 2.1,
+   "reps": [
+    73.7,
+    72.7,
+    68.7,
+    69.7,
+    70.7
+   ]
+  }
+ },
+ "incorrectas": 395,
+ "tipologia": {
+  "E1": 104,
+  "E2": 122,
+  "E3": 29,
+  "E4": 67,
+  "E5": 73
+ },
+ "d13": {
+  "media": 1.72,
+  "de": 0.01,
+  "reps": [
+   1.72,
+   1.73,
+   1.72,
+   1.71,
+   1.73
+  ],
+  "texto": 1.32,
+  "imagen": 2.89,
+  "p95": 3.31,
+  "max": 4.65,
+  "etapa_imagen": 1.35,
+  "etapa_recuperacion": 0.07,
+  "etapa_generacion": 1.29,
+  "respuestas": 1945
+ },
+ "costo_respuesta_media": 0.00259,
+ "carga": {
+  "medias": {
+   "solo texto": {
+    "1": 1.21,
+    "2": 1.26,
+    "4": 1.38,
+    "8": 1.71,
+    "16": 2.94,
+    "32": 11.8
+   },
+   "con imagen": {
+    "1": 2.71,
+    "2": 2.83,
+    "4": 3.35,
+    "8": 5.12,
+    "16": 10.9,
+    "32": 21.4
+   },
+   "mixto": {
+    "1": 1.62,
+    "2": 1.7,
+    "4": 1.95,
+    "8": 2.66,
+    "16": 4.87,
+    "32": 14.2
+   }
+  },
+  "maximos": {
+   "solo texto": {
+    "1": 1.6,
+    "2": 1.8,
+    "4": 2.1,
+    "8": 2.9,
+    "16": 6.4,
+    "32": 23.5
+   },
+   "con imagen": {
+    "1": 3.4,
+    "2": 3.7,
+    "4": 4.6,
+    "8": 8.3,
+    "16": 19.2,
+    "32": 38.0
+   },
+   "mixto": {
+    "1": 2.9,
+    "2": 3.1,
+    "4": 3.8,
+    "8": 5.6,
+    "16": 9.4,
+    "32": 27.1
+   }
+  },
+  "atendido": {
+   "solo texto": 16,
+   "con imagen": 8,
+   "mixto": 16
+  },
+  "d14": 13.33
+ },
+ "d15": {
+  "conversaciones": 189,
+  "mensajes": 567,
+  "costo_modelos": 1.621,
+  "infra": 0.053,
+  "horas_prueba": 1.25,
+  "valor": 0.0089,
+  "manual": 0.621,
+  "horas_mes": 208.0
+ },
+ "usabilidad": [
+  {
+   "codigo": "P1",
+   "negocio": "N1",
+   "completadas": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "errores": [
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "minutos": 17.2,
+   "items": [
+    5,
+    2,
+    4,
+    2,
+    5,
+    3,
+    5,
+    1,
+    5,
+    2
+   ],
+   "sus": 85.0
+  },
+  {
+   "codigo": "P2",
+   "negocio": "N2",
+   "completadas": [
+    1,
+    1,
+    0,
+    1,
+    1
+   ],
+   "errores": [
+    0,
+    2,
+    1,
+    1,
+    1
+   ],
+   "minutos": 12.5,
+   "items": [
+    4,
+    3,
+    5,
+    2,
+    4,
+    2,
+    3,
+    1,
+    5,
+    1
+   ],
+   "sus": 80.0
+  },
+  {
+   "codigo": "P3",
+   "negocio": "N3",
+   "completadas": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "errores": [
+    0,
+    2,
+    0,
+    1,
+    0
+   ],
+   "minutos": 13.1,
+   "items": [
+    5,
+    2,
+    4,
+    1,
+    5,
+    2,
+    4,
+    1,
+    3,
+    2
+   ],
+   "sus": 82.5
+  },
+  {
+   "codigo": "P4",
+   "negocio": "N4",
+   "completadas": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "errores": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "minutos": 12.0,
+   "items": [
+    5,
+    1,
+    4,
+    2,
+    4,
+    1,
+    4,
+    2,
+    5,
+    1
+   ],
+   "sus": 87.5
+  },
+  {
+   "codigo": "P5",
+   "negocio": "N5",
+   "completadas": [
+    1,
+    1,
+    0,
+    1,
+    1
+   ],
+   "errores": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "minutos": 19.3,
+   "items": [
+    3,
+    2,
+    3,
+    2,
+    5,
+    1,
+    4,
+    2,
+    5,
+    2
+   ],
+   "sus": 77.5
+  },
+  {
+   "codigo": "P6",
+   "negocio": "N6",
+   "completadas": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "errores": [
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "minutos": 15.3,
+   "items": [
+    4,
+    2,
+    4,
+    1,
+    5,
+    2,
+    5,
+    1,
+    3,
+    1
+   ],
+   "sus": 85.0
+  }
+ ],
+ "tareas": [
+  "Registrar el negocio",
+  "Agregar un producto desde una foto",
+  "Registrar variantes y stock",
+  "Configurar políticas y tono",
+  "Probar el asistente"
+ ],
+ "d22": 93.3,
+ "d23": 1.67,
+ "d24": 14.9,
+ "d24_de": 2.9,
+ "d25": 82.9,
+ "d25_de": 3.7,
+ "tareas_completadas": [
+  6,
+  6,
+  4,
+  6,
+  6
+ ],
+ "expertos": [
+  [
+   "E1",
+   "Arquitectura de software",
+   12
+  ],
+  [
+   "E2",
+   "Inteligencia artificial",
+   8
+  ],
+  [
+   "E3",
+   "Comercio electrónico",
+   10
+  ],
+  [
+   "E4",
+   "Ingeniería de software",
+   15
+  ],
+  [
+   "E5",
+   "Ciencia de datos",
+   7
+  ]
+ ],
+ "elementos": [
+  "Arquitectura en capas",
+  "Pila tecnológica",
+  "Interfaces entre componentes",
+  "Modelo de datos",
+  "Motor conversacional con RAG",
+  "Módulo de personalización",
+  "Componente multimodal",
+  "Canales y despliegue",
+  "Cobertura de los requisitos funcionales"
+ ],
+ "criterios": [
+  "Pertinencia",
+  "Coherencia",
+  "Suficiencia",
+  "Factibilidad"
+ ],
+ "v": {
+  "Arquitectura en capas|Pertinencia": 0.93,
+  "Arquitectura en capas|Coherencia": 0.93,
+  "Arquitectura en capas|Suficiencia": 0.93,
+  "Arquitectura en capas|Factibilidad": 0.8,
+  "Pila tecnológica|Pertinencia": 0.8,
+  "Pila tecnológica|Coherencia": 0.93,
+  "Pila tecnológica|Suficiencia": 0.93,
+  "Pila tecnológica|Factibilidad": 0.93,
+  "Interfaces entre componentes|Pertinencia": 0.93,
+  "Interfaces entre componentes|Coherencia": 0.87,
+  "Interfaces entre componentes|Suficiencia": 0.87,
+  "Interfaces entre componentes|Factibilidad": 0.8,
+  "Modelo de datos|Pertinencia": 1.0,
+  "Modelo de datos|Coherencia": 0.93,
+  "Modelo de datos|Suficiencia": 0.93,
+  "Modelo de datos|Factibilidad": 0.93,
+  "Motor conversacional con RAG|Pertinencia": 0.8,
+  "Motor conversacional con RAG|Coherencia": 1.0,
+  "Motor conversacional con RAG|Suficiencia": 0.8,
+  "Motor conversacional con RAG|Factibilidad": 0.87,
+  "Módulo de personalización|Pertinencia": 0.87,
+  "Módulo de personalización|Coherencia": 0.93,
+  "Módulo de personalización|Suficiencia": 0.87,
+  "Módulo de personalización|Factibilidad": 0.87,
+  "Componente multimodal|Pertinencia": 1.0,
+  "Componente multimodal|Coherencia": 0.87,
+  "Componente multimodal|Suficiencia": 0.87,
+  "Componente multimodal|Factibilidad": 0.87,
+  "Canales y despliegue|Pertinencia": 0.87,
+  "Canales y despliegue|Coherencia": 0.87,
+  "Canales y despliegue|Suficiencia": 0.87,
+  "Canales y despliegue|Factibilidad": 0.93,
+  "Cobertura de los requisitos funcionales|Pertinencia": 0.93,
+  "Cobertura de los requisitos funcionales|Coherencia": 0.8,
+  "Cobertura de los requisitos funcionales|Suficiencia": 0.8,
+  "Cobertura de los requisitos funcionales|Factibilidad": 0.93
+ },
+ "v_criterio": {
+  "Pertinencia": 0.9,
+  "Coherencia": 0.9,
+  "Suficiencia": 0.87,
+  "Factibilidad": 0.88
+ },
+ "v_min": 0.8
+}

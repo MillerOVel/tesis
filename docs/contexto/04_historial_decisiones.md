@@ -467,3 +467,14 @@ al PMV solo si Miller lo pide.
   - *Fechas reales de los sprints:* según el repositorio, los sprints 0 a 4 se integraron el 3 de
     octubre de 2026 (PR 1 a 7), antes del calendario de sprints de dos semanas. El Anexo J lo dice
     así y la metodología pasa a "sprints de hasta dos semanas".
+- **2026-11-20 — Tercer avance (EP3) con datos ilustrativos.** El profesor pidió el EP3 para el
+  viernes 20 de noviembre y las entrevistas a M1 se hacen del 19 al 21. Para que revise la forma
+  de presentar los resultados, la sección 3.1.1 y el Capítulo IV se redactaron completos con
+  valores ilustrativos generados con las funciones de indicadores del PMV
+  (`app/evaluacion/indicadores.py`, `costos.py`; semilla 20261119). Decisión: los datos se
+  rotulan **una vez** como ilustrativos (nota al inicio del Cap. IV y fuente de cada tabla), no se
+  presentan como reales. Al llegar los datos de campo se reemplazan los valores sin cambiar la
+  estructura y se retira la nota. La contrastación, al no haber hipótesis, compara los dieciséis
+  indicadores con sus criterios (Tabla de cumplimiento), responde PE1–PE4 y contrasta con los
+  antecedentes (Jadav, 2025; Vy et al., 2025; Balachandran y Masum, 2025a). Conclusiones y
+  recomendaciones siguen comentadas hasta la semana 14.

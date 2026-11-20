@@ -1,0 +1,72 @@
+\subsection{Caracterización del proceso actual de atención}
+\label{subsec:caracterizacion}
+
+Se entrevistó a los dueños de seis microemprendimientos de Lima Metropolitana que venden ropa, calzado y accesorios por redes sociales y aplicaciones de mensajería (M1), con la guía del Anexo~A. Las entrevistas duraron entre 40 y 50 minutos, se grabaron con autorización y se transcribieron. La Tabla~\ref{tab:entrevistados} resume el perfil de cada negocio y los datos de atención que alimentan los criterios de D1.
+
+\begin{table}[!htbp]
+\centering
+\caption{Perfil de los microemprendimientos entrevistados (M1)}
+\label{tab:entrevistados}
+\setstretch{1.0}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.8cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{2.5cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{0.9cm} >{\centering\arraybackslash}p{0.8cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.3cm}}
+\hline
+\textbf{Cód.} & \textbf{Rubro} & \textbf{Canales de venta} & \textbf{Conv./día} & \textbf{$\lambda$} & \textbf{$W$} & \textbf{Atención} & \textbf{Con foto} \\
+\hline
+N1 & Ropa de mujer & Instagram y WhatsApp & 38 & 11 & 9 & 7.0 & 28\,\% \\
+N2 & Calzado & WhatsApp y Facebook & 26 & 8 & 8 & 6.0 & 31\,\% \\
+N3 & Ropa urbana & Instagram y TikTok & 45 & 14 & 10 & 6.5 & 22\,\% \\
+N4 & Accesorios & Instagram & 19 & 6 & 7 & 5.0 & 35\,\% \\
+N5 & Ropa infantil & WhatsApp y Facebook & 22 & 7 & 9 & 7.5 & 18\,\% \\
+N6 & Ropa deportiva & Instagram y WhatsApp & 31 & 9 & 8 & 6.0 & 24\,\% \\
+\hline
+\end{tabular}
+\notatab{Conv./día = conversaciones de clientes por día; $\lambda$ = conversaciones que llegan en la hora de mayor demanda; $W$ = duración media de una conversación, en minutos; Atención = minutos que el dueño dedica a responder una conversación; Con foto = porcentaje de conversaciones en las que el cliente envía una fotografía. Los valores son los que informó cada dueño y se contrastaron con sus historiales.}{Elaboración propia con datos ilustrativos.}
+\end{table}
+
+Los negocios atienden entre 19 y 45 conversaciones al día, y en todos el propio dueño responde los mensajes. La mayor demanda la registró el negocio N3, con $\lambda = 14$ conversaciones por hora; la duración media de una conversación es $W = 8.5$ minutos y el dueño dedica, en promedio, 6.3 minutos a atender cada una.
+
+Las transcripciones se analizaron mediante codificación temática (Braun y Clarke, 2006): se codificaron los fragmentos referidos a tareas, dificultades y expectativas, y los códigos se agruparon en los cinco temas de la Tabla~\ref{tab:temas}. Cada tema se tradujo en uno o más requisitos de la plataforma.
+
+\begin{table}[!htbp]
+\centering
+\caption{Temas de la codificación de las entrevistas}
+\label{tab:temas}
+\setstretch{1.0}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{2.2cm}}
+\hline
+\textbf{Tema} & \textbf{Negocios} & \textbf{Lo que relatan los dueños} & \textbf{Requisitos} \\
+\hline
+Preguntas repetitivas de precio, talla y stock & 6 de 6 & La mayor parte del día se responde lo mismo; el stock se revisa a mano antes de contestar & RF02, RF05 \\
+Mensajes fuera del horario & 5 de 6 & Las consultas de la noche se responden al día siguiente y parte de esos clientes ya compró en otra tienda & RF05, RC01 \\
+Fotos de referencia de los clientes & 6 de 6 & El cliente envía la captura de una prenda y pregunta si tienen algo así; el dueño busca a ojo en su catálogo & RF06 \\
+Catálogo disperso & 4 de 6 & Los productos están en publicaciones, historias y álbumes; no hay una lista con precio y stock al día & RF02, RF03 \\
+Condiciones para usar un asistente & 6 de 6 & Lo usarían si responde con sus datos exactos, si pueden corregirlo y si no exige saber programar ni pagar una implementación & RF01, RF04, RC03, RC05 \\
+\hline
+\end{tabular}
+\notatab{Negocios = número de entrevistas en las que aparece el tema. Los requisitos son los de la Tabla~\ref{tab:requisitos}.}{Elaboración propia con datos ilustrativos.}
+\end{table}
+
+Los dueños facilitaron, además, sus historiales de conversación, de los que se extrajeron las consultas de preventa que forman el corpus M2. Las consultas se anonimizaron conforme a la Ley N.º~29733, se codificaron por tipo con la ficha del Anexo~B y, para cada una, se registró la respuesta de referencia construida con el catálogo del negocio y confirmada por su dueño. El corpus reúne 486 consultas, de las cuales 124 incluyen una fotografía, y supera el tamaño mínimo calculado para la muestra. La Tabla~\ref{tab:corpus} muestra su composición y su partición estratificada en los subconjuntos de desarrollo y de evaluación.
+
+\begin{table}[!htbp]
+\centering
+\caption{Composición del corpus de consultas (M2)}
+\label{tab:corpus}
+\setstretch{1.0}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.7cm} >{\centering\arraybackslash}p{1.9cm} >{\centering\arraybackslash}p{1.4cm} >{\centering\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{2.4cm}}
+\hline
+\textbf{Tipo de consulta} & \textbf{Consultas} & \textbf{\%} & \textbf{Desarrollo} & \textbf{Evaluación} \\
+\hline
+Disponibilidad & 132 & 27.2 & 26 & 106 \\
+Características & 86 & 17.7 & 17 & 69 \\
+Precio & 98 & 20.2 & 20 & 78 \\
+Recomendación & 46 & 9.5 & 9 & 37 \\
+Consulta con imagen & 124 & 25.5 & 25 & 99 \\
+\textbf{Total} & \textbf{486} & \textbf{100.0} & \textbf{97} & \textbf{389} \\
+\hline
+\end{tabular}
+\notatab{Partición 20/80 estratificada por tipo de consulta, con semilla fija; el subconjunto de evaluación se usó una sola vez, con la versión final del PMV.}{Elaboración propia con datos ilustrativos.}
+\end{table}
+
+Las consultas de disponibilidad, que preguntan si hay un producto en una talla o un color, son las más frecuentes, seguidas de las de precio. Una de cada cuatro consultas incluye una fotografía; sin el componente multimodal, el agente no podría relacionarlas con el catálogo.
+

@@ -3,7 +3,16 @@
 Documento de traspaso entre sesiones de trabajo. Actualizarlo al cerrar cada sprint. Las
 razones de cada decisión están en `04_historial_decisiones.md`.
 
-Última actualización: 8 de noviembre de 2026, observaciones del profesor al EP2 aplicadas
+Última actualización: 20 de noviembre de 2026, **tercer avance (EP3) con datos ilustrativos**
+(rama `ep3`): sección 3.1.1 y Capítulo IV completos (resultados, discusión, contrastación con
+los criterios y los antecedentes, limitaciones), marcados con una nota visible de "valores
+ilustrativos" al inicio del Cap. IV y la fuente "Elaboración propia con datos ilustrativos." en
+cada tabla. Informe en `docs/avances/ep3_informe.pdf`. Los generadores están en
+`docs/herramientas/ep3_ilustrativo/` (`generar.py` → `resultados.json` → `latex.py` → `reinsertar.py`); al llegar los datos de campo
+se reemplazan los valores, se quitan la nota y la palabra "ilustrativos" y se redactan
+conclusiones y recomendaciones (comentadas con `\iffalse`).
+
+Antes: 8 de noviembre de 2026, observaciones del profesor al EP2 aplicadas
 (rama `feedback-ep2`: artefacto = plataforma, PRISMA 2020, anexos A–J). Antes: 25 de
 octubre de 2026, segundo avance (EP2). PMV desplegado en el VPS
 (<https://vende.158-220-101-204.sslip.io>; guía en `docs/despliegue.md`). Tesis: título y
@@ -81,8 +90,10 @@ descargan modelos (proveedores y codificadores falsos); `tests/test_e5.py` usa E
 - Pasar a pasado los verbos en futuro de los Capítulos I y II que describen actividades aún
   no realizadas al EP2 (entrevistas, comparación final de modelos, evaluación, análisis de
   datos y juicio de expertos), cuando se hayan realizado.
-- Restaurar la sección 3.1.1 (comentada) con la codificación de las entrevistas a M1 y el
-  corpus M2, y el encabezado de la subsección de requisitos.
+- Sección 3.1.1 y Capítulo IV: estructura final hecha en el EP3; reemplazar los valores
+  ilustrativos por los de campo (entrevistas a M1 del 19 al 21 de noviembre, corpus M2,
+  evaluación, usabilidad, expertos) y retirar la nota del Cap. IV.
+- Conclusiones y recomendaciones (semana 14), con los resultados de campo.
 - Prioridad de los escenarios de calidad (Tabla de escenarios, sección 3.1): es propuesta del
   autor; ajustarla al construir el árbol de utilidad en la evaluación (D4.2).
 
