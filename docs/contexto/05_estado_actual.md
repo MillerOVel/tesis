@@ -3,7 +3,9 @@
 Documento de traspaso entre sesiones de trabajo. Actualizarlo al cerrar cada sprint. Las
 razones de cada decisión están en `04_historial_decisiones.md`.
 
-Última actualización: 25 de octubre de 2026, segundo avance (EP2). PMV desplegado en el VPS
+Última actualización: 8 de noviembre de 2026, observaciones del profesor al EP2 aplicadas
+(rama `feedback-ep2`: artefacto = plataforma, PRISMA 2020, anexos A–J). Antes: 25 de
+octubre de 2026, segundo avance (EP2). PMV desplegado en el VPS
 (<https://vende.158-220-101-204.sslip.io>; guía en `docs/despliegue.md`). Tesis: título y
 objetivo "diseñar y validar", sección 3.6 de verificación técnica (D1.1 = D1.2 = D2.1 = 100 %
 y medición preliminar) e informe del avance en `docs/avances/ep2_informe.pdf`. Las mediciones
@@ -72,6 +74,10 @@ descargan modelos (proveedores y codificadores falsos); `tests/test_e5.py` usa E
 
 ## Pendientes de redacción para la versión final
 
+- **Anexo F (SUS):** falta el texto de los 10 ítems de la versión en español validada
+  (Sevilla-Gonzalez et al., 2020, Multimedia Appendix 2 de JMIR Hum Factors 7(4):e21161).
+  La metodología ya cita el Anexo F.
+- Punto 13 de las observaciones del EP2 (aclarar la delimitación): pospuesto por Miller.
 - Pasar a pasado los verbos en futuro de los Capítulos I y II que describen actividades aún
   no realizadas al EP2 (entrevistas, comparación final de modelos, evaluación, análisis de
   datos y juicio de expertos), cuando se hayan realizado.
