@@ -443,3 +443,27 @@ al PMV solo si Miller lo pide.
   respuestas la decide la calificación con el corpus M2. Registrada en la tesis (Tabla de la
   sección 3.6.4) como verificación del cambio de proveedor (D1.2). Créditos disponibles:
   ~S/ 20 en Gemini; la prueba costó ~S/ 0.08.
+- **2026-11-08 — Observaciones del profesor al segundo avance (nota 15).** Miller aprobó los
+  puntos 1 a 12 y dejó para después la aclaración de la delimitación (punto 13).
+  - *Artefacto:* pasa a ser la **plataforma**, especificada en su arquitectura e implementada en
+    el PMV (Tabla 1, matriz, delimitación, metodología, problema y objetivo generales, PE4 y OE4).
+    La arquitectura es la forma en que se especifica la plataforma, no el artefacto en sí.
+  - *PE1* se reescribe como "¿Cómo diseñar la arquitectura de la plataforma e implementarla en un
+    PMV…?", alineado con OE1.
+  - *Revisión de la literatura:* se informa con el diagrama de flujo de PRISMA 2020 (Page et al.,
+    2021), que reemplaza la tabla de etapas; se mantiene como limitación que no es una revisión
+    sistemática completa (sin evaluación de calidad ni lectura de todos los elegibles).
+  - *Instrumentos en anexos:* A guía de entrevista, B ficha de consultas, C casos de prueba y ficha
+    de evaluación, D ficha de expertos (V de Aiken), E plantilla de escenarios y árbol de utilidad,
+    F SUS en español (Sevilla-Gonzalez et al., 2020; α = 0.812 con 88 usuarios). Por el tamaño de
+    M1, la confiabilidad del SUS se sustenta en el valor publicado; el α de M1 se reporta solo como
+    referencia.
+  - *Otros anexos:* G registro de la búsqueda, H diccionario de datos (11 tablas), I código de las
+    interfaces y de `fusionar_rrf` (solo eso, para no alargar), J documentación de los sprints.
+  - *Capítulo III:* la sección 3.1 toma el nombre de la fase 1 y la introducción indica qué fase
+    cubre cada sección (3.5 y 3.6 = fase 5); nueva tabla de capas; todas las ecuaciones se citan en
+    el texto; la tabla de pruebas agrega ejecutadas, aprobadas y fallidas (191/191, 0 fallidas, 2
+    a pedido; corrida del 8 de noviembre sobre el código de `0374f1e`).
+  - *Fechas reales de los sprints:* según el repositorio, los sprints 0 a 4 se integraron el 3 de
+    octubre de 2026 (PR 1 a 7), antes del calendario de sprints de dos semanas. El Anexo J lo dice
+    así y la metodología pasa a "sprints de hasta dos semanas".
