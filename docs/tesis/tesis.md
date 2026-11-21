@@ -2875,7 +2875,7 @@ El prototipo navegable reproduce, con el diseño visual definitivo y datos de ej
 ```
 ### Panel de configuración del PMV {#subsec:panel}
 
-El panel de configuración del PMV implementa el flujo del prototipo. El microemprendedor crea su cuenta y su negocio desde el propio panel, sin intervención de un técnico (RF01), y accede con un usuario y una contraseña. El panel se organiza en cinco secciones:
+El panel de configuración del PMV implementa el flujo del prototipo. El microemprendedor crea su cuenta y su negocio desde el propio panel, sin intervención de un técnico (RF01), y accede con un usuario y una contraseña; el manual de usuario del Anexo~J describe cada paso. El panel se organiza en cinco secciones:
 
 <!-- lista: itemize [leftmargin=1.2cm,itemsep=4pt] -->
 - **Inicio:** resume el estado del negocio (productos, variantes agotadas, conversaciones de los últimos siete días y tiempo medio de respuesta), grafica las conversaciones por día, lista las últimas consultas de los clientes y presenta los pasos que faltan para que el agente responda correctamente, con un enlace a cada uno.
@@ -3152,7 +3152,7 @@ El bot de Telegram no invoca al motor directamente, sino a la API de mensajes, i
 ```
 ### Despliegue con contenedores
 
-El PMV se despliega en un solo servidor con Docker (Merkel, 2014), mediante un archivo de composición que describe sus tres servicios, sus volúmenes y su orden de arranque, de modo que el entorno completo se reproduce con una sola orden. La Figura~\ref{fig:despliegue} muestra el despliegue.
+El PMV se despliega en un solo servidor con Docker (Merkel, 2014), mediante un archivo de composición que describe sus tres servicios, sus volúmenes y su orden de arranque, de modo que el entorno completo se reproduce con una sola orden. La Figura~\ref{fig:despliegue} muestra el despliegue, y el manual técnico del Anexo~K detalla la instalación, la configuración y la operación del PMV.
 
 ```latex
 \begin{figure}[!htbp]
@@ -4392,7 +4392,7 @@ SpringerLink & Q6 & \texttt{(\textquotedbl{}social commerce\textquotedbl{} OR \t
 \label{anx:codigo}
 ```
 
-Este anexo presenta el código de las interfaces del diagrama de clases de la Figura~\ref{fig:clases} y de la función de fusión RRF de la Figura~\ref{fig:rrf}. Se omiten las líneas de importación y algunas clases de datos auxiliares. El código completo del PMV está en el repositorio del proyecto, rama *main*, versión del 8 de noviembre de 2026.
+Este anexo presenta el código de las interfaces del diagrama de clases de la Figura~\ref{fig:clases} y de la función de fusión RRF de la Figura~\ref{fig:rrf}. Se omiten las líneas de importación y algunas clases de datos auxiliares. El código completo del PMV está en el repositorio del proyecto, en la versión *v1.0* (Anexo~K).
 
 ```latex
 \medskip
@@ -4573,7 +4573,154 @@ Revisión y aprendizaje & El cálculo de kappa se comprobó con un ejemplo publi
 
 Después del sprint~4, las solicitudes de cambios n.º~11 a n.º~16 agregaron la configuración para ejecutar el PMV en la nube sin instalar Docker en el equipo del autor, el despliegue en el servidor con HTTPS y respaldos diarios, el adaptador de GPT-6 Luna y la búsqueda por imagen a través de la interfaz *Recuperador*. Con ellas, el PMV llegó a las 193 pruebas de la Tabla~\ref{tab:pruebas}.
 
+```latex
+%------------------------------------------------------------------------------
+\clearpage
+\section*{Anexo J. Manual de usuario}
+\addcontentsline{toc}{section}{Anexo J. Manual de usuario}
+\label{anx:manual_usuario}
+```
+
+Este manual está dirigido al microemprendedor que configura su asistente de ventas en el panel del PMV. El panel funciona en el navegador del teléfono o de la computadora, en \url{https://vende.158-220-101-204.sslip.io/panel}, disponible durante el periodo de evaluación del estudio; las credenciales de la cuenta de demostración se entregan al jurado por separado. Las pantallas que se mencionan son las de la Figura~\ref{fig:panel}.
 
 ```latex
+\textbf{1. Registrar el negocio.} En \textit{Registra tu negocio} (Figura~\ref{fig:panel}a), escriba el nombre del negocio, un usuario y una contraseña de al menos ocho caracteres, que se repite para confirmarla. Al terminar, el panel se abre en la pantalla de inicio. Para volver a entrar, use \textit{Ingresa a tu panel} con el mismo usuario y contraseña.
+
+\textbf{2. Revisar el inicio.} La pantalla de inicio (Figura~\ref{fig:panel}b) muestra las conversaciones por día y las últimas consultas de los clientes. Mientras el asistente no esté listo, la guía \textit{Prepara tu asistente} indica qué falta configurar.
+
+\textbf{3. Agregar un producto desde una foto.} En \textit{Productos} (Figura~\ref{fig:panel}c), elija \textit{Agregar desde una foto} y arrastre o seleccione la foto del producto (Figura~\ref{fig:panel}e). La foto debe mostrar un solo producto, centrado, con buena luz, fondo liso y sin filtros. En unos segundos, la IA propone el nombre, la categoría, la descripción y las características; revíselos y corrija lo que haga falta antes de guardar (Figura~\ref{fig:panel}d). Si prefiere no usar la foto, elija \textit{Prefiero llenarlo a mano}.
+
+\textbf{4. Registrar tallas, colores y stock.} En la sección \textit{Variantes y stock} del producto, agregue una fila por cada combinación de talla y color, con las unidades disponibles. El precio de la variante es opcional: déjelo vacío si es igual al del producto. Las características se escriben una por línea, con la forma \textit{nombre: valor} (por ejemplo, \textit{material: algodón}).
+
+\textbf{5. Agregar fotos.} Después de guardar el producto, use \textit{Subir fotos} para agregar más imágenes en formato JPG, PNG o WEBP, de hasta 5~MB cada una. El asistente usa estas fotos para reconocer los productos que se parecen a las fotos que envían los clientes.
+
+\textbf{6. Actualizar el stock.} La sección \textit{Stock} (Figura~\ref{fig:panel}f) lista todas las variantes con botones para sumar o restar unidades, y marca las agotadas y las que tienen pocas unidades. El asistente lee el stock en el momento de responder, de modo que un cambio guardado se refleja en la siguiente respuesta.
+
+\textbf{7. Configurar el negocio.} En \textit{Mi negocio} (Figura~\ref{fig:panel}g), escriba el nombre con que se presenta el asistente, el tono de comunicación (por ejemplo, si tutea al cliente o usa emojis) y las políticas de envíos, horario, pagos y cambios. El asistente responde con esa información, por lo que conviene escribirla completa: zonas, plazos, costos y condiciones.
+
+\textbf{8. Probar el asistente y compartirlo.} En \textit{Probar}, escriba consultas como lo haría un cliente, también con fotos, y revise las respuestas. La misma sección muestra el enlace del chat para los clientes (Figura~\ref{fig:panel}h), que puede compartirse en las redes sociales del negocio. En el canal de Telegram, el cliente abre el bot del negocio y escribe \textit{/start} para iniciar una conversación nueva.
+
+\textbf{Recomendaciones de uso.} Mantenga el stock al día, porque el asistente responde con lo registrado. Si el asistente no tiene un dato, lo dice al cliente y le ofrece derivar la consulta al dueño, en lugar de inventarlo. Las últimas consultas del inicio muestran qué preguntan los clientes y ayudan a decidir qué información conviene agregar.
+
+%------------------------------------------------------------------------------
+\clearpage
+\section*{Anexo K. Manual técnico}
+\addcontentsline{toc}{section}{Anexo K. Manual técnico}
+\label{anx:manual_tecnico}
+```
+
+Este manual describe cómo obtener, instalar, configurar, desplegar y operar el PMV. La arquitectura y sus decisiones se describen en el Capítulo~III.
+
+```latex
+\textbf{Código fuente y versión.} El código está en el repositorio \url{https://github.com/MillerOVel/tesis}. La versión evaluada en esta investigación corresponde a la etiqueta \textit{v1.0}. La Tabla~\ref{tab:repositorio} resume la estructura del repositorio.
+
+\begin{table}[!htbp]
+\centering
+\caption{Estructura del repositorio del PMV}
+\label{tab:repositorio}
+\setstretch{1.0}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{9.0cm}}
+\hline
+\textbf{Ruta} & \textbf{Contenido} \\
+\hline
+\texttt{app/motor/} & Motor conversacional con RAG, armado del contexto y adaptadores de los proveedores de modelos \\
+\texttt{app/recuperacion/} & Codificadores de texto, indexador, recuperador vectorial y fusión RRF \\
+\texttt{app/vision/} & Análisis de fotografías, codificadores de imagen y validación de imágenes \\
+\texttt{app/catalogo/}, \texttt{app/panel/} & Lógica del catálogo y panel de configuración sin código \\
+\texttt{app/canales/} & Chat web, API de mensajes y bot de Telegram \\
+\texttt{app/metricas/} & Cronómetro por etapa y cálculo del costo de cada respuesta \\
+\texttt{app/evaluacion/} & Corpus, partición, arnés de evaluación, indicadores y prueba de carga \\
+\texttt{app/datos/}, \texttt{migraciones/} & Modelo de datos y migraciones del esquema \\
+\texttt{config/} & Configuración versionada: modelos, precios, recuperación, visión, agente, evaluación e instrucciones \\
+\texttt{scripts/} & Carga del catálogo de demostración, reindexación, evaluación, indicadores y carga \\
+\texttt{tests/} & Pruebas automatizadas \\
+\texttt{despliegue/} & Configuración del proxy inverso y script de respaldos \\
+\hline
+\end{tabular}
+\notatab{El repositorio no contiene datos personales ni claves: los datos de campo y el archivo de secretos están excluidos del control de versiones.}{Elaboración propia.}
+\end{table}
+
+\textbf{Requisitos.} Docker con Docker Compose, una clave de la API de Gemini y, para la comparación de modelos, una de OpenAI. La aplicación ocupa unos 2.4~GB de memoria, por lo que el servidor debe tener al menos 4~GB. La primera ejecución descarga los modelos E5 y CLIP (unos 1.7~GB), que quedan guardados en un volumen.
+
+\textbf{Instalación local.} Se copia el archivo de ejemplo de variables de entorno, se completan las claves y se levantan los servicios; las migraciones se aplican al arrancar. Luego se carga el catálogo ficticio de demostración:
+
+{\scriptsize\setstretch{1.0}
+\begin{verbatim}
+cp .env.example .env
+docker compose up --build
+docker compose exec app python -m scripts.cargar_demo
+\end{verbatim}
+}
+```
+
+El panel queda en \texttt{http://localhost:8000/panel} y el chat del cliente en \texttt{http://localhost:8000/chat/moda-demo}. La Tabla~\ref{tab:variables} describe las variables de entorno.
+
+```latex
+\begin{table}[!htbp]
+\centering
+\caption{Variables de entorno del PMV}
+\label{tab:variables}
+\setstretch{1.0}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{8.6cm}}
+\hline
+\textbf{Variable} & \textbf{Contenido} \\
+\hline
+\texttt{GEMINI\_API\_KEY} & Clave de la API de Gemini (obligatoria) \\
+\texttt{OPENAI\_API\_KEY} & Clave de la API de OpenAI (opcional, para comparar modelos) \\
+\texttt{VENDE\_DEMO\_CLAVE} & Contraseña de la cuenta de demostración \\
+\texttt{POSTGRES\_CLAVE} & Contraseña de la base de datos en el servidor \\
+\texttt{DOMINIO} & Dominio del servidor, para el certificado HTTPS \\
+\texttt{TELEGRAM\_BOT\_TOKEN} & Token del bot de Telegram (opcional) \\
+\texttt{TELEGRAM\_NEGOCIO} & Negocio que atiende el bot de Telegram \\
+\hline
+\end{tabular}
+\notatab{El archivo de variables de entorno no se sube al repositorio y, en el servidor, solo puede leerlo el usuario que ejecuta la aplicación.}{Elaboración propia.}
+\end{table}
+
+\textbf{Configuración versionada.} Los parámetros que afectan a las respuestas están en los archivos de \texttt{config/} (Tabla~\ref{tab:parametros}). Al cambiar cualquiera de ellos cambia la huella de la configuración que se registra con cada respuesta. Para cambiar el modelo de representación de textos o de imágenes hay que reconstruir el índice con \texttt{python -m scripts.reindexar}; para medir sin el componente de visión basta desactivar el interruptor \texttt{habilitada} de \texttt{config/vision.yaml}.
+
+\textbf{Despliegue en un servidor.} El PMV de este estudio se desplegó en un servidor virtual con Ubuntu 24.04, siguiendo estos pasos:
+```
+<!-- lista: enumerate [leftmargin=1.2cm,itemsep=2pt] -->
+1. Acceso por SSH solo con llave, sin contraseña, y un usuario sin privilegios de administrador para ejecutar la aplicación.
+2. Cortafuegos con los puertos 22 (SSH), 80 y 443 (web) abiertos, y actualizaciones de seguridad automáticas.
+3. Instalación de Docker, copia del repositorio y creación del archivo de variables de entorno con permisos de lectura solo para su dueño.
+4. Un dominio que apunta a la IP del servidor; el proxy inverso Caddy obtiene y renueva el certificado HTTPS.
+5. Arranque con el archivo de producción y carga del catálogo de demostración.
+6. Respaldo diario de la base de datos a las 03:30, con los últimos 14 volcados.
+<!-- fin de lista -->
+
+```latex
+{\scriptsize\setstretch{1.0}
+\begin{verbatim}
+alias dc='docker compose -f docker-compose.yml -f docker-compose.prod.yml'
+dc up -d --build
+dc exec app python -m scripts.cargar_demo
+\end{verbatim}
+}
+
+\textbf{Operación.} La Tabla~\ref{tab:operacion} reúne los comandos de uso diario en el servidor, donde \texttt{dc} es el alias definido en el paso anterior.
+
+\begin{table}[!htbp]
+\centering
+\caption{Comandos de operación del PMV}
+\label{tab:operacion}
+\setstretch{1.0}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{8.0cm}}
+\hline
+\textbf{Tarea} & \textbf{Comando} \\
+\hline
+Estado de los servicios & \texttt{dc ps} \\
+Registros de la aplicación y del bot & \texttt{dc logs -f app}; \texttt{dc logs -f telegram} \\
+Actualizar a la última versión & \texttt{git pull \&\& dc up -d --build} \\
+Reiniciar o detener & \texttt{dc restart}; \texttt{dc down} \\
+Restaurar un respaldo & \texttt{gunzip -c ARCHIVO.sql.gz | dc exec -T db psql -U vende vende} \\
+\hline
+\end{tabular}
+\notatab{\texttt{dc down} detiene los servicios sin borrar los datos, que quedan en los volúmenes de Docker.}{Elaboración propia.}
+\end{table}
+
+\textbf{Pruebas y evaluación.} Las pruebas automatizadas se ejecutan con \texttt{uv run pytest} y no llaman a la API ni descargan modelos, porque usan un proveedor y codificadores falsos. La evaluación usa los scripts del directorio \texttt{scripts/}: \texttt{corpus} valida el corpus y aplica la partición 20/80; \texttt{evaluar} ejecuta el arnés con cinco repeticiones por consulta y exporta las planillas de calificación; \texttt{indicadores} calcula kappa y los indicadores D3; y \texttt{carga} ejecuta la prueba de carga y calcula D1.4 y D1.5. Las opciones de cada uno se describen en el archivo \textit{README} del repositorio.
+
 \end{document}
 ```

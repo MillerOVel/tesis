@@ -500,3 +500,12 @@ al PMV solo si Miller lo pide.
   validación, en presente. M1 participó en octubre y noviembre, y M2 se reunió en noviembre.
   (f) Cifras sin cita: se citaron los puntajes SUS de las plataformas revisadas. La recomendación
   de PRISMA ya estaba en el borrador de recomendaciones.
+- **2026-11-20 — Entrega del código y manuales (observación 24).** Se sigue la recomendación: el
+  repositorio se hace público al entregar, con la etiqueta `v1.0`, y la tesis la cita (Anexo K).
+  La dirección del PMV va en el manual de usuario (Anexo J), "disponible durante el periodo de
+  evaluación"; la cuenta de demostración se entrega al jurado por separado; en la sustentación,
+  demo en vivo y video de respaldo. Revisión del historial de git: sin claves ni archivos
+  sensibles (patrones de claves de Gemini, OpenAI, Telegram, llaves privadas y `.env`).
+  Pendiente antes de publicar la dirección: límite de solicitudes (hoy no hay en la aplicación
+  ni en Caddy, y el registro del panel es abierto), tope de gasto en la API y actualizar el
+  README (título "Diseño y validación…" y GPT-6 Luna en lugar de GPT-4o).
