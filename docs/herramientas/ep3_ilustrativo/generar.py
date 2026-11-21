@@ -26,13 +26,13 @@ R = {}
 
 # --- M1: microemprendimientos entrevistados ----------------------------------------------------
 negocios = [
-    # código, rubro, canales, conversaciones/día, λ hora pico, W min, atención min, % con foto
-    ("N1", "Ropa de mujer", "Instagram y WhatsApp", 38, 11, 9, 7.0, 28),
-    ("N2", "Calzado", "WhatsApp y Facebook", 26, 8, 8, 6.0, 31),
-    ("N3", "Ropa urbana", "Instagram y TikTok", 45, 14, 10, 6.5, 22),
-    ("N4", "Accesorios", "Instagram", 19, 6, 7, 5.0, 35),
-    ("N5", "Ropa infantil", "WhatsApp y Facebook", 22, 7, 9, 7.5, 18),
-    ("N6", "Ropa deportiva", "Instagram y WhatsApp", 31, 9, 8, 6.0, 24),
+    # DATOS DE CAMPO (entrevistas del 2 al 6 de noviembre de 2026; hoja 1_Entrevistas de la plantilla).
+    # código, rubro, canales, conversaciones/día, λ hora pico, W min, atención min, % con foto (declarado)
+    ("N1", "Ropa de mujer (taller propio)", "Facebook Marketplace y WhatsApp", 35, 11, 12, 7.5, 20),
+    ("N2", "Peluches y ropa infantil", "Facebook Marketplace y WhatsApp", 25, 8, 14, 8.0, 20),
+    ("N3", "Ropa de mujer casual", "Facebook Marketplace y WhatsApp", 30, 10, 11, 6.5, 20),
+    ("N4", "Ropa de mujer de temporada", "Facebook Marketplace, Instagram y WhatsApp", 40, 13, 10, 6.0, 30),
+    ("N5", "Ropa de mujer urbana", "Facebook Marketplace y WhatsApp", 28, 9, 13, 7.0, 30),
 ]
 R["negocios"] = negocios
 lam = max(n[4] for n in negocios)
@@ -44,8 +44,13 @@ R["demanda_pico_entera"] = math.ceil(demanda_pico(lam, w_min))
 
 # --- M2: corpus ------------------------------------------------------------------------------
 TIPOS = ["disponibilidad", "caracteristicas", "precio", "recomendacion", "imagen"]
-conteo = {"disponibilidad": 132, "caracteristicas": 86, "precio": 98, "recomendacion": 46, "imagen": 124}
-dev = {t: round(0.2 * n) for t, n in conteo.items()}
+# DATOS DE CAMPO: consultas de preventa transcritas de los historiales de N1 a N5, sin duplicados.
+conteo = {"disponibilidad": 262, "caracteristicas": 50, "precio": 71, "recomendacion": 3, "imagen": 15}
+R["corpus_detalle"] = {"conversaciones": 223, "capturas": 462, "registradas": 531, "excluidas": 130,
+                       "no_preventa": 128, "foto_datos_personales": 2, "mensaje_automatico": 185,
+                       "por_negocio": {"N1": 95, "N2": 46, "N3": 93, "N4": 78, "N5": 89}}
+# Mismo redondeo que app/evaluacion/corpus.py (0.5 hacia arriba).
+dev = {t: math.floor(0.2 * n + 0.5) for t, n in conteo.items()}
 ev = {t: conteo[t] - dev[t] for t in TIPOS}
 R["corpus"] = {"total": sum(conteo.values()), "conteo": conteo, "desarrollo": dev, "evaluacion": ev}
 
@@ -188,7 +193,7 @@ R["d15"] = {"conversaciones": conv_total, "mensajes": mensajes, "costo_modelos":
 TAREAS = ["Registrar el negocio", "Agregar un producto desde una foto", "Registrar variantes y stock",
           "Configurar políticas y tono", "Probar el asistente"]
 part = []
-for p in range(6):
+for p in range(len(negocios)):
     completadas = [int(rnd.random() < (0.97 if k != 1 else 0.83)) for k in range(5)]
     errores = [rnd.choice([0, 0, 0, 1, 1, 2]) if k in (1, 2) else rnd.choice([0, 0, 0, 1]) for k in range(5)]
     minutos = round(rnd.gauss(16.5, 3.4), 1)
@@ -204,7 +209,7 @@ for p in range(6):
                  "errores": errores, "minutos": minutos, "items": items, "sus": sus})
 R["usabilidad"] = part
 R["tareas"] = TAREAS
-R["d22"] = round(100 * sum(sum(p["completadas"]) for p in part) / (6 * 5), 1)
+R["d22"] = round(100 * sum(sum(p["completadas"]) for p in part) / (len(part) * 5), 1)
 R["d23"] = round(statistics.fmean(sum(p["errores"]) for p in part), 2)
 R["d24"] = round(statistics.fmean(p["minutos"] for p in part), 1)
 R["d24_de"] = round(statistics.stdev(p["minutos"] for p in part), 1)
@@ -217,8 +222,8 @@ ELEMENTOS = ["Arquitectura en capas", "Pila tecnológica", "Interfaces entre com
              "Motor conversacional con RAG", "Módulo de personalización", "Componente multimodal",
              "Canales y despliegue", "Cobertura de los requisitos funcionales"]
 CRITERIOS = ["Pertinencia", "Coherencia", "Suficiencia", "Factibilidad"]
-expertos = [("E1", "Arquitectura de software", 12), ("E2", "Inteligencia artificial", 8),
-            ("E3", "Comercio electrónico", 10), ("E4", "Ingeniería de software", 15), ("E5", "Ciencia de datos", 7)]
+expertos = [("X1", "Arquitectura de software", 12), ("X2", "Inteligencia artificial", 8),
+            ("X3", "Comercio electrónico", 10), ("X4", "Ingeniería de software", 15), ("X5", "Ciencia de datos", 7)]
 v = {}
 for el in ELEMENTOS:
     for cr in CRITERIOS:

@@ -3,7 +3,20 @@
 Documento de traspaso entre sesiones de trabajo. Actualizarlo al cerrar cada sprint. Las
 razones de cada decisión están en `04_historial_decisiones.md`.
 
-Última actualización: 20 de noviembre de 2026, **tercer avance (EP3) con datos ilustrativos**
+Última actualización: 20 de noviembre de 2026 (noche), **EP3 cerrado con datos de campo en la
+sección 3.1.1**: M1 = 5 negocios (N6 descartado; entrevistas del 2 al 6 de noviembre), corpus M2 =
+401 consultas de preventa de 223 conversaciones (sin duplicados; N2 venía repetido en el JSONL
+principal). Datos en `datos_locales/` (plantilla Excel, `chats/` con capturas y JSONL de Gemini,
+`catalogos/`, `entrevistas/`). `generar.py` ya usa los datos reales de M1 y los conteos del
+corpus; el Capítulo IV sigue ilustrativo. Pendientes de datos: (1) solo 15 consultas con imagen
+(3.7 %, frente a 122 requeridas): Miller pedirá historiales de WhatsApp con fotos a los mismos
+negocios; (2) 389 de 401 consultas no nombran el producto (185 son "¿Sigue estando
+disponible?" de Marketplace): correr `datos_locales/prompt_publicaciones.txt` en Gemini;
+(3) respuestas de referencia y confirmación de los dueños; (4) catálogo de 6 productos por
+negocio (los dueños tienen 14 a 20): ver si alcanza cuando lleguen las publicaciones; (5) en
+pausa: límite de solicitudes y cierre del registro antes de publicar la dirección del PMV.
+
+Antes, 20 de noviembre de 2026, **tercer avance (EP3) con datos ilustrativos**
 (rama `ep3`): sección 3.1.1 y Capítulo IV completos (resultados, discusión, contrastación con
 los criterios y los antecedentes, limitaciones), marcados con una nota visible de "valores
 ilustrativos" al inicio del Cap. IV y la fuente "Elaboración propia con datos ilustrativos." en

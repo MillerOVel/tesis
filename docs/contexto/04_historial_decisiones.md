@@ -509,3 +509,14 @@ al PMV solo si Miller lo pide.
   Pendiente antes de publicar la dirección: límite de solicitudes (hoy no hay en la aplicación
   ni en Caddy, y el registro del panel es abierto), tope de gasto en la API y actualizar el
   README (título "Diseño y validación…" y GPT-6 Luna en lugar de GPT-4o).
+- **2026-11-20 — Datos de campo de M1 y M2 en la sección 3.1.1.** M1 queda en cinco negocios (el
+  sexto no completó la entrevista; la tesis admite de cinco a ocho). Las capturas se transcribieron
+  con Gemini con un prompt fijo de anonimización y codificación (`datos_locales/
+  prompt_transcripcion_chats.txt`), y se depuraron los duplicados (N2 repetido y conversaciones
+  duplicadas que señaló Gemini). Hallazgos que entran a la tesis: 46 % de las consultas es el
+  mensaje automático de Marketplace, los cinco negocios usan precio por mayor (se registra como
+  política del negocio) y las consultas con foto son 3.7 % frente al 20-30 % declarado. Decisión:
+  el subconjunto con imagen se completa con historiales de WhatsApp de los mismos negocios hasta
+  122 consultas; mientras tanto, el Capítulo IV sigue ilustrativo, recalculado con los tamaños
+  reales (321 consultas de evaluación, 12 con imagen) y con los criterios de D1.4 (≥ 2.60) y D1.5
+  (< S/ 0.690) calculados con M1.

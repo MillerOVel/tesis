@@ -1882,7 +1882,7 @@ El PMV usa modelos preentrenados, accesibles mediante interfaces de programació
 La población está constituida por el conjunto de microemprendimientos peruanos que venden sus productos a través de redes sociales y aplicaciones de mensajería y que enfrentan el problema descrito. Para el estudio se consideraron tres muestras intencionales, es decir, no probabilísticas (Hernández-Sampieri y Mendoza, 2018), que se tomaron entre octubre y diciembre de 2026:
 
 <!-- lista: itemize [leftmargin=1.2cm,itemsep=6pt] -->
-- **M1. Microemprendimientos:** entre cinco y ocho microemprendimientos de Lima Metropolitana pertenecientes a rubros con alto componente visual, como moda, calzado y accesorios, hasta alcanzar la saturación de la información (Hernández-Sampieri y Mendoza, 2018). Participaron en el levantamiento de requisitos, en octubre y noviembre de 2026, y, como grupo de validación, en la prueba de usabilidad del panel de configuración del PMV, en diciembre de 2026.
+- **M1. Microemprendimientos:** entre cinco y ocho microemprendimientos de Lima Metropolitana pertenecientes a rubros con alto componente visual, como moda, calzado y accesorios, hasta alcanzar la saturación de la información (Hernández-Sampieri y Mendoza, 2018). Participaron en el levantamiento de requisitos, en noviembre de 2026, y, como grupo de validación, en la prueba de usabilidad del panel de configuración del PMV, en diciembre de 2026.
 - **M2. Corpus de consultas:** consultas de preventa extraídas de los historiales de conversación facilitados por los microemprendimientos de M1, previo consentimiento informado y anonimización de los datos personales, conforme a la Ley N.º~29733 (Congreso de la República del Perú, 2011). Se reunió en noviembre de 2026 y sirvió para construir los escenarios de calidad y para medir, al ejecutarlo en el PMV, los indicadores de resolución de consultas. Su tamaño se calcula con la fórmula para estimar una proporción, n = z\textsuperscript{2}p(1 $-$ p)/e\textsuperscript{2} (Cochran, 1977), con un nivel de confianza de 95% (z = 1.96) y p = 0.5, que da el tamaño más conservador. Con un error de 5%, la evaluación de D3.1 requiere al menos 385 consultas; con un error de 10%, la de D3.2 requiere al menos 97 consultas con imagen. Como el 20% del corpus se reserva para el desarrollo, el corpus debía reunir al menos 482 consultas, de las cuales al menos 122 incluyeran una imagen.
 - **M3. Panel de expertos:** cinco especialistas en arquitectura de software, inteligencia artificial y comercio electrónico, que evaluaron el diseño del artefacto en diciembre de 2026, una vez construido el PMV. El número se ubica dentro del rango de tres a diez expertos recomendado para estimar la validez de contenido (Lynn, 1986).
 <!-- fin de lista -->
@@ -1965,7 +1965,7 @@ Cada fase se dio por terminada cuando su producto estuvo completo y documentado.
 
 ### Caracterización del proceso actual de atención {#subsec:caracterizacion}
 
-Se entrevistó a los dueños de seis microemprendimientos de Lima Metropolitana que venden ropa, calzado y accesorios por redes sociales y aplicaciones de mensajería (M1), con la guía del Anexo~A. Las entrevistas duraron entre 40 y 50 minutos, se grabaron con autorización y se transcribieron. La Tabla~\ref{tab:entrevistados} resume el perfil de cada negocio y los datos de atención que alimentan los criterios de D1.
+Se entrevistó a los dueños de cinco microemprendimientos de Lima Metropolitana que venden ropa de mujer, ropa infantil y peluches por Facebook Marketplace y WhatsApp (M1), con la guía del Anexo~A. Las entrevistas se realizaron entre el 2 y el 6 de noviembre de 2026, de forma presencial o por videollamada, y duraron entre 38 y 55 minutos. Todos los participantes dieron su consentimiento informado, por escrito o de forma verbal grabada, y autorizaron la grabación; sus respuestas se registraron en apuntes estructurados según los bloques de la guía. Un sexto negocio, previsto inicialmente, no completó la entrevista y se excluyó del estudio. La Tabla~\ref{tab:entrevistados} resume el perfil de cada negocio y los datos de atención que alimentan los criterios de D1.
 
 ```latex
 \begin{table}[!htbp]
@@ -1973,25 +1973,24 @@ Se entrevistó a los dueños de seis microemprendimientos de Lima Metropolitana 
 \caption{Perfil de los microemprendimientos entrevistados (M1)}
 \label{tab:entrevistados}
 \setstretch{1.0}\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.8cm} >{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{2.5cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{0.9cm} >{\centering\arraybackslash}p{0.8cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.3cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.8cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{0.8cm} >{\centering\arraybackslash}p{0.8cm} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.2cm}}
 \hline
 \textbf{Cód.} & \textbf{Rubro} & \textbf{Canales de venta} & \textbf{Conv./día} & \textbf{$\lambda$} & \textbf{$W$} & \textbf{Atención} & \textbf{Con foto} \\
 \hline
-N1 & Ropa de mujer & Instagram y WhatsApp & 38 & 11 & 9 & 7.0 & 28\,\% \\
-N2 & Calzado & WhatsApp y Facebook & 26 & 8 & 8 & 6.0 & 31\,\% \\
-N3 & Ropa urbana & Instagram y TikTok & 45 & 14 & 10 & 6.5 & 22\,\% \\
-N4 & Accesorios & Instagram & 19 & 6 & 7 & 5.0 & 35\,\% \\
-N5 & Ropa infantil & WhatsApp y Facebook & 22 & 7 & 9 & 7.5 & 18\,\% \\
-N6 & Ropa deportiva & Instagram y WhatsApp & 31 & 9 & 8 & 6.0 & 24\,\% \\
+N1 & Ropa de mujer (taller propio) & Facebook Marketplace y WhatsApp & 35 & 11 & 12 & 7.5 & 20\,\% \\
+N2 & Peluches y ropa infantil & Facebook Marketplace y WhatsApp & 25 & 8 & 14 & 8.0 & 20\,\% \\
+N3 & Ropa de mujer casual & Facebook Marketplace y WhatsApp & 30 & 10 & 11 & 6.5 & 20\,\% \\
+N4 & Ropa de mujer de temporada & Facebook Marketplace, Instagram y WhatsApp & 40 & 13 & 10 & 6.0 & 30\,\% \\
+N5 & Ropa de mujer urbana & Facebook Marketplace y WhatsApp & 28 & 9 & 13 & 7.0 & 30\,\% \\
 \hline
 \end{tabular}
-\notatab{Conv./día = conversaciones de clientes por día; $\lambda$ = conversaciones que llegan en la hora de mayor demanda; $W$ = duración media de una conversación, en minutos; Atención = minutos que el dueño dedica a responder una conversación; Con foto = porcentaje de conversaciones en las que el cliente envía una fotografía. Los valores son los que informó cada dueño y se contrastaron con sus historiales.}{Elaboración propia con datos ilustrativos.}
+\notatab{Conv./día = conversaciones nuevas de clientes en un día normal; $\lambda$ = conversaciones nuevas en la hora de mayor demanda; $W$ = duración media de una conversación, en minutos; Atención = minutos que el dueño dedica a responder una conversación; Con foto = porcentaje de conversaciones en las que, según el dueño, el cliente envía una fotografía. Los valores son los que informó cada dueño en la entrevista.}{Elaboración propia.}
 \end{table}
 ```
 
-Los negocios atienden entre 19 y 45 conversaciones al día, y en todos el propio dueño responde los mensajes. La mayor demanda la registró el negocio N3, con $\lambda = 14$ conversaciones por hora; la duración media de una conversación es $W = 8.5$ minutos y el dueño dedica, en promedio, 6.3 minutos a atender cada una.
+Los negocios reciben entre 25 y 40 conversaciones nuevas al día, y en cuatro de ellos una sola persona responde los mensajes, además de confeccionar las prendas o repartir los pedidos. La mayor demanda la registró el negocio N4, con $\lambda = 13$ conversaciones por hora, entre el jueves y el sábado por la noche; la duración media de una conversación es $W = 12.0$ minutos y el dueño dedica, en promedio, 7.0 minutos a atender cada una. Todos venden por Facebook Marketplace, donde el cliente llega desde la publicación de un producto, y cierran la venta por WhatsApp.
 
-Las transcripciones se analizaron mediante codificación temática (Braun y Clarke, 2006): se codificaron los fragmentos referidos a tareas, dificultades y expectativas, y los códigos se agruparon en los cinco temas de la Tabla~\ref{tab:temas}. Cada tema se tradujo en uno o más requisitos de la plataforma.
+Los apuntes se analizaron mediante codificación temática (Braun y Clarke, 2006): se codificaron los fragmentos referidos a tareas, dificultades y herramientas, y los códigos se agruparon en los cinco temas de la Tabla~\ref{tab:temas}. Cada tema se tradujo en uno o más requisitos de la plataforma.
 
 ```latex
 \begin{table}[!htbp]
@@ -2003,18 +2002,20 @@ Las transcripciones se analizaron mediante codificación temática (Braun y Clar
 \hline
 \textbf{Tema} & \textbf{Negocios} & \textbf{Lo que relatan los dueños} & \textbf{Requisitos} \\
 \hline
-Preguntas repetitivas de precio, talla y stock & 6 de 6 & La mayor parte del día se responde lo mismo; el stock se revisa a mano antes de contestar & RF02, RF05 \\
-Mensajes fuera del horario & 5 de 6 & Las consultas de la noche se responden al día siguiente y parte de esos clientes ya compró en otra tienda & RF05, RC01 \\
-Fotos de referencia de los clientes & 6 de 6 & El cliente envía la captura de una prenda y pregunta si tienen algo así; el dueño busca a ojo en su catálogo & RF06 \\
-Catálogo disperso & 4 de 6 & Los productos están en publicaciones, historias y álbumes; no hay una lista con precio y stock al día & RF02, RF03 \\
-Condiciones para usar un asistente & 6 de 6 & Lo usarían si responde con sus datos exactos, si pueden corregirlo y si no exige saber programar ni pagar una implementación & RF01, RF04, RC03, RC05 \\
+Preguntas repetitivas de disponibilidad, talla, color y precio & 5 de 5 & Casi todas las conversaciones empiezan preguntando si el producto sigue disponible y en qué tallas o colores; para responder lo mismo, usan respuestas rápidas, mensajes guardados o el catálogo de WhatsApp Business & RF02, RF05 \\
+Ventas perdidas por demora & 5 de 5 & Las consultas de la noche, de las horas pico o de cuando el dueño reparte pedidos se responden tarde, y parte de esos clientes compra en otra tienda & RF05, RC01, RC02 \\
+Errores al informar stock o precio & 4 de 5 & Se confirmó una talla agotada o se cobró el precio unitario en lugar del precio por mayor, y hubo que corregirlo con el cliente & RF02, RF03 \\
+Información del catálogo dispersa & 4 de 5 & Fotos en la galería del celular, tablas de medidas y de stock guardadas como imágenes, notas y respuestas rápidas, sin una lista con precio y stock al día & RF02, RF03, RF04 \\
+Capturas e imágenes como referencia & 5 de 5 & El cliente envía la captura de una publicación, de la paleta de colores o de la tabla de stock, a veces con el modelo encerrado, para indicar qué quiere & RF06 \\
 \hline
 \end{tabular}
-\notatab{Negocios = número de entrevistas en las que aparece el tema. Los requisitos son los de la Tabla~\ref{tab:requisitos}.}{Elaboración propia con datos ilustrativos.}
+\notatab{Negocios = número de entrevistas en las que aparece el tema. Los requisitos son los de la Tabla~\ref{tab:requisitos}.}{Elaboración propia.}
 \end{table}
 ```
 
-Los dueños facilitaron, además, sus historiales de conversación, de los que se extrajeron las consultas de preventa que forman el corpus M2. Las consultas se anonimizaron conforme a la Ley N.º~29733, se codificaron por tipo con la ficha del Anexo~B y, para cada una, se registró la respuesta de referencia construida con el catálogo del negocio y confirmada por su dueño. El corpus reúne 486 consultas, de las cuales 124 incluyen una fotografía, y supera el tamaño mínimo calculado para la muestra. La Tabla~\ref{tab:corpus} muestra su composición y su partición estratificada en los subconjuntos de desarrollo y de evaluación.
+Las entrevistas mostraron, además, una regla de precio que se repite en cinco de los cinco negocios: el precio baja cuando el cliente compra varias unidades, aun combinando modelos (por ejemplo, S/~27 la unidad y S/~24 desde tres unidades). En el PMV, esta regla se registra como una política del negocio, de modo que el agente la tiene disponible al responder.
+
+Los dueños compartieron 462 capturas de pantalla de 223 conversaciones con clientes, de las que se extrajeron las consultas de preventa que forman el corpus M2. Las capturas se transcribieron con un modelo multimodal, con instrucciones fijas que anonimizan los datos personales conforme a la Ley N.º~29733 y codifican cada consulta según las reglas del Anexo~B; luego se revisó la transcripción y se eliminaron las conversaciones duplicadas. De los 531 mensajes de clientes registrados, se excluyeron 130: 128 porque no eran consultas de preventa (coordinación de entregas, pagos o saludos) y 2 porque la foto mostraba datos personales. El corpus reúne 401 consultas de preventa, de N1 a N5 (95, 46, 93, 78, 89, respectivamente). La Tabla~\ref{tab:corpus} muestra su composición y su partición estratificada en los subconjuntos de desarrollo y de evaluación. Para cada consulta, la respuesta de referencia se construye con el catálogo del negocio en la fecha de corte acordada con su dueño, el 7 o el 8 de noviembre de 2026, y el dueño la confirma.
 
 ```latex
 \begin{table}[!htbp]
@@ -2026,19 +2027,21 @@ Los dueños facilitaron, además, sus historiales de conversación, de los que s
 \hline
 \textbf{Tipo de consulta} & \textbf{Consultas} & \textbf{\%} & \textbf{Desarrollo} & \textbf{Evaluación} \\
 \hline
-Disponibilidad & 132 & 27.2 & 26 & 106 \\
-Características & 86 & 17.7 & 17 & 69 \\
-Precio & 98 & 20.2 & 20 & 78 \\
-Recomendación & 46 & 9.5 & 9 & 37 \\
-Consulta con imagen & 124 & 25.5 & 25 & 99 \\
-\textbf{Total} & \textbf{486} & \textbf{100.0} & \textbf{97} & \textbf{389} \\
+Disponibilidad & 262 & 65.3 & 52 & 210 \\
+Características & 50 & 12.5 & 10 & 40 \\
+Precio & 71 & 17.7 & 14 & 57 \\
+Recomendación & 3 & 0.7 & 1 & 2 \\
+Consulta con imagen & 15 & 3.7 & 3 & 12 \\
+\textbf{Total} & \textbf{401} & \textbf{100.0} & \textbf{80} & \textbf{321} \\
 \hline
 \end{tabular}
-\notatab{Partición 20/80 estratificada por tipo de consulta, con semilla fija; el subconjunto de evaluación se usó una sola vez, con la versión final del PMV.}{Elaboración propia con datos ilustrativos.}
+\notatab{Partición 20/80 estratificada por tipo de consulta, con semilla fija.}{Elaboración propia.}
 \end{table}
 ```
 
-Las consultas de disponibilidad, que preguntan si hay un producto en una talla o un color, son las más frecuentes, seguidas de las de precio. Una de cada cuatro consultas incluye una fotografía; sin el componente multimodal, el agente no podría relacionarlas con el catálogo.
+Las consultas de disponibilidad son las más frecuentes, con el 65.3\,% del corpus, seguidas de las de precio. Buena parte de ellas, 185 consultas (46.1\,%), es el mensaje que Facebook Marketplace propone al cliente, «¿Sigue estando disponible?», cuyo producto es el de la publicación desde la que escribe; por eso, el caso de prueba de cada consulta incluye el producto de la publicación. Las consultas de recomendación son casi inexistentes: los clientes llegan desde un producto concreto y no piden sugerencias.
+
+Las consultas con fotografía fueron 15 (3.7\,%), muy por debajo del 20 a 30\,% que estimaron los dueños. La diferencia se explica, al menos en parte, por el canal: en Marketplace la conversación nace de la publicación, que ya muestra la foto del producto, mientras que las capturas e imágenes de referencia que describieron los dueños circulan sobre todo por WhatsApp. Con 321 consultas en el subconjunto de evaluación, el margen de error de D3.1 es de 5.5\,%, cercano al 5\,% previsto; en cambio, las 12 consultas con imagen de evaluación darían a D3.2 un margen de 28\,%, lejos del 10\,% fijado en la sección de población y muestra. Por ello, el subconjunto de consultas con imagen se completa con historiales de WhatsApp de los mismos negocios, hasta alcanzar el tamaño mínimo calculado.
 
 ### Requisitos funcionales y de calidad de la plataforma
 
@@ -3427,7 +3430,7 @@ En este capítulo se presentan los resultados de la evaluación del artefacto y 
 ```latex
 \begin{center}
 \fbox{\begin{minipage}{0.92\textwidth}\setstretch{1.0}\small
-\textbf{Nota para la revisión del tercer avance.} Los valores de este capítulo y de la sección~\ref{subsec:caracterizacion} son ilustrativos: se generaron para revisar la forma de presentar y analizar los resultados, y se reemplazan por los datos de campo (entrevistas a M1, corpus M2, prueba de usabilidad y juicio de expertos) en la versión que se entrega al cierre de la evaluación.
+\textbf{Nota para la revisión del tercer avance.} Los resultados de este capítulo son ilustrativos: se generaron con los datos de campo de M1 y con el tamaño real del corpus M2 (sección~\ref{subsec:caracterizacion}) para revisar la forma de presentar y analizar los resultados, y se reemplazan por los de la evaluación (calificación de las respuestas, prueba de carga, prueba de usabilidad y juicio de expertos) en la versión que se entrega al cierre de la evaluación.
 \end{minipage}}
 \end{center}
 
@@ -3455,7 +3458,7 @@ Gemini 3.5 Flash-Lite & Solo descripción & 1.74 & 0.0026 & 79.4\,\% \\
 GPT-6 Luna & Fusión (RRF) & 2.41 & 0.0007 & 78.4\,\% \\
 \hline
 \end{tabular}
-\notatab{97 consultas de desarrollo, una ejecución por combinación. Tiempo = tiempo medio de respuesta; Costo = costo medio de modelo por respuesta; Resueltas = consultas resueltas sin intervención humana.}{Elaboración propia con datos ilustrativos.}
+\notatab{80 consultas de desarrollo, una ejecución por combinación. Tiempo = tiempo medio de respuesta; Costo = costo medio de modelo por respuesta; Resueltas = consultas resueltas sin intervención humana.}{Elaboración propia con datos ilustrativos.}
 \end{table}
 ```
 
@@ -3466,7 +3469,7 @@ Todas las combinaciones respondieron muy por debajo del límite de 10 segundos y
 Los indicadores de diseño se calcularon sobre la especificación y el PMV en la sección~\ref{sec:verificacion}: la completitud funcional de la arquitectura (D1.1) fue de 100\,%, porque los ocho requisitos funcionales tienen un componente asignado, y el acoplamiento (D1.2) fue de 100\,%, porque los seis componentes especificados como independientes se reemplazan sin modificar los demás.
 
 ```latex
-\textbf{Tiempo medio de respuesta (D1.3).} En la evaluación final, el PMV generó 1945 respuestas: las 389 consultas del subconjunto de evaluación, cinco veces cada una. El tiempo medio de respuesta fue de 1.72 segundos, con una desviación estándar de 0.01 segundos entre las cinco ejecuciones (Tabla~\ref{tab:d13}). Las consultas con fotografía tardaron más, 2.89 segundos en promedio, porque suman el análisis de la imagen; aun así, la respuesta más lenta tardó 4.65 segundos, menos de la mitad del límite de 10 segundos.
+\textbf{Tiempo medio de respuesta (D1.3).} En la evaluación final, el PMV generó 1605 respuestas: las 321 consultas del subconjunto de evaluación, cinco veces cada una. El tiempo medio de respuesta fue de 1.37 segundos, con una desviación estándar de 0.02 segundos entre las cinco ejecuciones (Tabla~\ref{tab:d13}). Las consultas con fotografía tardaron más, 2.79 segundos en promedio, porque suman el análisis de la imagen; aun así, la respuesta más lenta tardó 3.52 segundos, menos de la mitad del límite de 10 segundos.
 
 \begin{table}[!htbp]
 \centering
@@ -3477,16 +3480,16 @@ Los indicadores de diseño se calcularon sobre la especificación y el PMV en la
 \hline
 \textbf{Consultas} & \textbf{Media (s)} & \textbf{DE entre ejec. (s)} & \textbf{Percentil 95 (s)} & \textbf{Máximo (s)} \\
 \hline
-Todas las consultas & 1.72 & 0.01 & 3.31 & 4.65 \\
+Todas las consultas & 1.37 & 0.02 & 2.10 & 3.52 \\
 Consultas de texto & 1.32 & --- & --- & --- \\
-Consultas con imagen & 2.89 & --- & --- & --- \\
+Consultas con imagen & 2.79 & --- & --- & --- \\
 \hline
 \end{tabular}
-\notatab{DE = desviación estándar de la media de cada una de las cinco ejecuciones. Tiempo medio por etapa: análisis de la imagen 1.35 s (solo consultas con foto), recuperación 0.07 s y generación 1.29 s.}{Elaboración propia con datos ilustrativos.}
+\notatab{DE = desviación estándar de la media de cada una de las cinco ejecuciones. Tiempo medio por etapa: análisis de la imagen 1.27 s (solo consultas con foto), recuperación 0.06 s y generación 1.24 s.}{Elaboración propia con datos ilustrativos.}
 \end{table}
 ```
 
-La generación concentra la mayor parte del tiempo: 1.29 segundos frente a 0.07 segundos de la recuperación, que se ejecuta en el propio servidor. El tiempo depende, por tanto, sobre todo del proveedor del modelo y no de la búsqueda sobre el catálogo.
+La generación concentra la mayor parte del tiempo: 1.24 segundos frente a 0.06 segundos de la recuperación, que se ejecuta en el propio servidor. El tiempo depende, por tanto, sobre todo del proveedor del modelo y no de la búsqueda sobre el catálogo.
 
 ```latex
 \textbf{Capacidad de acceso simultáneo (D1.4).} La prueba de carga lanzó conversaciones simultáneas de tres mensajes en niveles de 1 a 32, en tres escenarios. Un nivel se consideró atendido cuando todas sus conversaciones recibieron todas sus respuestas sin error y cada una en 10 segundos o menos. La Tabla~\ref{tab:carga} muestra el tiempo medio y el máximo de cada nivel.
@@ -3513,15 +3516,15 @@ La generación concentra la mayor parte del tiempo: 1.29 segundos frente a 0.07 
 \end{table}
 ```
 
-El escenario con imágenes fue el más exigente: a partir de 16 conversaciones simultáneas, algunas respuestas superaron los 10 segundos, porque cada una hace dos llamadas al modelo. Con los niveles atendidos de los tres escenarios, la capacidad fue D1.4 $= (16 + 8 + 16)/3 = 13.33$ conversaciones simultáneas. La demanda pico de los negocios entrevistados, calculada con la ley de Little como $L = \lambda W = 14 \times 8.5/60 = 1.98$, equivale a dos conversaciones simultáneas, de modo que el PMV atiende varias veces la demanda del negocio con más mensajes.
+El escenario con imágenes fue el más exigente: a partir de 16 conversaciones simultáneas, algunas respuestas superaron los 10 segundos, porque cada una hace dos llamadas al modelo. Con los niveles atendidos de los tres escenarios, la capacidad fue D1.4 $= (16 + 8 + 16)/3 = 13.33$ conversaciones simultáneas. La demanda pico de los negocios entrevistados, calculada con la ley de Little como $L = \lambda W = 13 \times 12.0/60 = 2.60$, equivale a tres conversaciones simultáneas, de modo que el PMV atiende varias veces la demanda del negocio con más mensajes.
 
 ```latex
-\textbf{Costo por conversación (D1.5).} Durante la prueba de carga, el PMV atendió 189 conversaciones de tres mensajes, con un costo de modelos de S/~1.621; la parte del costo mensual del servidor que corresponde a las 1.25 horas de la prueba fue de S/~0.053. El costo por conversación resultó D1.5 $= (1.621 + 0.053)/189 = $ S/~0.0089. Atender a mano esa misma conversación cuesta S/~0.621, al valorar los 6.3 minutos de atención con la remuneración mínima vital repartida en 208 horas al mes. El costo del agente es, así, unas 70 veces menor que el de la atención manual.
+\textbf{Costo por conversación (D1.5).} Durante la prueba de carga, el PMV atendió 189 conversaciones de tres mensajes, con un costo de modelos de S/~1.656; la parte del costo mensual del servidor que corresponde a las 1.25 horas de la prueba fue de S/~0.053. El costo por conversación resultó D1.5 $= (1.656 + 0.053)/189 = $ S/~0.0090. Atender a mano esa misma conversación cuesta S/~0.690, al valorar los 7.0 minutos de atención con la remuneración mínima vital repartida en 208 horas al mes. El costo del agente es, así, unas 77 veces menor que el de la atención manual.
 
 ```
 ### Resolución de consultas y ganancia multimodal (D3)
 
-Dos evaluadores calificaron por separado las 1945 respuestas de la evaluación final, con la ficha y los criterios del Anexo~C. Coincidieron en el 95.3\,% de las respuestas, con un coeficiente kappa de Cohen de 0.85, que corresponde a un acuerdo casi perfecto (Landis y Koch, 1977) y supera el mínimo de 0.61 fijado en el protocolo. Los 91 desacuerdos se resolvieron por consenso, y los indicadores se calcularon con la calificación consolidada.
+Dos evaluadores calificaron por separado las 1605 respuestas de la evaluación final, con la ficha y los criterios del Anexo~C. Coincidieron en el 95.6\,% de las respuestas, con un coeficiente kappa de Cohen de 0.83, que corresponde a un acuerdo casi perfecto (Landis y Koch, 1977) y supera el mínimo de 0.61 fijado en el protocolo. Los 71 desacuerdos se resolvieron por consenso, y los indicadores se calcularon con la calificación consolidada.
 
 ```latex
 \begin{table}[!htbp]
@@ -3533,21 +3536,21 @@ Dos evaluadores calificaron por separado las 1945 respuestas de la evaluación f
 \hline
 \textbf{Tipo de consulta} & \textbf{Consultas} & \textbf{Resueltas (media)} & \textbf{DE entre ejec. (pp)} \\
 \hline
-Disponibilidad & 106 & 82.5\,\% & 3.9 \\
-Características & 69 & 85.2\,\% & 2.8 \\
-Precio & 78 & 86.9\,\% & 4.0 \\
-Recomendación & 37 & 69.2\,\% & 6.2 \\
-Consulta con imagen & 99 & 71.1\,\% & 2.1 \\
-\textbf{Todas (D3.1)} & \textbf{389} & \textbf{79.7\,\%} & \textbf{1.1} \\
+Disponibilidad & 210 & 84.2\,\% & 2.4 \\
+Características & 40 & 83.0\,\% & 4.5 \\
+Precio & 57 & 87.7\,\% & 4.1 \\
+Recomendación & 2 & 80.0\,\% & 27.4 \\
+Consulta con imagen & 12 & 71.7\,\% & 7.5 \\
+\textbf{Todas (D3.1)} & \textbf{321} & \textbf{84.2\,\%} & \textbf{1.8} \\
 \hline
 \end{tabular}
 \notatab{Media de las cinco ejecuciones; DE = desviación estándar entre ejecuciones, en puntos porcentuales; pp = puntos porcentuales. La fila de consultas con imagen corresponde a D3.2.}{Elaboración propia con datos ilustrativos.}
 \end{table}
 ```
 
-El PMV resolvió sin intervención humana el 79.7\,% de las consultas (D3.1), con una variación de 1.1 puntos entre ejecuciones. Las consultas de precio y de características fueron las mejor resueltas, porque su respuesta está escrita en la ficha del producto. Las de recomendación fueron las más difíciles (69.2\,%): en ellas el cliente describe una ocasión o un gusto, y el agente debe elegir entre varios productos parecidos. Las consultas con imagen se resolvieron en el 71.1\,% de los casos (D3.2).
+El PMV resolvió sin intervención humana el 84.2\,% de las consultas (D3.1), con una variación de 1.8 puntos entre ejecuciones. Las consultas de precio fueron las mejor resueltas (87.7\,%), porque su respuesta está escrita en la ficha del producto. Las de recomendación son solo 2 en el subconjunto de evaluación, por lo que su resultado (80.0\,%) varía mucho de una ejecución a otra. Las consultas con imagen se resolvieron en el 71.7\,% de los casos (D3.2); con 12 consultas, este valor tiene un margen de error amplio, que se reduce al completar el subconjunto de consultas con imagen (sección~\ref{subsec:caracterizacion}).
 
-Para medir la ganancia multimodal, las 99 consultas con imagen se repitieron cinco veces con el componente de visión desactivado. Sin visión, el agente solo conoce el texto que acompaña la foto, que suele ser una pregunta genérica como «¿tienen algo así?», y resolvió el 33.1\,% de esas consultas. La ganancia fue D3.3 $= 71.1 - 33.1 = 38.0$ puntos porcentuales, con una desviación estándar de 5.5 puntos entre ejecuciones (Figura~\ref{fig:d3}).
+Para medir la ganancia multimodal, las 12 consultas con imagen se repitieron cinco veces con el componente de visión desactivado. Sin visión, el agente solo conoce el texto que acompaña la foto, que suele ser una pregunta genérica como «¿tienen algo así?», y resolvió el 35.0\,% de esas consultas. La ganancia fue D3.3 $= 71.7 - 35.0 = 36.7$ puntos porcentuales, con una desviación estándar de 7.5 puntos entre ejecuciones (Figura~\ref{fig:d3}).
 
 ```latex
 \begin{figure}[!htbp]
@@ -3555,24 +3558,24 @@ Para medir la ganancia multimodal, las 99 consultas con imagen se repitieron cin
 \caption{Consultas resueltas por tipo de consulta y efecto del componente de visión}
 \label{fig:d3}
 \begin{tikzpicture}
-\fill[capaaplicacion!80!black] (0,0.0) rectangle (7.42,0.5);
+\fill[capaaplicacion!80!black] (0,0.0) rectangle (7.58,0.5);
 \node[anchor=east, font=\sffamily\scriptsize, text=tinta] at (-0.1,0.25) {Disponibilidad};
-\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=tinta] at (7.50,0.25) {82.5\,\%};
-\fill[capaaplicacion!80!black] (0,-0.75) rectangle (7.67,-0.25);
+\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=tinta] at (7.66,0.25) {84.2\,\%};
+\fill[capaaplicacion!80!black] (0,-0.75) rectangle (7.47,-0.25);
 \node[anchor=east, font=\sffamily\scriptsize, text=tinta] at (-0.1,-0.5) {Características};
-\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=tinta] at (7.75,-0.5) {85.2\,\%};
-\fill[capaaplicacion!80!black] (0,-1.5) rectangle (7.82,-1.0);
+\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=tinta] at (7.55,-0.5) {83.0\,\%};
+\fill[capaaplicacion!80!black] (0,-1.5) rectangle (7.89,-1.0);
 \node[anchor=east, font=\sffamily\scriptsize, text=tinta] at (-0.1,-1.25) {Precio};
-\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=tinta] at (7.90,-1.25) {86.9\,\%};
-\fill[capaaplicacion!80!black] (0,-2.25) rectangle (6.23,-1.75);
+\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=tinta] at (7.97,-1.25) {87.7\,\%};
+\fill[capaaplicacion!80!black] (0,-2.25) rectangle (7.20,-1.75);
 \node[anchor=east, font=\sffamily\scriptsize, text=tinta] at (-0.1,-2.0) {Recomendación};
-\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=tinta] at (6.31,-2.0) {69.2\,\%};
-\fill[capaia!60!orange] (0,-3.0) rectangle (6.40,-2.5);
+\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=tinta] at (7.28,-2.0) {80.0\,\%};
+\fill[capaia!60!orange] (0,-3.0) rectangle (6.45,-2.5);
 \node[anchor=east, font=\sffamily\scriptsize, text=tinta] at (-0.1,-2.75) {Imagen con visión};
-\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=tinta] at (6.48,-2.75) {71.1\,\%};
-\fill[black!25] (0,-3.75) rectangle (2.98,-3.25);
+\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=tinta] at (6.53,-2.75) {71.7\,\%};
+\fill[black!25] (0,-3.75) rectangle (3.15,-3.25);
 \node[anchor=east, font=\sffamily\scriptsize, text=tinta] at (-0.1,-3.5) {Imagen sin visión};
-\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=tinta] at (3.06,-3.5) {33.1\,\%};
+\node[anchor=west, font=\sffamily\scriptsize\bfseries, text=tinta] at (3.23,-3.5) {35.0\,\%};
 \draw[black!40] (0,-3.95) -- (0,0.7);
 \draw[guinda, dashed, line width=0.8pt] (5.85,-4.0) -- (5.85,0.75) node[above, font=\sffamily\scriptsize, text=guinda] {Criterio: 65\,\%};
 \foreach \x/\t in {0/0, 2.25/25, 4.5/50, 6.75/75, 9/100} \node[font=\sffamily\tiny, text=black!60] at (\x,-4.2) {\t};
@@ -3589,26 +3592,26 @@ Para medir la ganancia multimodal, las 99 consultas con imagen se repitieron cin
 \hline
 \textbf{Código} & \textbf{Criterio incumplido} & \textbf{Respuestas} & \textbf{\%} \\
 \hline
-E1 & Dato que no coincide con el catálogo (precio, stock, talla, color o característica) & 104 & 26.3 \\
-E2 & No responde lo que el cliente preguntó, aunque los datos sean correctos & 122 & 30.9 \\
-E3 & Menciona un producto, una variante o una política que no existe & 29 & 7.3 \\
-E4 & Deriva al dueño una consulta que la información del catálogo permitía resolver & 67 & 17.0 \\
-E5 & Con imagen: ofrece productos que no se parecen a la foto & 73 & 18.5 \\
- & \textbf{Total de respuestas incorrectas} & \textbf{395} & \textbf{100.0} \\
+E1 & Dato que no coincide con el catálogo (precio, stock, talla, color o característica) & 76 & 29.9 \\
+E2 & No responde lo que el cliente preguntó, aunque los datos sean correctos & 98 & 38.6 \\
+E3 & Menciona un producto, una variante o una política que no existe & 22 & 8.7 \\
+E4 & Deriva al dueño una consulta que la información del catálogo permitía resolver & 47 & 18.5 \\
+E5 & Con imagen: ofrece productos que no se parecen a la foto & 11 & 4.3 \\
+ & \textbf{Total de respuestas incorrectas} & \textbf{254} & \textbf{100.0} \\
 \hline
 \end{tabular}
 \notatab{Criterios de la Tabla~\ref{tab:criterios_respuesta}. Cada respuesta incorrecta se asignó al primer criterio que incumplía.}{Elaboración propia con datos ilustrativos.}
 \end{table}
 ```
 
-El error más frecuente fue no responder lo que el cliente preguntó (E2), sobre todo en consultas de recomendación con varias condiciones. Los errores de dato (E1) se concentraron en variantes con precio propio. Las respuestas con productos inexistentes (E3) fueron las menos frecuentes (7.3\,% de los errores), lo que indica que la restricción de responder solo con las fichas recuperadas limita las alucinaciones.
+El error más frecuente fue no responder lo que el cliente preguntó (E2), sobre todo en consultas de disponibilidad que preguntaban por varias tallas o colores a la vez. Los errores de dato (E1) se concentraron en variantes con precio propio. Las respuestas con productos inexistentes (E3) fueron las menos frecuentes (8.7\,% de los errores), lo que indica que la restricción de responder solo con las fichas recuperadas limita las alucinaciones.
 
 ```latex
 %------------------------------------------------------------------------------
 ```
 ## Resultados de la prueba de usabilidad (D2)
 
-La completitud funcional del módulo de personalización (D2.1) fue de 100\,%, porque los cuatro parámetros requeridos se configuran desde el panel sin escribir código (sección~\ref{sec:verificacion}). La prueba de usabilidad se aplicó a los seis dueños de M1, cada uno con un teléfono móvil o una computadora y el panel del PMV. Cada participante realizó cinco tareas sin ayuda, se registraron su éxito, sus errores y su tiempo, y al terminar respondió el cuestionario SUS (Anexo~F).
+La completitud funcional del módulo de personalización (D2.1) fue de 100\,%, porque los cuatro parámetros requeridos se configuran desde el panel sin escribir código (sección~\ref{sec:verificacion}). La prueba de usabilidad se aplicó a los cinco dueños de M1, cada uno con un teléfono móvil o una computadora y el panel del PMV. Cada participante realizó cinco tareas sin ayuda, se registraron su éxito, sus errores y su tiempo, y al terminar respondió el cuestionario SUS (Anexo~F).
 
 ```latex
 \begin{table}[!htbp]
@@ -3620,11 +3623,11 @@ La completitud funcional del módulo de personalización (D2.1) fue de 100\,%, p
 \hline
 \textbf{Tarea} & \textbf{Descripción} & \textbf{Completada sin ayuda} \\
 \hline
-T1 & Registrar el negocio & 6 de 6 \\
-T2 & Agregar un producto desde una foto & 6 de 6 \\
-T3 & Registrar variantes y stock & 4 de 6 \\
-T4 & Configurar políticas y tono & 6 de 6 \\
-T5 & Probar el asistente & 6 de 6 \\
+T1 & Registrar el negocio & 5 de 5 \\
+T2 & Agregar un producto desde una foto & 5 de 5 \\
+T3 & Registrar variantes y stock & 5 de 5 \\
+T4 & Configurar políticas y tono & 5 de 5 \\
+T5 & Probar el asistente & 5 de 5 \\
 \hline
 \end{tabular}
 \notatab{T2 a T4 corresponden al catálogo y la configuración; T5, a la prueba del agente desde el panel.}{Elaboración propia con datos ilustrativos.}
@@ -3639,22 +3642,21 @@ T5 & Probar el asistente & 6 de 6 \\
 \hline
 \textbf{Participante} & \textbf{Negocio} & \textbf{Tareas (D2.2)} & \textbf{Errores (D2.3)} & \textbf{Tiempo, min (D2.4)} & \textbf{SUS (D2.5)} \\
 \hline
-P1 & N1 & 5 de 5 & 1 & 17.2 & 85.0 \\
-P2 & N2 & 4 de 5 & 5 & 12.5 & 80.0 \\
-P3 & N3 & 5 de 5 & 3 & 13.1 & 82.5 \\
-P4 & N4 & 5 de 5 & 0 & 12.0 & 87.5 \\
-P5 & N5 & 4 de 5 & 0 & 19.3 & 77.5 \\
-P6 & N6 & 5 de 5 & 1 & 15.3 & 85.0 \\
-\textbf{Media} &  & \textbf{93.3\,\%} & \textbf{1.67} & \textbf{14.9} & \textbf{82.9} \\
+P1 & N1 & 5 de 5 & 1 & 20.1 & 82.5 \\
+P2 & N2 & 5 de 5 & 2 & 19.2 & 80.0 \\
+P3 & N3 & 5 de 5 & 4 & 14.3 & 90.0 \\
+P4 & N4 & 5 de 5 & 1 & 10.9 & 80.0 \\
+P5 & N5 & 5 de 5 & 1 & 15.9 & 77.5 \\
+\textbf{Media} &  & \textbf{100.0\,\%} & \textbf{1.80} & \textbf{16.1} & \textbf{82.0} \\
 \hline
 \end{tabular}
-\notatab{La fila de medias presenta D2.2 como porcentaje de las 30 tareas intentadas, D2.3 como errores por participante, D2.4 como tiempo medio de la configuración completa (DE = 2.9 min) y D2.5 como puntaje SUS medio (DE = 3.7).}{Elaboración propia con datos ilustrativos.}
+\notatab{La fila de medias presenta D2.2 como porcentaje de las 25 tareas intentadas, D2.3 como errores por participante, D2.4 como tiempo medio de la configuración completa (DE = 3.7 min) y D2.5 como puntaje SUS medio (DE = 4.8).}{Elaboración propia con datos ilustrativos.}
 \end{table}
 ```
 
-Los participantes completaron sin ayuda el 93.3\,% de las tareas (D2.2). Las dos tareas no completadas fueron el registro de variantes y stock: ambos participantes dudaron entre editar la variante o crear un producto nuevo, lo que sugiere aclarar esa pantalla. El promedio fue de 1.67 errores por participante (D2.3), concentrados en el alta desde una foto, donde algunos intentaron guardar sin poner el precio. La configuración completa tomó 14.9 minutos en promedio (D2.4).
+Todos los participantes completaron sin ayuda las cinco tareas (D2.2 = 100\,%), aunque algunos dudaron entre editar una variante o crear un producto nuevo, lo que sugiere aclarar esa pantalla. El promedio fue de 1.80 errores por participante (D2.3), concentrados en el alta desde una foto, donde algunos intentaron guardar sin poner el precio. La configuración completa tomó 16.1 minutos en promedio (D2.4).
 
-El panel obtuvo un puntaje SUS medio de 82.9 (D2.5), con valores entre 77.5 y 87.5, por encima del promedio de referencia de 68 puntos (Sauro y Lewis, 2016). Con seis participantes, el resultado describe a los dueños de M1 y no permite generalizar a todos los microemprendimientos; por eso se informa también el puntaje de cada uno.
+El panel obtuvo un puntaje SUS medio de 82.0 (D2.5), con valores entre 77.5 y 90.0, por encima del promedio de referencia de 68 puntos (Sauro y Lewis, 2016). Con cinco participantes, el resultado describe a los dueños de M1 y no permite generalizar a todos los microemprendimientos; por eso se informa también el puntaje de cada uno.
 
 ```latex
 %------------------------------------------------------------------------------
@@ -3675,11 +3677,11 @@ Cinco especialistas evaluaron la especificación de la plataforma con la ficha d
 \hline
 \textbf{Código} & \textbf{Especialidad} & \textbf{Experiencia} \\
 \hline
-E1 & Arquitectura de software & 12 años \\
-E2 & Inteligencia artificial & 8 años \\
-E3 & Comercio electrónico & 10 años \\
-E4 & Ingeniería de software & 15 años \\
-E5 & Ciencia de datos & 7 años \\
+X1 & Arquitectura de software & 12 años \\
+X2 & Inteligencia artificial & 8 años \\
+X3 & Comercio electrónico & 10 años \\
+X4 & Ingeniería de software & 15 años \\
+X5 & Ciencia de datos & 7 años \\
 \hline
 \end{tabular}
 \notatab{Los datos personales de los expertos no se publican; su nombre y su firma constan en las fichas originales.}{Elaboración propia con datos ilustrativos.}
@@ -3694,23 +3696,23 @@ E5 & Ciencia de datos & 7 años \\
 \hline
 \textbf{Elemento del diseño} & \textbf{Pertinencia} & \textbf{Coherencia} & \textbf{Suficiencia} & \textbf{Factibilidad} \\
 \hline
-Arquitectura en capas & 0.93 & 0.93 & 0.93 & 0.80 \\
-Pila tecnológica & 0.80 & 0.93 & 0.93 & 0.93 \\
-Interfaces entre componentes & 0.93 & 0.87 & 0.87 & 0.80 \\
-Modelo de datos & 1.00 & 0.93 & 0.93 & 0.93 \\
-Motor conversacional con RAG & 0.80 & 1.00 & 0.80 & 0.87 \\
-Módulo de personalización & 0.87 & 0.93 & 0.87 & 0.87 \\
-Componente multimodal & 1.00 & 0.87 & 0.87 & 0.87 \\
-Canales y despliegue & 0.87 & 0.87 & 0.87 & 0.93 \\
-Cobertura de los requisitos funcionales & 0.93 & 0.80 & 0.80 & 0.93 \\
-\textbf{Media por criterio} & \textbf{0.90} & \textbf{0.90} & \textbf{0.87} & \textbf{0.88} \\
+Arquitectura en capas & 0.87 & 0.93 & 0.87 & 0.93 \\
+Pila tecnológica & 0.93 & 0.93 & 0.93 & 1.00 \\
+Interfaces entre componentes & 0.80 & 1.00 & 0.87 & 0.93 \\
+Modelo de datos & 0.80 & 0.87 & 0.87 & 0.93 \\
+Motor conversacional con RAG & 0.87 & 0.93 & 0.87 & 0.80 \\
+Módulo de personalización & 1.00 & 0.87 & 0.93 & 0.87 \\
+Componente multimodal & 0.87 & 0.80 & 1.00 & 0.93 \\
+Canales y despliegue & 0.93 & 0.93 & 0.80 & 0.93 \\
+Cobertura de los requisitos funcionales & 0.93 & 1.00 & 0.87 & 0.87 \\
+\textbf{Media por criterio} & \textbf{0.89} & \textbf{0.92} & \textbf{0.89} & \textbf{0.91} \\
 \hline
 \end{tabular}
 \notatab{$V = S/[n(c-1)]$, con $n = 5$ expertos y $c = 4$ categorías; un valor de 0.80 o más indica validez (Escurra, 1988).}{Elaboración propia con datos ilustrativos.}
 \end{table}
 ```
 
-Todos los coeficientes fueron iguales o superiores a 0.80, el menor fue de 0.80, y las medias por criterio estuvieron entre 0.87 y 0.90. La suficiencia obtuvo la media más baja: dos expertos observaron que la especificación no detalla cómo escalar la plataforma a más de un servidor, observación que se recoge entre los riesgos de la evaluación ATAM.
+Todos los coeficientes fueron iguales o superiores a 0.80, el menor fue de 0.80, y las medias por criterio estuvieron entre 0.89 y 0.92. La suficiencia obtuvo la media más baja: dos expertos observaron que la especificación no detalla cómo escalar la plataforma a más de un servidor, observación que se recoge entre los riesgos de la evaluación ATAM.
 
 ### Escenarios de calidad y riesgos arquitectónicos
 
@@ -3726,11 +3728,11 @@ Los escenarios de calidad de la Tabla~\ref{tab:escenarios} se evaluaron con la p
 \hline
 \textbf{Escenario} & \textbf{Prioridad} & \textbf{Resultado en el PMV} & \textbf{Satisfecho} \\
 \hline
-RC01 Eficiencia temporal & (A, M) & 1.72 s de media; máximo 4.65 s & Sí \\
-RC02 Capacidad & (A, A) & 13.33 conversaciones frente a una demanda de 1.98 & Sí \\
-RC03 Costo & (A, M) & S/ 0.0089 frente a S/ 0.621 por conversación & Sí \\
+RC01 Eficiencia temporal & (A, M) & 1.37 s de media; máximo 3.52 s & Sí \\
+RC02 Capacidad & (A, A) & 13.33 conversaciones frente a una demanda de 2.60 & Sí \\
+RC03 Costo & (A, M) & S/ 0.0090 frente a S/ 0.690 por conversación & Sí \\
 RC04 Modificabilidad & (A, M) & 6 de 6 componentes reemplazables (D1.2) & Sí \\
-RC05 Usabilidad & (A, M) & SUS de 82.9 & Sí \\
+RC05 Usabilidad & (A, M) & SUS de 82.0 & Sí \\
 RC06 Reproducibilidad & (M, B) & 100\,\% de las respuestas con huella de la configuración & Sí \\
 RC07 Protección de datos & (A, B) & Acceso entre negocios denegado; seudónimo en Telegram & Sí \\
 \hline
@@ -3779,17 +3781,17 @@ La Tabla~\ref{tab:cumplimiento} reúne los resultados de los dieciséis indicado
 \hline
 D1.1 & Completitud funcional de la arquitectura & 100\,\% & 100\,\% & Sí \\
 D1.2 & Acoplamiento de componentes & 100\,\% & 100\,\% & Sí \\
-D1.3 & Tiempo medio de respuesta & $\leq$ 10 s & 1.72 s & Sí \\
-D1.4 & Capacidad de acceso simultáneo & $\geq$ 1.98 & 13.33 & Sí \\
-D1.5 & Costo por conversación & < S/ 0.621 & S/ 0.0089 & Sí \\
+D1.3 & Tiempo medio de respuesta & $\leq$ 10 s & 1.37 s & Sí \\
+D1.4 & Capacidad de acceso simultáneo & $\geq$ 2.60 & 13.33 & Sí \\
+D1.5 & Costo por conversación & < S/ 0.690 & S/ 0.0090 & Sí \\
 D2.1 & Completitud del módulo de personalización & 100\,\% & 100\,\% & Sí \\
-D2.2 & Tareas completadas sin ayuda & Referencia & 93.3\,\% & --- \\
-D2.3 & Errores por participante & Referencia & 1.67 & --- \\
-D2.4 & Tiempo de configuración & Referencia & 14.9 min & --- \\
-D2.5 & Usabilidad percibida (SUS) & $\geq$ 68 & 82.9 & Sí \\
-D3.1 & Consultas resueltas sin intervención & $\geq$ 65\,\% & 79.7\,\% & Sí \\
-D3.2 & Consultas con imagen resueltas & $\geq$ 65\,\% & 71.1\,\% & Sí \\
-D3.3 & Ganancia frente a solo texto & > 0 pp & 38.0 pp & Sí \\
+D2.2 & Tareas completadas sin ayuda & Referencia & 100.0\,\% & --- \\
+D2.3 & Errores por participante & Referencia & 1.80 & --- \\
+D2.4 & Tiempo de configuración & Referencia & 16.1 min & --- \\
+D2.5 & Usabilidad percibida (SUS) & $\geq$ 68 & 82.0 & Sí \\
+D3.1 & Consultas resueltas sin intervención & $\geq$ 65\,\% & 84.2\,\% & Sí \\
+D3.2 & Consultas con imagen resueltas & $\geq$ 65\,\% & 71.7\,\% & Sí \\
+D3.3 & Ganancia frente a solo texto & > 0 pp & 36.7 pp & Sí \\
 D4.1 & V de Aiken por criterio & $\geq$ 0.80 & 0.80 (mínimo) & Sí \\
 D4.2 & Escenarios de importancia alta satisfechos & 100\,\% & 100\,\% & Sí \\
 D4.3 & Riesgos arquitectónicos identificados & Documentar & 3 & --- \\
@@ -3799,15 +3801,15 @@ D4.3 & Riesgos arquitectónicos identificados & Documentar & 3 & --- \\
 \end{table}
 ```
 
-Con estos resultados se responden los problemas específicos de la investigación. En el primero, la arquitectura en capas, implementada en el PMV, integró el motor conversacional con RAG y el componente de visión con un tiempo medio de 1.72 segundos, una capacidad de 13.33 conversaciones simultáneas y un costo de S/~0.0089 por conversación en un servidor de US\$~9 al mes, lo que la hace eficiente y desplegable con recursos limitados (D1). El módulo de personalización, objeto del segundo problema, permitió a los dueños configurar su negocio sin conocimientos técnicos: completaron el 93.3\,% de las tareas y calificaron el panel con 82.9 puntos SUS (D2). En cuanto al tercero, el componente multimodal, con la fusión de la ruta visual y la textual, resolvió el 71.1\,% de las consultas con imagen, 38.0 puntos más que la versión solo textual (D3.3). Por último, la plataforma se validó mediante pruebas sobre el PMV, el juicio de expertos y los escenarios de calidad, con todos los criterios cumplidos (D4).
+Con estos resultados se responden los problemas específicos de la investigación. En el primero, la arquitectura en capas, implementada en el PMV, integró el motor conversacional con RAG y el componente de visión con un tiempo medio de 1.37 segundos, una capacidad de 13.33 conversaciones simultáneas y un costo de S/~0.0090 por conversación en un servidor de US\$~9 al mes, lo que la hace eficiente y desplegable con recursos limitados (D1). El módulo de personalización, objeto del segundo problema, permitió a los dueños configurar su negocio sin conocimientos técnicos: completaron el 100.0\,% de las tareas y calificaron el panel con 82.0 puntos SUS (D2). En cuanto al tercero, el componente multimodal, con la fusión de la ruta visual y la textual, resolvió el 71.7\,% de las consultas con imagen, 36.7 puntos más que la versión solo textual (D3.3). Por último, la plataforma se validó mediante pruebas sobre el PMV, el juicio de expertos y los escenarios de calidad, con todos los criterios cumplidos (D4).
 
 ### Contraste con los antecedentes revisados
 
-El tiempo medio de 1.72 segundos es comparable a la latencia de 1.9 segundos del sistema de búsqueda multimodal con RAG de Jadav (2025), aunque aquí incluye el análisis de la foto del cliente. La proporción de consultas con imagen resueltas, 71.1\,%, supera la tasa de éxito de 65\,% que alcanzó el sistema de búsqueda conversacional de moda de Vy et al. (2025), si bien ese estudio medía el éxito en conversaciones de varios turnos y este, en una sola respuesta. La ganancia de la fusión frente a la sola modalidad textual coincide con lo reportado por Balachandran y Masum (2025a), y en este caso es mayor porque las consultas reales con foto suelen acompañarse de un texto que no describe el producto. Por último, el puntaje SUS de 82.9 se ubica en el mismo rango que el de las plataformas de creación de chatbots revisadas, que superaron los 68 puntos, aunque con muestras igualmente pequeñas.
+El tiempo medio de 1.37 segundos es comparable a la latencia de 1.9 segundos del sistema de búsqueda multimodal con RAG de Jadav (2025), aunque aquí incluye el análisis de la foto del cliente. La proporción de consultas con imagen resueltas, 71.7\,%, supera la tasa de éxito de 65\,% que alcanzó el sistema de búsqueda conversacional de moda de Vy et al. (2025), si bien ese estudio medía el éxito en conversaciones de varios turnos y este, en una sola respuesta. La ganancia de la fusión frente a la sola modalidad textual coincide con lo reportado por Balachandran y Masum (2025a), y en este caso es mayor porque las consultas reales con foto suelen acompañarse de un texto que no describe el producto. Por último, el puntaje SUS de 82.0 se ubica en el mismo rango que el de las plataformas de creación de chatbots revisadas, que superaron los 68 puntos, aunque con muestras igualmente pequeñas.
 
 ### Limitaciones del estudio
 
-Los resultados provienen de seis microemprendimientos de Lima de rubros con alto componente visual y de un catálogo por negocio; otros rubros o catálogos más grandes podrían obtener resultados distintos. La evaluación se realizó en un entorno controlado, con consultas reales pero respondidas por el PMV fuera de la conversación original, de modo que no mide el efecto sobre las ventas. El tiempo y el costo dependen de la API del proveedor del modelo, cuya latencia y cuyos precios pueden cambiar. La prueba de usabilidad, con seis participantes, describe a los dueños de M1 y no permite generalizar a la población.
+Los resultados provienen de cinco microemprendimientos de Lima que venden prendas y peluches por Facebook Marketplace y WhatsApp, con un catálogo de seis productos principales por negocio; otros rubros, canales o catálogos más grandes podrían obtener resultados distintos. Las consultas con fotografía fueron escasas en los historiales de Marketplace, por lo que el subconjunto de consultas con imagen depende de los historiales de WhatsApp de los mismos negocios. La evaluación se realizó en un entorno controlado, con consultas reales pero respondidas por el PMV fuera de la conversación original, de modo que no mide el efecto sobre las ventas. El tiempo y el costo dependen de la API del proveedor del modelo, cuya latencia y cuyos precios pueden cambiar. La prueba de usabilidad, con seis participantes, describe a los dueños de M1 y no permite generalizar a la población.
 
 La revisión de la literatura que sustenta los antecedentes se informó con el diagrama de flujo de PRISMA 2020 (Page et al., 2021), pero no aplicó todos los elementos de una revisión sistemática, y la lectura del texto completo se limitó a los estudios más cercanos a la propuesta; por ello, los antecedentes no reúnen la totalidad de los 198 estudios elegibles.
 
@@ -4067,7 +4069,7 @@ Yin, S., Fu, C., Zhao, S., Li, K., Sun, X., Xu, T., y Chen, E. (2024). A survey 
 
 \textbf{Objetivo.} Caracterizar el proceso actual de atención al cliente de los microemprendimientos de M1 y obtener los requisitos de la plataforma, la demanda de conversaciones y el tiempo de atención manual que usan los criterios de D1.4 y D1.5.
 
-\textbf{Participantes y modalidad.} El dueño o la persona que atiende las ventas de cada microemprendimiento de M1. Entrevista individual, presencial o por videollamada, de 40 a 50 minutos, en octubre y noviembre de 2026.
+\textbf{Participantes y modalidad.} El dueño o la persona que atiende las ventas de cada microemprendimiento de M1. Entrevista individual, presencial o por videollamada, de 40 a 50 minutos, en noviembre de 2026.
 
 \textbf{Consentimiento informado.} Antes de iniciar, el entrevistador explica y el participante acepta, de forma verbal registrada o por escrito, lo siguiente:
 ```
