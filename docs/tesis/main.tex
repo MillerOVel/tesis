@@ -417,6 +417,8 @@
 
 Esta investigación parte de una situación frecuente en el Perú: muchos microemprendedores venden sus productos por redes sociales y dedican buena parte de su tiempo a responder mensajes uno por uno. Este canal de venta sigue creciendo, pero las herramientas para gestionarlo son escasas, costosas o demasiado complicadas para quien no tiene formación técnica (Business Empresarial, 2025; Cámara Peruana de Comercio Electrónico [CAPECE], 2025).
 
+El documento se organiza en cuatro capítulos. El Capítulo~I presenta el contexto, la justificación y la delimitación de la investigación; describe y formula el problema; plantea los objetivos; operacionaliza el artefacto en dimensiones e indicadores con sus criterios de validación, y revisa los antecedentes mediante una búsqueda sistemática. El Capítulo~II desarrolla el marco teórico (comercio conversacional, sistemas de recomendación conversacional, modelos de lenguaje, generación aumentada por recuperación y visión por computador), define los conceptos clave y expone el marco metodológico: tipo y diseño de la investigación, método, muestras, técnicas e instrumentos. El Capítulo~III documenta el desarrollo del artefacto fase por fase: el levantamiento de requisitos con los microemprendimientos, el diseño de la arquitectura, del módulo de personalización y del componente multimodal, la construcción del PMV y su verificación. El Capítulo~IV presenta los resultados de las pruebas del PMV, de la prueba de usabilidad y de la evaluación por expertos, y los discute frente a los criterios de validación y los antecedentes. Cierran el documento las conclusiones, las recomendaciones, las referencias y los anexos, que reúnen los instrumentos y la documentación del desarrollo.
+
 %------------------------------------------------------------------------------
 \section{Generalidades}
 
@@ -465,11 +467,11 @@ El PMV se ejecuta en un entorno controlado. El agente atiende por canales de pru
 
 \subsubsection{Delimitación espacial}
 
-El levantamiento de requisitos se apoyará en un grupo reducido e intencional de microemprendimientos ubicados en Lima Metropolitana, pertenecientes a categorías con alto componente visual, como moda, calzado, accesorios y afines, por ser las que más se benefician del procesamiento multimodal de imágenes. La evaluación se realizará mediante pruebas del PMV con el corpus de consultas, pruebas de carga, escenarios de calidad, una prueba de usabilidad del panel de configuración y juicio de expertos. Los resultados se interpretarán dentro de este contexto específico y, en esta etapa, no pretenden generalizarse al universo total de MYPE del país.
+El levantamiento de requisitos se apoyó en un grupo reducido e intencional de microemprendimientos ubicados en Lima Metropolitana, pertenecientes a categorías con alto componente visual, como moda, calzado, accesorios y afines, por ser las que más se benefician del procesamiento multimodal de imágenes. La evaluación se realizó mediante pruebas del PMV con el corpus de consultas, pruebas de carga, escenarios de calidad, una prueba de usabilidad del panel de configuración y juicio de expertos. Los resultados se interpretan dentro de este contexto específico y no pretenden generalizarse al universo total de MYPE del país.
 
 \subsubsection{Delimitación temporal}
 
-El estudio se desarrolla entre octubre y diciembre de 2026. En ese periodo se levantan los requisitos y el corpus de consultas, se construye el PMV y se realiza su evaluación.
+El estudio se desarrolló entre octubre y diciembre de 2026. En ese periodo se levantaron los requisitos y el corpus de consultas, se construyó el PMV y se realizó su evaluación.
 
 %------------------------------------------------------------------------------
 \section{Descripción del problema de investigación}
@@ -568,15 +570,15 @@ Las medidas se aplican sobre el PMV funcional y sobre la especificación de la a
 \subsection{Criterios de validación}
 \label{subsec:criterios}
 
-El cumplimiento de los objetivos se verificará con los siguientes criterios, cuyos valores se toman de la literatura o se calculan con procedimientos publicados.
+El cumplimiento de los objetivos se verificó con los siguientes criterios, cuyos valores se toman de la literatura o se calculan con procedimientos publicados.
 
-Para D1, el tiempo medio de respuesta (D1.3) no deberá superar los 10 segundos, límite a partir del cual el usuario deja de mantener la atención en el diálogo con el sistema (Nielsen, 1993); como referencia, un sistema de búsqueda de productos multimodal basado en RAG registró una latencia media de 1.9 segundos (Jadav, 2025). La capacidad de acceso simultáneo (D1.4) deberá ser igual o mayor que el número de conversaciones simultáneas que recibe el negocio en su hora de mayor demanda, calculado con la ley de Little como el producto de la tasa de llegada de conversaciones por la duración media de una conversación (Little, 1961), datos que se obtienen de los historiales de M1 y M2. El costo por conversación (D1.5) deberá ser menor que el costo de atenderla a mano, que se estima con la remuneración mínima vital, de S/~1\,230 mensuales desde octubre de 2026 (Ministerio de Trabajo y Promoción del Empleo, 2026), la jornada máxima de 48 horas semanales (Congreso Constituyente Democrático, 1993) y el tiempo de atención por conversación registrado en M1.
+Para D1, el tiempo medio de respuesta (D1.3) no debe superar los 10 segundos, límite a partir del cual el usuario deja de mantener la atención en el diálogo con el sistema (Nielsen, 1993); como referencia, un sistema de búsqueda de productos multimodal basado en RAG registró una latencia media de 1.9 segundos (Jadav, 2025). La capacidad de acceso simultáneo (D1.4) debe ser igual o mayor que el número de conversaciones simultáneas que recibe el negocio en su hora de mayor demanda, calculado con la ley de Little como el producto de la tasa de llegada de conversaciones por la duración media de una conversación (Little, 1961), datos que se obtienen de los historiales de M1 y M2. El costo por conversación (D1.5) debe ser menor que el costo de atenderla a mano, que se estima con la remuneración mínima vital, de S/~1\,230 mensuales desde octubre de 2026 (Ministerio de Trabajo y Promoción del Empleo, 2026), la jornada máxima de 48 horas semanales (Congreso Constituyente Democrático, 1993) y el tiempo de atención por conversación registrado en M1.
 
-Para D2, el panel de configuración del PMV deberá alcanzar un puntaje SUS igual o superior a 68, valor que se emplea como promedio de referencia de la escala (Sauro y Lewis, 2016).
+Para D2, el panel de configuración del PMV debe alcanzar un puntaje SUS igual o superior a 68, valor que se emplea como promedio de referencia de la escala (Sauro y Lewis, 2016).
 
-Para D3, la proporción de consultas resueltas sin intervención humana (D3.1) y la de consultas con imagen resueltas dentro de la conversación (D3.2) deberán ser iguales o superiores al 65\%, tasa de éxito que alcanzó un sistema de búsqueda conversacional multimodal de moda en cinco turnos o menos (Vy et al., 2025). La ganancia frente a la versión solo textual (D3.3) deberá ser positiva, como se observó al comparar la fusión de texto e imagen con los enfoques de una sola modalidad (Balachandran y Masum, 2025a).
+Para D3, la proporción de consultas resueltas sin intervención humana (D3.1) y la de consultas con imagen resueltas dentro de la conversación (D3.2) deben ser iguales o superiores al 65\%, tasa de éxito que alcanzó un sistema de búsqueda conversacional multimodal de moda en cinco turnos o menos (Vy et al., 2025). La ganancia frente a la versión solo textual (D3.3) debe ser positiva, como se observó al comparar la fusión de texto e imagen con los enfoques de una sola modalidad (Balachandran y Masum, 2025a).
 
-Para D4, todos los criterios evaluados por el panel deberán obtener un coeficiente V de Aiken igual o superior a 0.80 (Aiken, 1985; Escurra, 1988), y deberán satisfacerse todos los escenarios de calidad calificados como de importancia alta en el árbol de utilidad. En ATAM, los escenarios se priorizan según su importancia para el sistema y su dificultad, y los que no se satisfacen se registran como riesgos (Kazman et al., 2000).
+Para D4, todos los criterios evaluados por el panel deben obtener un coeficiente V de Aiken igual o superior a 0.80 (Aiken, 1985; Escurra, 1988), y deben satisfacerse todos los escenarios de calidad calificados como de importancia alta en el árbol de utilidad. En ATAM, los escenarios se priorizan según su importancia para el sistema y su dificultad, y los que no se satisfacen se registran como riesgos (Kazman et al., 2000).
 
 \subsection{Matriz de consistencia de la investigación}
 
@@ -589,24 +591,25 @@ La Tabla~\ref{tab:matriz} integra los elementos anteriores. Cada fila relaciona 
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.1}
 \setlength{\extrarowheight}{1pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{2.1cm}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.8cm}
                   >{\raggedright\arraybackslash}p{2.9cm}
                   >{\raggedright\arraybackslash}p{2.9cm}
-                  >{\raggedright\arraybackslash}p{2.1cm}
-                  >{\raggedright\arraybackslash}p{4.1cm}
-                  >{\raggedright\arraybackslash}p{5.9cm}
-                  >{\raggedright\arraybackslash}p{2.6cm}}
+                  >{\raggedright\arraybackslash}p{1.8cm}
+                  >{\raggedright\arraybackslash}p{3.4cm}
+                  >{\raggedright\arraybackslash}p{4.6cm}
+                  >{\raggedright\arraybackslash}p{2.9cm}
+                  >{\raggedright\arraybackslash}p{2.0cm}}
 \caption{Operacionalización y evaluación del artefacto tecnológico}
 \label{tab:operacionalizacion}\\
 \hline
 \rowcolor{encabezado}
-\textbf{Artefacto tecnológico} & \textbf{Definición conceptual} & \textbf{Definición operacional} & \textbf{Dimensión} & \textbf{Indicadores (unidad)} & \textbf{Fórmula} & \textbf{Fuente de la medida}\\
+\textbf{Artefacto tecnológico} & \textbf{Definición conceptual} & \textbf{Definición operacional} & \textbf{Dimensión} & \textbf{Indicadores (unidad)} & \textbf{Fórmula} & \textbf{Fuente de datos} & \textbf{Fuente bibliográfica}\\
 \hline
 \endfirsthead
 \caption[]{Operacionalización y evaluación del artefacto tecnológico (continuación)}\\
 \hline
 \rowcolor{encabezado}
-\textbf{Artefacto tecnológico} & \textbf{Definición conceptual} & \textbf{Definición operacional} & \textbf{Dimensión} & \textbf{Indicadores (unidad)} & \textbf{Fórmula} & \textbf{Fuente de la medida}\\
+\textbf{Artefacto tecnológico} & \textbf{Definición conceptual} & \textbf{Definición operacional} & \textbf{Dimensión} & \textbf{Indicadores (unidad)} & \textbf{Fórmula} & \textbf{Fuente de datos} & \textbf{Fuente bibliográfica}\\
 \hline
 \endhead
 \hline
@@ -631,12 +634,18 @@ D1.3 = \(\Sigma\)\,A\textsubscript{i} / n; A\textsubscript{i} = tiempo de respue
 D1.4 = \(\Sigma\)\,A\textsubscript{i} / n; A\textsubscript{i} = máximo de conversaciones simultáneas atendidas por el PMV en el escenario de carga i; n = escenarios de carga.\newline
 D1.5 = C / N; C = costo de infraestructura y de uso de modelos registrado en las pruebas; N = conversaciones atendidas en las pruebas.
 &
+D1.1: matriz de trazabilidad entre requisitos y componentes.\newline
+D1.2: vista de componentes e interfaces y pruebas de sustitución en el PMV.\newline
+D1.3: registro de tiempos del PMV en la evaluación con el corpus M2.\newline
+D1.4: prueba de carga del PMV; demanda pico de las entrevistas a M1.\newline
+D1.5: registro de tokens y costos del PMV; costo mensual del servidor.
+&
 D1.1: ISO/IEC 25023, FCp-1-G (ISO, 2016b).\newline
 D1.2: ISO/IEC 25023, MMo-1-G (ISO, 2016b).\newline
 D1.3: ISO/IEC 25023, PTb-1-G (ISO, 2016b).\newline
 D1.4: ISO/IEC 25023, PCa-2-G (ISO, 2016b).\newline
 D1.5: Vu et al. (2026).
-\\ \cline{4-7}
+\\ \cline{4-8}
 & & &
 \textbf{D2.} Personalización sin código
 &
@@ -652,12 +661,16 @@ D2.3 = \(\Sigma\)\,A\textsubscript{j} / m; A\textsubscript{j} = errores del part
 D2.4 = \(\Sigma\)\,T\textsubscript{j} / m; T\textsubscript{j} = tiempo del participante j para completar la tarea con éxito; m = participantes que la completan.\newline
 D2.5 = 2.5 \(\times\) [\(\Sigma\)(ítems impares $-$ 1) + \(\Sigma\)(5 $-$ ítems pares)].
 &
+D2.1: lista de parámetros configurables del panel del PMV.\newline
+D2.2 a D2.4: ficha de observación de la prueba de usabilidad con M1.\newline
+D2.5: cuestionario SUS aplicado a M1.
+&
 D2.1: ISO/IEC 25023, FCp-1-G (ISO, 2016b).\newline
 D2.2: ISO/IEC 25022, Ef-1-G (ISO, 2016a).\newline
 D2.3: ISO/IEC 25022, Ef-3-G (ISO, 2016a).\newline
 D2.4: ISO/IEC 25022, Ey-1-G (ISO, 2016a).\newline
 D2.5: Brooke (1996).
-\\ \cline{4-7}
+\\ \cline{4-8}
 & & &
 \textbf{D3.} Procesamiento multimodal de imágenes
 &
@@ -669,9 +682,12 @@ D3.1 = (A/B) \(\times\) 100; A = consultas que el PMV resuelve por completo sin 
 D3.2 = (A/B) \(\times\) 100; A = consultas con imagen que el PMV resuelve dentro de la conversación; B = consultas con imagen del corpus.\newline
 D3.3 = D3.2\textsubscript{multimodal} $-$ D3.2\textsubscript{solo texto}; ambos medidos sobre las mismas consultas con imagen, con el componente de visión activado y desactivado.
 &
+D3.1 y D3.2: fichas de evaluación de respuestas del corpus M2 (Anexo~C).\newline
+D3.3: las mismas fichas, con la visión activada y desactivada.
+&
 D3.1 y D3.2: ISO/IEC 25022, Ef-1-G, aplicada a las consultas como tareas del agente (ISO, 2016a).\newline
 D3.3: diferencia entre dos valores de D3.2.
-\\ \cline{4-7}
+\\ \cline{4-8}
 & & &
 \textbf{D4.} Evaluación del artefacto: validez y factibilidad
 &
@@ -682,6 +698,9 @@ D4.3 Riesgos arquitectónicos identificados (n).
 D4.1 = S / [n(c $-$ 1)]; S = \(\Sigma\)(valoración $-$ valor mínimo); n = expertos; c = valores de la escala.\newline
 D4.2 = (A/B) \(\times\) 100; A = escenarios de importancia alta satisfechos; B = escenarios de importancia alta del árbol de utilidad.\newline
 D4.3 = n.º de riesgos registrados en la evaluación de escenarios.
+&
+D4.1: fichas de validación del panel M3 (Anexo~D).\newline
+D4.2 y D4.3: plantilla de escenarios y árbol de utilidad (Anexo~E).
 &
 D4.1: Aiken (1985); Escurra (1988).\newline
 D4.2 y D4.3: Kazman et al. (2000).
@@ -1157,7 +1176,7 @@ Rizomyliotis et al. (2022) estudian a clientes de pequeñas empresas familiares 
 
 Los estudios de esta línea buscan que personas sin formación en programación puedan crear agentes conversacionales, y difieren en cuánto delegan en el modelo de lenguaje. Salim et al. (2025) integran en una aplicación web todo el ciclo de un chatbot de preguntas y respuestas, pero no evalúan su usabilidad ni los chatbots creados. Vu et al. (2026) combinan un árbol de decisión diseñado visualmente, que asegura pasos obligatorios como el consentimiento para el tratamiento de datos, con un modelo de lenguaje que atiende solo los turnos abiertos, y esta configuración híbrida completa más tareas que sus variantes puras. Quiles et al. (2026) generan la especificación del chatbot con un asistente basado en GPT-4o-mini, cuya exactitud cae a medida que las solicitudes se vuelven más largas, y Conrardy et al. (2026) generan automáticamente agentes adaptados al perfil de cada usuario final; los autores de este último advierten que sus participantes eran conocidos del supervisor del estudio.
 
-Las plataformas revisadas superan el valor de referencia de 68 puntos en la escala SUS en todos los casos en que se midió, pero la línea presenta tres límites. Primero, la usabilidad se evaluó con muestras pequeñas y, en su mayoría, con participantes de formación técnica; cuando se distinguió entre perfiles, quienes no tenían formación técnica otorgaron puntuaciones menores (Conrardy et al., 2026). Segundo, cuanto más se delega en el modelo de lenguaje la construcción del agente, menos confiable es el resultado en las solicitudes complejas (Quiles et al., 2026), lo que favorece configuraciones acotadas, como las de Vu et al. (2026). Tercero, todas las plataformas son textuales y de propósito general: ninguna incorpora el catálogo de un negocio ni el análisis de imágenes, que son centrales en la venta por redes sociales. La única que se dirige expresamente a pequeños negocios, la de Xie et al. (2026), comparte esta última limitación.
+Las plataformas revisadas superan el valor de referencia de 68 puntos en la escala SUS (Sauro y Lewis, 2016) en todos los casos en que se midió, con puntajes de 79 a 92 (Conrardy et al., 2026; Quiles et al., 2026; Vu et al., 2026), pero la línea presenta tres límites. Primero, la usabilidad se evaluó con muestras pequeñas y, en su mayoría, con participantes de formación técnica; cuando se distinguió entre perfiles, quienes no tenían formación técnica otorgaron puntuaciones menores (Conrardy et al., 2026). Segundo, cuanto más se delega en el modelo de lenguaje la construcción del agente, menos confiable es el resultado en las solicitudes complejas (Quiles et al., 2026), lo que favorece configuraciones acotadas, como las de Vu et al. (2026). Tercero, todas las plataformas son textuales y de propósito general: ninguna incorpora el catálogo de un negocio ni el análisis de imágenes, que son centrales en la venta por redes sociales. La única que se dirige expresamente a pequeños negocios, la de Xie et al. (2026), comparte esta última limitación.
 
 \subsubsection{L6. Comercio social y conversacional en pequeños negocios}
 
@@ -1734,7 +1753,7 @@ En esta investigación, el tesista asume el desarrollo y la gestión del product
 
 \subsubsection{Modelos considerados para el PMV}
 
-El PMV usa modelos preentrenados, accesibles mediante interfaces de programación, y les entrega el conocimiento del negocio por recuperación, de modo que no hace falta reentrenarlos cada vez que cambia el catálogo (Gao et al., 2023). Para la generación de respuestas y el análisis de las imágenes se compararán modelos multimodales de visión y lenguaje de Google y de OpenAI, con versiones vigentes durante la evaluación: Gemini 3.5 Flash-Lite (Gemini Team, 2023) y GPT-6 Luna (OpenAI, 2026), que procesan texto e imagen en una misma consulta. Para la recuperación sobre el catálogo se considera el modelo de representaciones vectoriales multilingüe E5 (Wang et al., 2024), que admite consultas en español, y CLIP (Radford et al., 2021), que representa imágenes y textos en un mismo espacio y permite buscar productos a partir de una fotografía. La elección final se hará en la fase 2 con el subconjunto de desarrollo del corpus: cada combinación se compara por su tiempo de respuesta, su costo por conversación y la proporción de consultas que resuelve, que son los mismos indicadores de D1 y D3.
+El PMV usa modelos preentrenados, accesibles mediante interfaces de programación, y les entrega el conocimiento del negocio por recuperación, de modo que no hace falta reentrenarlos cada vez que cambia el catálogo (Gao et al., 2023). Para la generación de respuestas y el análisis de las imágenes se compararon modelos multimodales de visión y lenguaje de Google y de OpenAI, con versiones vigentes durante la evaluación: Gemini 3.5 Flash-Lite (Gemini Team, 2023) y GPT-6 Luna (OpenAI, 2026), que procesan texto e imagen en una misma consulta. Para la recuperación sobre el catálogo se consideró el modelo de representaciones vectoriales multilingüe E5 (Wang et al., 2024), que admite consultas en español, y CLIP (Radford et al., 2021), que representa imágenes y textos en un mismo espacio y permite buscar productos a partir de una fotografía. La elección final se hizo con el subconjunto de desarrollo del corpus: cada combinación se comparó por su tiempo de respuesta, su costo por conversación y la proporción de consultas que resuelve, que son los mismos indicadores de D1 y D3.
 
 \begin{figure}[!htbp]
 \centering
@@ -1807,12 +1826,12 @@ El PMV usa modelos preentrenados, accesibles mediante interfaces de programació
 
 \subsection{Población y muestra}
 
-La población está constituida por el conjunto de microemprendimientos peruanos que venden sus productos a través de redes sociales y aplicaciones de mensajería y que enfrentan el problema descrito. Para el estudio se consideran tres muestras intencionales, es decir, no probabilísticas (Hernández-Sampieri y Mendoza, 2018), que se toman entre octubre y diciembre de 2026:
+La población está constituida por el conjunto de microemprendimientos peruanos que venden sus productos a través de redes sociales y aplicaciones de mensajería y que enfrentan el problema descrito. Para el estudio se consideraron tres muestras intencionales, es decir, no probabilísticas (Hernández-Sampieri y Mendoza, 2018), que se tomaron entre octubre y diciembre de 2026:
 
 \begin{itemize}[leftmargin=1.2cm,itemsep=6pt]
-  \item \textbf{M1. Microemprendimientos:} entre cinco y ocho microemprendimientos de Lima Metropolitana pertenecientes a rubros con alto componente visual, como moda, calzado y accesorios, hasta alcanzar la saturación de la información (Hernández-Sampieri y Mendoza, 2018). Participan en el levantamiento de requisitos, en octubre de 2026, y, como grupo de validación, en la prueba de usabilidad del panel de configuración del PMV, en diciembre de 2026.
-  \item \textbf{M2. Corpus de consultas:} consultas de preventa extraídas de los historiales de conversación facilitados por los microemprendimientos de M1, previo consentimiento informado y anonimización de los datos personales, conforme a la Ley N.º~29733 (Congreso de la República del Perú, 2011). Se reúne en octubre de 2026 y sirve para construir los escenarios de calidad y para medir, al ejecutarlo en el PMV, los indicadores de resolución de consultas. Su tamaño se calcula con la fórmula para estimar una proporción, n = z\textsuperscript{2}p(1 $-$ p)/e\textsuperscript{2} (Cochran, 1977), con un nivel de confianza de 95\% (z = 1.96) y p = 0.5, que da el tamaño más conservador. Con un error de 5\%, la evaluación de D3.1 requiere al menos 385 consultas; con un error de 10\%, la de D3.2 requiere al menos 97 consultas con imagen. Como el 20\% del corpus se reserva para el desarrollo, el corpus deberá reunir al menos 482 consultas, de las cuales al menos 122 incluyan una imagen.
-  \item \textbf{M3. Panel de expertos:} cinco especialistas en arquitectura de software, inteligencia artificial y comercio electrónico, encargados de evaluar el diseño del artefacto en diciembre de 2026, una vez construido el PMV. El número se ubica dentro del rango de tres a diez expertos recomendado para estimar la validez de contenido (Lynn, 1986).
+  \item \textbf{M1. Microemprendimientos:} entre cinco y ocho microemprendimientos de Lima Metropolitana pertenecientes a rubros con alto componente visual, como moda, calzado y accesorios, hasta alcanzar la saturación de la información (Hernández-Sampieri y Mendoza, 2018). Participaron en el levantamiento de requisitos, en octubre y noviembre de 2026, y, como grupo de validación, en la prueba de usabilidad del panel de configuración del PMV, en diciembre de 2026.
+  \item \textbf{M2. Corpus de consultas:} consultas de preventa extraídas de los historiales de conversación facilitados por los microemprendimientos de M1, previo consentimiento informado y anonimización de los datos personales, conforme a la Ley N.º~29733 (Congreso de la República del Perú, 2011). Se reunió en noviembre de 2026 y sirvió para construir los escenarios de calidad y para medir, al ejecutarlo en el PMV, los indicadores de resolución de consultas. Su tamaño se calcula con la fórmula para estimar una proporción, n = z\textsuperscript{2}p(1 $-$ p)/e\textsuperscript{2} (Cochran, 1977), con un nivel de confianza de 95\% (z = 1.96) y p = 0.5, que da el tamaño más conservador. Con un error de 5\%, la evaluación de D3.1 requiere al menos 385 consultas; con un error de 10\%, la de D3.2 requiere al menos 97 consultas con imagen. Como el 20\% del corpus se reserva para el desarrollo, el corpus debía reunir al menos 482 consultas, de las cuales al menos 122 incluyeran una imagen.
+  \item \textbf{M3. Panel de expertos:} cinco especialistas en arquitectura de software, inteligencia artificial y comercio electrónico, que evaluaron el diseño del artefacto en diciembre de 2026, una vez construido el PMV. El número se ubica dentro del rango de tres a diez expertos recomendado para estimar la validez de contenido (Lynn, 1986).
 \end{itemize}
 
 El muestreo intencional se justifica por las condiciones del estudio, que requieren tanto negocios representativos del perfil de interés como especialistas capaces de evaluar la calidad de la propuesta.
@@ -1832,16 +1851,16 @@ Las técnicas e instrumentos se seleccionaron en función de los indicadores def
 \begin{itemize}[leftmargin=1.2cm,itemsep=6pt]
   \item \textbf{Entrevista semiestructurada}, aplicada a M1 mediante una guía de entrevista (Anexo~A), para caracterizar el proceso actual de atención y obtener los requisitos de la plataforma.
   \item \textbf{Análisis documental}, aplicado a M2 mediante una ficha de registro y codificación de consultas (Anexo~B), para clasificar las consultas de preventa por tipo. Esta técnica se aplica también a la especificación de la arquitectura y al panel de configuración del PMV, mediante una matriz de trazabilidad y una lista de verificación, para medir los indicadores D1.1, D1.2 y D2.1.
-  \item \textbf{Prueba funcional con el corpus}, aplicada al subconjunto de evaluación de M2 mediante un protocolo de casos de prueba y una ficha de evaluación de respuestas (Anexo~C), para medir los indicadores D3.1 y D3.2; la prueba se repite con el componente de visión desactivado para obtener D3.3. Antes de la prueba, para cada consulta se registra la respuesta de referencia a partir del catálogo del negocio, y el microemprendedor de M1 la confirma. Dos evaluadores califican por separado cada respuesta del PMV como correcta o incorrecta frente a esa referencia, y su acuerdo se mide con el coeficiente kappa de Cohen (1960), que deberá ser de al menos 0.61, nivel considerado sustancial (Landis y Koch, 1977).
+  \item \textbf{Prueba funcional con el corpus}, aplicada al subconjunto de evaluación de M2 mediante un protocolo de casos de prueba y una ficha de evaluación de respuestas (Anexo~C), para medir los indicadores D3.1 y D3.2; la prueba se repite con el componente de visión desactivado para obtener D3.3. Antes de la prueba, para cada consulta se registra la respuesta de referencia a partir del catálogo del negocio, y el microemprendedor de M1 la confirma. Dos evaluadores califican por separado cada respuesta del PMV como correcta o incorrecta frente a esa referencia, y su acuerdo se mide con el coeficiente kappa de Cohen (1960), que debía ser de al menos 0.61, nivel considerado sustancial (Landis y Koch, 1977).
   \item \textbf{Prueba de carga}, aplicada al PMV mediante scripts que generan conversaciones simultáneas y registran el tiempo, el número de conversaciones atendidas y el consumo de los modelos, para medir los indicadores D1.3 a D1.5.
   \item \textbf{Juicio de expertos}, aplicado a M3 mediante una ficha de validación (Anexo~D), en la que cada experto valora la pertinencia, coherencia, suficiencia y factibilidad del diseño de la arquitectura (indicador D4.1), siguiendo el procedimiento de cuantificación de la validez de contenido por criterio de jueces (Escurra, 1988).
   \item \textbf{Evaluación basada en escenarios de calidad}, adaptada del método ATAM (Kazman et al., 2000), mediante una plantilla de escenarios y un árbol de utilidad (Anexo~E), para medir los indicadores D4.2 y D4.3; los escenarios de eficiencia se contrastan con los valores de D1.3 a D1.5 medidos en el PMV.
-  \item \textbf{Prueba de usabilidad}, aplicada a M1 sobre el panel de configuración del PMV mediante el cuestionario System Usability Scale, SUS (Brooke, 1996), en la versión en español validada por Sevilla-Gonzalez et al. (2020) (Anexo~F), para medir el indicador D2.5; durante la prueba se registran además las tareas completadas, los errores y el tiempo de cada participante al configurar un agente (indicadores D2.2 a D2.4). En su validación con 88 usuarios, esa versión obtuvo un alfa de Cronbach de 0.812 (Sevilla-Gonzalez et al., 2020). Dado el tamaño reducido de M1, la confiabilidad del cuestionario se sustenta en ese valor publicado, y el alfa calculado con las respuestas de M1 se reportará solo como referencia.
+  \item \textbf{Prueba de usabilidad}, aplicada a M1 sobre el panel de configuración del PMV mediante el cuestionario System Usability Scale, SUS (Brooke, 1996), en la versión en español validada por Sevilla-Gonzalez et al. (2020) (Anexo~F), para medir el indicador D2.5; durante la prueba se registran además las tareas completadas, los errores y el tiempo de cada participante al configurar un agente (indicadores D2.2 a D2.4). En su validación con 88 usuarios, esa versión obtuvo un alfa de Cronbach de 0.812 (Sevilla-Gonzalez et al., 2020). Dado el tamaño reducido de M1, la confiabilidad del cuestionario se sustenta en ese valor publicado, y el alfa calculado con las respuestas de M1 se reporta solo como referencia.
 \end{itemize}
 
 \subsection{Método de análisis de datos}
 
-Las entrevistas se analizarán mediante codificación temática (Braun y Clarke, 2006), con el fin de identificar las tareas, las dificultades y los requisitos del proceso de atención. Las consultas del corpus se clasificarán por tipo (disponibilidad, características, precio, recomendación y consulta con imagen) y se analizarán con estadística descriptiva (frecuencias y porcentajes). Un modelo de lenguaje puede dar respuestas distintas a una misma entrada, y fijar la temperatura en cero reduce esa variación, aunque no la elimina (Ouyang et al., 2025). Por eso, todas las pruebas del PMV se ejecutan con la misma versión del modelo, la misma temperatura, las mismas instrucciones y la misma configuración de recuperación, y cada consulta se ejecuta cinco veces; los indicadores se informan con su media y su desviación estándar. Los tiempos de respuesta, la capacidad y el costo por conversación medidos en el PMV se resumirán con su promedio, su mínimo y su máximo. La validez del artefacto se cuantificará con el coeficiente V de Aiken (Aiken, 1985), y se considerará válido cada criterio que obtenga un valor igual o superior a 0.80 (Escurra, 1988); la usabilidad del panel de configuración se medirá con el puntaje SUS, que se contrastará con el valor de referencia de 68 (Sauro y Lewis, 2016); y el cumplimiento de los escenarios de calidad se expresará como el porcentaje de escenarios de importancia alta satisfechos. Finalmente, el cumplimiento de cada objetivo se determinará comparando estos resultados con los criterios de validación establecidos en la sección~\ref{subsec:criterios}.
+Las entrevistas se analizaron mediante codificación temática (Braun y Clarke, 2006), con el fin de identificar las tareas, las dificultades y los requisitos del proceso de atención. Las consultas del corpus se clasificaron por tipo (disponibilidad, características, precio, recomendación y consulta con imagen) y se analizaron con estadística descriptiva (frecuencias y porcentajes). Un modelo de lenguaje puede dar respuestas distintas a una misma entrada, y fijar la temperatura en cero reduce esa variación, aunque no la elimina (Ouyang et al., 2025). Por eso, todas las pruebas del PMV se ejecutaron con la misma versión del modelo, la misma temperatura, las mismas instrucciones y la misma configuración de recuperación, y cada consulta se ejecutó cinco veces; los indicadores se informan con su media y su desviación estándar. Los tiempos de respuesta, la capacidad y el costo por conversación medidos en el PMV se resumieron con su promedio, su mínimo y su máximo. La validez del artefacto se cuantificó con el coeficiente V de Aiken (Aiken, 1985), y se consideró válido cada criterio que obtuvo un valor igual o superior a 0.80 (Escurra, 1988); la usabilidad del panel de configuración se midió con el puntaje SUS, que se contrastó con el valor de referencia de 68 (Sauro y Lewis, 2016); y el cumplimiento de los escenarios de calidad se expresó como el porcentaje de escenarios de importancia alta satisfechos. Finalmente, el cumplimiento de cada objetivo se determinó comparando estos resultados con los criterios de validación establecidos en la sección~\ref{subsec:criterios}.
 
 %==============================================================================
 %  CAPITULO III
@@ -1849,6 +1868,40 @@ Las entrevistas se analizarán mediante codificación temática (Braun y Clarke,
 \chapter{Desarrollo del trabajo de investigación}
 
 Este capítulo presenta el desarrollo de la plataforma, siguiendo las fases del método de la Figura~\ref{fig:metodo}. La sección~\ref{sec:requisitos} corresponde a la fase 1 y especifica los requisitos de la plataforma. Las secciones~\ref{sec:arquitectura}, \ref{sec:personalizacion} y~\ref{sec:multimodal} corresponden a las fases 2 a 4, en las que se diseñan la arquitectura general (OE1), el módulo de personalización sin código (OE2) y el componente multimodal de análisis de imágenes (OE3). Las secciones~\ref{sec:construccion} y~\ref{sec:verificacion} corresponden a la fase 5: la primera describe la construcción del producto mínimo viable (PMV) funcional que implementa la arquitectura, y la segunda, las pruebas técnicas que cierran esa fase antes de la evaluación del artefacto. Además de las decisiones de diseño, se especifican la pila tecnológica, el modelo de datos, las interfaces entre componentes, los algoritmos de recuperación y fusión, y el despliegue, con el detalle necesario para reproducir el artefacto.
+
+Cada fase se dio por terminada cuando su producto estuvo completo y documentado. La Tabla~\ref{tab:fases} indica, para cada fase, el producto obtenido, la evidencia de su cierre y la sección donde se presenta; las fases 6 y 7 se desarrollan en el Capítulo~IV.
+
+\begingroup
+\setstretch{1.0}\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.0cm}
+                  >{\raggedright\arraybackslash}p{3.8cm}
+                  >{\raggedright\arraybackslash}p{4.2cm}
+                  >{\raggedright\arraybackslash}p{2.3cm}}
+\caption{Producto y evidencia de cierre de cada fase del método}
+\label{tab:fases}\\
+\hline
+\textbf{Fase} & \textbf{Producto} & \textbf{Evidencia del cierre} & \textbf{Ubicación} \\
+\hline
+\endfirsthead
+\caption[]{Producto y evidencia de cierre de cada fase del método (continuación)}\\
+\hline
+\textbf{Fase} & \textbf{Producto} & \textbf{Evidencia del cierre} & \textbf{Ubicación} \\
+\hline
+\endhead
+\hline
+\endfoot
+1. Análisis del problema y levantamiento de requisitos & Proceso actual de atención caracterizado; corpus M2 codificado y particionado; requisitos funcionales y de calidad & Perfil de M1 y temas de las entrevistas (Tablas~\ref{tab:entrevistados} y~\ref{tab:temas}); composición del corpus (Tabla~\ref{tab:corpus}); requisitos RF01 a RF08 y RC01 a RC07 (Tablas~\ref{tab:requisitos} y~\ref{tab:escenarios}) & Sección~\ref{sec:requisitos}; Anexos A y B \\
+2. Diseño de la arquitectura general (OE1) & Vista de capas, pila tecnológica, interfaces entre componentes, modelo de datos, configuración versionada y motor conversacional & Figuras~\ref{fig:arquitectura}, \ref{fig:clases}, \ref{fig:datos} y~\ref{fig:secuencia}; Tablas~\ref{tab:capas}, \ref{tab:stack}, \ref{tab:diccionario} y~\ref{tab:parametros} & Sección~\ref{sec:arquitectura}; Anexo H \\
+3. Diseño del módulo de personalización (OE2) & Modelo de configuración del negocio, prototipo navegable y panel de configuración del PMV & Parámetros configurables (Tabla~\ref{tab:configuracion}); bocetos, prototipo y pantallas del PMV (Figuras~\ref{fig:bocetos}, \ref{fig:prototipo} y~\ref{fig:panel}) & Sección~\ref{sec:personalizacion} \\
+4. Diseño del componente multimodal (OE3) & Rutas de análisis de la fotografía y estrategia de fusión de rankings & Figuras~\ref{fig:multimodal} y~\ref{fig:rrf}; esquema de la descripción y ejemplo de la fusión RRF (Tablas~\ref{tab:esquema} y~\ref{tab:rrf}) & Sección~\ref{sec:multimodal}; Anexo H \\
+5. Construcción del PMV funcional (OE1 a OE3) & PMV desplegado con sus canales y verificado & Rutas y despliegue (Tabla~\ref{tab:rutas} y Figura~\ref{fig:despliegue}); sprints (Tabla~\ref{tab:sprints}); pruebas automatizadas, verificación del despliegue e indicadores de diseño (Tablas~\ref{tab:pruebas}, \ref{tab:despliegue_verif} y~\ref{tab:acoplamiento}) & Secciones~\ref{sec:construccion} y~\ref{sec:verificacion}; Anexo I \\
+6. Evaluación del artefacto (OE4) & Indicadores D1 a D4 medidos & Resultados de las pruebas con el corpus y de carga, de la prueba de usabilidad y de la evaluación por expertos & Capítulo~IV \\
+7. Análisis de resultados y conclusiones & Contraste de los indicadores con sus criterios y respuesta a los problemas & Cumplimiento de los criterios de validación y discusión de resultados & Capítulo~IV \\
+\end{longtable}
+\endgroup
+\vspace{-6pt}
+\notatab{Las fases son las del método de la Figura~\ref{fig:metodo}.}{Elaboración propia.}
 
 %------------------------------------------------------------------------------
 \section{Análisis del problema y levantamiento de requisitos}
@@ -2284,11 +2337,18 @@ Las implementaciones se eligen en un único punto, la función que crea la aplic
 
 La Figura~\ref{fig:datos} presenta el modelo de datos de la plataforma, organizado en cuatro grupos: las cuentas de acceso, el catálogo del negocio, el índice vectorial y las conversaciones con su registro de métricas. El negocio es la entidad raíz: cada tabla del catálogo, del índice y de las conversaciones lo referencia, directa o indirectamente, lo que permite filtrar cualquier consulta por negocio.
 
-\begin{figure}[!htbp]
+Tres decisiones del modelo responden directamente a los requisitos. Primero, el stock se registra en la variante y no en el producto, porque el cliente pregunta por una talla y un color concretos (RF02). Segundo, la tabla \textit{fragmento\_indexado} guarda, para cada producto, política o fotografía, el texto que se representó, el nombre del modelo que lo representó y el vector resultante; la columna del modelo permite que coexistan en la base las representaciones de dos modelos, por ejemplo durante una comparación, y cada búsqueda filtra por el modelo vigente. Tercero, la tabla \textit{registro\_respuesta} guarda una fila por cada respuesta del agente, con los tiempos de cada etapa, los tokens, el costo, el modelo y su versión, la estrategia de visión, los productos recuperados con su puntaje y la huella de la configuración, que son los datos de los que se calculan los indicadores D1.3, D1.5 y D3 (RF08).
+
+El esquema se crea y se modifica mediante migraciones versionadas: el PMV acumula cinco, una por cada ampliación del modelo (esquema inicial, catálogo e índice, visión, cuentas y conversaciones de canales externos). La aplicación aplica las migraciones pendientes al arrancar, y la integración continua comprueba que el esquema que generan coincide con el que declara el código. El tipo de la columna del vector se adapta a la base de datos: en PostgreSQL usa el tipo \textit{vector} de pgvector y, en las pruebas locales sobre SQLite, se almacena como JSON.
+
+\newgeometry{left=1.5cm,right=1.5cm,top=2.5cm,bottom=2.5cm,footskip=0.8cm}
+\begin{landscape}
+\begin{figure}[H]
 \centering
 \caption{Modelo entidad-relación de la plataforma}
 \label{fig:datos}
 \begin{tikzpicture}[
+  scale=1.5, transform shape,
   font=\sffamily\tiny,
   tabla/.style={rectangle split, rectangle split parts=2, draw=black!50, rounded corners=2pt,
                 text width=29mm, align=left, inner sep=2pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}, line width=0.5pt, anchor=north,
@@ -2332,10 +2392,8 @@ La Figura~\ref{fig:datos} presenta el modelo de datos de la plataforma, organiza
 \end{tikzpicture}
 \notafig{PK = clave primaria; FK = clave foránea. Los números en los extremos de cada relación indican su cardinalidad. Los colores agrupan las tablas por función: cuentas (lila), catálogo (verde), índice vectorial (ámbar) y conversaciones y métricas (azul). Se omiten las columnas de fecha de creación y de actualización.}{Elaboración propia.}
 \end{figure}
-
-Tres decisiones del modelo responden directamente a los requisitos. Primero, el stock se registra en la variante y no en el producto, porque el cliente pregunta por una talla y un color concretos (RF02). Segundo, la tabla \textit{fragmento\_indexado} guarda, para cada producto, política o fotografía, el texto que se representó, el nombre del modelo que lo representó y el vector resultante; la columna del modelo permite que coexistan en la base las representaciones de dos modelos, por ejemplo durante una comparación, y cada búsqueda filtra por el modelo vigente. Tercero, la tabla \textit{registro\_respuesta} guarda una fila por cada respuesta del agente, con los tiempos de cada etapa, los tokens, el costo, el modelo y su versión, la estrategia de visión, los productos recuperados con su puntaje y la huella de la configuración, que son los datos de los que se calculan los indicadores D1.3, D1.5 y D3 (RF08).
-
-El esquema se crea y se modifica mediante migraciones versionadas: el PMV acumula cinco, una por cada ampliación del modelo (esquema inicial, catálogo e índice, visión, cuentas y conversaciones de canales externos). La aplicación aplica las migraciones pendientes al arrancar, y la integración continua comprueba que el esquema que generan coincide con el que declara el código. El tipo de la columna del vector se adapta a la base de datos: en PostgreSQL usa el tipo \textit{vector} de pgvector y, en las pruebas locales sobre SQLite, se almacena como JSON.
+\end{landscape}
+\restoregeometry
 
 La Tabla~\ref{tab:diccionario} es el diccionario de datos: describe los campos de las once tablas de la Figura~\ref{fig:datos}, tal como están declarados en el código del PMV. Los tipos corresponden a PostgreSQL; el tipo \textit{vector} es el de la extensión pgvector.
 

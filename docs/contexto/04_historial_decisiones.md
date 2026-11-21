@@ -491,3 +491,12 @@ al PMV solo si Miller lo pide.
 - **2026-11-20 — Verificación de los 67 DOI.** 54 en Crossref con título coincidente y 12 en
   doi.org (arXiv, DataCite); el de Malvin et al. (2022) no existía y se corrigió a
   `10.46338/ijetae0222_15`.
+- **2026-11-20 — Observaciones a los compañeros aplicadas a esta tesis.** (a) Tabla 1: nueva
+  columna "Fuente de datos" (instrumento o registro de donde sale cada indicador) y "Fuente de la
+  medida" pasa a "Fuente bibliográfica". (b) Introducción: párrafo con el contenido de cada
+  capítulo. (c) Modelo entidad-relación (Figura 11) en página horizontal y ampliado 1.5 veces para
+  que se lea. (d) Capítulo III: tabla de producto y evidencia de cierre de cada fase del método.
+  (e) Verbos en pasado en los Capítulos I y II para las actividades realizadas; los criterios de
+  validación, en presente. M1 participó en octubre y noviembre, y M2 se reunió en noviembre.
+  (f) Cifras sin cita: se citaron los puntajes SUS de las plataformas revisadas. La recomendación
+  de PRISMA ya estaba en el borrador de recomendaciones.
