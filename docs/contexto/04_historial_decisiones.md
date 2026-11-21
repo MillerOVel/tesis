@@ -480,3 +480,14 @@ al PMV solo si Miller lo pide.
   indicadores con sus criterios (Tabla de cumplimiento), responde PE1–PE4 y contrasta con los
   antecedentes (Jadav, 2025; Vy et al., 2025; Balachandran y Masum, 2025a). Conclusiones y
   recomendaciones siguen comentadas hasta la semana 14.
+- **2026-11-20 — Carátula según la guía del aula virtual.** La guía de formato es solo la carátula
+  "Trabajo de Investigación y Evidencias APA". La carátula pasa a "TRABAJO DE INVESTIGACIÓN … PARA
+  OBTENER EL GRADO DE BACHILLER EN CIENCIAS CON MENCIÓN EN INGENIERÍA DE SISTEMAS", con autor y
+  asesor (Dr. Paul Miller Tocto Inga) con sus ORCID, y la página ii "Citar/How to cite" en IEEE y
+  APA 7. Se corrigieron dos inconsistencias de la plantilla: el año (2026 en ambas referencias) y
+  la cita APA con los dos apellidos, como en la referencia. Las páginas preliminares se numeran en
+  romanos en minúscula (opción `es-lcroman` de babel), como en la guía. En el cuerpo se mantiene
+  "tesis".
+- **2026-11-20 — Verificación de los 67 DOI.** 54 en Crossref con título coincidente y 12 en
+  doi.org (arXiv, DataCite); el de Malvin et al. (2022) no existía y se corrigió a
+  `10.46338/ijetae0222_15`.

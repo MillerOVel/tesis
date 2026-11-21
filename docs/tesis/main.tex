@@ -25,7 +25,7 @@
   \setmainfont{Arial}
 \fi
 
-\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-lcroman]{babel}  % es-lcroman: páginas preliminares en ii, iii (guía de carátula)
 
 %--------------------------------------------------------------------- Margenes
 % d) izquierda 4 cm, derecha 2.5 cm  |  b) superior 4 cm  |  c) inferior 2.5 cm
@@ -285,40 +285,70 @@
 %==============================================================================
 %  PORTADA
 %==============================================================================
+% Formato de la guía "Carátula Trabajo de Investigación y Evidencias APA" del aula virtual.
 \begin{titlepage}
 \thispagestyle{empty}
 \centering
-\setstretch{1.2}
-
-{\fontsize{14}{17}\selectfont\bfseries UNIVERSIDAD NACIONAL DE INGENIERÍA\par}
+\setstretch{1.0}
+\newcommand{\orcid}[1]{{\fontsize{12}{14}\selectfont\raisebox{-0.15em}{\includegraphics[height=0.95em]{figuras/orcid.png}}\,\href{https://orcid.org/#1}{\textcolor[RGB]{5,99,193}{\underline{#1}}}\par}}
+\vspace*{-1.2cm}
+{\fontsize{20}{30}\selectfont\bfseries UNIVERSIDAD NACIONAL DE INGENIERÍA\par}
+{\fontsize{14}{21}\selectfont\bfseries FACULTAD DE INGENIERÍA INDUSTRIAL Y DE SISTEMAS\par}
+\vspace{0.4cm}
+\includegraphics[width=4.6cm]{escudo_uni.png}\par
+\vspace{0.9cm}
+{\fontsize{18}{27}\selectfont\bfseries TRABAJO DE INVESTIGACIÓN\par}
 \vspace{0.6cm}
-{\fontsize{12}{15}\selectfont FACULTAD DE INGENIERÍA INDUSTRIAL Y DE SISTEMAS\par}
-
-\vspace{1.5cm}
-% Reemplazar por el escudo de la UNI:
-\includegraphics[width=5cm]{escudo_uni.png}
-
-\vspace{2cm}
-{\fontsize{12}{15}\selectfont TESIS PARA OPTAR EL GRADO ACADÉMICO DE BACHILLER EN\\ INGENIERÍA DE SISTEMAS\par}
-
-\vspace{1.5cm}
-{\fontsize{13}{16}\selectfont\bfseries ``Diseño y Validación de una Plataforma para la Creación de Agentes Conversacionales de Ventas Personalizados con Capacidades Multimodales para Microemprendimientos en Redes Sociales''\par}
-
-\vspace{2cm}
-{\fontsize{12}{15}\selectfont AUTOR\par}
+{\fontsize{14}{21}\selectfont\bfseries ``DISEÑO Y VALIDACIÓN DE UNA PLATAFORMA PARA LA CREACIÓN DE AGENTES CONVERSACIONALES DE VENTAS PERSONALIZADOS CON CAPACIDADES MULTIMODALES PARA MICROEMPRENDIMIENTOS EN REDES SOCIALES''\par}
+\vspace{0.6cm}
+{\fontsize{14}{21}\selectfont\bfseries PARA OBTENER EL GRADO DE BACHILLER EN CIENCIAS\\ CON MENCIÓN EN INGENIERÍA DE SISTEMAS.\par}
+\vspace{0.1cm}
+{\fontsize{12}{14}\selectfont\bfseries ELABORADO POR:\par}
+\vspace{0.15cm}
+{\fontsize{14}{21}\selectfont\bfseries MILLER JOAQUIN OBISPO VELASQUEZ\par}
+\orcid{0009-0002-4504-5416}
 \vspace{0.3cm}
-{\fontsize{12}{15}\selectfont Miller Joaquin Obispo Velasquez\par}
-
+{\fontsize{12}{14}\selectfont\bfseries ASESOR:\par}
+\vspace{0.15cm}
+{\fontsize{14}{21}\selectfont\bfseries DR. PAUL MILLER TOCTO INGA\par}
+\orcid{0000-0002-8559-3719}
 \vfill
-{\fontsize{12}{15}\selectfont Lima -- Perú\par}
-{\fontsize{12}{15}\selectfont 2026\par}
+{\fontsize{16}{19}\selectfont\bfseries LIMA -- PERÚ\par}
+\vspace{0.2cm}
+{\fontsize{16}{19}\selectfont\bfseries 2026\par}
 \end{titlepage}
 
-%==============================================================================
-%  PAGINAS PRELIMINARES (numeracion romana)
-%==============================================================================
+%---------------------------------------------------------- Cómo citar (pág. ii)
 \pagenumbering{roman}
 \setcounter{page}{2}
+\thispagestyle{plain}
+\vspace*{-0.5cm}
+\begingroup
+\setstretch{1.0}\fontsize{11}{14}\selectfont
+\noindent\begin{tabular}{@{}>{\centering\arraybackslash}p{4.1cm}@{\hspace{0.4cm}}p{\dimexpr\textwidth-4.5cm\relax}@{}}
+\hline
+\rule{0pt}{13pt}Citar/How to cite & \rule{0pt}{13pt}Obispo Velasquez [1] \\[2pt]
+\cline{1-1}
+\rule{0pt}{13pt}Referencia/Reference\par\vspace{10pt}Estilo/Style:\par IEEE (2020)
+ & \rule{0pt}{13pt}\hangindent=1cm\hangafter=1\makebox[1cm][l]{[1]}M. J. Obispo Velasquez, ``Diseño y validación de una plataforma para la creación de agentes conversacionales de ventas personalizados con capacidades multimodales para microemprendimientos en redes sociales'' [Trabajo de Investigación para Obtener el Grado de Bachiller]. Lima (Perú): Universidad Nacional de Ingeniería, Facultad de Ingeniería Industrial y de Sistemas, 2026. \\[4pt]
+\hline
+\end{tabular}
+
+\vspace{0.9cm}
+\noindent\begin{tabular}{@{}>{\centering\arraybackslash}p{4.1cm}@{\hspace{0.4cm}}p{\dimexpr\textwidth-4.5cm\relax}@{}}
+\hline
+\rule{0pt}{13pt}Citar/How to cite & \rule{0pt}{13pt}(Obispo Velasquez, 2026) \\[2pt]
+\cline{1-1}
+\rule{0pt}{13pt}Referencia/Reference\par\vspace{10pt}Estilo/Style:\par APA (7.ª ed.)
+ & \rule{0pt}{13pt}\hangindent=1.27cm\hangafter=1 Obispo Velasquez, M. J. (2026). \textit{Diseño y validación de una plataforma para la creación de agentes conversacionales de ventas personalizados con capacidades multimodales para microemprendimientos en redes sociales} [Trabajo de investigación para obtener el grado de bachiller, Universidad Nacional de Ingeniería, Facultad de Ingeniería Industrial y de Sistemas]. Repositorio Institucional Cybertesis UNI. \\[4pt]
+\hline
+\end{tabular}
+\endgroup
+\clearpage
+
+%==============================================================================
+%  PAGINAS PRELIMINARES (numeracion romana, desde la pagina ii)
+%==============================================================================
 
 \iffalse
 %------------------------------------------------------------------- Dedicatoria
