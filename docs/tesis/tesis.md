@@ -248,6 +248,16 @@
   \fancyfoot[R]{\fontsize{11}{13}\selectfont\thepage}%
 }
 
+%--------------------------------------------------- m) Encabezado de anexo (APA 7)
+% Etiqueta y título en líneas separadas, centrados y en negrita.
+% Uso: \anexo{A}{Título del anexo}
+\newcommand{\anexo}[2]{%
+  \par\phantomsection
+  \addcontentsline{toc}{section}{Anexo #1. #2}%
+  \begin{center}\setstretch{1.15}\bfseries ANEXO #1\\[4pt] #2\end{center}%
+  \vspace{6pt}%
+}
+
 %--------------------------------------------------- l) Nota al pie de figuras
 % Uso: \notafig{Texto de la nota.}{Elaboración propia.}
 \newcommand{\notafig}[2]{%
@@ -420,6 +430,12 @@
 # Introducción
 
 Esta investigación parte de una situación frecuente en el Perú: muchos microemprendedores venden sus productos por redes sociales y dedican buena parte de su tiempo a responder mensajes uno por uno. Este canal de venta sigue creciendo, pero las herramientas para gestionarlo son escasas, costosas o demasiado complicadas para quien no tiene formación técnica (Business Empresarial, 2025; Cámara Peruana de Comercio Electrónico [CAPECE], 2025).
+
+El propósito de la investigación es diseñar y validar una plataforma que permita a estos negocios crear, sin programar, un agente conversacional de ventas que responda las consultas de preventa con la información de su propio catálogo e interprete las fotografías que envían los clientes. La plataforma se especifica en su arquitectura y se implementa en un producto mínimo viable (PMV) funcional, que integra un motor conversacional con generación aumentada por recuperación, un componente de visión por computador y un panel de configuración sin código.
+
+La investigación es aplicada y de nivel propositivo, y sigue el ciclo de construcción y evaluación de la investigación en ciencias del diseño (Hevner et al., 2004). El desarrollo recorrió siete fases: el levantamiento de requisitos con entrevistas a cinco microemprendimientos de Lima y con sus historiales de conversación; el diseño de la arquitectura, del módulo de personalización y del componente multimodal; la construcción del PMV en sprints de Scrum Solo y su verificación; la evaluación del artefacto con un corpus de consultas reales, una prueba de carga, una prueba de usabilidad y el juicio de expertos; y el análisis de los resultados frente a criterios de validación tomados de la literatura.
+
+Entre los resultados, las entrevistas mostraron que los cinco negocios reciben entre 25 y 40 conversaciones al día, que en cuatro de ellos atiende una sola persona, y que la mayoría de las consultas pregunta por la disponibilidad, la talla, el color o el precio de un producto. El PMV cubrió todos los requisitos funcionales con componentes reemplazables y permitió configurar el catálogo, los precios, las políticas y el tono sin escribir código. Los indicadores de la evaluación se presentan en el Capítulo~IV y se contrastan con sus criterios y con los antecedentes.
 
 El documento se organiza en cuatro capítulos. El Capítulo~I presenta el contexto, la justificación y la delimitación de la investigación; describe y formula el problema; plantea los objetivos; operacionaliza el artefacto en dimensiones e indicadores con sus criterios de validación, y revisa los antecedentes mediante una búsqueda sistemática. El Capítulo~II desarrolla el marco teórico (comercio conversacional, sistemas de recomendación conversacional, modelos de lenguaje, generación aumentada por recuperación y visión por computador), define los conceptos clave y expone el marco metodológico: tipo y diseño de la investigación, método, muestras, técnicas e instrumentos. El Capítulo~III documenta el desarrollo del artefacto fase por fase: el levantamiento de requisitos con los microemprendimientos, el diseño de la arquitectura, del módulo de personalización y del componente multimodal, la construcción del PMV y su verificación. El Capítulo~IV presenta los resultados de las pruebas del PMV, de la prueba de usabilidad y de la evaluación por expertos, y los discute frente a los criterios de validación y los antecedentes. Cierran el documento las conclusiones, las recomendaciones, las referencias y los anexos, que reúnen los instrumentos y la documentación del desarrollo.
 
@@ -1800,7 +1816,7 @@ Las fases 2 a 5 corresponden a la construcción del artefacto y la fase 6, a su 
 
 La construcción del PMV (fase 5) se organiza con Scrum Solo, una adaptación de Scrum para proyectos de software que desarrolla una sola persona (Pagotto et al., 2016). Scrum está pensado para equipos en los que el dueño del producto, el Scrum Master y los desarrolladores son personas distintas (Schwaber y Sutherland, 2020), una división que no existe en una investigación individual. Scrum Solo conserva el trabajo en sprints, la pila del producto y la pila del sprint, y reparte las responsabilidades entre el desarrollador, el cliente o dueño del producto, un orientador que acompaña el proceso y un grupo de validación formado por usuarios que evalúan el producto (Pagotto et al., 2016).
 
-En esta investigación, el tesista asume el desarrollo y la gestión del producto, el asesor cumple el papel de orientador y los microemprendimientos de M1 forman el grupo de validación. Los requisitos obtenidos en la fase 1 conforman la pila del producto, que se desarrolla en sprints de hasta dos semanas; al cierre de cada sprint, el incremento se revisa con el asesor y, cuando corresponde, con el grupo de validación. Los sprints ocurren dentro del ciclo de construcción y evaluación de la Figura~\ref{fig:metodo}, de modo que Scrum Solo ordena el trabajo de la fase 5 dentro del método de investigación.
+En esta investigación, el investigador asume el desarrollo y la gestión del producto, el asesor cumple el papel de orientador y los microemprendimientos de M1 forman el grupo de validación. Los requisitos obtenidos en la fase 1 conforman la pila del producto, que se desarrolla en sprints de hasta dos semanas; al cierre de cada sprint, el incremento se revisa con el asesor y, cuando corresponde, con el grupo de validación. Los sprints ocurren dentro del ciclo de construcción y evaluación de la Figura~\ref{fig:metodo}, de modo que Scrum Solo ordena el trabajo de la fase 5 dentro del método de investigación.
 
 #### Modelos considerados para el PMV
 
@@ -1813,10 +1829,10 @@ El PMV usa modelos preentrenados, accesibles mediante interfaces de programació
 \label{fig:metodo}
 \begin{tikzpicture}[
   font=\sffamily\footnotesize,
-  node distance=4.5mm,
+  node distance=3.8mm,
   every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
   fase/.style={draw=black!70, fill=black!7, rounded corners=2pt, text width=64mm,
-               minimum height=11mm, align=center, inner sep=3pt, line width=0.6pt},
+               minimum height=10mm, align=center, inner sep=3pt, line width=0.6pt},
   prod/.style={draw=black!55, dashed, rounded corners=2pt, text width=38mm,
                minimum height=9mm, align=center, inner sep=2.5pt, font=\sffamily\scriptsize},
   deci/.style={draw=black!70, fill=white, diamond, aspect=2.6, inner sep=1pt,
@@ -1951,7 +1967,7 @@ Cada fase se dio por terminada cuando su producto estuvo completo y documentado.
 2. Diseño de la arquitectura general (OE1) & Vista de capas, pila tecnológica, interfaces entre componentes, modelo de datos, configuración versionada y motor conversacional & Figuras~\ref{fig:arquitectura}, \ref{fig:clases}, \ref{fig:datos} y~\ref{fig:secuencia}; Tablas~\ref{tab:capas}, \ref{tab:stack}, \ref{tab:diccionario} y~\ref{tab:parametros} & Sección~\ref{sec:arquitectura}; Anexo H \\
 3. Diseño del módulo de personalización (OE2) & Modelo de configuración del negocio, prototipo navegable y panel de configuración del PMV & Parámetros configurables (Tabla~\ref{tab:configuracion}); bocetos, prototipo y pantallas del PMV (Figuras~\ref{fig:bocetos}, \ref{fig:prototipo} y~\ref{fig:panel}) & Sección~\ref{sec:personalizacion} \\
 4. Diseño del componente multimodal (OE3) & Rutas de análisis de la fotografía y estrategia de fusión de rankings & Figuras~\ref{fig:multimodal} y~\ref{fig:rrf}; esquema de la descripción y ejemplo de la fusión RRF (Tablas~\ref{tab:esquema} y~\ref{tab:rrf}) & Sección~\ref{sec:multimodal}; Anexo H \\
-5. Construcción del PMV funcional (OE1 a OE3) & PMV desplegado con sus canales y verificado & Rutas y despliegue (Tabla~\ref{tab:rutas} y Figura~\ref{fig:despliegue}); sprints (Tabla~\ref{tab:sprints}); pruebas automatizadas, verificación del despliegue e indicadores de diseño (Tablas~\ref{tab:pruebas}, \ref{tab:despliegue_verif} y~\ref{tab:acoplamiento}) & Secciones~\ref{sec:construccion} y~\ref{sec:verificacion}; Anexo I \\
+5. Construcción del PMV funcional (OE1 a OE3) & PMV desplegado con sus canales y verificado & Rutas y despliegue (Tabla~\ref{tab:rutas} y Figura~\ref{fig:despliegue}); sprints (Tabla~\ref{tab:sprints}); pruebas automatizadas, verificación del despliegue e indicadores de diseño (Tablas~\ref{tab:pruebas}, \ref{tab:despliegue_verif} y~\ref{tab:acoplamiento}) & Secciones~\ref{sec:construccion} y~\ref{sec:verificacion} \\
 6. Evaluación del artefacto (OE4) & Indicadores D1 a D4 medidos & Resultados de las pruebas con el corpus y de carga, de la prueba de usabilidad y de la evaluación por expertos & Capítulo~IV \\
 7. Análisis de resultados y conclusiones & Contraste de los indicadores con sus criterios y respuesta a los problemas & Cumplimiento de los criterios de validación y discusión de resultados & Capítulo~IV \\
 \end{longtable}
@@ -2276,6 +2292,7 @@ Modelos de lenguaje & API de Gemini; API de OpenAI como alternativa; cliente HTT
 Configuración & YAML; pydantic 2.13 & Parámetros versionados en archivos y validación de sus tipos y rangos al iniciar la aplicación. \\
 Contenedores & Docker; Docker Compose & Imagen de la aplicación y orquestación de los servicios, sus volúmenes y su orden de arranque. \\
 Calidad & pytest 9.1; Ruff 0.16; GitHub Actions & Pruebas automatizadas, verificación del estilo del código e integración continua sobre SQLite y PostgreSQL. \\
+Entorno de desarrollo & Visual Studio Code; Git y GitHub & Edición y depuración del código en Python, control de versiones y revisión de cada incremento mediante solicitudes de cambios. \\
 \end{longtable}
 \notatab{Versiones del archivo de bloqueo del repositorio al cierre del sprint~4. Referencias: Python (Python Software Foundation, s.~f.), FastAPI (Ramírez, s.~f.), SQLAlchemy (Bayer, 2012), PostgreSQL (PostgreSQL Global Development Group, 2023), pgvector (Kane, 2021), sentence-transformers (Reimers y Gurevych, 2019), transformers (Wolf et al., 2020), PyTorch (Paszke et al., 2019) y Docker (Merkel, 2014).}{Elaboración propia.}
 ```
@@ -2418,7 +2435,7 @@ El esquema se crea y se modifica mediante migraciones versionadas: el PMV acumul
 \caption{Modelo entidad-relación de la plataforma}
 \label{fig:datos}
 \begin{tikzpicture}[
-  scale=1.5, transform shape,
+  scale=1.45, transform shape,
   font=\sffamily\tiny,
   tabla/.style={rectangle split, rectangle split parts=2, draw=black!50, rounded corners=2pt,
                 text width=29mm, align=left, inner sep=2pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}, line width=0.5pt, anchor=north,
@@ -2431,20 +2448,20 @@ El esquema se crea y se modifica mediante migraciones versionadas: el PMV acumul
 }
 \def\pk{\textbf{PK}~} \def\fk{\textit{FK}~}
 % Columna 1: cuentas e índice
-\entidad{usuario}{usuario}{1.65}{0}{capaaplicacion}{\pk id\\ \fk negocio\_id (único)\\ usuario (único)\\ clave\_hash (scrypt)}
-\entidad{sesion}{sesion\_panel}{1.65}{-2.75}{capaaplicacion}{\pk token\_hash (SHA-256)\\ \fk usuario\_id\\ csrf\\ expira\_en}
-\entidad{fragmento}{fragmento\_indexado}{1.65}{-5.5}{capaia}{\pk id\\ \fk negocio\_id\\ tipo (producto, política o imagen)\\ ref\_id\\ modelo\\ texto\\ vector (pgvector)}
+\entidad{usuario}{usuario}{1.65}{0}{capaaplicacion}{\pk id\\ \fk negocio\_id (único)\\ usuario (único)\\ clave\_hash (scrypt)\\ creado\_en}
+\entidad{sesion}{sesion\_panel}{1.65}{-2.75}{capaaplicacion}{\pk token\_hash (SHA-256)\\ \fk usuario\_id\\ csrf\\ creada\_en, expira\_en}
+\entidad{fragmento}{fragmento\_indexado}{1.65}{-5.5}{capaia}{\pk id\\ \fk negocio\_id\\ tipo (producto, política o imagen)\\ ref\_id\\ modelo\\ texto\\ vector (pgvector)\\ actualizado\_en}
 % Columna 2: negocio y políticas
-\entidad{negocio}{negocio}{5.2}{0}{capausuarios}{\pk id\\ slug (único)\\ nombre\\ tono}
+\entidad{negocio}{negocio}{5.2}{0}{capausuarios}{\pk id\\ slug (único)\\ nombre\\ tono\\ creado\_en}
 \entidad{politica}{politica}{5.2}{-2.75}{capadatos}{\pk id\\ \fk negocio\_id\\ tipo (envío, horario, pago, cambios u otro)\\ texto}
 % Columna 3: catálogo
-\entidad{producto}{producto}{8.75}{0}{capadatos}{\pk id\\ \fk negocio\_id\\ nombre, categoría\\ descripción\\ precio\\ atributos (JSON)}
+\entidad{producto}{producto}{8.75}{0}{capadatos}{\pk id\\ \fk negocio\_id\\ nombre, categoria\\ descripcion\\ precio\\ atributos (JSON)\\ actualizado\_en}
 \entidad{variante}{variante}{8.75}{-3.05}{capadatos}{\pk id\\ \fk producto\_id\\ talla, color\\ stock\\ precio (opcional)}
-\entidad{imagen}{imagen\_producto}{8.75}{-5.5}{capadatos}{\pk id\\ \fk producto\_id\\ ruta\\ tipo\_mime}
+\entidad{imagen}{imagen\_producto}{8.75}{-5.5}{capadatos}{\pk id\\ \fk producto\_id\\ ruta\\ tipo\_mime\\ creado\_en}
 % Columna 4: conversaciones y métricas
-\entidad{conversacion}{conversacion}{12.3}{0}{capacanales}{\pk id (UUID)\\ \fk negocio\_id\\ canal\\ ref\_externa (HMAC)}
-\entidad{mensaje}{mensaje}{12.3}{-2.25}{capacanales}{\pk id\\ \fk conversacion\_id\\ rol (cliente o agente)\\ texto\\ imagen\_ruta}
-\entidad{registro}{registro\_respuesta}{12.3}{-4.75}{capacanales}{\pk id\\ \fk conversacion\_id, negocio\_id\\ \fk mensaje\_cliente\_id\\ \fk mensaje\_agente\_id\\ tiempos en ms: total, imagen, recuperación y generación\\ tokens de entrada y salida\\ costo\_pen\\ modelo, version\_modelo\\ estrategia\_vision\\ fragmentos\_recuperados\\ huella\_config, resultado}
+\entidad{conversacion}{conversacion}{12.3}{0}{capacanales}{\pk id (UUID)\\ \fk negocio\_id\\ canal\\ ref\_externa (HMAC)\\ creada\_en}
+\entidad{mensaje}{mensaje}{12.3}{-2.4}{capacanales}{\pk id\\ \fk conversacion\_id\\ rol (cliente o agente)\\ texto\\ tiene\_imagen, imagen\_ruta\\ creado\_en}
+\node[tabla=capacanales, text width=62mm] (registro) at (13.85,-5.0) {\textbf{\scriptsize registro\_respuesta}\nodepart{two}\setstretch{1.0}\renewcommand{\arraystretch}{1.0}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{27mm}>{\raggedright\arraybackslash}p{30mm}@{}}\pk id & tokens\_salida\_vision\\ \fk conversacion\_id & costo\_usd, costo\_pen\\ \fk negocio\_id & pen\_por\_usd\\ \fk mensaje\_cliente\_id & proveedor, modelo\\ \fk mensaje\_agente\_id & version\_modelo\\ canal, creado\_en & version\_reportada\\ t\_total\_ms, t\_imagen\_ms & temperatura\\ t\_recuperacion\_ms & vision\_habilitada\\ t\_generacion\_ms & tiene\_imagen, vision\_detalle\\ tokens\_entrada & estrategia\_vision\\ tokens\_salida & modelo\_embeddings\\ tokens\_razonamiento & fragmentos\_recuperados\\ tokens\_entrada\_vision & huella\_config, resultado, detalle\_error\end{tabular}};
 
 % Relaciones (1 a N salvo indicación)
 \draw[rel] (negocio.west) -- node[card, above, pos=0.15] {1} node[card, above, pos=0.85] {1} (usuario.east |- negocio.west);
@@ -2458,9 +2475,9 @@ El esquema se crea y se modifica mediante migraciones versionadas: el PMV acumul
 \node[card, above right] at ($(producto.east)+(0,-0.5)$) {1};
 \draw[rel] (negocio.north) -- ++(0,0.35) -| node[card, above, pos=0.05] {1} node[card, right, pos=0.95] {N} (conversacion.north);
 \draw[rel] (conversacion.south) -- node[card, right, pos=0.2] {1} node[card, right, pos=0.8] {N} (mensaje.north);
-\draw[rel] (mensaje.south) -- node[card, right, pos=0.2] {1} node[card, right, pos=0.8] {1} (registro.north);
+\draw[rel] (mensaje.south) -- node[card, right, pos=0.25] {1} node[card, right, pos=0.75] {1} (mensaje.south |- registro.north);
 \end{tikzpicture}
-\notafig{PK = clave primaria; FK = clave foránea. Los números en los extremos de cada relación indican su cardinalidad. Los colores agrupan las tablas por función: cuentas (lila), catálogo (verde), índice vectorial (ámbar) y conversaciones y métricas (azul). Se omiten las columnas de fecha de creación y de actualización.}{Elaboración propia.}
+\notafig{PK = clave primaria; FK = clave foránea. Los números en los extremos de cada relación indican su cardinalidad. Los colores agrupan las tablas por función: cuentas (lila), catálogo (verde), índice vectorial (ámbar) y conversaciones y métricas (azul). La Tabla~\ref{tab:diccionario} describe cada columna.}{Elaboración propia.}
 \end{figure}
 \end{landscape}
 \restoregeometry
@@ -2606,7 +2623,7 @@ detalle\_error & texto & nulo & Descripción de la falla, si la hubo \\
 
 La configuración que afecta a las respuestas no se escribe en el código, sino en cinco archivos YAML versionados en el repositorio, más las plantillas de instrucciones del agente y del análisis de imágenes: los modelos de generación (proveedor, identificador, versión, temperatura, máximo de tokens de salida y tiempo de espera), los precios por millón de tokens con su fuente y fecha, los parámetros de recuperación, los de visión y los del agente. Al iniciar, la aplicación valida los tipos y rangos de cada parámetro y se detiene si el modelo configurado no tiene un precio registrado, porque sin él no podría calcular el indicador D1.5.
 
-Para comprobar qué configuración produjo cada respuesta, la aplicación calcula una huella del contenido de esos archivos, según la ecuación~\ref{eq:huella}:
+Para comprobar qué configuración produjo cada respuesta, la aplicación calcula una huella del contenido de esos archivos, según la Ecuación~\ref{eq:huella}:
 
 ```latex
 \begin{equation}
@@ -2616,32 +2633,43 @@ h = \mathrm{SHA256}\Big(\big\Vert_{f \in F} \; \mathit{ruta}(f) \,\Vert\, \textt
 
 \noindent donde $F$ es la lista ordenada de archivos de configuración y de plantillas de instrucciones, y $\Vert$ denota la concatenación de bytes. La huella se registra en cada fila de métricas, de modo que dos corridas de evaluación son comparables solo si comparten la misma huella. Esta trazabilidad es necesaria porque fijar la temperatura en cero reduce, pero no elimina, la variación de las respuestas de un modelo de lenguaje (Ouyang et al., 2025), y cualquier cambio en las instrucciones o en los parámetros debe quedar a la vista (RC06). La Tabla~\ref{tab:parametros} resume los parámetros con los que se configuró el PMV.
 
-\begin{table}[!htbp]
-\centering
+\begingroup
+\setstretch{1.0}\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{5.8cm}}
 \caption{Parámetros versionados del motor conversacional y del componente multimodal}
-\label{tab:parametros}
-\begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{8.0cm}}
+\label{tab:parametros}\\
 \hline
-\textbf{Parámetro} & \textbf{Valor en el PMV} \\
+\textbf{Parámetro} & \textbf{Valor en el PMV} & \textbf{Fuente o justificación} \\
 \hline
-Modelo de generación y de análisis de imágenes & Modelo multimodal de la familia Gemini (Gemini Team, 2023), con identificador y versión fijos; adaptador alternativo para modelos de OpenAI, candidato GPT-6 Luna (OpenAI, 2026) \\
-Temperatura y máximo de tokens de salida & 0 y 1024 \\
-Tiempo máximo de espera de la API & 30~s \\
-Historial entregado al modelo & 10 turnos \\
-Mensajes del cliente en la consulta de recuperación & 2 (el actual y el anterior) \\
-Modelo de representación de textos & multilingual-E5 base, 768 dimensiones (Wang et al., 2024) \\
-Productos entregados al modelo (\textit{top-k}) & 5 \\
-Umbral de similitud & 0 (no descarta productos) \\
-Políticas del negocio & Siempre incluidas en el contexto \\
-Modelo de representación de imágenes & CLIP ViT-B/32, 512 dimensiones (Radford et al., 2021) \\
-Estrategia de recuperación por imagen & Fusión con RRF, constante $k = 60$ (Cormack et al., 2009) \\
-Candidatos por ruta antes de la fusión & 10 \\
-Resolución del análisis de imágenes & Media (529 tokens por imagen) \\
-Componente multimodal & Activado o desactivado por configuración \\
+\endfirsthead
+\caption[]{Parámetros versionados del motor conversacional y del componente multimodal (continuación)}\\
 \hline
-\end{tabular}
+\textbf{Parámetro} & \textbf{Valor en el PMV} & \textbf{Fuente o justificación} \\
+\hline
+\endhead
+\hline
+\endfoot
+Modelo de generación y de análisis de imágenes & Gemini, con identificador y versión fijos; alternativa: GPT-6 Luna & Modelos multimodales vigentes de los dos proveedores (Gemini Team, 2023; OpenAI, 2026); la elección se hace con el subconjunto de desarrollo \\
+Temperatura & 0 & Reduce la variación de las respuestas entre ejecuciones (Ouyang et al., 2025) \\
+Máximo de tokens de salida & 1024 & Una respuesta de chat de preventa ocupa una fracción de ese límite; el tope acota el costo de una respuesta \\
+Tiempo máximo de espera de la API & 30~s & Triplica el límite de 10~s de D1.3 (Nielsen, 1993): una respuesta más lenta se registra como error y no deja la conversación en espera \\
+Historial entregado al modelo & 10 turnos & Cubre una conversación de preventa completa sin que el contexto, y con él el costo, crezca sin límite \\
+Mensajes del cliente en la consulta de recuperación & 2 (el actual y el anterior) & Permite recuperar el producto en preguntas que dependen del mensaje anterior, como «¿y en negro?» \\
+Modelo de representación de textos & multilingual-E5 base, 768 dimensiones & Admite consultas en español (Wang et al., 2024) \\
+Productos entregados al modelo (\textit{top-k}) & 5 & Incluye el producto consultado y alternativas cercanas sin alargar el contexto; se ajusta con el subconjunto de desarrollo \\
+Umbral de similitud & 0 (no descarta productos) & El modelo decide con las fichas recuperadas; un umbral fijo descartaría productos válidos cuando la consulta es breve \\
+Políticas del negocio & Siempre incluidas en el contexto & Las consultas de envío, pago u horario no nombran un producto y no se recuperarían por similitud \\
+Modelo de representación de imágenes & CLIP ViT-B/32, 512 dimensiones & Representa imágenes y textos en un mismo espacio (Radford et al., 2021) \\
+Estrategia de recuperación por imagen & Fusión con RRF, constante $k = 60$ & Valor de $k$ propuesto por Cormack et al. (2009) \\
+Candidatos por ruta antes de la fusión & 10 & El doble del \textit{top-k}, para que la fusión ordene más candidatos de los que entrega \\
+Resolución del análisis de imágenes & Media (529 tokens por imagen) & Equilibrio entre detalle y costo, medido con Gemini 3.5 Flash-Lite; se elige con el subconjunto de desarrollo \\
+Componente multimodal & Activado o desactivado por configuración & Necesario para medir la ganancia multimodal D3.3 con las mismas consultas (sección~\ref{sec:metodologia}) \\
+\end{longtable}
+\endgroup
+\vspace{-6pt}
 \notatab{RRF = fusión por rango recíproco. Los tokens por imagen se midieron con Gemini 3.5 Flash-Lite: 256, 529 y 1089 en resolución baja, media y alta. GPT-6 Luna es un modelo de razonamiento: se configura con el razonamiento desactivado, condición para que su API acepte la temperatura cero (OpenAI, 2026), y como no publica versiones con fecha, se registra la versión que informa la API en cada respuesta. El modelo, la estrategia de visión y la resolución se eligen con el subconjunto de desarrollo del corpus, según la sección~\ref{sec:metodologia}; los valores de la tabla son los de la configuración inicial.}{Elaboración propia.}
-\end{table}
 
 ```
 ### Diseño del motor conversacional basado en RAG {#subsec:motor}
@@ -2736,7 +2764,7 @@ Para cada mensaje, el motor ejecuta los siguientes pasos dentro de una única tr
 \end{enumerate}
 ```
 
-El costo de cada respuesta suma los tokens de todas las llamadas al modelo que la produjeron, es decir, la del análisis de la imagen, si la hubo, y la de la generación, según la ecuación~\ref{eq:costo}:
+El costo de cada respuesta suma los tokens de todas las llamadas al modelo que la produjeron, es decir, la del análisis de la imagen, si la hubo, y la de la generación, según la Ecuación~\ref{eq:costo}:
 
 ```latex
 \begin{equation}
@@ -2878,14 +2906,14 @@ El prototipo navegable reproduce, con el diseño visual definitivo y datos de ej
 ```
 ### Panel de configuración del PMV {#subsec:panel}
 
-El panel de configuración del PMV implementa el flujo del prototipo. El microemprendedor crea su cuenta y su negocio desde el propio panel, sin intervención de un técnico (RF01), y accede con un usuario y una contraseña; el manual de usuario del Anexo~J describe cada paso. El panel se organiza en cinco secciones:
+El panel de configuración del PMV implementa el flujo del prototipo. El microemprendedor crea su cuenta y su negocio desde el propio panel, sin intervención de un técnico (RF01), con la pantalla de registro de la Figura~\ref{fig:panel}a, y accede con un usuario y una contraseña; el manual de usuario del Anexo~I describe cada paso. El panel se organiza en cinco secciones:
 
 <!-- lista: itemize [leftmargin=1.2cm,itemsep=4pt] -->
-- **Inicio:** resume el estado del negocio (productos, variantes agotadas, conversaciones de los últimos siete días y tiempo medio de respuesta), grafica las conversaciones por día, lista las últimas consultas de los clientes y presenta los pasos que faltan para que el agente responda correctamente, con un enlace a cada uno.
-- **Productos:** muestra el catálogo con su fotografía, precio y stock, con búsqueda y filtros por categoría, productos agotados y productos sin foto. El alta de un producto puede partir de una fotografía: el componente multimodal propone el nombre, la categoría, los colores y las características, y el microemprendedor los revisa, los corrige y completa el precio y el stock (RF03).
-- **Stock:** reúne todas las variantes del catálogo para actualizar sus existencias en una sola operación.
-- **Mi negocio:** permite editar el nombre del negocio, el tono de comunicación y las políticas de envío, horario, pagos y cambios, con ejemplos de redacción en cada campo.
-- **Probar asistente:** ofrece una vista previa del chat con el catálogo vigente, que muestra además el tiempo y el costo de cada respuesta, y el enlace del chat para compartirlo con los clientes.
+- **Inicio:** resume el estado del negocio (productos, variantes agotadas, conversaciones de los últimos siete días y tiempo medio de respuesta), grafica las conversaciones por día, lista las últimas consultas de los clientes y presenta los pasos que faltan para que el agente responda correctamente, con un enlace a cada uno (Figura~\ref{fig:panel}b).
+- **Productos:** muestra el catálogo con su fotografía, precio y stock, con búsqueda y filtros por categoría, productos agotados y productos sin foto (Figura~\ref{fig:panel}c). El alta de un producto puede partir de una fotografía (Figura~\ref{fig:panel}e): el componente multimodal propone el nombre, la categoría, los colores y las características, y el microemprendedor los revisa, los corrige y completa el precio y el stock en la ficha del producto (Figura~\ref{fig:panel}d; RF03).
+- **Stock:** reúne todas las variantes del catálogo para actualizar sus existencias en una sola operación (Figura~\ref{fig:panel}f).
+- **Mi negocio:** permite editar el nombre del negocio, el tono de comunicación y las políticas de envío, horario, pagos y cambios, con ejemplos de redacción en cada campo (Figura~\ref{fig:panel}g).
+- **Probar asistente:** ofrece una vista previa del chat con el catálogo vigente, que muestra además el tiempo y el costo de cada respuesta, y el enlace del chat para compartirlo con los clientes, que lleva al chat web de la Figura~\ref{fig:panel}h.
 <!-- fin de lista -->
 
 La Figura~\ref{fig:panel} muestra las pantallas del panel en funcionamiento, capturadas en un navegador de escritorio con el negocio de demostración, junto con el chat web que usa el cliente. El diseño es adaptable: en un teléfono móvil, el menú lateral se convierte en una barra de navegación inferior y las tarjetas se reorganizan en una columna.
@@ -3031,12 +3059,12 @@ Si alguna de las dos rutas falla, por ejemplo porque el proveedor no responde, e
 
 ### Estrategias de fusión visual--textual {#subsec:fusion}
 
-Las dos rutas aportan información distinta: la descripción contiene atributos explícitos, como el color o el tipo de prenda, que pueden contrastarse con el texto del catálogo, mientras que la representación visual capta la apariencia del producto aunque el catálogo no la describa con palabras. Sean $q$ la consulta formada por los mensajes del cliente, $d$ la descripción generada de la fotografía, $R_t^{\,n}(x)$ los $n$ productos más similares al texto $x$ según la ecuación~\ref{eq:coseno} y $R_v^{\,n}$ los $n$ productos con mayor $s_v$ según la ecuación~\ref{eq:visual}. El componente admite tres estrategias para obtener los $k = 5$ productos que recibe el modelo:
+Las dos rutas aportan información distinta: la descripción contiene atributos explícitos, como el color o el tipo de prenda, que pueden contrastarse con el texto del catálogo, mientras que la representación visual capta la apariencia del producto aunque el catálogo no la describa con palabras. Sean $q$ la consulta formada por los mensajes del cliente, $d$ la descripción generada de la fotografía, $R_t^{\,n}(x)$ los $n$ productos más similares al texto $x$ según la Ecuación~\ref{eq:coseno} y $R_v^{\,n}$ los $n$ productos con mayor $s_v$ según la Ecuación~\ref{eq:visual}. El componente admite tres estrategias para obtener los $k = 5$ productos que recibe el modelo:
 
 <!-- lista: itemize [leftmargin=1.2cm,itemsep=4pt] -->
 - **Solo visual** (*clip*): $\mathcal{P} = R_v^{\,k}$. La fotografía se busca únicamente por imagen; el texto del cliente llega al modelo que responde, pero no a la búsqueda, porque un texto genérico, como ``¿tienen algo así?'', añadiría productos sin relación con la fotografía.
 - **Solo descripción** (*descripcion*): $\mathcal{P} = R_t^{\,k}(q \Vert d)$. Se busca la consulta del cliente junto con la descripción generada.
-- **Fusión** (*fusion*): $\mathcal{P} = \mathrm{primeros}_k\big(\mathrm{RRF}(R_t^{\,n}(q \Vert d),\, R_v^{\,n})\big)$, con $n = 10$ candidatos por ruta. La fusión por rango recíproco asigna a cada producto $p$ la puntuación de la ecuación~\ref{eq:rrf}:
+- **Fusión** (*fusion*): $\mathcal{P} = \mathrm{primeros}_k\big(\mathrm{RRF}(R_t^{\,n}(q \Vert d),\, R_v^{\,n})\big)$, con $n = 10$ candidatos por ruta. La fusión por rango recíproco asigna a cada producto $p$ la puntuación de la Ecuación~\ref{eq:rrf}:
 <!-- fin de lista -->
 
 ```latex
@@ -3142,7 +3170,7 @@ POST & /panel/\{negocio\}/\allowbreak productos/desde-foto & Propuesta de un pro
 \notatab{\{negocio\} es el identificador corto del negocio en la dirección web. Las rutas del panel verifican que el negocio corresponda a la cuenta de la sesión.}{Elaboración propia.}
 ```
 
-El bot de Telegram no invoca al motor directamente, sino a la API de mensajes, igual que cualquier otro canal. Se ejecuta como un proceso independiente que consulta la API de bots de Telegram por sondeo largo, es decir, con peticiones que el servidor mantiene abiertas hasta 30~segundos mientras no hay mensajes nuevos (Telegram, s.~f.); descarga la fotografía de mayor resolución de cada mensaje y reenvía el texto y la fotografía a la API de mensajes. Así, el bot no carga los modelos de representación, y la misma API permite generar conversaciones simultáneas en la prueba de carga. Para mantener el contexto de cada cliente sin almacenar su identidad en Telegram (RC07), el bot identifica cada conversación con el seudónimo de la ecuación~\ref{eq:hmac}:
+El bot de Telegram no invoca al motor directamente, sino a la API de mensajes, igual que cualquier otro canal. Se ejecuta como un proceso independiente que consulta la API de bots de Telegram por sondeo largo, es decir, con peticiones que el servidor mantiene abiertas hasta 30~segundos mientras no hay mensajes nuevos (Telegram, s.~f.); descarga la fotografía de mayor resolución de cada mensaje y reenvía el texto y la fotografía a la API de mensajes. Así, el bot no carga los modelos de representación, y la misma API permite generar conversaciones simultáneas en la prueba de carga. Para mantener el contexto de cada cliente sin almacenar su identidad en Telegram (RC07), el bot identifica cada conversación con el seudónimo de la Ecuación~\ref{eq:hmac}:
 
 ```latex
 \begin{equation}
@@ -3155,7 +3183,7 @@ El bot de Telegram no invoca al motor directamente, sino a la API de mensajes, i
 ```
 ### Despliegue con contenedores
 
-El PMV se despliega en un solo servidor con Docker (Merkel, 2014), mediante un archivo de composición que describe sus tres servicios, sus volúmenes y su orden de arranque, de modo que el entorno completo se reproduce con una sola orden. La Figura~\ref{fig:despliegue} muestra el despliegue, y el manual técnico del Anexo~K detalla la instalación, la configuración y la operación del PMV.
+El PMV se despliega en un solo servidor con Docker (Merkel, 2014), mediante un archivo de composición que describe sus tres servicios, sus volúmenes y su orden de arranque, de modo que el entorno completo se reproduce con una sola orden. La Figura~\ref{fig:despliegue} muestra el despliegue, y el manual técnico del Anexo~J detalla la instalación, la configuración y la operación del PMV.
 
 ```latex
 \begin{figure}[!htbp]
@@ -3253,33 +3281,75 @@ Cada cambio al código se integra mediante una solicitud de cambios que dispara 
 
 ### Desarrollo del PMV con Scrum Solo
 
-El PMV se construyó en cinco sprints, siguiendo el marco de trabajo descrito en la sección~\ref{sec:metodologia}. La pila del producto se ordenó para contar desde el primer sprint con el registro de métricas, de modo que todas las respuestas del agente, desde la primera, registran los datos que alimentan los indicadores D1.3 y D1.5. La Tabla~\ref{tab:sprints} resume el objetivo y el incremento de cada sprint, y el Anexo~I documenta, para cada uno, los elementos de la pila que atendió, sus pruebas, la evidencia en el repositorio y lo aprendido.
+El PMV se construyó en cinco sprints, siguiendo el marco de trabajo descrito en la sección~\ref{sec:metodologia}. La pila del producto se ordenó para contar desde el primer sprint con el registro de métricas, de modo que todas las respuestas del agente, desde la primera, registran los datos que alimentan los indicadores D1.3 y D1.5. La Tabla~\ref{tab:sprints} documenta cada sprint: su objetivo, los elementos de la pila del producto que atendió, el incremento, las pruebas automatizadas al cierre, la evidencia en el repositorio y lo aprendido en la revisión. Los números de la pila corresponden a la pila del producto inicial: (1) estructura y configuración por archivos, (2) registro de métricas, (3) modelo de datos, (4) ingesta del catálogo desde fotos, (5) índice de recuperación de textos e imágenes, (6) motor conversacional con RAG, (7) componente de visión con interruptor, (8) canales de chat web y Telegram, (9) panel sin código, (10) arnés de evaluación y partición del corpus, (11) prueba de carga y (12) cálculo y exportación de resultados.
+
+El calendario inicial preveía sprints de hasta dos semanas entre octubre y diciembre de 2026. El código avanzó más rápido de lo previsto: los incrementos de los sprints 0 a 4 se integraron en el repositorio el 3 de octubre de 2026, y las semanas siguientes se dedicaron al despliegue en el servidor, a la verificación técnica de la sección~\ref{sec:verificacion} y a la preparación de los instrumentos, mientras se reunían el corpus M2 y las entrevistas a M1. El sprint~5 comprende la prueba de usabilidad, el juicio de expertos y la evaluación ATAM, cuyos resultados se presentan en el Capítulo~IV.
 
 ```latex
-\begin{longtable}{>{\raggedright\arraybackslash}p{1.3cm}
-                  >{\raggedright\arraybackslash}p{3.4cm}
-                  >{\raggedright\arraybackslash}p{8.0cm}}
-\caption{Sprints del desarrollo del PMV}
+\begingroup
+\setstretch{1.0}\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.6cm}
+                  >{\raggedright\arraybackslash}p{11.2cm}}
+\caption{Documentación de los sprints del desarrollo del PMV}
 \label{tab:sprints}\\
 \hline
-\textbf{Sprint} & \textbf{Objetivo} & \textbf{Incremento} \\
+\textbf{Aspecto} & \textbf{Detalle} \\
 \hline
 \endfirsthead
-\caption[]{Sprints del desarrollo del PMV (continuación)}\\
+\caption[]{Documentación de los sprints del desarrollo del PMV (continuación)}\\
 \hline
-\textbf{Sprint} & \textbf{Objetivo} & \textbf{Incremento} \\
+\textbf{Aspecto} & \textbf{Detalle} \\
 \hline
 \endhead
 \hline
 \endfoot
-0 & Base técnica y medición & Estructura de módulos, configuración versionada con huella, registro de métricas por respuesta, chat web e integración continua con pruebas automatizadas. \\
-1 & Catálogo y RAG de texto & Modelo de datos del catálogo multinegocio, panel inicial, índice vectorial con E5 y respuestas con precio y stock vigentes. \\
-2 & Componente multimodal & Análisis estructurado de imágenes, búsqueda por similitud visual con CLIP, estrategias de fusión con RRF, interruptor del componente y alta de productos desde una fotografía. \\
-3 & PMV funcional completo & Cuentas de acceso, bot de Telegram y API de mensajes; panel completo y adaptable al móvil; adaptador para modelos de OpenAI; carga, validación y partición del corpus; arnés de evaluación con repeticiones y planillas de calificación. \\
-4 & Instrumentos de medición & Cálculo del acuerdo entre evaluadores y de los indicadores D3, prueba de carga para D1.4 y cálculo del costo por conversación para D1.5. \\
+\multicolumn{2}{l}{\textbf{Sprint 0. Base técnica y medición}} \\
+Objetivo & Contar desde el inicio con la estructura modular, la configuración versionada y el registro de métricas de cada respuesta \\
+Pila & 1, 2, 3 (modelo mínimo: negocio, conversación y mensaje) y 8 (chat web) \\
+Incremento & Decisión del \textit{stack}; estructura de módulos; configuración en archivos YAML con huella SHA-256; registro de tiempos por etapa, tokens y costo en soles por respuesta; motor con el proveedor Gemini y uno falso para pruebas; chat web; Docker Compose e integración continua \\
+Pruebas & 24 \\
+Evidencia & Solicitud de cambios n.º~1, integrada el 3 de octubre de 2026 \\
+Revisión y aprendizaje & La integración continua aprobó las pruebas en SQLite y en PostgreSQL. En una prueba manual con el modelo real, las respuestas tardaron entre 0.80 y 0.95~s. El registro de métricas funcionó desde la primera respuesta, de modo que ninguna respuesta posterior quedó sin medir \\
+\hline
+\multicolumn{2}{l}{\textbf{Sprint 1. Catálogo y RAG de texto}} \\
+Objetivo & Responder consultas de texto con el catálogo de cada negocio, con precio y stock vigentes \\
+Pila & 3 (catálogo multinegocio), 4 (registro manual), 5 (textos con E5), 6 y 9 (panel mínimo) \\
+Incremento & Modelo de datos de productos, variantes, fotos, políticas y tono; indexador que solo vuelve a codificar los textos modificados; búsqueda exacta por similitud coseno en pgvector; fichas con precio y stock vigentes; panel mínimo; catálogo ficticio de demostración \\
+Pruebas & 62 \\
+Evidencia & Solicitud de cambios n.º~2, integrada el 3 de octubre de 2026 \\
+Revisión y aprendizaje & Con el catálogo de demostración, el agente usó el stock real, reconoció variantes agotadas y precios propios de variante, y no inventó marcas ausentes. El precio y el stock se leen de la base al responder, no del índice, para que un cambio del dueño se refleje sin reindexar \\
+\hline
+\multicolumn{2}{l}{\textbf{Sprint 2. Componente multimodal}} \\
+Objetivo & Interpretar las fotos de los clientes y registrar productos a partir de una foto \\
+Pila & 4 (producto desde una foto), 5 (fotos con CLIP) y 7 \\
+Incremento & Análisis estructurado de la foto con el modelo multimodal; codificador CLIP; validación de imágenes; búsqueda por similitud visual; fusión RRF; estrategias \textit{clip}, \textit{descripción} y \textit{fusión}; interruptor del componente; alta de productos desde una fotografía; 38 fotos de catálogo y 9 consultas con imagen de prueba \\
+Pruebas & 90 \\
+Evidencia & Solicitud de cambios n.º~3, integrada el 3 de octubre de 2026 \\
+Revisión y aprendizaje & En las 9 consultas de prueba, \textit{descripción} y \textit{fusión} recuperaron el producto esperado en 9 casos y \textit{clip} en 8, aunque esta última no distingue el color de la foto. Cada consulta con foto hace dos llamadas al modelo, lo que obliga a espaciar las pruebas en el nivel gratuito de la API. Para comparar las rutas por separado, la estrategia \textit{clip} busca solo por la imagen \\
+\hline
+\multicolumn{2}{l}{\textbf{Sprint 3. PMV funcional completo}} \\
+Objetivo & Completar los canales, las cuentas y el panel, y preparar el corpus y el arnés de evaluación \\
+Pila & 8 (Telegram), 9 (panel completo) y 10 \\
+Incremento & Inicio de sesión y registro en el panel; bot de Telegram y API de mensajes; panel en secciones con stock rápido, búsqueda y diseño para el celular; adaptador para modelos de OpenAI; cargador y validación del corpus; partición 20/80 estratificada; arnés de evaluación con repeticiones y planillas de calificación; rediseño de la interfaz \\
+Pruebas & 173 \\
+Evidencia & Solicitudes de cambios n.º~5 y n.º~6, integradas el 3 de octubre de 2026 \\
+Revisión y aprendizaje & El panel se revisó en una pantalla de 375 × 812 píxeles, la de la prueba de usabilidad. Los archivos CSV del corpus se guardan con fin de línea fijo, porque la conversión automática de Windows alteraba sus huellas SHA-256 \\
+\hline
+\multicolumn{2}{l}{\textbf{Sprint 4. Instrumentos de medición}} \\
+Objetivo & Calcular los indicadores D1.4, D1.5 y D3 a partir de las corridas del arnés \\
+Pila & 11 y 12 (cálculo de indicadores) \\
+Incremento & Cálculo del acuerdo entre evaluadores (kappa de Cohen) y de D3.1 a D3.3; prueba de carga para D1.4 en tres escenarios; costo por conversación para D1.5; demanda pico; costo de la atención manual \\
+Pruebas & 187 (más 2 que se ejecutan a pedido) \\
+Evidencia & Solicitud de cambios n.º~7, integrada el 3 de octubre de 2026 \\
+Revisión y aprendizaje & El cálculo de kappa se comprobó con un ejemplo publicado y la prueba de carga se ejecutó de punta a punta contra la aplicación. Una prueba que dependía del momento en que se liberaban los objetos de la sesión falló de forma intermitente; desde entonces, los precios se redondean a céntimos también en memoria \\
 \end{longtable}
-\notatab{Cada incremento incluye sus pruebas automatizadas, que se ejecutan con cada cambio sobre SQLite y sobre PostgreSQL con pgvector. El detalle de cada sprint está en el Anexo~I.}{Elaboración propia.}
+\endgroup
+\vspace{-6pt}
+\notatab{Pila = elementos de la pila del producto, numerados como en el párrafo anterior. Pruebas = pruebas automatizadas que ejecuta la integración continua al cierre del sprint, sobre SQLite y sobre PostgreSQL con pgvector. Las solicitudes de cambios están en el repositorio del proyecto (Anexo~J).}{Elaboración propia.}
 ```
+
+Después del sprint~4, las solicitudes de cambios n.º~11 a n.º~16 agregaron la configuración para ejecutar el PMV en la nube sin instalar Docker en el equipo del autor, el despliegue en el servidor con HTTPS y respaldos diarios, el adaptador de GPT-6 Luna y la búsqueda por imagen a través de la interfaz *Recuperador*. Con ellas, el PMV llegó a las 193 pruebas de la Tabla~\ref{tab:pruebas}.
 
 Durante el desarrollo, mientras se reunía el corpus M2, el arnés de evaluación se probó con un conjunto de consultas escritas sobre un catálogo ficticio de demostración. Ese conjunto sirve solo para verificar el funcionamiento de las herramientas y no interviene en la medición de los indicadores, que exige consultas reales, porque los datos generados fuera del comercio real se parecen poco a las conversaciones entre clientes y vendedores (Liu et al., 2023).
 
@@ -3425,7 +3495,7 @@ Estos valores no son la medición de D1.3 ni de D1.5, ni deciden la selección d
 ```
 # Análisis y discusión de resultados
 
-En este capítulo se presentan los resultados de la evaluación del artefacto y se discuten a la luz de los objetivos planteados y de los antecedentes revisados. Los resultados se organizan según las dimensiones de la Tabla~\ref{tab:operacionalizacion}: primero, los indicadores medidos en el PMV con el subconjunto de evaluación del corpus y con la prueba de carga (D1 y D3); luego, los de la prueba de usabilidad del panel de configuración (D2); y, por último, los de la evaluación de la arquitectura por el panel de expertos y mediante escenarios de calidad (D4).
+En este capítulo se presentan los resultados de la evaluación del artefacto y se discuten a la luz de los objetivos planteados y de los antecedentes revisados. Los indicadores se definen en la sección~\ref{subsec:indicadores} y sus criterios de validación, en la sección~\ref{subsec:criterios}. Los resultados se organizan según las dimensiones de la Tabla~\ref{tab:operacionalizacion}: primero, los indicadores medidos en el PMV con el subconjunto de evaluación del corpus y con la prueba de carga (D1 y D3); luego, los de la prueba de usabilidad del panel de configuración (D2); y, por último, los de la evaluación de la arquitectura por el panel de expertos y mediante escenarios de calidad (D4).
 
 ```latex
 \begin{center}
@@ -3524,7 +3594,7 @@ El escenario con imágenes fue el más exigente: a partir de 16 conversaciones s
 ```
 ### Resolución de consultas y ganancia multimodal (D3)
 
-Dos evaluadores calificaron por separado las 1605 respuestas de la evaluación final, con la ficha y los criterios del Anexo~C. Coincidieron en el 95.6\,% de las respuestas, con un coeficiente kappa de Cohen de 0.83, que corresponde a un acuerdo casi perfecto (Landis y Koch, 1977) y supera el mínimo de 0.61 fijado en el protocolo. Los 71 desacuerdos se resolvieron por consenso, y los indicadores se calcularon con la calificación consolidada.
+Dos evaluadores calificaron por separado las 1605 respuestas de la evaluación final, con la ficha y los criterios del Anexo~C. Coincidieron en el 95.6\,% de las respuestas, con un coeficiente kappa de Cohen de 0.83, que corresponde a un acuerdo casi perfecto (Landis y Koch, 1977) y supera el mínimo de 0.61 fijado en el protocolo. Los 71 desacuerdos se resolvieron por consenso, y los indicadores se calcularon con la calificación consolidada. La Tabla~\ref{tab:d3} presenta las consultas resueltas por tipo de consulta.
 
 ```latex
 \begin{table}[!htbp]
@@ -3550,7 +3620,7 @@ Consulta con imagen & 12 & 71.7\,\% & 7.5 \\
 
 El PMV resolvió sin intervención humana el 84.2\,% de las consultas (D3.1), con una variación de 1.8 puntos entre ejecuciones. Las consultas de precio fueron las mejor resueltas (87.7\,%), porque su respuesta está escrita en la ficha del producto. Las de recomendación son solo 2 en el subconjunto de evaluación, por lo que su resultado (80.0\,%) varía mucho de una ejecución a otra. Las consultas con imagen se resolvieron en el 71.7\,% de los casos (D3.2); con 12 consultas, este valor tiene un margen de error amplio, que se reduce al completar el subconjunto de consultas con imagen (sección~\ref{subsec:caracterizacion}).
 
-Para medir la ganancia multimodal, las 12 consultas con imagen se repitieron cinco veces con el componente de visión desactivado. Sin visión, el agente solo conoce el texto que acompaña la foto, que suele ser una pregunta genérica como «¿tienen algo así?», y resolvió el 35.0\,% de esas consultas. La ganancia fue D3.3 $= 71.7 - 35.0 = 36.7$ puntos porcentuales, con una desviación estándar de 7.5 puntos entre ejecuciones (Figura~\ref{fig:d3}).
+Para medir la ganancia multimodal, las 12 consultas con imagen se repitieron cinco veces con el componente de visión desactivado. Sin visión, el agente solo conoce el texto que acompaña la foto, que suele ser una pregunta genérica como «¿tienen algo así?», y resolvió el 35.0\,% de esas consultas. La ganancia fue D3.3 $= 71.7 - 35.0 = 36.7$ puntos porcentuales, con una desviación estándar de 7.5 puntos entre ejecuciones (Figura~\ref{fig:d3}). La Tabla~\ref{tab:errores} clasifica las respuestas incorrectas según el criterio que incumplieron.
 
 ```latex
 \begin{figure}[!htbp]
@@ -3611,7 +3681,7 @@ El error más frecuente fue no responder lo que el cliente preguntó (E2), sobre
 ```
 ## Resultados de la prueba de usabilidad (D2)
 
-La completitud funcional del módulo de personalización (D2.1) fue de 100\,%, porque los cuatro parámetros requeridos se configuran desde el panel sin escribir código (sección~\ref{sec:verificacion}). La prueba de usabilidad se aplicó a los cinco dueños de M1, cada uno con un teléfono móvil o una computadora y el panel del PMV. Cada participante realizó cinco tareas sin ayuda, se registraron su éxito, sus errores y su tiempo, y al terminar respondió el cuestionario SUS (Anexo~F).
+La completitud funcional del módulo de personalización (D2.1) fue de 100\,%, porque los cuatro parámetros requeridos se configuran desde el panel sin escribir código (sección~\ref{sec:verificacion}). La prueba de usabilidad se aplicó a los cinco dueños de M1, cada uno con un teléfono móvil o una computadora y el panel del PMV. Cada participante realizó cinco tareas sin ayuda, se registraron su éxito, sus errores y su tiempo, y al terminar respondió el cuestionario SUS (Anexo~F). La Tabla~\ref{tab:tareas} resume las tareas completadas sin ayuda y la Tabla~\ref{tab:usabilidad}, los resultados de cada participante.
 
 ```latex
 \begin{table}[!htbp]
@@ -3665,7 +3735,7 @@ El panel obtuvo un puntaje SUS medio de 82.0 (D2.5), con valores entre 77.5 y 90
 
 ### Juicio de expertos
 
-Cinco especialistas evaluaron la especificación de la plataforma con la ficha del Anexo~D (Tabla~\ref{tab:panel}). Cada uno calificó, de 1 a 4, los nueve elementos del diseño en los criterios de pertinencia, coherencia, suficiencia y factibilidad.
+Cinco especialistas evaluaron la especificación de la plataforma con la ficha del Anexo~D (Tabla~\ref{tab:panel}). Cada uno calificó, de 1 a 4, los nueve elementos del diseño en los criterios de pertinencia, coherencia, suficiencia y factibilidad. La Tabla~\ref{tab:aiken} presenta el coeficiente V de Aiken de cada elemento y criterio.
 
 ```latex
 \begin{table}[!htbp]
@@ -4063,14 +4133,17 @@ Yin, S., Fu, C., Zhao, S., Li, K., Sun, X., Xu, T., y Chen, E. (2024). A survey 
 \addcontentsline{toc}{chapter}{ANEXOS}
 
 %------------------------------------------------------------------------------
-\section*{Anexo A. Guía de entrevista semiestructurada a microemprendedores}
-\addcontentsline{toc}{section}{Anexo A. Guía de entrevista semiestructurada a microemprendedores}
+\anexo{A}{Guía de entrevista semiestructurada a microemprendedores}
 \label{anx:entrevista}
 
 \textbf{Objetivo.} Caracterizar el proceso actual de atención al cliente de los microemprendimientos de M1 y obtener los requisitos de la plataforma, la demanda de conversaciones y el tiempo de atención manual que usan los criterios de D1.4 y D1.5.
 
 \textbf{Participantes y modalidad.} El dueño o la persona que atiende las ventas de cada microemprendimiento de M1. Entrevista individual, presencial o por videollamada, de 40 a 50 minutos, en noviembre de 2026.
+```
 
+La Tabla~\ref{tab:guia_entrevista} presenta los bloques de preguntas de la entrevista y el propósito de cada uno.
+
+```latex
 \textbf{Consentimiento informado.} Antes de iniciar, el entrevistador explica y el participante acepta, de forma verbal registrada o por escrito, lo siguiente:
 ```
 <!-- lista: enumerate [leftmargin=1.2cm,itemsep=2pt] -->
@@ -4114,8 +4187,7 @@ Yin, S., Fu, C., Zhao, S., Li, K., Sun, X., Xu, T., y Chen, E. (2024). A survey 
 
 %------------------------------------------------------------------------------
 \clearpage
-\section*{Anexo B. Ficha de registro y codificación de consultas}
-\addcontentsline{toc}{section}{Anexo B. Ficha de registro y codificación de consultas}
+\anexo{B}{Ficha de registro y codificación de consultas}
 \label{anx:ficha_consultas}
 ```
 
@@ -4165,8 +4237,7 @@ Imagen & Envía una foto como referencia, con o sin texto & [foto de una blusa] 
 
 %------------------------------------------------------------------------------
 \clearpage
-\section*{Anexo C. Casos de prueba y ficha de evaluación de respuestas}
-\addcontentsline{toc}{section}{Anexo C. Casos de prueba y ficha de evaluación de respuestas}
+\anexo{C}{Casos de prueba y ficha de evaluación de respuestas}
 \label{anx:casos_prueba}
 
 \textbf{Protocolo de casos de prueba.} Cada consulta del subconjunto de evaluación del corpus M2 es un caso de prueba. El caso se ejecuta cinco veces, cada una en una conversación nueva, con la configuración fijada y la visión activada, y luego otras cinco con la visión desactivada para las consultas con imagen (D3.3). Antes de ejecutar, se verifica que el catálogo del negocio esté cargado en el PMV y que la huella de la configuración sea la registrada para la evaluación final. El arnés de evaluación exporta una planilla por evaluador con los campos de la Tabla~\ref{tab:ficha_evaluacion}.
@@ -4213,8 +4284,7 @@ E5 & En una consulta con imagen, ofrece productos que no se parecen a la foto o 
 
 %------------------------------------------------------------------------------
 \clearpage
-\section*{Anexo D. Ficha de validación por juicio de expertos}
-\addcontentsline{toc}{section}{Anexo D. Ficha de validación por juicio de expertos}
+\anexo{D}{Ficha de validación por juicio de expertos}
 \label{anx:ficha_expertos}
 
 \textbf{Datos del experto.} Nombre, formación, especialidad (arquitectura de software, inteligencia artificial o comercio electrónico), años de experiencia e institución. Los datos personales del experto no se publican.
@@ -4223,7 +4293,7 @@ E5 & En una consulta con imagen, ofrece productos que no se parecen a la foto o 
 
 \textbf{Criterios.} Pertinencia: el elemento responde al problema y a los requisitos. Coherencia: el elemento es consistente con los demás y con los objetivos. Suficiencia: el elemento cubre lo necesario para cumplir su función. Factibilidad: el elemento puede operarse con los recursos de un microemprendimiento.
 
-\textbf{Escala.} 1 = no cumple; 2 = cumple en bajo nivel; 3 = cumple en nivel moderado; 4 = cumple en alto nivel.
+\textbf{Escala.} 1 = no cumple; 2 = cumple en bajo nivel; 3 = cumple en nivel moderado; 4 = cumple en alto nivel. La Tabla~\ref{tab:ficha_expertos} es la ficha que llena cada experto.
 
 \begin{table}[!htbp]
 \centering
@@ -4250,8 +4320,7 @@ Cobertura de los requisitos funcionales RF01 a RF08 (Tabla~\ref{tab:requisitos})
 
 %------------------------------------------------------------------------------
 \clearpage
-\section*{Anexo E. Plantilla de escenarios de calidad y árbol de utilidad}
-\addcontentsline{toc}{section}{Anexo E. Plantilla de escenarios de calidad y árbol de utilidad}
+\anexo{E}{Plantilla de escenarios de calidad y árbol de utilidad}
 \label{anx:escenarios}
 ```
 
@@ -4317,8 +4386,7 @@ Resultado & Satisfecho, satisfecho parcialmente o no satisfecho, con su evidenci
 
 %------------------------------------------------------------------------------
 \clearpage
-\section*{Anexo G. Registro de la búsqueda y cadenas por base de datos}
-\addcontentsline{toc}{section}{Anexo G. Registro de la búsqueda y cadenas por base de datos}
+\anexo{G}{Registro de la búsqueda y cadenas por base de datos}
 \label{anx:busqueda}
 ```
 
@@ -4389,12 +4457,11 @@ SpringerLink & Q6 & \texttt{(\textquotedbl{}social commerce\textquotedbl{} OR \t
 
 %------------------------------------------------------------------------------
 \clearpage
-\section*{Anexo H. Código de las interfaces y de la fusión RRF}
-\addcontentsline{toc}{section}{Anexo H. Código de las interfaces y de la fusión RRF}
+\anexo{H}{Código de las interfaces y de la fusión RRF}
 \label{anx:codigo}
 ```
 
-Este anexo presenta el código de las interfaces del diagrama de clases de la Figura~\ref{fig:clases} y de la función de fusión RRF de la Figura~\ref{fig:rrf}. Se omiten las líneas de importación y algunas clases de datos auxiliares. El código completo del PMV está en el repositorio del proyecto, en la versión *v1.0* (Anexo~K).
+Este anexo presenta el código de las interfaces del diagrama de clases de la Figura~\ref{fig:clases} y de la función de fusión RRF de la Figura~\ref{fig:rrf}. Se omiten las líneas de importación y algunas clases de datos auxiliares. El código completo del PMV está en el repositorio del proyecto, en la versión *v1.0* (Anexo~J).
 
 ```latex
 \medskip
@@ -4505,81 +4572,7 @@ def fusionar_rrf(rankings: list[list[Recuperado]], k: int) -> list[Recuperado]:
 
 %------------------------------------------------------------------------------
 \clearpage
-\section*{Anexo I. Documentación de los sprints}
-\addcontentsline{toc}{section}{Anexo I. Documentación de los sprints}
-\label{anx:sprints}
-```
-
-La Tabla~\ref{tab:sprints_detalle} documenta cada sprint del desarrollo del PMV: los elementos de la pila del producto que atendió, el incremento, las pruebas automatizadas al cierre, la evidencia en el repositorio y lo aprendido. Los números de la pila corresponden a la pila del producto inicial: (1) estructura y configuración por archivos, (2) registro de métricas, (3) modelo de datos, (4) ingesta del catálogo desde fotos, (5) índice de recuperación de textos e imágenes, (6) motor conversacional con RAG, (7) componente de visión con interruptor, (8) canales de chat web y Telegram, (9) panel sin código, (10) arnés de evaluación y partición del corpus, (11) prueba de carga y (12) cálculo y exportación de resultados.
-
-El calendario inicial preveía sprints de hasta dos semanas entre octubre y diciembre de 2026. El código avanzó más rápido de lo previsto: los incrementos de los sprints 0 a 4 se integraron en el repositorio el 3 de octubre de 2026, y las semanas siguientes se dedicaron al despliegue en el servidor, a la verificación técnica de la sección~\ref{sec:verificacion} y a la preparación de los instrumentos, mientras se reúne el corpus M2 y se realizan las entrevistas a M1. El sprint~5, que comprende la prueba de usabilidad, el juicio de expertos y la evaluación ATAM, se documentará al cerrarse.
-
-```latex
-\begingroup
-\setstretch{1.0}\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{2.6cm}
-                  >{\raggedright\arraybackslash}p{11.2cm}}
-\caption{Documentación de los sprints del PMV}
-\label{tab:sprints_detalle}\\
-\hline
-\textbf{Aspecto} & \textbf{Detalle} \\
-\hline
-\endfirsthead
-\caption[]{Documentación de los sprints del PMV (continuación)}\\
-\hline
-\textbf{Aspecto} & \textbf{Detalle} \\
-\hline
-\endhead
-\hline
-\endfoot
-\multicolumn{2}{l}{\textbf{Sprint 0. Base técnica y medición}} \\
-Pila & 1, 2, 3 (modelo mínimo: negocio, conversación y mensaje) y 8 (chat web) \\
-Incremento & Decisión del \textit{stack}; estructura de módulos; configuración en archivos YAML con huella SHA-256; registro de tiempos por etapa, tokens y costo en soles por respuesta; motor con el proveedor Gemini y uno falso para pruebas; chat web; Docker Compose e integración continua \\
-Pruebas & 24 \\
-Evidencia & Solicitud de cambios n.º~1, integrada el 3 de octubre de 2026 \\
-Revisión y aprendizaje & La integración continua aprobó las pruebas en SQLite y en PostgreSQL. En una prueba manual con el modelo real, las respuestas tardaron entre 0.80 y 0.95~s. El registro de métricas funcionó desde la primera respuesta, de modo que ninguna respuesta posterior quedó sin medir \\
-\hline
-\multicolumn{2}{l}{\textbf{Sprint 1. Catálogo y RAG de texto}} \\
-Pila & 3 (catálogo multinegocio), 4 (registro manual), 5 (textos con E5), 6 y 9 (panel mínimo) \\
-Incremento & Modelo de datos de productos, variantes, fotos, políticas y tono; indexador que solo vuelve a codificar los textos modificados; búsqueda exacta por similitud coseno en pgvector; fichas con precio y stock vigentes; panel mínimo; catálogo ficticio de demostración \\
-Pruebas & 62 \\
-Evidencia & Solicitud de cambios n.º~2, integrada el 3 de octubre de 2026 \\
-Revisión y aprendizaje & Con el catálogo de demostración, el agente usó el stock real, reconoció variantes agotadas y precios propios de variante, y no inventó marcas ausentes. El precio y el stock se leen de la base al responder, no del índice, para que un cambio del dueño se refleje sin reindexar \\
-\hline
-\multicolumn{2}{l}{\textbf{Sprint 2. Componente multimodal}} \\
-Pila & 4 (producto desde una foto), 5 (fotos con CLIP) y 7 \\
-Incremento & Análisis estructurado de la foto con el modelo multimodal; codificador CLIP; validación de imágenes; búsqueda por similitud visual; fusión RRF; estrategias \textit{clip}, \textit{descripción} y \textit{fusión}; interruptor del componente; alta de productos desde una fotografía; 38 fotos de catálogo y 9 consultas con imagen de prueba \\
-Pruebas & 90 \\
-Evidencia & Solicitud de cambios n.º~3, integrada el 3 de octubre de 2026 \\
-Revisión y aprendizaje & En las 9 consultas de prueba, \textit{descripción} y \textit{fusión} recuperaron el producto esperado en 9 casos y \textit{clip} en 8, aunque esta última no distingue el color de la foto. Cada consulta con foto hace dos llamadas al modelo, lo que obliga a espaciar las pruebas en el nivel gratuito de la API. Para comparar las rutas por separado, la estrategia \textit{clip} busca solo por la imagen \\
-\hline
-\multicolumn{2}{l}{\textbf{Sprint 3. PMV funcional completo}} \\
-Pila & 8 (Telegram), 9 (panel completo) y 10 \\
-Incremento & Inicio de sesión y registro en el panel; bot de Telegram y API de mensajes; panel en secciones con stock rápido, búsqueda y diseño para el celular; adaptador para modelos de OpenAI; cargador y validación del corpus; partición 20/80 estratificada; arnés de evaluación con repeticiones y planillas de calificación; rediseño de la interfaz \\
-Pruebas & 173 \\
-Evidencia & Solicitudes de cambios n.º~5 y n.º~6, integradas el 3 de octubre de 2026 \\
-Revisión y aprendizaje & El panel se revisó en una pantalla de 375 × 812 píxeles, la de la prueba de usabilidad. Los archivos CSV del corpus se guardan con fin de línea fijo, porque la conversión automática de Windows alteraba sus huellas SHA-256 \\
-\hline
-\multicolumn{2}{l}{\textbf{Sprint 4. Instrumentos de medición}} \\
-Pila & 11 y 12 (cálculo de indicadores) \\
-Incremento & Cálculo del acuerdo entre evaluadores (kappa de Cohen) y de D3.1 a D3.3; prueba de carga para D1.4 en tres escenarios; costo por conversación para D1.5; demanda pico; costo de la atención manual \\
-Pruebas & 187 (más 2 que se ejecutan a pedido) \\
-Evidencia & Solicitud de cambios n.º~7, integrada el 3 de octubre de 2026 \\
-Revisión y aprendizaje & El cálculo de kappa se comprobó con un ejemplo publicado y la prueba de carga se ejecutó de punta a punta contra la aplicación. Una prueba que dependía del momento en que se liberaban los objetos de la sesión falló de forma intermitente; desde entonces, los precios se redondean a céntimos también en memoria \\
-\end{longtable}
-\endgroup
-\vspace{-6pt}
-\notatab{Pruebas = pruebas automatizadas que ejecuta la integración continua al cierre del sprint. Las solicitudes de cambios están en el repositorio del proyecto.}{Elaboración propia.}
-```
-
-Después del sprint~4, las solicitudes de cambios n.º~11 a n.º~16 agregaron la configuración para ejecutar el PMV en la nube sin instalar Docker en el equipo del autor, el despliegue en el servidor con HTTPS y respaldos diarios, el adaptador de GPT-6 Luna y la búsqueda por imagen a través de la interfaz *Recuperador*. Con ellas, el PMV llegó a las 193 pruebas de la Tabla~\ref{tab:pruebas}.
-
-```latex
-%------------------------------------------------------------------------------
-\clearpage
-\section*{Anexo J. Manual de usuario}
-\addcontentsline{toc}{section}{Anexo J. Manual de usuario}
+\anexo{I}{Manual de usuario}
 \label{anx:manual_usuario}
 ```
 
@@ -4606,8 +4599,7 @@ Este manual está dirigido al microemprendedor que configura su asistente de ven
 
 %------------------------------------------------------------------------------
 \clearpage
-\section*{Anexo K. Manual técnico}
-\addcontentsline{toc}{section}{Anexo K. Manual técnico}
+\anexo{J}{Manual técnico}
 \label{anx:manual_tecnico}
 ```
 

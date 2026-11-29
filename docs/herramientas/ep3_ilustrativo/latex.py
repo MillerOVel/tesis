@@ -107,7 +107,7 @@ d13, carga, d15 = R["d13"], R["carga"], R["d15"]
 c4 = []
 c4.append(r"""\chapter{Análisis y discusión de resultados}
 
-En este capítulo se presentan los resultados de la evaluación del artefacto y se discuten a la luz de los objetivos planteados y de los antecedentes revisados. Los resultados se organizan según las dimensiones de la Tabla~\ref{tab:operacionalizacion}: primero, los indicadores medidos en el PMV con el subconjunto de evaluación del corpus y con la prueba de carga (D1 y D3); luego, los de la prueba de usabilidad del panel de configuración (D2); y, por último, los de la evaluación de la arquitectura por el panel de expertos y mediante escenarios de calidad (D4).
+En este capítulo se presentan los resultados de la evaluación del artefacto y se discuten a la luz de los objetivos planteados y de los antecedentes revisados. Los indicadores se definen en la sección~\ref{subsec:indicadores} y sus criterios de validación, en la sección~\ref{subsec:criterios}. Los resultados se organizan según las dimensiones de la Tabla~\ref{tab:operacionalizacion}: primero, los indicadores medidos en el PMV con el subconjunto de evaluación del corpus y con la prueba de carga (D1 y D3); luego, los de la prueba de usabilidad del panel de configuración (D2); y, por último, los de la evaluación de la arquitectura por el panel de expertos y mediante escenarios de calidad (D4).
 
 \begin{center}
 \fbox{\begin{minipage}{0.92\textwidth}\setstretch{1.0}\small
@@ -166,7 +166,7 @@ c4.append(f"""El escenario con imágenes fue el más exigente: a partir de 16 co
 
 \\subsection{{Resolución de consultas y ganancia multimodal (D3)}}
 
-Dos evaluadores calificaron por separado las {R['ejecuciones_calificadas']} respuestas de la evaluación final, con la ficha y los criterios del Anexo~C. Coincidieron en el {p(R['acuerdo'])} de las respuestas, con un coeficiente kappa de Cohen de {n(R['kappa'], 2)}, que corresponde a un acuerdo casi perfecto (Landis y Koch, 1977) y supera el mínimo de 0.61 fijado en el protocolo. Los {R['desacuerdos']} desacuerdos se resolvieron por consenso, y los indicadores se calcularon con la calificación consolidada.
+Dos evaluadores calificaron por separado las {R['ejecuciones_calificadas']} respuestas de la evaluación final, con la ficha y los criterios del Anexo~C. Coincidieron en el {p(R['acuerdo'])} de las respuestas, con un coeficiente kappa de Cohen de {n(R['kappa'], 2)}, que corresponde a un acuerdo casi perfecto (Landis y Koch, 1977) y supera el mínimo de 0.61 fijado en el protocolo. Los {R['desacuerdos']} desacuerdos se resolvieron por consenso, y los indicadores se calcularon con la calificación consolidada. La Tabla~\\ref{{tab:d3}} presenta las consultas resueltas por tipo de consulta.
 """)
 filas = []
 for t in TIPOS:
@@ -179,7 +179,7 @@ c4.append(tabla("Consultas resueltas sin intervención humana por tipo de consul
 d31, d32, d32s, d33 = R["d31"], R["d32"], R["d32_sin"], R["d33"]
 c4.append(f"""El PMV resolvió sin intervención humana el {p(d31['media'])} de las consultas (D3.1), con una variación de {n(d31['de'], 1)} puntos entre ejecuciones. Las consultas de precio fueron las mejor resueltas ({p(R['por_tipo']['precio']['media'])}), porque su respuesta está escrita en la ficha del producto. Las de recomendación son solo {R['corpus']['evaluacion']['recomendacion']} en el subconjunto de evaluación, por lo que su resultado ({p(R['por_tipo']['recomendacion']['media'])}) varía mucho de una ejecución a otra. Las consultas con imagen se resolvieron en el {p(d32['media'])} de los casos (D3.2); con {R['corpus']['evaluacion']['imagen']} consultas, este valor tiene un margen de error amplio, que se reduce al completar el subconjunto de consultas con imagen (sección~\\ref{{subsec:caracterizacion}}).
 
-Para medir la ganancia multimodal, las {R['corpus']['evaluacion']['imagen']} consultas con imagen se repitieron cinco veces con el componente de visión desactivado. Sin visión, el agente solo conoce el texto que acompaña la foto, que suele ser una pregunta genérica como «¿tienen algo así?», y resolvió el {p(d32s['media'])} de esas consultas. La ganancia fue D3.3 $= {n(d32['media'], 1)} - {n(d32s['media'], 1)} = {n(d33['media'], 1)}$ puntos porcentuales, con una desviación estándar de {n(d33['de'], 1)} puntos entre ejecuciones (Figura~\\ref{{fig:d3}}).
+Para medir la ganancia multimodal, las {R['corpus']['evaluacion']['imagen']} consultas con imagen se repitieron cinco veces con el componente de visión desactivado. Sin visión, el agente solo conoce el texto que acompaña la foto, que suele ser una pregunta genérica como «¿tienen algo así?», y resolvió el {p(d32s['media'])} de esas consultas. La ganancia fue D3.3 $= {n(d32['media'], 1)} - {n(d32s['media'], 1)} = {n(d33['media'], 1)}$ puntos porcentuales, con una desviación estándar de {n(d33['de'], 1)} puntos entre ejecuciones (Figura~\\ref{{fig:d3}}). La Tabla~\\ref{{tab:errores}} clasifica las respuestas incorrectas según el criterio que incumplieron.
 """)
 # Figura de barras
 barras = []
@@ -225,7 +225,7 @@ c4.append(f"""El error más frecuente fue no responder lo que el cliente pregunt
 %------------------------------------------------------------------------------
 \\section{{Resultados de la prueba de usabilidad (D2)}}
 
-La completitud funcional del módulo de personalización (D2.1) fue de 100\\,\\%, porque los cuatro parámetros requeridos se configuran desde el panel sin escribir código (sección~\\ref{{sec:verificacion}}). La prueba de usabilidad se aplicó a los {PALABRA[len(R['usabilidad'])]} dueños de M1, cada uno con un teléfono móvil o una computadora y el panel del PMV. Cada participante realizó cinco tareas sin ayuda, se registraron su éxito, sus errores y su tiempo, y al terminar respondió el cuestionario SUS (Anexo~F).
+La completitud funcional del módulo de personalización (D2.1) fue de 100\\,\\%, porque los cuatro parámetros requeridos se configuran desde el panel sin escribir código (sección~\\ref{{sec:verificacion}}). La prueba de usabilidad se aplicó a los {PALABRA[len(R['usabilidad'])]} dueños de M1, cada uno con un teléfono móvil o una computadora y el panel del PMV. Cada participante realizó cinco tareas sin ayuda, se registraron su éxito, sus errores y su tiempo, y al terminar respondió el cuestionario SUS (Anexo~F). La Tabla~\\ref{{tab:tareas}} resume las tareas completadas sin ayuda y la Tabla~\\ref{{tab:usabilidad}}, los resultados de cada participante.
 """)
 tareas, comp = R["tareas"], R["tareas_completadas"]
 filas = [[f"T{k + 1}", tareas[k], f"{comp[k]} de {len(R['usabilidad'])}"] for k in range(5)]
@@ -252,7 +252,7 @@ El panel obtuvo un puntaje SUS medio de {n(R['d25'], 1)} (D2.5), con valores ent
 
 \\subsection{{Juicio de expertos}}
 
-Cinco especialistas evaluaron la especificación de la plataforma con la ficha del Anexo~D (Tabla~\\ref{{tab:panel}}). Cada uno calificó, de 1 a 4, los nueve elementos del diseño en los criterios de pertinencia, coherencia, suficiencia y factibilidad.
+Cinco especialistas evaluaron la especificación de la plataforma con la ficha del Anexo~D (Tabla~\\ref{{tab:panel}}). Cada uno calificó, de 1 a 4, los nueve elementos del diseño en los criterios de pertinencia, coherencia, suficiencia y factibilidad. La Tabla~\\ref{{tab:aiken}} presenta el coeficiente V de Aiken de cada elemento y criterio.
 """)
 exp = R["expertos"]
 filas = [[c, area, f"{a} años"] for c, area, a in exp]
