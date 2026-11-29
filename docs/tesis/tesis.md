@@ -1805,7 +1805,7 @@ El desarrollo se organiza en fases sucesivas, cada una alineada con uno o más d
 2. **Diseño de la arquitectura general (OE1).** Se diseña la arquitectura general, que integra el motor conversacional basado en generación aumentada por recuperación y el componente de visión por computador, con criterios de eficiencia y de despliegue en entornos de recursos limitados.
 3. **Diseño detallado del módulo de personalización (OE2).** Se especifica el módulo que permite configurar el catálogo, los precios, las políticas de envío y el tono de comunicación sin requerir conocimientos técnicos. Su interfaz se representa primero en bocetos de baja fidelidad y luego en un prototipo navegable de alta fidelidad, con el que se revisa el flujo de configuración antes de implementarlo (Rudd et al., 1996).
 4. **Diseño del componente multimodal (OE3).** Se define el análisis de las imágenes de producto y la estrategia de fusión visual--textual que alimenta las recomendaciones.
-5. **Construcción del PMV funcional (OE1 a OE3).** Se definen las interfaces entre los componentes y el modelo de despliegue, y se implementan en iteraciones cortas el motor conversacional con RAG, el componente de visión y el panel de configuración, desplegados en un entorno controlado.
+5. **Construcción del PMV funcional (OE1 a OE3).** Se definen las interfaces entre los componentes y el modelo de despliegue, y se implementan en iteraciones cortas el motor conversacional con RAG, el componente de visión y el panel de configuración, desplegados en un entorno controlado. La fase termina con la verificación del PMV: casos de prueba trazados a los requisitos, pruebas automatizadas, registro de defectos y verificación de la seguridad y del despliegue.
 6. **Evaluación del artefacto (OE4).** Se evalúan la arquitectura y el PMV mediante pruebas con el corpus de consultas, pruebas de carga, escenarios de calidad, la prueba de usabilidad del panel de configuración y el juicio de expertos.
 7. **Análisis de resultados y conclusiones.** Se verifica el cumplimiento de los criterios de validación, se interpretan los hallazgos y se formulan las conclusiones y recomendaciones.
 <!-- fin de lista -->
@@ -1852,7 +1852,7 @@ El PMV usa modelos preentrenados, accesibles mediante interfaces de programació
 \node[fase, below=of f3] (f4) {\textbf{4. Diseño del componente multimodal (OE3)}\\[1pt]
       {\scriptsize Estrategia de fusión visual y textual}};
 \node[fase, below=of f4] (f5) {\textbf{5. Construcción del PMV funcional (OE1 a OE3)}\\[1pt]
-      {\scriptsize Interfaces, despliegue y sprints de Scrum Solo}};
+      {\scriptsize Sprints de Scrum Solo, despliegue y verificación}};
 \node[fase, below=of f5] (f6) {\textbf{6. Evaluación del artefacto (OE4)}\\[1pt]
       {\scriptsize Pruebas con el corpus (M2) y de carga, SUS (M1) y juicio de expertos (M3)}};
 \node[deci, below=4mm of f6] (d) {¿Se cumplen los criterios de validación?};
@@ -1919,6 +1919,7 @@ Las técnicas e instrumentos se seleccionaron en función de los indicadores def
 
 <!-- lista: itemize [leftmargin=1.2cm,itemsep=6pt] -->
 - **Entrevista semiestructurada**, aplicada a M1 mediante una guía de entrevista (Anexo~A), para caracterizar el proceso actual de atención y obtener los requisitos de la plataforma.
+- **Pruebas de verificación**, aplicadas al PMV mediante una matriz de trazabilidad entre requisitos y casos de prueba, casos de prueba con su resultado esperado y observado, y un registro de defectos, según la estructura de documentación de pruebas de la norma ISO/IEC/IEEE 29119-3 (ISO, 2021), para comprobar que el PMV cumple su especificación antes de evaluarlo con el corpus y con los participantes; la seguridad se verifica con las categorías de la guía de pruebas de OWASP (OWASP Foundation, 2020).
 - **Análisis documental**, aplicado a M2 mediante una ficha de registro y codificación de consultas (Anexo~B), para clasificar las consultas de preventa por tipo. Esta técnica se aplica también a la especificación de la arquitectura y al panel de configuración del PMV, mediante una matriz de trazabilidad y una lista de verificación, para medir los indicadores D1.1, D1.2 y D2.1.
 - **Prueba funcional con el corpus**, aplicada al subconjunto de evaluación de M2 mediante un protocolo de casos de prueba y una ficha de evaluación de respuestas (Anexo~C), para medir los indicadores D3.1 y D3.2; la prueba se repite con el componente de visión desactivado para obtener D3.3. Antes de la prueba, para cada consulta se registra la respuesta de referencia a partir del catálogo del negocio, y el microemprendedor de M1 la confirma. Dos evaluadores califican por separado cada respuesta del PMV como correcta o incorrecta frente a esa referencia, y su acuerdo se mide con el coeficiente kappa de Cohen (1960), que debía ser de al menos 0.61, nivel considerado sustancial (Landis y Koch, 1977).
 - **Prueba de carga**, aplicada al PMV mediante scripts que generan conversaciones simultáneas y registran el tiempo, el número de conversaciones atendidas y el consumo de los modelos, para medir los indicadores D1.3 a D1.5.
@@ -3361,11 +3362,122 @@ El arnés de evaluación ejecuta cada consulta del subconjunto elegido cinco vec
 ```
 ## Pruebas técnicas y verificación del PMV {#sec:verificacion}
 
-Antes de evaluarlo con el corpus M2 y con los participantes, el PMV se verificó en cuatro niveles: las pruebas automatizadas de sus componentes, la verificación del despliegue en el servidor, el cálculo de los indicadores de diseño que no dependen del corpus ni de los usuarios (D1.1, D1.2 y D2.1) y una medición preliminar del tiempo de respuesta y del costo con los dos modelos candidatos. Estas pruebas comprueban que el artefacto se construyó conforme a su especificación; su validación frente a los criterios de la sección~\ref{subsec:criterios} se realizará con el corpus M2, la prueba de usabilidad y el juicio de expertos, según el procedimiento de la sección~\ref{sec:metodologia}.
+Esta sección cierra la fase 5 del método (Figura~\ref{fig:metodo}). La verificación comprueba que el PMV se construyó conforme a su especificación, es decir, que cumple los requisitos de la Tabla~\ref{tab:requisitos}; la validación, que comprueba si la plataforma satisface las necesidades de los microemprendimientos frente a los criterios de la sección~\ref{subsec:criterios}, se presenta en el Capítulo~IV. Siguiendo las técnicas de la sección~\ref{sec:metodologia}, la verificación se documentó según la estructura de documentación de pruebas de la norma ISO/IEC/IEEE 29119-3 (ISO, 2021): una matriz de trazabilidad que relaciona cada requisito con sus casos de prueba, el diseño y la ejecución de esos casos, el registro de los defectos y sus correcciones, y las métricas de cobertura y aprobación. Se completó con la verificación de la seguridad y la privacidad, la del despliegue en el servidor, el cálculo de los indicadores de diseño (D1.1, D1.2 y D2.1) y una medición preliminar con los dos modelos candidatos. Las evidencias se identifican con un código (EV-01 a EV-06) y se listan en la nota de la Tabla~\ref{tab:trazabilidad}.
+
+### Matriz de trazabilidad de los requisitos
+
+La Tabla~\ref{tab:trazabilidad} relaciona cada requisito funcional y de calidad con los componentes que lo implementan, los casos de prueba que lo verifican, los archivos de pruebas automatizadas que ejecutan esos casos, la evidencia y el estado.
+
+```latex
+\begingroup
+\setstretch{1.0}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.0cm}
+                  >{\raggedright\arraybackslash}p{2.5cm}
+                  >{\raggedright\arraybackslash}p{1.9cm}
+                  >{\raggedright\arraybackslash}p{3.6cm}
+                  >{\raggedright\arraybackslash}p{1.7cm}
+                  >{\raggedright\arraybackslash}p{2.5cm}}
+\caption{Matriz de trazabilidad de los requisitos del PMV}
+\label{tab:trazabilidad}\\
+\hline
+\textbf{Req.} & \textbf{Componente} & \textbf{Casos} & \textbf{Pruebas automatizadas} & \textbf{Evidencia} & \textbf{Estado} \\
+\hline
+\endfirsthead
+\caption[]{Matriz de trazabilidad de los requisitos del PMV (continuación)}\\
+\hline
+\textbf{Req.} & \textbf{Componente} & \textbf{Casos} & \textbf{Pruebas automatizadas} & \textbf{Evidencia} & \textbf{Estado} \\
+\hline
+\endhead
+\hline
+\endfoot
+RF01 & Panel y cuentas & CP-01 a CP-03 & test\_cuentas, test\_web & EV-01, EV-04 & Aprobado \\
+RF02 & Catálogo y panel & CP-04, CP-05 & test\_catalogo, test\_web, test\_recuperacion & EV-01, EV-04 & Aprobado \\
+RF03 & Componente multimodal y panel & CP-06, CP-07 & test\_vision, test\_web & EV-01, EV-04 & Aprobado \\
+RF04 & Panel y catálogo & CP-08 & test\_catalogo, test\_motor & EV-01, EV-04 & Aprobado \\
+RF05 & Motor y recuperación & CP-09, CP-10 & test\_motor, test\_recuperacion, test\_contexto & EV-01, EV-03 & Aprobado \\
+RF06 & Componente multimodal y recuperación & CP-11 a CP-13 & test\_vision, test\_web, test\_telegram & EV-01 & Aprobado \\
+RF07 & Canales & CP-14, CP-15 & test\_web, test\_api, test\_telegram & EV-01, EV-03 & Aprobado \\
+RF08 & Métricas y motor & CP-16 & test\_metricas, test\_motor & EV-01 & Aprobado \\
+RC01 & Métricas & CP-16 & test\_metricas & EV-01 & Aprobado (instrumento) \\
+RC02 & Herramientas de evaluación & CP-26 & test\_carga & EV-01 & Aprobado (instrumento) \\
+RC03 & Herramientas de evaluación & CP-26 & test\_costos & EV-01 & Aprobado (instrumento) \\
+RC04 & Interfaces entre componentes & CP-17 & test\_vision, test\_motor & EV-01, EV-05, EV-06 & Aprobado tras corregir DEF-01 \\
+RC05 & Panel & --- & --- & --- & No ejecutado: se valida con usuarios \\
+RC06 & Configuración & CP-18, CP-19 & test\_config & EV-01 & Aprobado \\
+RC07 & Cuentas, canales y recuperación & CP-20 a CP-25 & test\_cuentas, test\_web, test\_recuperacion, test\_motor, test\_telegram & EV-01, EV-03 & Aprobado \\
+\end{longtable}
+\endgroup
+\vspace{-6pt}
+\notatab{Aprobado (instrumento) = se verificó el instrumento que mide el requisito; el cumplimiento del criterio se evalúa en el Capítulo~IV. EV-01 = registro de la ejecución de las pruebas automatizadas (archivo docs/evidencias/EV-01\_pruebas\_automatizadas.txt del repositorio); EV-02 = registros de la integración continua de cada solicitud de cambios; EV-03 = verificación del despliegue (Tabla~\ref{tab:despliegue_verif}); EV-04 = pantallas del PMV (Figura~\ref{fig:panel}); EV-05 = verificación de la independencia de los componentes (Tabla~\ref{tab:acoplamiento}); EV-06 = cambios de código de cada corrección (Tabla~\ref{tab:defectos}).}{Elaboración propia.}
+```
+
+De los quince requisitos, catorce tienen al menos un caso de prueba ejecutado. La cobertura de requisitos es $14/15 \times 100 = 93.3$\,%. La brecha corresponde a RC05, la usabilidad percibida, que no puede verificarse con pruebas técnicas porque depende de la opinión de los usuarios; se valida con la prueba de usabilidad del Capítulo~IV. La matriz sirve, además, para calcular la completitud funcional de la arquitectura (D1.1) en la sección~\ref{subsec:indicadores_diseno}.
+
+### Diseño y ejecución de los casos de prueba
+
+Los casos de prueba se diseñaron a partir de los requisitos con tres técnicas: la partición de equivalencia, que separa entradas válidas e inválidas; el análisis de valores límite, aplicado a los tamaños de archivo, la vigencia de la sesión y los rangos de los parámetros; y las pruebas de acceso no autorizado, dirigidas al aislamiento entre negocios. La Tabla~\ref{tab:casos} presenta los 26 casos, con la entrada, el resultado esperado y la prueba automatizada que los ejecuta; el Anexo~C incluye la plantilla de caso de prueba con un caso completo como ejemplo.
+
+```latex
+\begingroup
+\setstretch{1.0}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.05cm}
+                  >{\raggedright\arraybackslash}p{1.05cm}
+                  >{\raggedright\arraybackslash}p{1.35cm}
+                  >{\raggedright\arraybackslash}p{4.8cm}
+                  >{\raggedright\arraybackslash}p{3.4cm}
+                  >{\raggedright\arraybackslash}p{1.55cm}}
+\caption{Casos de prueba de verificación del PMV}
+\label{tab:casos}\\
+\hline
+\textbf{Caso} & \textbf{Req.} & \textbf{Tipo} & \textbf{Entrada y resultado esperado} & \textbf{Prueba automatizada} & \textbf{Estado} \\
+\hline
+\endfirsthead
+\caption[]{Casos de prueba de verificación del PMV (continuación)}\\
+\hline
+\textbf{Caso} & \textbf{Req.} & \textbf{Tipo} & \textbf{Entrada y resultado esperado} & \textbf{Prueba automatizada} & \textbf{Estado} \\
+\hline
+\endhead
+\hline
+\endfoot
+CP-01 & RF01 & Normal & Registro con nombre, usuario y contraseña válidos: se crean el negocio, la cuenta y la sesión & \nolinkurl{test_registro_crea_negocio_y_cuenta} & Aprobado \\
+CP-02 & RF01 & Error & Contraseña de menos de ocho caracteres, confirmación distinta o usuario repetido: el registro se rechaza con un mensaje & \nolinkurl{test_registro_valida_credenciales}, \nolinkurl{test_usuario_repetido} & Aprobado \\
+CP-03 & RF01 & Límite & Sesión iniciada hace más de siete días: se pide ingresar de nuevo & \nolinkurl{test_sesion_vencida} & Aprobado \\
+CP-04 & RF02 & Normal & Alta, edición y eliminación de un producto con variantes: el índice se actualiza y el producto eliminado deja de recuperarse & \nolinkurl{test_al_editar_se_reindexa_y_al_eliminar_se_quita} & Aprobado \\
+CP-05 & RF02 & Error & Precio no numérico o negativo, o archivo que no es una imagen: se rechaza con un aviso & \nolinkurl{test_leer_precio_invalido}, \nolinkurl{test_panel_rechaza_archivo_que_no_es_imagen} & Aprobado \\
+CP-06 & RF03 & Normal & Foto de un producto: la plataforma propone nombre, categoría, colores y características para revisar & \nolinkurl{test_panel_producto_desde_foto}, \nolinkurl{test_analizador_interpreta_la_respuesta} & Aprobado \\
+CP-07 & RF03 & Error & Respuesta del modelo con JSON inválido o foto pendiente alterada en el formulario: se rechaza sin guardar datos & \nolinkurl{test_analizador_rechaza_json_invalido}, \nolinkurl{test_panel_rechaza_foto_pendiente_manipulada} & Aprobado \\
+CP-08 & RF04 & Normal & Crear, editar y borrar políticas; negocio sin tono configurado: el agente usa el tono por defecto & \nolinkurl{test_politica_crear_actualizar_y_borrar}, \nolinkurl{test_tono_por_defecto_si_el_negocio_no_configuro} & Aprobado \\
+CP-09 & RF05 & Normal & Consulta por un producto: el modelo recibe la ficha con el precio y el stock leídos de la base al responder & \nolinkurl{test_entrega_al_modelo_productos_recuperados_con_datos_vigentes} & Aprobado \\
+CP-10 & RF05 & Error & El proveedor del modelo falla: la falla queda registrada y el cliente recibe un aviso & \nolinkurl{test_falla_del_proveedor_queda_registrada} & Aprobado \\
+CP-11 & RF06 & Normal & Consulta con foto en la estrategia de fusión: se combinan la ruta visual y la textual & \nolinkurl{test_consulta_con_foto_en_modo_fusion} & Aprobado \\
+CP-12 & RF06 & Límite & Componente de visión desactivado, o foto de Telegram mayor que el límite de 5~MB: la foto se ignora o no se descarga & \nolinkurl{test_interruptor_apagado_ignora_la_foto}, \nolinkurl{test_foto_muy_pesada_no_se_descarga} & Aprobado \\
+CP-13 & RF06 & Error & Archivo con extensión de imagen pero contenido inválido: se avisa al cliente sin llamar al modelo & \nolinkurl{test_foto_invalida}, \nolinkurl{test_foto_invalida_avisa_al_cliente} & Aprobado \\
+CP-14 & RF07 & Normal & Mensajes sucesivos por Telegram y por la API: continúan la misma conversación; \textit{/start} inicia una nueva & \nolinkurl{test_responde_texto_y_mantiene_la_conversacion}, \nolinkurl{test_mensaje_y_continuidad_por_conversacion_id} & Aprobado \\
+CP-15 & RF07 & Error & Mensaje vacío o sin texto ni foto: se rechaza (HTTP 422) & \nolinkurl{test_rechaza_mensaje_vacio}, \nolinkurl{test_chat_sin_texto_ni_foto} & Aprobado \\
+CP-16 & RF08, RC01 & Normal & Una respuesta del agente: se registran los tiempos por etapa, los tokens, el costo y la huella de la configuración & \nolinkurl{test_responde_y_registra_metricas}, \nolinkurl{test_cronometro_mide_total_y_etapas} & Aprobado \\
+CP-17 & RC04 & Normal & Búsqueda por imagen con otro recuperador que cumple la interfaz: el motor funciona sin cambios & \nolinkurl{test_motor_busca_por_imagen_a_traves_de_la_interfaz} & Aprobado \\
+CP-18 & RC06 & Normal & Cambio de las instrucciones o del interruptor de visión: la huella cambia; sin cambios, se mantiene & \nolinkurl{test_huella_cambia_si_cambia_el_prompt}, \nolinkurl{test_huella_estable_si_no_cambia_nada} & Aprobado \\
+CP-19 & RC06 & Límite & Temperatura fuera de rango o modelo sin precio registrado: la aplicación no arranca & \nolinkurl{test_rechaza_temperatura_fuera_de_rango}, \nolinkurl{test_falla_si_el_modelo_no_tiene_precio} & Aprobado \\
+CP-20 & RC07 & No autorizado & El usuario del negocio A abre el panel del negocio B: acceso denegado & \nolinkurl{test_no_entra_al_negocio_de_otro} & Aprobado \\
+CP-21 & RC07 & No autorizado & El usuario del negocio A envía un cambio de stock de un producto de B: el stock de B no cambia & \nolinkurl{test_panel_stock_de_otro_negocio_no_cambia} & Aprobado \\
+CP-22 & RC07 & No autorizado & Formulario enviado sin el testigo CSRF: se rechaza & \nolinkurl{test_post_sin_token_csrf_es_rechazado} & Aprobado \\
+CP-23 & RC07 & No autorizado & Rutas del panel sin sesión: redirigen al ingreso & \nolinkurl{test_panel_sin_sesion_redirige_al_ingreso} & Aprobado \\
+CP-24 & RC07 & Normal & Consulta en un negocio: no recupera productos ni conversaciones de otro negocio & \nolinkurl{test_no_mezcla_catalogos_de_negocios}, \nolinkurl{test_conversacion_de_otro_negocio_no_se_reutiliza} & Aprobado \\
+CP-25 & RC07 & Normal & Chat de Telegram: se identifica con un seudónimo HMAC estable y el token del bot no aparece en los errores & \nolinkurl{test_ref_chat_es_estable_y_depende_de_la_clave}, \nolinkurl{test_errores_de_telegram_no_exponen_el_token} & Aprobado \\
+CP-26 & RC02, RC03 & Normal & Escenario de carga y costo por conversación con datos conocidos: la capacidad, la demanda pico y el costo coinciden con el cálculo manual & \nolinkurl{test_escenario_sube_de_nivel_y_mide_capacidad}, \nolinkurl{test_costo_por_conversacion_con_infraestructura} & Aprobado \\
+\end{longtable}
+\endgroup
+\vspace{-6pt}
+\notatab{Tipo: Normal = entrada válida; Límite = valores en el borde de lo admitido; Error = entrada inválida o falla de un servicio externo; No autorizado = intento de acceso a datos o funciones sin permiso. Ejecución del 28 de noviembre de 2026 por el investigador, sobre el commit 21474c1 del repositorio (EV-01).}{Elaboración propia.}
+```
+
+Los 26 casos se ejecutaron y se aprobaron, de modo que la tasa de aprobación es $26/26 \times 100 = 100$\,%. Este resultado no prueba la ausencia de defectos: indica que el PMV se comporta como se especificó en las situaciones probadas, incluidas las de error y de acceso no autorizado.
 
 ### Pruebas automatizadas e integración continua
 
-La Tabla~\ref{tab:pruebas} agrupa las pruebas automatizadas por el componente que verifican. Todas usan las implementaciones falsas del proveedor de modelos y de los codificadores, de modo que se ejecutan sin red, sin costo y con resultados deterministas; solo dos pruebas, que comparan las representaciones de E5 real, se ejecutan a pedido porque descargan el modelo.
+Los casos de prueba forman parte de una batería de 193 pruebas automatizadas, que la Tabla~\ref{tab:pruebas} agrupa por el componente que verifican. La tasa de aprobación de la batería fue de $191/191 \times 100 = 100$\,% de las pruebas ejecutadas. Todas usan las implementaciones falsas del proveedor de modelos y de los codificadores, de modo que se ejecutan sin red, sin costo y con resultados deterministas; solo dos pruebas, que comparan las representaciones de E5 real, se ejecutan a pedido porque descargan el modelo.
 
 ```latex
 \begin{table}[!htbp]
@@ -3392,11 +3504,84 @@ Herramientas de evaluación & Corpus y partición, arnés con repeticiones, indi
 \textbf{Total} & & \textbf{193} & \textbf{191} & \textbf{191} & \textbf{0} \\
 \hline
 \end{tabular}
-\notatab{Ejec. = ejecutadas; Aprob. = aprobadas; Fall. = fallidas. Las 2 pruebas de recuperación no ejecutadas comparan representaciones de E5 real y se ejecutan a pedido porque descargan el modelo. Resultados de la ejecución del 8 de noviembre de 2026 sobre el código de la versión 0374f1e del repositorio, del 25 de octubre de 2026; la integración continua obtuvo los mismos resultados sobre SQLite y sobre PostgreSQL con pgvector.}{Elaboración propia.}
+\notatab{Ejec. = ejecutadas; Aprob. = aprobadas; Fall. = fallidas. Las 2 pruebas de recuperación no ejecutadas comparan representaciones de E5 real y se ejecutan a pedido porque descargan el modelo. Resultados de la ejecución del 28 de noviembre de 2026 sobre el commit 21474c1 del repositorio (EV-01); la integración continua obtuvo los mismos resultados sobre SQLite y sobre PostgreSQL con pgvector (EV-02).}{Elaboración propia.}
 \end{table}
 ```
 
 Hasta el 25 de octubre de 2026 se incorporaron al repositorio catorce solicitudes de cambio, y cada una superó antes las cuatro etapas de la integración continua descrita en la sección~\ref{subsec:calidad}: verificación del estilo, pruebas sobre SQLite, aplicación y comprobación de las migraciones sobre PostgreSQL con pgvector, y repetición de las pruebas sobre esa base.
+
+### Registro de defectos y correcciones
+
+Durante el desarrollo y la verificación se registraron seis defectos. La Tabla~\ref{tab:defectos} presenta, para cada uno, el requisito afectado, su severidad, la causa raíz, la corrección y la prueba de regresión que la confirma. Se distingue entre los defectos del sistema y las limitaciones del entorno, como recomienda la documentación de pruebas (ISO, 2021).
+
+```latex
+\begingroup
+\setstretch{1.0}\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.3cm}
+                  >{\raggedright\arraybackslash}p{3.0cm}
+                  >{\raggedright\arraybackslash}p{1.7cm}
+                  >{\raggedright\arraybackslash}p{3.0cm}
+                  >{\raggedright\arraybackslash}p{2.9cm}
+                  >{\raggedright\arraybackslash}p{1.35cm}}
+\caption{Registro de defectos del PMV}
+\label{tab:defectos}\\
+\hline
+\textbf{Defecto} & \textbf{Descripción y requisito} & \textbf{Severidad} & \textbf{Causa raíz y corrección} & \textbf{Regresión} & \textbf{Estado} \\
+\hline
+\endfirsthead
+\caption[]{Registro de defectos del PMV (continuación)}\\
+\hline
+\textbf{Defecto} & \textbf{Descripción y requisito} & \textbf{Severidad} & \textbf{Causa raíz y corrección} & \textbf{Regresión} & \textbf{Estado} \\
+\hline
+\endhead
+\hline
+\endfoot
+DEF-01 & El motor invocaba directamente la búsqueda por imagen de la base vectorial (RC04) & Media & La búsqueda por imagen no formaba parte de la interfaz del recuperador; se agregó a la interfaz (commit 0374f1e, 25 de octubre de 2026) & CP-17 y batería completa & Cerrado \\
+DEF-02 & En la estrategia \textit{clip}, el texto genérico del cliente se fusionaba con la ruta visual, de modo que la estrategia no medía solo la imagen (RF06, D3.3) & Media & La estrategia usaba siempre las dos rutas; ahora cada estrategia usa una ruta o su combinación (commit a6f4565, 4 de octubre) & \nolinkurl{test_estrategia_clip_busca_solo_por_imagen} & Cerrado \\
+DEF-03 & La conversión automática del fin de línea en Windows cambiaba la huella SHA-256 de los archivos del corpus (RC06) & Media & El control de versiones convertía el fin de línea; los archivos del corpus se fijaron con fin de línea LF (commit d84823d) & \nolinkurl{test_escribir_y_leer_conserva_el_corpus} & Cerrado \\
+DEF-04 & Una prueba fallaba de forma intermitente al comparar precios (RF08) & Baja & El valor dependía del momento en que se liberaban los objetos de la sesión; los precios se redondean a céntimos también en memoria (sprint~4) & Batería completa, repetida & Cerrado \\
+DEF-05 & La creación del entorno de desarrollo en la nube fallaba (limitación del entorno, no del PMV) & Baja & La imagen base incluía un repositorio de paquetes sin firma; se quitó de la configuración (commits f07bb30 y 4ed1e43) & Creación del entorno & Cerrado \\
+DEF-06 & Ante «sandalias doradas en 36», el agente informó que la talla estaba agotada sin ofrecer la 36 plateada disponible (RF05) & Media & Decisión del modelo de lenguaje: las instrucciones ya piden ofrecer las variantes disponibles. Se acepta como defecto pendiente y se mide con la calificación de D3.1 & Evaluación con el corpus (Capítulo~IV) & Abierto \\
+\end{longtable}
+\endgroup
+\vspace{-6pt}
+\notatab{Severidad: Alta = impide usar una función o expone datos; Media = produce un resultado incorrecto o invalida una medición; Baja = no afecta el resultado para el usuario. Los cambios de código de cada corrección están en el repositorio (EV-06).}{Elaboración propia.}
+```
+
+De los seis defectos, cinco están cerrados y uno sigue abierto; ninguno es de severidad alta, cuatro son de severidad media y dos, de severidad baja, y ninguno se reabrió. El defecto abierto, DEF-06, no es un error del código sino del modelo de lenguaje: no puede corregirse con una prueba determinista, por lo que se registra y se mide con la calificación de las respuestas, sin ocultarlo.
+
+### Seguridad, privacidad y aspectos éticos
+
+La seguridad del PMV se verificó con las categorías de la guía de pruebas de seguridad web de OWASP (OWASP Foundation, 2020) que corresponden a sus funciones, como resume la Tabla~\ref{tab:seguridad}.
+
+```latex
+\begin{table}[!htbp]
+\centering
+\caption{Verificación de la seguridad del PMV}
+\label{tab:seguridad}
+\setstretch{1.0}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{6.3cm} >{\raggedright\arraybackslash}p{3.8cm}}
+\hline
+\textbf{Categoría} & \textbf{Control implementado} & \textbf{Verificación} \\
+\hline
+Autenticación & Contraseña de al menos ocho caracteres guardada como derivación scrypt con sal (Percival y Josefsson, 2016) & CP-01, CP-02 \\
+Gestión de sesiones & Testigo aleatorio guardado como resumen SHA-256, vencimiento a los siete días y cierre de sesión & CP-03, CP-23 \\
+Autorización & Cada consulta del panel y del agente se filtra por el negocio de la sesión & CP-20, CP-21, CP-24 \\
+Falsificación de peticiones & Testigo CSRF en todos los formularios del panel & CP-22 \\
+Validación de entradas & Tipo de imagen por su firma, tamaño máximo de 5~MB y mensajes no vacíos & CP-05, CP-12, CP-13, CP-15 \\
+Manejo de errores & Las fallas se registran sin exponer secretos; el cliente recibe un aviso & CP-10, CP-25 \\
+Configuración del servidor & HTTPS, puertos cerrados salvo web y SSH, ingreso solo con llave & Tabla~\ref{tab:despliegue_verif} \\
+Secretos & Claves en un archivo de entorno excluido del repositorio; revisión del historial sin claves ni datos personales & Revisión del 28 de noviembre de 2026 \\
+\hline
+\end{tabular}
+\notatab{CP = caso de prueba de la Tabla~\ref{tab:casos}. Las versiones de las dependencias están fijadas en el archivo de bloqueo del repositorio.}{Elaboración propia, con las categorías de OWASP Foundation (2020).}
+\end{table}
+```
+
+En cuanto a la privacidad, la plataforma aplica la minimización: el agente guarda el texto de los mensajes y las métricas de cada respuesta, y las fotos de los clientes solo se conservan si la configuración lo permite. Se distinguieron dos tratamientos que no son equivalentes. El corpus M2 se *anonimizó*: los nombres, teléfonos, direcciones y usuarios se reemplazaron por marcas antes del análisis y no pueden reconstruirse. Los chats de Telegram, en cambio, se *seudonimizan*: la conversación se identifica con un código HMAC del identificador del chat (Ecuación~\ref{eq:hmac}), que permite continuar la conversación sin guardar la identidad del cliente, pero que podría vincularse con ella si se conociera la clave. Los datos de campo se guardan fuera del repositorio y se eliminan al cerrar el estudio, conforme a la Ley N.º~29733 (Congreso de la República del Perú, 2011).
+
+En lo ético, los participantes de M1 dieron su consentimiento informado antes de la entrevista y de compartir sus historiales (Anexo~A), y cada participante de la prueba de usabilidad y del juicio de expertos da su consentimiento antes de participar. Los resultados se informan completos: el defecto abierto y los requisitos no verificados se registran como tales, y las limitaciones del corpus, como la escasez de consultas con imagen, se exponen en la sección~\ref{subsec:caracterizacion}.
 
 ### Verificación del despliegue
 
@@ -3424,12 +3609,12 @@ Funcionamiento extremo a extremo & Consulta por la API pública y por Telegram &
 \end{table}
 
 ```
-### Indicadores de diseño
+### Indicadores de diseño {#subsec:indicadores_diseno}
 
 D1.1, D1.2 y D2.1 se calculan sobre el diseño y el PMV, sin el corpus ni los participantes.
 
 ```latex
-\textbf{Completitud funcional de la arquitectura (D1.1).} Los ocho requisitos funcionales de la Tabla~\ref{tab:requisitos} están asignados a al menos un componente de la arquitectura. Con $A = 0$ y $B = 8$, D1.1 $= (1 - 0/8) \times 100 = 100$\,\%. El indicador se volverá a calcular cuando el levantamiento con M1 aporte requisitos adicionales.
+\textbf{Completitud funcional de la arquitectura (D1.1).} Según la matriz de trazabilidad de la Tabla~\ref{tab:trazabilidad}, los ocho requisitos funcionales de la Tabla~\ref{tab:requisitos} están asignados a al menos un componente de la arquitectura. Con $A = 0$ y $B = 8$, D1.1 $= (1 - 0/8) \times 100 = 100$\,\%. Las entrevistas a M1 no agregaron requisitos funcionales: la regla de precio por mayor que describieron los dueños se registra como una política del negocio (RF04).
 
 \textbf{Acoplamiento de componentes (D1.2).} Según el requisito RC04 y la Figura~\ref{fig:clases}, seis componentes se especificaron como independientes: el proveedor de modelos, el codificador de textos, el codificador de imágenes, el analizador de imágenes, el recuperador y los canales. En cada uno se revisaron las dependencias del código, para comprobar que el resto de la aplicación lo usa solo a través de su interfaz, y se verificó que puede sustituirse por las implementaciones alternativas o falsas de las pruebas automatizadas sin modificar a los demás. La primera medición encontró que el motor invocaba directamente la búsqueda por imagen de la base vectorial, de modo que cambiar el almacenamiento de vectores habría exigido modificar el motor: $A = 5$ y D1.2 $= 83.3$\,\%. Siguiendo el ciclo de construcción y evaluación del método (sección~\ref{sec:metodologia}), la búsqueda por imagen se incorporó a la interfaz del recuperador y una prueba automatizada verifica que el motor funciona con otro recuperador que cumple la misma interfaz. En la segunda medición $A = 6$ y D1.2 $= 100$\,\%. La Tabla~\ref{tab:acoplamiento} detalla la verificación.
 
@@ -3998,6 +4183,8 @@ International Organization for Standardization. (2016a). \textit{Systems and sof
 
 International Organization for Standardization. (2016b). \textit{Systems and software engineering --- Systems and software quality requirements and evaluation (SQuaRE) --- Measurement of system and software product quality} (ISO/IEC 25023:2016). \url{https://www.iso.org/standard/35747.html}
 
+International Organization for Standardization. (2021). \textit{Software and systems engineering --- Software testing --- Part 3: Test documentation} (ISO/IEC/IEEE 29119-3:2021). \url{https://www.iso.org/standard/79429.html}
+
 Jadav, V. (2025). A multi-modal RAG and automated ingestion framework for real-time GenAI product search. En \textit{2025 International Conference on Computer and Applications (ICCA)}. IEEE. \url{https://doi.org/10.1109/ICCA66035.2025.11430893}
 
 Jeon, H., Koide, S., Wang, Y., He, Z., y McAuley, J. (2025). Adapting large vision-language models to visually-aware conversational recommendation. En \textit{Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.2 (KDD '25)} (pp. 1037--1048). ACM. \url{https://doi.org/10.1145/3711896.3736828}
@@ -4049,6 +4236,8 @@ Nielsen, J. (1993). \textit{Usability engineering}. Academic Press.
 OpenAI. (2026). \textit{GPT-6 Luna} [Documentación del modelo]. Recuperado el 25 de octubre de 2026, de \url{https://developers.openai.com/api/docs/models/gpt-6-luna}
 
 Ouyang, S., Zhang, J. M., Harman, M., y Wang, M. (2025). An empirical study of the non-determinism of ChatGPT in code generation. \textit{ACM Transactions on Software Engineering and Methodology, 34}(2), 1--28. \url{https://doi.org/10.1145/3697010}
+
+OWASP Foundation. (2020). \textit{Web security testing guide} (versión 4.2). \url{https://owasp.org/www-project-web-security-testing-guide/v42/}
 
 Pagotto, T., Fabri, J. A., Lerario, A., y Gonçalves, J. A. (2016). Scrum solo: Software process for individual development. En \textit{2016 11th Iberian Conference on Information Systems and Technologies (CISTI)} (pp. 1--6). IEEE. \url{https://doi.org/10.1109/CISTI.2016.7521555}
 
@@ -4281,6 +4470,45 @@ E5 & En una consulta con imagen, ofrece productos que no se parecen a la foto o 
 \end{tabular}
 \notatab{Una respuesta es correcta (1) si no incurre en ninguno de los cinco errores. Una consulta se considera resuelta sin intervención humana (D3.1 y D3.2) cuando su respuesta es correcta.}{Elaboración propia.}
 \end{table}
+
+\textbf{Plantilla de caso de prueba de verificación.} Los casos de prueba de la sección~\ref{sec:verificacion} se documentaron con los campos de la Tabla~\ref{tab:plantilla_caso}, que muestra como ejemplo el caso CP-20, de acceso no autorizado.
+
+\begingroup
+\setstretch{1.0}\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.3cm}
+                  >{\raggedright\arraybackslash}p{4.4cm}
+                  >{\raggedright\arraybackslash}p{5.8cm}}
+\caption{Plantilla de caso de prueba y ejemplo completo (CP-20)}
+\label{tab:plantilla_caso}\\
+\hline
+\textbf{Campo} & \textbf{Contenido} & \textbf{Ejemplo: CP-20} \\
+\hline
+\endfirsthead
+\caption[]{Plantilla de caso de prueba y ejemplo completo (CP-20) (continuación)}\\
+\hline
+\textbf{Campo} & \textbf{Contenido} & \textbf{Ejemplo: CP-20} \\
+\hline
+\endhead
+\hline
+\endfoot
+Identificador & Código único del caso & CP-20 \\
+Objetivo & Qué comprueba el caso & Comprobar que un negocio no accede al panel de otro \\
+Requisito & Requisito de la Tabla~\ref{tab:requisitos} & RC07, protección de datos \\
+Técnica de diseño & Partición de equivalencia, valores límite, error o acceso no autorizado & Acceso no autorizado \\
+Precondiciones & Estado necesario antes de ejecutar & Dos negocios registrados, A y B, cada uno con su cuenta; sesión iniciada como el dueño de A \\
+Datos de entrada & Valores usados & Con la sesión de A: la dirección del panel de B y un envío del formulario de tono de B \\
+Pasos & Acciones reproducibles & 1. Ingresar al panel con la cuenta de A. 2. Abrir el panel de B. 3. Enviar un cambio de tono a B. 4. Registrar los códigos de respuesta \\
+Resultado esperado & Comportamiento especificado & Acceso denegado en ambos pasos; el panel de A sigue disponible \\
+Criterio de aprobación & Condición para aprobar & La respuesta no contiene datos de B y no permite operar sobre ellos \\
+Resultado observado & Lo que ocurrió al ejecutar & Respuesta HTTP 404 en los pasos 2 y 3, como si el panel de B no existiera, de modo que no se revela que B está registrado; el panel de A responde con normalidad \\
+Estado & Aprobado, fallido, bloqueado o no ejecutado & Aprobado \\
+Evidencia & Identificador del registro & EV-01: prueba \nolinkurl{test_no_entra_al_negocio_de_otro} \\
+Ejecución & Fecha, responsable y versión & 28 de noviembre de 2026; investigador (E1); commit 21474c1 \\
+\end{longtable}
+\endgroup
+\vspace{-6pt}
+\notatab{La plantilla sigue los elementos de un caso de prueba de la norma ISO/IEC/IEEE 29119-3 (ISO, 2021).}{Elaboración propia.}
 
 %------------------------------------------------------------------------------
 \clearpage
