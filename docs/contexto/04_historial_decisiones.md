@@ -520,3 +520,16 @@ al PMV solo si Miller lo pide.
   122 consultas; mientras tanto, el Capítulo IV sigue ilustrativo, recalculado con los tamaños
   reales (321 consultas de evaluación, 12 con imagen) y con los criterios de D1.4 (≥ 2.60) y D1.5
   (< S/ 0.690) calculados con M1.
+- **2026-11-28 — Observaciones del EP3 (nota 15) y de los compañeros.** Rama `ep4`. Repositorio
+  público (antes, revisión de historial sin claves ni datos personales). Cambios: tablas del Cap.
+  IV y de los anexos citadas en el texto y "Ecuación" con mayúscula; documentación de sprints en
+  la sección 3.5.4 (el Anexo I pasó al cuerpo; Manual de usuario = Anexo I, Manual técnico =
+  Anexo J); sección 3.6 reestructurada según la Unidad II e ISO/IEC/IEEE 29119-3 (matriz de
+  trazabilidad, 26 casos CP, 6 defectos DEF, cobertura 93.3 %, seguridad OWASP WSTG 4.2,
+  anonimización frente a seudonimización); introducción con propósito, metodología y resultados;
+  BPMN del proceso actual (OMG, 2011) y muestra real del corpus en la 3.1.1 (en `latex.py`);
+  tabla de parámetros con fuente; IDE (VS Code) en la pila; anexos en formato APA (etiqueta y
+  título en líneas separadas); ER con todas las columnas; Anexo H con el código de los
+  componentes principales (letra de 7 pt); URL de la Constitución corregida. Evidencia EV-01 en
+  `docs/evidencias/`. Pendiente: Anexo F (SUS), dedicatoria y agradecimiento, auditoría de
+  dependencias (pip-audit), resultados de campo del Cap. IV y resultados en la introducción.
