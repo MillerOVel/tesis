@@ -2028,38 +2028,38 @@ La Figura~\ref{fig:bpmn} modela el proceso actual de atención con la notación 
 \begin{tikzpicture}[
   font=\sffamily\scriptsize,
   every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  tarea/.style={draw=black!70, fill=white, rounded corners=3pt, text width=20mm, minimum height=13mm,
+  tarea/.style={draw=black!70, fill=white, rounded corners=3pt, text width=19mm, minimum height=12mm,
                 align=center, inner sep=2pt, line width=0.6pt},
   inicio/.style={circle, draw=black!70, line width=0.6pt, minimum size=5mm, fill=white},
   intermedio/.style={circle, draw=black!70, double, double distance=1pt, line width=0.5pt, minimum size=5mm, fill=white},
   fin/.style={circle, draw=black!80, line width=1.6pt, minimum size=5mm, fill=white},
   compuerta/.style={diamond, draw=black!70, line width=0.6pt, minimum size=8mm, fill=white, inner sep=0pt},
   secuencia/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, black!80},
-  mensaje/.style={-{Stealth[length=1.8mm, open]}, dashed, line width=0.5pt, black!70},
-  dolor/.style={text=guinda, font=\sffamily\tiny\itshape, align=center, text width=26mm},
-  etiq/.style={font=\sffamily\tiny, text width=12mm, align=center}
+  mensaje/.style={-{Stealth[length=1.8mm, open]}, dashed, line width=0.5pt, black!60},
+  dolor/.style={text=guinda, font=\sffamily\tiny\itshape, align=center, text width=24mm},
+  etiq/.style={font=\sffamily\tiny, text width=13mm, align=center}
 ]
 % Participantes
-\draw[line width=0.6pt, black!70] (-0.9,0.15) rectangle (12.9,3.75);
-\draw[line width=0.6pt, black!70] (-0.9,-3.75) rectangle (12.9,-0.15);
-\draw[black!70] (-0.4,0.15) -- (-0.4,3.75);
-\draw[black!70] (-0.4,-3.75) -- (-0.4,-0.15);
-\node[rotate=90, font=\sffamily\scriptsize\bfseries] at (-0.65,1.95) {Cliente};
-\node[rotate=90, font=\sffamily\scriptsize\bfseries] at (-0.65,-1.95) {Dueño};
+\draw[line width=0.6pt, black!70] (-0.9,0.15) rectangle (12.9,3.5);
+\draw[line width=0.6pt, black!70] (-0.9,-3.6) rectangle (12.9,-0.15);
+\draw[black!70] (-0.4,0.15) -- (-0.4,3.5);
+\draw[black!70] (-0.4,-3.6) -- (-0.4,-0.15);
+\node[rotate=90, font=\sffamily\scriptsize\bfseries] at (-0.65,1.82) {Cliente};
+\node[rotate=90, font=\sffamily\scriptsize\bfseries] at (-0.65,-1.87) {Dueño};
 % Cliente
-\node[inicio, label={[etiq]below:Ve la publicación}] (ini) at (0.1,2.15) {};
-\node[tarea] (t1) at (1.55,2.15) {Pregunta si sigue disponible};
-\node[tarea] (t3) at (4.15,2.15) {Pregunta talla, color o precio; a veces envía una captura};
-\node[intermedio, label={[etiq]above:Recibe la respuesta}] (ev) at (5.75,2.15) {};
-\node[compuerta] (g) at (6.85,2.15) {};
-\node[font=\sffamily\tiny] at (6.85,2.85) {¿Compra?};
-\node[tarea] (t5) at (9.0,2.15) {Pasa a WhatsApp y acuerda la entrega y el pago};
-\node[fin, label={[etiq, text=guinda, text width=14mm]right:Compra en otra tienda}] (finno) at (6.85,0.7) {};
+\node[inicio, label={[etiq]below:Ve la publicación}] (ini) at (0.35,2.2) {};
+\node[tarea] (t1) at (2.2,2.2) {Pregunta si sigue disponible};
+\node[tarea] (t3) at (5.1,2.2) {Pregunta talla, color o precio; a veces envía una captura};
+\node[intermedio, label={[etiq]above:Recibe la respuesta}] (ev) at (6.8,2.2) {};
+\node[compuerta] (g) at (7.95,2.2) {};
+\node[font=\sffamily\tiny] at (7.95,2.85) {¿Compra?};
+\node[tarea] (t5) at (10.2,2.2) {Pasa a WhatsApp y acuerda la entrega y el pago};
+\node[fin, label={[etiq, text=guinda, text width=15mm]right:Compra en otra tienda}] (finno) at (7.95,0.85) {};
 % Dueño
-\node[tarea] (t2) at (2.85,-1.75) {Lee el mensaje al liberarse y revisa el stock a mano};
-\node[tarea] (t4) at (5.75,-1.75) {Busca la prenda y responde precio, tallas y fotos};
-\node[tarea] (t6) at (10.6,-1.75) {Agenda estación o motorizado y cobra};
-\node[fin, label={[etiq, text width=14mm]above:Venta cerrada}] (fin) at (12.3,-1.75) {};
+\node[tarea] (t2) at (3.65,-1.6) {Lee el mensaje al liberarse y revisa el stock a mano};
+\node[tarea] (t4) at (6.8,-1.6) {Busca la prenda y responde precio, tallas y fotos};
+\node[tarea] (t6) at (10.2,-1.6) {Agenda estación o motorizado y cobra};
+\node[fin, label={[etiq]below:Venta cerrada}] (fin) at (12.05,-1.6) {};
 % Flujo de secuencia
 \draw[secuencia] (ini) -- (t1);
 \draw[secuencia] (t1) -- (t3);
@@ -2070,15 +2070,15 @@ La Figura~\ref{fig:bpmn} modela el proceso actual de atención con la notación 
 \draw[secuencia] (t2) -- (t4);
 \draw[secuencia] (t4) -- (t6);
 \draw[secuencia] (t6) -- (fin);
-% Flujo de mensajes
-\draw[mensaje] (t1.south) -- ++(0,-1.25) -| ([xshift=-3mm]t2.north);
-\draw[mensaje] ([xshift=3mm]t2.north) -- ++(0,1.05) -| ([xshift=-3mm]t3.south);
-\draw[mensaje] ([xshift=3mm]t3.south) -- ++(0,-0.85) -| ([xshift=-3mm]t4.north);
-\draw[mensaje] ([xshift=3mm]t4.north) |- ([xshift=3mm, yshift=-12mm]ev.south) -- ([xshift=0mm]ev.south);
-\draw[mensaje] (t5.south) -- ++(0,-1.25) -| (t6.north);
+% Flujo de mensajes (ortogonal, sin cruces)
+\draw[mensaje] ([xshift=4mm]t1.south) |- (3.25,0.45) -- ([xshift=-4mm]t2.north);
+\draw[mensaje] ([xshift=4mm]t2.north) |- (4.7,-0.45) -- ([xshift=-4mm]t3.south);
+\draw[mensaje] ([xshift=4mm]t3.south) |- (6.4,0.45) -- ([xshift=-4mm]t4.north);
+\draw[mensaje] (t4.north) -- (ev.south);
+\draw[mensaje] (t5.south) -- (t6.north);
 % Problemas
-\node[dolor] at (2.85,-3.2) {Demora en horas pico, en el reparto o en el taller};
-\node[dolor] at (5.75,-3.2) {Respuestas repetidas; errores de stock o de precio};
+\node[dolor] at (3.65,-3.0) {Demora en horas pico, en el reparto o en el taller};
+\node[dolor] at (6.8,-3.0) {Respuestas repetidas; errores de stock o de precio};
 \end{tikzpicture}
 \notafig{Línea continua = flujo de secuencia dentro de un participante; línea discontinua = mensaje entre el cliente y el dueño; círculo doble = evento intermedio; círculo grueso = fin del proceso. En rojo, los problemas que relataron los dueños.}{Elaboración propia, a partir de las entrevistas a M1, con la notación de OMG (2011).}
 \end{figure}
