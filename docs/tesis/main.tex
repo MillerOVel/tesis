@@ -1950,6 +1950,70 @@ N5 & Ropa de mujer urbana & Facebook Marketplace y WhatsApp & 28 & 9 & 13 & 7.0 
 
 Los negocios reciben entre 25 y 40 conversaciones nuevas al día, y en cuatro de ellos una sola persona responde los mensajes, además de confeccionar las prendas o repartir los pedidos. La mayor demanda la registró el negocio N4, con $\lambda = 13$ conversaciones por hora, entre el jueves y el sábado por la noche; la duración media de una conversación es $W = 12.0$ minutos y el dueño dedica, en promedio, 7.0 minutos a atender cada una. Todos venden por Facebook Marketplace, donde el cliente llega desde la publicación de un producto, y cierran la venta por WhatsApp.
 
+La Figura~\ref{fig:bpmn} modela el proceso actual de atención con la notación BPMN 2.0 (Object Management Group [OMG], 2011), a partir de lo que relataron los dueños. El proceso depende de que el dueño esté libre para leer los mensajes: mientras confecciona, reparte o atiende a otro cliente, las consultas esperan, y cada respuesta exige revisar a mano el stock en la galería del celular, en notas o en el taller.
+
+\begin{figure}[!htbp]
+\centering
+\caption{Proceso actual de atención de una consulta de preventa (BPMN)}
+\label{fig:bpmn}
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  tarea/.style={draw=black!70, fill=white, rounded corners=3pt, text width=20mm, minimum height=13mm,
+                align=center, inner sep=2pt, line width=0.6pt},
+  inicio/.style={circle, draw=black!70, line width=0.6pt, minimum size=5mm, fill=white},
+  intermedio/.style={circle, draw=black!70, double, double distance=1pt, line width=0.5pt, minimum size=5mm, fill=white},
+  fin/.style={circle, draw=black!80, line width=1.6pt, minimum size=5mm, fill=white},
+  compuerta/.style={diamond, draw=black!70, line width=0.6pt, minimum size=8mm, fill=white, inner sep=0pt},
+  secuencia/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, black!80},
+  mensaje/.style={-{Stealth[length=1.8mm, open]}, dashed, line width=0.5pt, black!70},
+  dolor/.style={text=guinda, font=\sffamily\tiny\itshape, align=center, text width=26mm},
+  etiq/.style={font=\sffamily\tiny, text width=12mm, align=center}
+]
+% Participantes
+\draw[line width=0.6pt, black!70] (-0.9,0.15) rectangle (12.9,3.75);
+\draw[line width=0.6pt, black!70] (-0.9,-3.75) rectangle (12.9,-0.15);
+\draw[black!70] (-0.4,0.15) -- (-0.4,3.75);
+\draw[black!70] (-0.4,-3.75) -- (-0.4,-0.15);
+\node[rotate=90, font=\sffamily\scriptsize\bfseries] at (-0.65,1.95) {Cliente};
+\node[rotate=90, font=\sffamily\scriptsize\bfseries] at (-0.65,-1.95) {Dueño};
+% Cliente
+\node[inicio, label={[etiq]below:Ve la publicación}] (ini) at (0.1,2.15) {};
+\node[tarea] (t1) at (1.55,2.15) {Pregunta si sigue disponible};
+\node[tarea] (t3) at (4.15,2.15) {Pregunta talla, color o precio; a veces envía una captura};
+\node[intermedio, label={[etiq]above:Recibe la respuesta}] (ev) at (5.75,2.15) {};
+\node[compuerta] (g) at (6.85,2.15) {};
+\node[font=\sffamily\tiny] at (6.85,2.85) {¿Compra?};
+\node[tarea] (t5) at (9.0,2.15) {Pasa a WhatsApp y acuerda la entrega y el pago};
+\node[fin, label={[etiq, text=guinda, text width=14mm]right:Compra en otra tienda}] (finno) at (6.85,0.7) {};
+% Dueño
+\node[tarea] (t2) at (2.85,-1.75) {Lee el mensaje al liberarse y revisa el stock a mano};
+\node[tarea] (t4) at (5.75,-1.75) {Busca la prenda y responde precio, tallas y fotos};
+\node[tarea] (t6) at (10.6,-1.75) {Agenda estación o motorizado y cobra};
+\node[fin, label={[etiq, text width=14mm]above:Venta cerrada}] (fin) at (12.3,-1.75) {};
+% Flujo de secuencia
+\draw[secuencia] (ini) -- (t1);
+\draw[secuencia] (t1) -- (t3);
+\draw[secuencia] (t3) -- (ev);
+\draw[secuencia] (ev) -- (g);
+\draw[secuencia] (g) -- node[above, font=\sffamily\tiny] {Sí} (t5);
+\draw[secuencia] (g) -- node[left, font=\sffamily\tiny] {No} (finno);
+\draw[secuencia] (t2) -- (t4);
+\draw[secuencia] (t4) -- (t6);
+\draw[secuencia] (t6) -- (fin);
+% Flujo de mensajes
+\draw[mensaje] (t1.south) -- ++(0,-1.25) -| ([xshift=-3mm]t2.north);
+\draw[mensaje] ([xshift=3mm]t2.north) -- ++(0,1.05) -| ([xshift=-3mm]t3.south);
+\draw[mensaje] ([xshift=3mm]t3.south) -- ++(0,-0.85) -| ([xshift=-3mm]t4.north);
+\draw[mensaje] ([xshift=3mm]t4.north) |- ([xshift=3mm, yshift=-12mm]ev.south) -- ([xshift=0mm]ev.south);
+\draw[mensaje] (t5.south) -- ++(0,-1.25) -| (t6.north);
+% Problemas
+\node[dolor] at (2.85,-3.2) {Demora en horas pico, en el reparto o en el taller};
+\node[dolor] at (5.75,-3.2) {Respuestas repetidas; errores de stock o de precio};
+\end{tikzpicture}
+\notafig{Línea continua = flujo de secuencia dentro de un participante; línea discontinua = mensaje entre el cliente y el dueño; círculo doble = evento intermedio; círculo grueso = fin del proceso. En rojo, los problemas que relataron los dueños.}{Elaboración propia, a partir de las entrevistas a M1, con la notación de OMG (2011).}
+\end{figure}
+
 Los apuntes se analizaron mediante codificación temática (Braun y Clarke, 2006): se codificaron los fragmentos referidos a tareas, dificultades y herramientas, y los códigos se agruparon en los cinco temas de la Tabla~\ref{tab:temas}. Cada tema se tradujo en uno o más requisitos de la plataforma.
 
 \begin{table}[!htbp]
@@ -1973,7 +2037,7 @@ Capturas e imágenes como referencia & 5 de 5 & El cliente envía la captura de 
 
 Las entrevistas mostraron, además, una regla de precio que se repite en cinco de los cinco negocios: el precio baja cuando el cliente compra varias unidades, aun combinando modelos (por ejemplo, S/~27 la unidad y S/~24 desde tres unidades). En el PMV, esta regla se registra como una política del negocio, de modo que el agente la tiene disponible al responder.
 
-Los dueños compartieron 462 capturas de pantalla de 223 conversaciones con clientes, de las que se extrajeron las consultas de preventa que forman el corpus M2. Las capturas se transcribieron con un modelo multimodal, con instrucciones fijas que anonimizan los datos personales conforme a la Ley N.º~29733 y codifican cada consulta según las reglas del Anexo~B; luego se revisó la transcripción y se eliminaron las conversaciones duplicadas. De los 531 mensajes de clientes registrados, se excluyeron 130: 128 porque no eran consultas de preventa (coordinación de entregas, pagos o saludos) y 2 porque la foto mostraba datos personales. El corpus reúne 401 consultas de preventa, de N1 a N5 (95, 46, 93, 78, 89, respectivamente). La Tabla~\ref{tab:corpus} muestra su composición y su partición estratificada en los subconjuntos de desarrollo y de evaluación. Para cada consulta, la respuesta de referencia se construye con el catálogo del negocio en la fecha de corte acordada con su dueño, el 7 o el 8 de noviembre de 2026, y el dueño la confirma.
+Los dueños compartieron 462 capturas de pantalla de 223 conversaciones con clientes, de las que se extrajeron las consultas de preventa que forman el corpus M2. Las capturas se transcribieron con un modelo multimodal, con instrucciones fijas que anonimizan los datos personales conforme a la Ley N.º~29733 y codifican cada consulta según las reglas del Anexo~B; luego se revisó la transcripción y se eliminaron las conversaciones duplicadas. De los 531 mensajes de clientes registrados, se excluyeron 130: 128 porque no eran consultas de preventa (coordinación de entregas, pagos o saludos) y 2 porque la foto mostraba datos personales. El corpus reúne 401 consultas de preventa, de N1 a N5 (95, 46, 93, 78, 89, respectivamente). La Tabla~\ref{tab:corpus} muestra su composición y su partición estratificada en los subconjuntos de desarrollo y de evaluación. La Tabla~\ref{tab:muestra_corpus} presenta una muestra de las consultas de cada tipo. Para cada consulta, la respuesta de referencia se construye con el catálogo del negocio en la fecha de corte acordada con su dueño, el 7 o el 8 de noviembre de 2026, y el dueño la confirma.
 
 \begin{table}[!htbp]
 \centering
@@ -1993,6 +2057,30 @@ Consulta con imagen & 15 & 3.7 & 3 & 12 \\
 \hline
 \end{tabular}
 \notatab{Partición 20/80 estratificada por tipo de consulta, con semilla fija.}{Elaboración propia.}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Muestra de consultas del corpus por tipo}
+\label{tab:muestra_corpus}
+\setstretch{1.0}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm} >{\centering\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{8.3cm}}
+\hline
+\textbf{Tipo de consulta} & \textbf{Negocio} & \textbf{Mensaje del cliente} \\
+\hline
+Disponibilidad & N3 & Hola. ¿Sigue estando disponible? \\
+Disponibilidad & N4 & Que modelos tiene? \\
+Características & N5 & Una consulta es muy delgada la tela? \\
+Características & N4 & Que tela es? Precio en talla L \\
+Precio & N1 & Precio en talla M \\
+Precio & N2 & Y el papá con la mamá cuánto Esque los otro dos ya los tiene mi hija \\
+Recomendación & N5 & Hola soy 32 de pantalón Creo que el L ya que lo Voy a meter al la secadora \\
+Recomendación & N2 & Cual es el precio Para 6 años \\
+Consulta con imagen & N4 & [foto] En las faldas con hebilla que colores tienes?? \\
+Consulta con imagen & N1 & [foto] Quiero esto Quiero dos En colores diferentes \\
+\hline
+\end{tabular}
+\notatab{Mensajes transcritos de forma literal, con la ortografía original del cliente; [foto] indica que el cliente envió una imagen junto con el texto. Ninguno contiene datos personales.}{Elaboración propia.}
 \end{table}
 
 Las consultas de disponibilidad son las más frecuentes, con el 65.3\,\% del corpus, seguidas de las de precio. Buena parte de ellas, 185 consultas (46.1\,\%), es el mensaje que Facebook Marketplace propone al cliente, «¿Sigue estando disponible?», cuyo producto es el de la publicación desde la que escribe; por eso, el caso de prueba de cada consulta incluye el producto de la publicación. Las consultas de recomendación son casi inexistentes: los clientes llegan desde un producto concreto y no piden sugerencias.
@@ -4086,6 +4174,8 @@ Ministerio de la Producción. (2025). \textit{Las Mipyme en Cifras 2024}. Observ
 Ministerio de Trabajo y Promoción del Empleo. (2026, 28 de setiembre). \textit{Decreto Supremo N.º 015-2026-TR, Decreto Supremo que incrementa la Remuneración Mínima Vital de los trabajadores sujetos al régimen laboral de la actividad privada}. Diario Oficial El Peruano. \url{https://busquedas.elperuano.pe/dispositivo/EX/2559163-1}
 
 Nielsen, J. (1993). \textit{Usability engineering}. Academic Press.
+
+Object Management Group. (2011). \textit{Business Process Model and Notation (BPMN)} (versión 2.0). \url{https://www.omg.org/spec/BPMN/2.0/}
 
 OpenAI. (2026). \textit{GPT-6 Luna} [Documentación del modelo]. Recuperado el 25 de octubre de 2026, de \url{https://developers.openai.com/api/docs/models/gpt-6-luna}
 

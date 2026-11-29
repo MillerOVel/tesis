@@ -64,8 +64,72 @@ s311.append(tabla("Perfil de los microemprendimientos entrevistados (M1)", "tab:
                   "Conv./día = conversaciones nuevas de clientes en un día normal; $\\lambda$ = conversaciones nuevas en la hora de mayor demanda; $W$ = duración media de una conversación, en minutos; Atención = minutos que el dueño dedica a responder una conversación; Con foto = porcentaje de conversaciones en las que, según el dueño, el cliente envía una fotografía. Los valores son los que informó cada dueño en la entrevista.",
                   tam="\\footnotesize", fuente=PROPIA))
 s311.append(f"""Los negocios reciben entre {min(x[3] for x in neg)} y {max(x[3] for x in neg)} conversaciones nuevas al día, y en cuatro de ellos una sola persona responde los mensajes, además de confeccionar las prendas o repartir los pedidos. La mayor demanda la registró el negocio N4, con $\\lambda = {R['lambda']}$ conversaciones por hora, entre el jueves y el sábado por la noche; la duración media de una conversación es $W = {n(R['w_min'], 1)}$ minutos y el dueño dedica, en promedio, {n(R['t_manual_min'], 1)} minutos a atender cada una. Todos venden por Facebook Marketplace, donde el cliente llega desde la publicación de un producto, y cierran la venta por WhatsApp.
+""")
+s311.append(r"""La Figura~\ref{fig:bpmn} modela el proceso actual de atención con la notación BPMN 2.0 (Object Management Group [OMG], 2011), a partir de lo que relataron los dueños. El proceso depende de que el dueño esté libre para leer los mensajes: mientras confecciona, reparte o atiende a otro cliente, las consultas esperan, y cada respuesta exige revisar a mano el stock en la galería del celular, en notas o en el taller.
 
-Los apuntes se analizaron mediante codificación temática (Braun y Clarke, 2006): se codificaron los fragmentos referidos a tareas, dificultades y herramientas, y los códigos se agruparon en los cinco temas de la Tabla~\\ref{{tab:temas}}. Cada tema se tradujo en uno o más requisitos de la plataforma.
+\begin{figure}[!htbp]
+\centering
+\caption{Proceso actual de atención de una consulta de preventa (BPMN)}
+\label{fig:bpmn}
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  tarea/.style={draw=black!70, fill=white, rounded corners=3pt, text width=20mm, minimum height=13mm,
+                align=center, inner sep=2pt, line width=0.6pt},
+  inicio/.style={circle, draw=black!70, line width=0.6pt, minimum size=5mm, fill=white},
+  intermedio/.style={circle, draw=black!70, double, double distance=1pt, line width=0.5pt, minimum size=5mm, fill=white},
+  fin/.style={circle, draw=black!80, line width=1.6pt, minimum size=5mm, fill=white},
+  compuerta/.style={diamond, draw=black!70, line width=0.6pt, minimum size=8mm, fill=white, inner sep=0pt},
+  secuencia/.style={-{Stealth[length=1.8mm]}, line width=0.6pt, black!80},
+  mensaje/.style={-{Stealth[length=1.8mm, open]}, dashed, line width=0.5pt, black!70},
+  dolor/.style={text=guinda, font=\sffamily\tiny\itshape, align=center, text width=26mm},
+  etiq/.style={font=\sffamily\tiny, text width=12mm, align=center}
+]
+% Participantes
+\draw[line width=0.6pt, black!70] (-0.9,0.15) rectangle (12.9,3.75);
+\draw[line width=0.6pt, black!70] (-0.9,-3.75) rectangle (12.9,-0.15);
+\draw[black!70] (-0.4,0.15) -- (-0.4,3.75);
+\draw[black!70] (-0.4,-3.75) -- (-0.4,-0.15);
+\node[rotate=90, font=\sffamily\scriptsize\bfseries] at (-0.65,1.95) {Cliente};
+\node[rotate=90, font=\sffamily\scriptsize\bfseries] at (-0.65,-1.95) {Dueño};
+% Cliente
+\node[inicio, label={[etiq]below:Ve la publicación}] (ini) at (0.1,2.15) {};
+\node[tarea] (t1) at (1.55,2.15) {Pregunta si sigue disponible};
+\node[tarea] (t3) at (4.15,2.15) {Pregunta talla, color o precio; a veces envía una captura};
+\node[intermedio, label={[etiq]above:Recibe la respuesta}] (ev) at (5.75,2.15) {};
+\node[compuerta] (g) at (6.85,2.15) {};
+\node[font=\sffamily\tiny] at (6.85,2.85) {¿Compra?};
+\node[tarea] (t5) at (9.0,2.15) {Pasa a WhatsApp y acuerda la entrega y el pago};
+\node[fin, label={[etiq, text=guinda, text width=14mm]right:Compra en otra tienda}] (finno) at (6.85,0.7) {};
+% Dueño
+\node[tarea] (t2) at (2.85,-1.75) {Lee el mensaje al liberarse y revisa el stock a mano};
+\node[tarea] (t4) at (5.75,-1.75) {Busca la prenda y responde precio, tallas y fotos};
+\node[tarea] (t6) at (10.6,-1.75) {Agenda estación o motorizado y cobra};
+\node[fin, label={[etiq, text width=14mm]above:Venta cerrada}] (fin) at (12.3,-1.75) {};
+% Flujo de secuencia
+\draw[secuencia] (ini) -- (t1);
+\draw[secuencia] (t1) -- (t3);
+\draw[secuencia] (t3) -- (ev);
+\draw[secuencia] (ev) -- (g);
+\draw[secuencia] (g) -- node[above, font=\sffamily\tiny] {Sí} (t5);
+\draw[secuencia] (g) -- node[left, font=\sffamily\tiny] {No} (finno);
+\draw[secuencia] (t2) -- (t4);
+\draw[secuencia] (t4) -- (t6);
+\draw[secuencia] (t6) -- (fin);
+% Flujo de mensajes
+\draw[mensaje] (t1.south) -- ++(0,-1.25) -| ([xshift=-3mm]t2.north);
+\draw[mensaje] ([xshift=3mm]t2.north) -- ++(0,1.05) -| ([xshift=-3mm]t3.south);
+\draw[mensaje] ([xshift=3mm]t3.south) -- ++(0,-0.85) -| ([xshift=-3mm]t4.north);
+\draw[mensaje] ([xshift=3mm]t4.north) |- ([xshift=3mm, yshift=-12mm]ev.south) -- ([xshift=0mm]ev.south);
+\draw[mensaje] (t5.south) -- ++(0,-1.25) -| (t6.north);
+% Problemas
+\node[dolor] at (2.85,-3.2) {Demora en horas pico, en el reparto o en el taller};
+\node[dolor] at (5.75,-3.2) {Respuestas repetidas; errores de stock o de precio};
+\end{tikzpicture}
+\notafig{Línea continua = flujo de secuencia dentro de un participante; línea discontinua = mensaje entre el cliente y el dueño; círculo doble = evento intermedio; círculo grueso = fin del proceso. En rojo, los problemas que relataron los dueños.}{Elaboración propia, a partir de las entrevistas a M1, con la notación de OMG (2011).}
+\end{figure}
+""")
+s311.append(f"""Los apuntes se analizaron mediante codificación temática (Braun y Clarke, 2006): se codificaron los fragmentos referidos a tareas, dificultades y herramientas, y los códigos se agruparon en los cinco temas de la Tabla~\\ref{{tab:temas}}. Cada tema se tradujo en uno o más requisitos de la plataforma.
 """)
 temas = [
     ["Preguntas repetitivas de disponibilidad, talla, color y precio", "5 de 5", "Casi todas las conversaciones empiezan preguntando si el producto sigue disponible y en qué tallas o colores; para responder lo mismo, usan respuestas rápidas, mensajes guardados o el catálogo de WhatsApp Business", "RF02, RF05"],
@@ -80,7 +144,7 @@ s311.append(tabla("Temas de la codificación de las entrevistas", "tab:temas",
                   tam="\\footnotesize", fuente=PROPIA))
 s311.append(f"""Las entrevistas mostraron, además, una regla de precio que se repite en cinco de los cinco negocios: el precio baja cuando el cliente compra varias unidades, aun combinando modelos (por ejemplo, S/~27 la unidad y S/~24 desde tres unidades). En el PMV, esta regla se registra como una política del negocio, de modo que el agente la tiene disponible al responder.
 
-Los dueños compartieron {det['capturas']} capturas de pantalla de {det['conversaciones']} conversaciones con clientes, de las que se extrajeron las consultas de preventa que forman el corpus M2. Las capturas se transcribieron con un modelo multimodal, con instrucciones fijas que anonimizan los datos personales conforme a la Ley N.º~29733 y codifican cada consulta según las reglas del Anexo~B; luego se revisó la transcripción y se eliminaron las conversaciones duplicadas. De los {det['registradas']} mensajes de clientes registrados, se excluyeron {det['excluidas']}: {det['no_preventa']} porque no eran consultas de preventa (coordinación de entregas, pagos o saludos) y {det['foto_datos_personales']} porque la foto mostraba datos personales. El corpus reúne {cor['total']} consultas de preventa, de N1 a N5 ({', '.join(str(v) for v in det['por_negocio'].values())}, respectivamente). La Tabla~\\ref{{tab:corpus}} muestra su composición y su partición estratificada en los subconjuntos de desarrollo y de evaluación. Para cada consulta, la respuesta de referencia se construye con el catálogo del negocio en la fecha de corte acordada con su dueño, el 7 o el 8 de noviembre de 2026, y el dueño la confirma.
+Los dueños compartieron {det['capturas']} capturas de pantalla de {det['conversaciones']} conversaciones con clientes, de las que se extrajeron las consultas de preventa que forman el corpus M2. Las capturas se transcribieron con un modelo multimodal, con instrucciones fijas que anonimizan los datos personales conforme a la Ley N.º~29733 y codifican cada consulta según las reglas del Anexo~B; luego se revisó la transcripción y se eliminaron las conversaciones duplicadas. De los {det['registradas']} mensajes de clientes registrados, se excluyeron {det['excluidas']}: {det['no_preventa']} porque no eran consultas de preventa (coordinación de entregas, pagos o saludos) y {det['foto_datos_personales']} porque la foto mostraba datos personales. El corpus reúne {cor['total']} consultas de preventa, de N1 a N5 ({', '.join(str(v) for v in det['por_negocio'].values())}, respectivamente). La Tabla~\\ref{{tab:corpus}} muestra su composición y su partición estratificada en los subconjuntos de desarrollo y de evaluación. La Tabla~\\ref{{tab:muestra_corpus}} presenta una muestra de las consultas de cada tipo. Para cada consulta, la respuesta de referencia se construye con el catálogo del negocio en la fecha de corte acordada con su dueño, el 7 o el 8 de noviembre de 2026, y el dueño la confirma.
 """)
 filas = []
 for t in TIPOS:
@@ -91,6 +155,23 @@ filas.append(["\\textbf{Total}", f"\\textbf{{{cor['total']}}}", "\\textbf{100.0}
 s311.append(tabla("Composición del corpus de consultas (M2)", "tab:corpus",
                   f"{L(3.7)} {C(1.9)} {C(1.4)} {C(2.4)} {C(2.4)}", ["Tipo de consulta", "Consultas", "\\%", "Desarrollo", "Evaluación"],
                   filas, "Partición 20/80 estratificada por tipo de consulta, con semilla fija.", fuente=PROPIA))
+ejemplos = [
+    ["Disponibilidad", "N3", "Hola. ¿Sigue estando disponible?"],
+    ["Disponibilidad", "N4", "Que modelos tiene?"],
+    ["Características", "N5", "Una consulta es muy delgada la tela?"],
+    ["Características", "N4", "Que tela es? Precio en talla L"],
+    ["Precio", "N1", "Precio en talla M"],
+    ["Precio", "N2", "Y el papá con la mamá cuánto Esque los otro dos ya los tiene mi hija"],
+    ["Recomendación", "N5", "Hola soy 32 de pantalón Creo que el L ya que lo Voy a meter al la secadora"],
+    ["Recomendación", "N2", "Cual es el precio Para 6 años"],
+    ["Consulta con imagen", "N4", "[foto] En las faldas con hebilla que colores tienes??"],
+    ["Consulta con imagen", "N1", "[foto] Quiero esto Quiero dos En colores diferentes"],
+]
+s311.append(tabla("Muestra de consultas del corpus por tipo", "tab:muestra_corpus",
+                  f"{L(3.3)} {C(1.6)} {L(8.3)}", ["Tipo de consulta", "Negocio", "Mensaje del cliente"],
+                  ejemplos,
+                  "Mensajes transcritos de forma literal, con la ortografía original del cliente; [foto] indica que el cliente envió una imagen junto con el texto. Ninguno contiene datos personales.",
+                  fuente=PROPIA))
 pct_auto = 100 * det["mensaje_automatico"] / cor["total"]
 pct_img = 100 * cor["conteo"]["imagen"] / cor["total"]
 e_d31 = 196 * math.sqrt(0.25 / tot_ev)
