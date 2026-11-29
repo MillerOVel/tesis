@@ -17,6 +17,17 @@
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[utf8]{inputenc}
+  % Símbolos de los comentarios del código fuente (Anexo H)
+  \DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+  \DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+  \DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+  \DeclareUnicodeCharacter{2081}{\ensuremath{_1}}
+  \DeclareUnicodeCharacter{2082}{\ensuremath{_2}}
+  \DeclareUnicodeCharacter{2091}{\ensuremath{_e}}
+  \DeclareUnicodeCharacter{2092}{\ensuremath{_o}}
+  \DeclareUnicodeCharacter{2096}{\ensuremath{_k}}
   \usepackage[T1]{fontenc}
   \usepackage{helvet}                    % Helvetica ~ Arial
   \renewcommand{\familydefault}{\sfdefault}
@@ -2693,7 +2704,7 @@ Componente multimodal & Activado o desactivado por configuración & Necesario pa
 \subsection{Diseño del motor conversacional basado en RAG}
 \label{subsec:motor}
 
-El motor conversacional atiende cada mensaje del cliente mediante la secuencia de recuperación, aumento del contexto y generación que caracteriza a los sistemas RAG (Gao et al., 2023; Lewis et al., 2020). La Figura~\ref{fig:secuencia} muestra, con un diagrama de secuencia, las interacciones entre componentes para un mensaje con fotografía y la estrategia de fusión; los fragmentos marcados como opcionales solo se ejecutan cuando el mensaje incluye una fotografía y el componente multimodal está activado.
+El motor conversacional atiende cada mensaje del cliente mediante la secuencia de recuperación, aumento del contexto y generación que caracteriza a los sistemas RAG (Gao et al., 2023; Lewis et al., 2020). La Figura~\ref{fig:secuencia} muestra, con un diagrama de secuencia, las interacciones entre componentes para un mensaje con fotografía y la estrategia de fusión; los fragmentos marcados como opcionales solo se ejecutan cuando el mensaje incluye una fotografía y el componente multimodal está activado. El Anexo~H incluye el código del método que atiende cada mensaje y el de la búsqueda por similitud.
 
 \begin{figure}[!htbp]
 \centering
@@ -2952,7 +2963,7 @@ Las contraseñas se almacenan derivadas con la función scrypt (Percival y Josef
 
 \subsection{Procesamiento de las imágenes enviadas por el cliente}
 
-Cuando el cliente envía una fotografía, la plataforma verifica su formato por la firma de los primeros bytes del archivo, sin confiar en el tipo que declara el navegador, y acepta solo imágenes JPG, PNG o WEBP de hasta 5~MB. Luego, el componente multimodal la analiza por dos rutas complementarias, que la Figura~\ref{fig:multimodal} representa:
+Cuando el cliente envía una fotografía, la plataforma verifica su formato por la firma de los primeros bytes del archivo, sin confiar en el tipo que declara el navegador, y acepta solo imágenes JPG, PNG o WEBP de hasta 5~MB. Luego, el componente multimodal, cuyo código está en el Anexo~H, la analiza por dos rutas complementarias, que la Figura~\ref{fig:multimodal} representa:
 
 \begin{itemize}[leftmargin=1.2cm,itemsep=4pt]
   \item \textbf{Ruta textual: descripción estructurada.} El modelo multimodal describe la imagen y devuelve un objeto JSON que cumple el esquema de la Tabla~\ref{tab:esquema}. El esquema se envía al proveedor como restricción de la salida, con temperatura cero, y la respuesta se valida antes de usarla. La descripción, la categoría, los colores y las características se convierten en un texto que se concatena a la consulta y se busca con multilingual-E5. La resolución con que el modelo procesa la imagen se fija por configuración, porque determina los tokens que consume el análisis y, con ellos, su costo.
@@ -3343,7 +3354,7 @@ Después del sprint~4, las solicitudes de cambios n.º~11 a n.º~16 agregaron la
 
 Durante el desarrollo, mientras se reunía el corpus M2, el arnés de evaluación se probó con un conjunto de consultas escritas sobre un catálogo ficticio de demostración. Ese conjunto sirve solo para verificar el funcionamiento de las herramientas y no interviene en la medición de los indicadores, que exige consultas reales, porque los datos generados fuera del comercio real se parecen poco a las conversaciones entre clientes y vendedores (Liu et al., 2023).
 
-El arnés de evaluación ejecuta cada consulta del subconjunto elegido cinco veces, cada una en una conversación nueva, y resume el tiempo y el costo de las respuestas con su media, desviación estándar, mínimo y máximo. Además, exporta una planilla por evaluador para la calificación independiente de las respuestas. La partición del corpus aplica una semilla fija y se registra con la huella de los archivos de entrada y salida, y el arnés impide ejecutar más de una vez el subconjunto de evaluación, de modo que la evaluación final se realiza una sola vez con la versión final del PMV, como exige el protocolo de la sección~\ref{sec:metodologia}. La prueba de carga lanza conversaciones simultáneas en niveles crecientes por la API de mensajes; un nivel se considera atendido cuando todas sus conversaciones reciben todas sus respuestas sin error y en no más de 10~segundos, el criterio de D1.3 (Nielsen, 1993).
+El arnés de evaluación, cuyo código está en el Anexo~H junto con el del cálculo de los indicadores y de los costos, ejecuta cada consulta del subconjunto elegido cinco veces, cada una en una conversación nueva, y resume el tiempo y el costo de las respuestas con su media, desviación estándar, mínimo y máximo. Además, exporta una planilla por evaluador para la calificación independiente de las respuestas. La partición del corpus aplica una semilla fija y se registra con la huella de los archivos de entrada y salida, y el arnés impide ejecutar más de una vez el subconjunto de evaluación, de modo que la evaluación final se realiza una sola vez con la versión final del PMV, como exige el protocolo de la sección~\ref{sec:metodologia}. La prueba de carga lanza conversaciones simultáneas en niveles crecientes por la API de mensajes; un nivel se considera atendido cuando todas sus conversaciones reciben todas sus respuestas sin error y en no más de 10~segundos, el criterio de D1.3 (Nielsen, 1993).
 
 
 %------------------------------------------------------------------------------
@@ -4619,14 +4630,14 @@ SpringerLink & Q6 & \texttt{(\textquotedbl{}social commerce\textquotedbl{} OR \t
 
 %------------------------------------------------------------------------------
 \clearpage
-\anexo{H}{Código de las interfaces y de la fusión RRF}
+\anexo{H}{Código fuente de los componentes principales}
 \label{anx:codigo}
 
-Este anexo presenta el código de las interfaces del diagrama de clases de la Figura~\ref{fig:clases} y de la función de fusión RRF de la Figura~\ref{fig:rrf}. Se omiten las líneas de importación y algunas clases de datos auxiliares. El código completo del PMV está en el repositorio del proyecto, en la versión \textit{v1.0} (Anexo~J).
+Este anexo presenta el código fuente, escrito en Python~3.12, de los componentes principales del PMV: las interfaces del diagrama de clases de la Figura~\ref{fig:clases}, la función de fusión RRF de la Figura~\ref{fig:rrf}, la atención de un mensaje por el motor conversacional, la búsqueda por similitud, el análisis de la foto del cliente, el arnés de evaluación y el cálculo de los indicadores y de los costos. Cada fragmento indica el archivo del repositorio del que proviene; se omiten las líneas de importación y algunas clases de datos auxiliares. El código completo del PMV está en el repositorio del proyecto, en la versión \textit{v1.0} (Anexo~J).
 
 \medskip
 \noindent\textbf{Proveedor de modelos de lenguaje} ({\small\texttt{app/motor/proveedor.py}})\par\nopagebreak
-{\scriptsize\setstretch{1.0}
+{\setstretch{1.0}\fontsize{7}{8.2}\selectfont
 \begin{verbatim}
 class ProveedorLLM(Protocol):
     nombre: str
@@ -4660,7 +4671,7 @@ class ProveedorLLM(Protocol):
 
 \medskip
 \noindent\textbf{Recuperación} ({\small\texttt{app/recuperacion/base.py}})\par\nopagebreak
-{\scriptsize\setstretch{1.0}
+{\setstretch{1.0}\fontsize{7}{8.2}\selectfont
 \begin{verbatim}
 class CodificadorTexto(Protocol):
     """Convierte textos en embeddings normalizados (norma 1)."""
@@ -4693,7 +4704,7 @@ class Recuperador(Protocol):
 
 \medskip
 \noindent\textbf{Componente multimodal} ({\small\texttt{app/vision/base.py}})\par\nopagebreak
-{\scriptsize\setstretch{1.0}
+{\setstretch{1.0}\fontsize{7}{8.2}\selectfont
 \begin{verbatim}
 class CodificadorImagen(Protocol):
     """Convierte imágenes en embeddings normalizados (norma 1)."""
@@ -4714,7 +4725,7 @@ class AnalizadorImagen(Protocol):
 
 \medskip
 \noindent\textbf{Fusión RRF} ({\small\texttt{app/recuperacion/fusion.py}})\par\nopagebreak
-{\scriptsize\setstretch{1.0}
+{\setstretch{1.0}\fontsize{7}{8.2}\selectfont
 \begin{verbatim}
 def fusionar_rrf(rankings: list[list[Recuperado]], k: int) -> list[Recuperado]:
     """Combina rankings de productos. Empates: gana el que aparece primero en alguna ruta
@@ -4727,6 +4738,331 @@ def fusionar_rrf(rankings: list[list[Recuperado]], k: int) -> list[Recuperado]:
             mejor_posicion[r.ref_id] = min(mejor_posicion.get(r.ref_id, posicion), posicion)
     orden = sorted(puntajes, key=lambda i: (-puntajes[i], mejor_posicion[i], i))
     return [Recuperado("producto", i, puntajes[i]) for i in orden]
+\end{verbatim}
+}
+
+\medskip
+\noindent\textbf{Motor conversacional: atención de un mensaje} ({\small\texttt{app/motor/servicio.py}})\par\nopagebreak
+{\setstretch{1.0}\fontsize{7}{8.2}\selectfont
+\begin{verbatim}
+def responder(
+    self,
+    negocio_id: int,
+    texto: str,
+    canal: str,
+    conversacion_id: str | None = None,
+    imagen: bytes | None = None,
+) -> Resultado:
+    """Responde un mensaje del cliente (texto y, opcionalmente, una foto).
+
+    Lanza `ImagenInvalida` si la foto no es JPG, PNG o WEBP de hasta 5 MB.
+    """
+    crono = Cronometro()
+    tipo_mime = tipo_imagen(imagen)[0] if imagen is not None else None
+    with self.sesiones() as sesion:
+        negocio = sesion.get(Negocio, negocio_id)
+        if negocio is None:
+            raise NegocioNoEncontrado(negocio_id)
+        conversacion = self._obtener_conversacion(sesion, negocio_id, conversacion_id, canal)
+        historial = self._historial(sesion, conversacion.id)
+        mensaje_cliente = Mensaje(
+            conversacion_id=conversacion.id,
+            rol="cliente",
+            texto=texto,
+            tiene_imagen=imagen is not None,
+            imagen_ruta=self._guardar_foto(negocio_id, imagen),
+        )
+        sesion.add(mensaje_cliente)
+        sesion.flush()
+
+        estado = _Estado()
+        try:
+            if imagen is not None and self.vision_activa:
+                with crono.etapa("imagen"):
+                    estado.foto = self.vision.analizar(imagen, tipo_mime)
+            with crono.etapa("recuperacion"):
+                productos, politicas = self._recuperar(
+                    sesion, negocio, self._consulta(historial, texto), estado
+                )
+            with crono.etapa("generacion"):
+                g = self.config.generacion
+                descripcion = estado.foto.descripcion if estado.foto else None
+                estado.respuesta = self.proveedor.generar(
+                    construir_instrucciones(
+                        self.config.prompt_sistema,
+                        negocio,
+                        productos,
+                        politicas,
+                        self.config.agente.tono_por_defecto,
+                        texto_foto(imagen is not None, self.vision_activa, descripcion),
+                    ),
+                    [*historial, Turno("cliente", _texto_turno(texto, imagen is not None))],
+                    modelo=g.modelo,
+                    temperatura=g.temperatura,
+                    max_tokens_salida=g.max_tokens_salida,
+                )
+        except ErrorProveedor as exc:
+            estado.error = str(exc)
+        except Exception as exc:  # la falla se registra; el cliente recibe MENSAJE_FALLA
+            log.exception("Falla al responder")
+            estado.error = f"{type(exc).__name__}: {exc}"
+
+        mensaje_agente = None
+        if estado.respuesta is not None:
+            mensaje_agente = Mensaje(
+                conversacion_id=conversacion.id, rol="agente", texto=estado.respuesta.texto
+            )
+            sesion.add(mensaje_agente)
+            sesion.flush()
+
+        crono.detener()
+        registro = self._registro(
+            conversacion, mensaje_cliente, mensaje_agente, canal, crono, estado
+        )
+        sesion.add(registro)
+        sesion.commit()
+        return Resultado(
+            conversacion_id=conversacion.id,
+            texto=estado.respuesta.texto if estado.respuesta else MENSAJE_FALLA,
+            registro=registro,
+        )
+\end{verbatim}
+}
+
+\medskip
+\noindent\textbf{Recuperación: búsqueda por similitud en pgvector} ({\small\texttt{app/recuperacion/vectorial.py}})\par\nopagebreak
+{\setstretch{1.0}\fontsize{7}{8.2}\selectfont
+\begin{verbatim}
+def buscar(
+    sesion: Session,
+    negocio_id: int,
+    vector: list[float],
+    tipo: TipoFragmento,
+    modelo: str,
+    top_k: int,
+    umbral: float,
+) -> list[tuple[int, float]]:
+    """(ref_id, similitud) de los `top_k` fragmentos más parecidos, de mayor a menor."""
+    filtro = (
+        FragmentoIndexado.negocio_id == negocio_id,
+        FragmentoIndexado.tipo == tipo,
+        FragmentoIndexado.modelo == modelo,
+    )
+    if sesion.get_bind().dialect.name == "postgresql":
+        distancia = FragmentoIndexado.vector.op("<=>", return_type=Float)(
+            bindparam("consulta", vector, type_=Vector())
+        )
+        filas = sesion.execute(
+            select(FragmentoIndexado.ref_id, (1 - distancia).label("puntaje"))
+            .where(*filtro)
+            .order_by(distancia, FragmentoIndexado.ref_id)
+            .limit(top_k)
+        ).all()
+        candidatos = [(ref_id, float(p)) for ref_id, p in filas]
+    else:
+        filas = sesion.execute(
+            select(FragmentoIndexado.ref_id, FragmentoIndexado.vector).where(*filtro)
+        ).all()
+        # Los vectores están normalizados: el producto punto es la similitud coseno.
+        candidatos = sorted(
+            ((ref_id, sum(a * b for a, b in zip(v, vector, strict=True))) for ref_id, v in filas),
+            key=lambda c: (-c[1], c[0]),
+        )[:top_k]
+    return [(ref_id, p) for ref_id, p in candidatos if p >= umbral]
+\end{verbatim}
+}
+
+\medskip
+\noindent\textbf{Componente multimodal: análisis de la foto del cliente} ({\small\texttt{app/vision/servicio.py}})\par\nopagebreak
+{\setstretch{1.0}\fontsize{7}{8.2}\selectfont
+\begin{verbatim}
+class ComponenteVision:
+    def __init__(
+        self,
+        config: ConfigVision,
+        analizador: AnalizadorImagen,
+        codificador_imagen: CodificadorImagen,
+    ) -> None:
+        self.config = config
+        self.analizador = analizador
+        self.codificador_imagen = codificador_imagen
+
+    @property
+    def usa_descripcion(self) -> bool:
+        return self.config.estrategia in ("descripcion", "fusion")
+
+    @property
+    def usa_clip(self) -> bool:
+        return self.config.estrategia in ("clip", "fusion")
+
+    def analizar(self, imagen: bytes, tipo_mime: str) -> AnalisisFoto:
+        analisis = AnalisisFoto()
+        if self.usa_descripcion:
+            try:
+                analisis.descripcion = self.analizador.describir(imagen, tipo_mime)
+            except Exception as exc:  # el error queda en el registro de la respuesta
+                analisis.errores.append(f"descripcion: {type(exc).__name__}: {exc}")
+        if self.usa_clip:
+            try:
+                analisis.vector = self.codificador_imagen.codificar([imagen])[0]
+            except Exception as exc:
+                analisis.errores.append(f"clip: {type(exc).__name__}: {exc}")
+        return analisis
+\end{verbatim}
+}
+
+\medskip
+\noindent\textbf{Arnés de evaluación: ejecución de las consultas del corpus} ({\small\texttt{app/evaluacion/arnes.py}})\par\nopagebreak
+{\setstretch{1.0}\fontsize{7}{8.2}\selectfont
+\begin{verbatim}
+def ejecutar(
+    motor: MotorConversacional,
+    sesiones: sessionmaker,
+    consultas: list[Consulta],
+    repeticiones: int,
+    al_avanzar: Callable[[int, int, Ejecucion], None] | None = None,
+    pausa: Callable[[], None] | None = None,
+) -> list[Ejecucion]:
+    """Ejecuta cada consulta `repeticiones` veces (una pasada completa por repetición)."""
+    catalogos = _catalogos(sesiones, {c.negocio for c in consultas})
+    total, ejecuciones = len(consultas) * repeticiones, []
+    for repeticion in range(1, repeticiones + 1):
+        for consulta in consultas:
+            if pausa and ejecuciones:
+                pausa()
+            ejecucion = _ejecutar_una(motor, catalogos[consulta.negocio], consulta, repeticion)
+            ejecuciones.append(ejecucion)
+            if al_avanzar:
+                al_avanzar(len(ejecuciones), total, ejecucion)
+    return ejecuciones
+
+def _ejecutar_una(
+    motor: MotorConversacional, catalogo: _Catalogo, consulta: Consulta, repeticion: int
+) -> Ejecucion:
+    imagen = consulta.imagen.read_bytes() if consulta.imagen else None
+    try:
+        resultado = motor.responder(catalogo.negocio_id, consulta.texto, CANAL, imagen=imagen)
+    except ImagenInvalida as exc:
+        return Ejecucion(consulta, repeticion, None, "", "error", detalle_error=str(exc))
+    r = resultado.registro
+    recuperados = [
+        catalogo.nombres.get(f["ref_id"], f"#{f['ref_id']}")
+        for f in r.fragmentos_recuperados or []
+        if f["tipo"] == "producto"
+    ]
+    esperados = {normalizar(p) for p in consulta.productos_esperados}
+    return Ejecucion(
+        consulta=consulta,
+        repeticion=repeticion,
+        conversacion_id=resultado.conversacion_id,
+        respuesta=resultado.texto,
+        resultado=r.resultado,
+        t_total_ms=r.t_total_ms,
+        t_imagen_ms=r.t_imagen_ms,
+        t_recuperacion_ms=r.t_recuperacion_ms,
+        t_generacion_ms=r.t_generacion_ms,
+        tokens_entrada=r.tokens_entrada,
+        tokens_salida=r.tokens_salida,
+        costo_pen=r.costo_pen,
+        productos_recuperados=recuperados,
+        acierto_recuperacion=(
+            bool(esperados & {normalizar(p) for p in recuperados}) if esperados else None
+        ),
+        detalle_error=r.detalle_error,
+    )
+
+
+# Resumen ----------------------------------------------------------------------------------
+\end{verbatim}
+}
+
+\medskip
+\noindent\textbf{Indicadores: acuerdo entre evaluadores y consultas resueltas} ({\small\texttt{app/evaluacion/indicadores.py}})\par\nopagebreak
+{\setstretch{1.0}\fontsize{7}{8.2}\selectfont
+\begin{verbatim}
+def kappa_cohen(a: Sequence[int], b: Sequence[int]) -> float:
+    """κ = (pₒ − pₑ) / (1 − pₑ). pₒ: proporción de acuerdo observada; pₑ: acuerdo esperado
+    por azar, Σₖ p₁(k)·p₂(k) con las proporciones de cada evaluador por categoría."""
+    if len(a) != len(b) or not a:
+        raise ValueError("Las dos calificaciones deben tener el mismo número de elementos (> 0).")
+    n = len(a)
+    observado = sum(x == y for x, y in zip(a, b, strict=True)) / n
+    cuenta_a, cuenta_b = Counter(a), Counter(b)
+    esperado = sum(cuenta_a[k] * cuenta_b[k] for k in cuenta_a.keys() | cuenta_b.keys()) / n**2
+    if esperado == 1:
+        # Ambos usaron una sola y la misma categoría en todo: acuerdo perfecto.
+        return 1.0
+    return (observado - esperado) / (1 - esperado)
+
+def resolucion(calificaciones: dict[str, Calificacion], tipo: str | None = None) -> dict:
+    """(A/B) × 100 por repetición; con `tipo="imagen"` es D3.2, sin filtro es D3.1."""
+    por_repeticion = {}
+    for rep in sorted({c.repeticion for c in calificaciones.values()}):
+        grupo = [
+            c for c in calificaciones.values()
+            if c.repeticion == rep and (tipo is None or c.tipo == tipo)
+        ]  # fmt: skip
+        if grupo:
+            por_repeticion[rep] = porcentaje(sum(c.correcta for c in grupo), len(grupo))
+    return _estadisticos(por_repeticion)
+
+def ganancia_multimodal(con_vision: dict, sin_vision: dict) -> dict:
+    """D3.3 = D3.2(multimodal) − D3.2(solo texto), en puntos porcentuales, por repetición."""
+    con, sin = con_vision["por_repeticion"], sin_vision["por_repeticion"]
+    comunes = sorted(con.keys() & sin.keys())
+    if not comunes:
+        raise ValueError("Las corridas con y sin visión no comparten repeticiones.")
+    return _estadisticos({r: con[r] - sin[r] for r in comunes})
+\end{verbatim}
+}
+
+\medskip
+\noindent\textbf{Costo de una respuesta} ({\small\texttt{app/metricas/costo.py}})\par\nopagebreak
+{\setstretch{1.0}\fontsize{7}{8.2}\selectfont
+\begin{verbatim}
+def calcular_costo(
+    tokens_entrada: int, tokens_salida: int, precio: PrecioModelo, moneda: Moneda
+) -> Costo:
+    """Costo estimado de una llamada al modelo.
+
+    `tokens_salida` debe incluir los tokens de razonamiento, que el proveedor cobra como salida.
+    """
+    if tokens_entrada < 0 or tokens_salida < 0:
+        raise ValueError("Los tokens no pueden ser negativos")
+    usd = (
+        tokens_entrada * precio.entrada_usd_por_millon
+        + tokens_salida * precio.salida_usd_por_millon
+    ) / MILLON
+    return Costo(usd=usd, pen=usd * moneda.pen_por_usd)
+\end{verbatim}
+}
+
+\medskip
+\noindent\textbf{Costo por conversación, atención manual y demanda pico} ({\small\texttt{app/evaluacion/costos.py}})\par\nopagebreak
+{\setstretch{1.0}\fontsize{7}{8.2}\selectfont
+\begin{verbatim}
+def horas_laborables_mes(horas_semanales: float) -> float:
+    """Horas trabajadas en un mes con la jornada semanal dada (48 h → 208 h)."""
+    return horas_semanales * SEMANAS_POR_MES
+
+def costo_atencion_manual(rmv_pen: float, horas_semanales: float, minutos: float) -> float:
+    """Costo en soles de atender a mano una conversación de `minutos` de duración."""
+    return rmv_pen / horas_laborables_mes(horas_semanales) * minutos / 60
+
+def costo_infraestructura(costo_mensual_pen: float, horas_de_prueba: float) -> float:
+    """Parte del costo mensual del servidor que corresponde a la duración de la prueba."""
+    return costo_mensual_pen / HORAS_POR_MES_CALENDARIO * horas_de_prueba
+
+def costo_por_conversacion(
+    costo_modelos_pen: float, costo_infra_pen: float, atendidas: int
+) -> float:
+    if atendidas <= 0:
+        raise ValueError("No hay conversaciones atendidas: el costo por conversación no se define.")
+    return (costo_modelos_pen + costo_infra_pen) / atendidas
+
+def demanda_pico(llegadas_por_hora: float, duracion_media_min: float) -> float:
+    """L = λ · W: conversaciones simultáneas promedio en la hora pico."""
+    return llegadas_por_hora * duracion_media_min / 60
 \end{verbatim}
 }
 
