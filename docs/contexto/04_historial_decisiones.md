@@ -548,5 +548,5 @@ al PMV solo si Miller lo pide.
   guarda el chat de Telegram del dueño, que lo vincula con un código de un solo uso (128 bits,
   30 min, se guarda su SHA-256). En la tesis: RF09 sin indicador propio (se verifica con CP-27 a
   CP-31), D1.1 = 9/9, D1.2 = 7/7, 215 pruebas, cobertura 15/16 = 93.8 %, sexta migración. La
-  clave de Gemini del `.env` local no es válida (401): la comprobación con el modelo real
-  (`scripts.probar_derivacion`) se corre en el servidor después de desplegar.
+  clave de Gemini del `.env` local era otra (401); se copió la del servidor y la comprobación con el modelo real
+  (`scripts.probar_derivacion`) dio 8 de 8 casos con el motivo esperado (EV-07).

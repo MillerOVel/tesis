@@ -2845,6 +2845,8 @@ El motor quita la marca antes de que el cliente vea la respuesta, incluso si lle
 
 El dueño recibe el aviso en la sección de avisos del panel, donde puede leer la conversación completa, y, si vinculó su cuenta de Telegram, también como mensaje del bot del negocio, con el resumen, el código y el enlace a la conversación. El envío al dueño ocurre en segundo plano, después de guardar la respuesta, por lo que no forma parte del tiempo de respuesta que mide D1.3; una falla del envío queda anotada en el aviso y no afecta al cliente. Las conversaciones de la evaluación y de la prueba de carga registran sus avisos sin enviarlos. El canal de avisos se declara como una interfaz, al igual que el proveedor de modelos y los codificadores, de modo que reemplazar Telegram por otro medio no modifica el motor (RC04).
 
+Para comprobar que el modelo marca la derivación solo cuando corresponde, se enviaron a Gemini 3.5 Flash-Lite, con temperatura cero y el catálogo de demostración, ocho mensajes de prueba: dos decisiones de compra, una pregunta sin dato en el catálogo, un pedido de hablar con una persona y cuatro consultas de preventa que el agente sí puede responder, entre ellas un saludo. El modelo asignó el motivo esperado en los ocho casos y no derivó ninguna de las consultas que podía responder (EV-07).
+
 %------------------------------------------------------------------------------
 \section{Diseño del módulo de personalización sin código (OE2)}
 \label{sec:personalizacion}
@@ -3399,8 +3401,8 @@ Objetivo & Llevar al dueño las conversaciones en las que el cliente decide comp
 Pila & 13 (derivación al dueño) \\
 Incremento & Cuarta versión de las instrucciones, con la marca de derivación; avisos con motivo, resumen y código, a lo más uno pendiente por conversación; enlace al WhatsApp del negocio con el mensaje ya escrito; sección de avisos del panel con la conversación completa; vínculo del Telegram del dueño con un código de un solo uso; interfaz \textit{Notificador}; sexta migración del esquema \\
 Pruebas & 213 (más 2 que se ejecutan a pedido) \\
-Evidencia & Commit 51059bc del repositorio, del 30 de noviembre de 2026 (EV-01) \\
-Revisión y aprendizaje & El PMV desplegado respondía la preventa, pero cuando el cliente decidía comprar solo le decía que el negocio lo contactaría, sin avisar al dueño ni darle al cliente un medio para hacerlo. Se optó por que el modelo marque la derivación en la misma respuesta, sin otra llamada al proveedor, y por que el texto de contacto salga de una plantilla y no del modelo, para no arriesgar números inventados. El enlace con todo el resumen escrito resultó demasiado largo en el chat, por lo que el mensaje ya escrito lleva solo el código \\
+Evidencia & Commit 51059bc del repositorio, del 30 de noviembre de 2026 (EV-01 y EV-07) \\
+Revisión y aprendizaje & El PMV desplegado respondía la preventa, pero cuando el cliente decidía comprar solo le decía que el negocio lo contactaría, sin avisar al dueño ni darle al cliente un medio para hacerlo. Se optó por que el modelo marque la derivación en la misma respuesta, sin otra llamada al proveedor, y por que el texto de contacto salga de una plantilla y no del modelo, para no arriesgar números inventados. El enlace con todo el resumen escrito resultó demasiado largo en el chat, por lo que el mensaje ya escrito lleva solo el código. Con el modelo real, la derivación se marcó con el motivo esperado en ocho de ocho mensajes de prueba \\
 \end{longtable}
 \endgroup
 \vspace{-6pt}
@@ -3417,7 +3419,7 @@ El arnés de evaluación, cuyo código está en el Anexo~H junto con el del cál
 \section{Pruebas técnicas y verificación del PMV}
 \label{sec:verificacion}
 
-Esta sección cierra la fase 5 del método (Figura~\ref{fig:metodo}). La verificación comprueba que el PMV se construyó conforme a su especificación, es decir, que cumple los requisitos de la Tabla~\ref{tab:requisitos}; la validación, que comprueba si la plataforma satisface las necesidades de los microemprendimientos frente a los criterios de la sección~\ref{subsec:criterios}, se presenta en el Capítulo~IV. Siguiendo las técnicas de la sección~\ref{sec:metodologia}, la verificación se documentó según la estructura de documentación de pruebas de la norma ISO/IEC/IEEE 29119-3 (ISO, 2021): una matriz de trazabilidad que relaciona cada requisito con sus casos de prueba, el diseño y la ejecución de esos casos, el registro de los defectos y sus correcciones, y las métricas de cobertura y aprobación. Se completó con la verificación de la seguridad y la privacidad, la del despliegue en el servidor, el cálculo de los indicadores de diseño (D1.1, D1.2 y D2.1) y una medición preliminar con los dos modelos candidatos. Las evidencias se identifican con un código (EV-01 a EV-06) y se listan en la nota de la Tabla~\ref{tab:trazabilidad}.
+Esta sección cierra la fase 5 del método (Figura~\ref{fig:metodo}). La verificación comprueba que el PMV se construyó conforme a su especificación, es decir, que cumple los requisitos de la Tabla~\ref{tab:requisitos}; la validación, que comprueba si la plataforma satisface las necesidades de los microemprendimientos frente a los criterios de la sección~\ref{subsec:criterios}, se presenta en el Capítulo~IV. Siguiendo las técnicas de la sección~\ref{sec:metodologia}, la verificación se documentó según la estructura de documentación de pruebas de la norma ISO/IEC/IEEE 29119-3 (ISO, 2021): una matriz de trazabilidad que relaciona cada requisito con sus casos de prueba, el diseño y la ejecución de esos casos, el registro de los defectos y sus correcciones, y las métricas de cobertura y aprobación. Se completó con la verificación de la seguridad y la privacidad, la del despliegue en el servidor, el cálculo de los indicadores de diseño (D1.1, D1.2 y D2.1) y una medición preliminar con los dos modelos candidatos. Las evidencias se identifican con un código (EV-01 a EV-07) y se listan en la nota de la Tabla~\ref{tab:trazabilidad}.
 
 \subsection{Matriz de trazabilidad de los requisitos}
 
@@ -3453,7 +3455,7 @@ RF05 & Motor y recuperación & CP-09, CP-10 & test\_motor, test\_recuperacion, t
 RF06 & Componente multimodal y recuperación & CP-11 a CP-13 & test\_vision, test\_web, test\_telegram & EV-01 & Aprobado \\
 RF07 & Canales & CP-14, CP-15 & test\_web, test\_api, test\_telegram & EV-01, EV-03 & Aprobado \\
 RF08 & Métricas y motor & CP-16 & test\_metricas, test\_motor & EV-01 & Aprobado \\
-RF09 & Motor, avisos al dueño, panel y canales & CP-27 a CP-31 & test\_avisos & EV-01 & Aprobado \\
+RF09 & Motor, avisos al dueño, panel y canales & CP-27 a CP-31 & test\_avisos & EV-01, EV-07 & Aprobado \\
 RC01 & Métricas & CP-16 & test\_metricas & EV-01 & Aprobado (instrumento) \\
 RC02 & Herramientas de evaluación & CP-26 & test\_carga & EV-01 & Aprobado (instrumento) \\
 RC03 & Herramientas de evaluación & CP-26 & test\_costos & EV-01 & Aprobado (instrumento) \\
@@ -3464,7 +3466,7 @@ RC07 & Cuentas, canales y recuperación & CP-20 a CP-25, CP-30 & test\_cuentas, 
 \end{longtable}
 \endgroup
 \vspace{-6pt}
-\notatab{Aprobado (instrumento) = se verificó el instrumento que mide el requisito; el cumplimiento del criterio se evalúa en el Capítulo~IV. EV-01 = registro de la ejecución de las pruebas automatizadas (archivo docs/evidencias/EV-01\_pruebas\_automatizadas.txt del repositorio); EV-02 = registros de la integración continua de cada solicitud de cambios; EV-03 = verificación del despliegue (Tabla~\ref{tab:despliegue_verif}); EV-04 = pantallas del PMV (Figura~\ref{fig:panel}); EV-05 = verificación de la independencia de los componentes (Tabla~\ref{tab:acoplamiento}); EV-06 = cambios de código de cada corrección (Tabla~\ref{tab:defectos}).}{Elaboración propia.}
+\notatab{Aprobado (instrumento) = se verificó el instrumento que mide el requisito; el cumplimiento del criterio se evalúa en el Capítulo~IV. EV-01 = registro de la ejecución de las pruebas automatizadas (archivo docs/evidencias/EV-01\_pruebas\_automatizadas.txt del repositorio); EV-02 = registros de la integración continua de cada solicitud de cambios; EV-03 = verificación del despliegue (Tabla~\ref{tab:despliegue_verif}); EV-04 = pantallas del PMV (Figura~\ref{fig:panel}); EV-05 = verificación de la independencia de los componentes (Tabla~\ref{tab:acoplamiento}); EV-06 = cambios de código de cada corrección (Tabla~\ref{tab:defectos}); EV-07 = comprobación de la derivación con el modelo real (archivo docs/evidencias/EV-07\_derivacion\_modelo\_real.txt).}{Elaboración propia.}
 
 De los dieciséis requisitos, quince tienen al menos un caso de prueba ejecutado. La cobertura de requisitos es $15/16 \times 100 = 93.8$\,\%. La brecha corresponde a RC05, la usabilidad percibida, que no puede verificarse con pruebas técnicas porque depende de la opinión de los usuarios; se valida con la prueba de usabilidad del Capítulo~IV. La matriz sirve, además, para calcular la completitud funcional de la arquitectura (D1.1) en la sección~\ref{subsec:indicadores_diseno}.
 

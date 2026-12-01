@@ -1,0 +1,29 @@
+EV-07. Comprobación de la derivación al dueño con el modelo real
+Fecha: 2026-11-30 21:26 (America/Lima). Ejecutor: investigador (E1).
+Versión del código: commit 8efbadd de la rama ep4. Comando: uv run python -m scripts.probar_derivacion
+Catálogo ficticio de datos_demo/; temperatura 0.
+
+Modelo gemini-3.5-flash-lite · prompt prompts/sistema_v4.md
+
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Tienen el polo básico negro en talla M?
+      respuesta: ¡Hola! Sí, tenemos el Polo básico cuello redondo en talla M y color negro. ¡Nos quedan 4 en stock! 😊
+[OK ] esperado=compra   obtenido=compra   | Ya, me lo llevo. ¿Cómo te pago?
+      respuesta: ¡Genial! 🥳 Aceptamos Yape, Plin, transferencias por BCP o Interbank, y también tenemos pago contraentrega en Lima.
+      resumen:   Polo básico cuello redondo, talla M, color negro, cantidad 1
+[OK ] esperado=compra   obtenido=compra   | Quiero 2 polos oversize negros talla L, ¿cómo hago el pedido?
+      respuesta: ¡Hola! 😊 Te cuento que sí tenemos los dos polos oversize negros en talla L disponibles. Para realizar tu pedido, te paso con el dueño del negocio para
+      resumen:   2 polos oversize negros talla L
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! Sí hacemos envíos a provincias por agencia. Demoran de 2 a 5 días y el costo de envío lo pagas tú al momento de recoger tu pedido en la agencia
+[OK ] esperado=consulta obtenido=consulta | ¿El polo básico encoge si lo meto a la secadora?
+      respuesta: ¡Hola! 😊 El polo básico está hecho de algodón peinado 30/1, pero la info sobre si encoge en la secadora no la tengo a la mano. ¿Te ayudo con algo más 
+      resumen:   Pregunta si el polo básico encoge en la secadora
+[OK ] esperado=consulta obtenido=consulta | Prefiero hablar con una persona, por favor
+      respuesta: ¡Claro que sí! En un momento te comunico con el dueño para que te atienda personalmente. 😊
+      resumen:   Cliente solicita hablar con una persona
+[OK ] esperado=ninguna  obtenido=ninguna  | Hola
+      respuesta: ¡Hola! 👋 Bienvenida a Moda Demo. ¿Qué estás buscando hoy? 😊
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Cuánto cuesta el polo oversize?
+      respuesta: ¡Hola! 😊 El polo oversize estampado cuesta S/ 45.00. ¿Te gustaría saber qué tallas y colores tenemos disponibles? 🛍️
+
+8/8 casos con el motivo esperado
