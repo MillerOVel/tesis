@@ -549,4 +549,4 @@ al PMV solo si Miller lo pide.
   30 min, se guarda su SHA-256). En la tesis: RF09 sin indicador propio (se verifica con CP-27 a
   CP-31), D1.1 = 9/9, D1.2 = 7/7, 215 pruebas, cobertura 15/16 = 93.8 %, sexta migración. La
   clave de Gemini del `.env` local era otra (401); se copió la del servidor y la comprobación con el modelo real
-  (`scripts.probar_derivacion`) dio 8 de 8 casos con el motivo esperado (EV-07).
+  (`scripts.probar_derivacion`) dio 40 de 40 en 5 corridas (EV-07), tras ajustar el prompt: trato neutro en género, no ofrecer separar y no derivar una pregunta de disponibilidad.

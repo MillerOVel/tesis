@@ -72,6 +72,9 @@ def catalogo_demo() -> tuple[Negocio, list[Producto], list[Politica]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--pausa", type=float, default=0, help="segundos entre llamadas")
+    parser.add_argument(
+        "--repeticiones", type=int, default=1, help="corridas completas (el arnés usa 5)"
+    )
     args = parser.parse_args()
 
     config = cargar_configuracion()
@@ -80,27 +83,33 @@ def main() -> None:
         config.prompt_sistema, *catalogo_demo(), config.agente.tono_por_defecto
     )
     proveedor = crear_proveedor(g)
-    print(f"Modelo {g.modelo} · prompt {config.agente.prompt_sistema}\n")
-    aciertos = 0
-    for esperado, historial, texto in CASOS:
-        turnos = [Turno(r, t) for r, t in historial] + [Turno("cliente", texto)]
-        r = proveedor.generar(
-            sistema,
-            turnos,
-            modelo=g.modelo,
-            temperatura=g.temperatura,
-            max_tokens_salida=g.max_tokens_salida,
-        )
-        limpio, derivacion = extraer(r.texto)
-        obtenido = derivacion.motivo if derivacion else "ninguna"
-        aciertos += obtenido == esperado
-        marca = "OK " if obtenido == esperado else "MAL"
-        print(f"[{marca}] esperado={esperado:8} obtenido={obtenido:8} | {texto}")
-        print(f"      respuesta: {' '.join(limpio.split())[:150]}")
-        if derivacion:
-            print(f"      resumen:   {derivacion.resumen}")
-        time.sleep(args.pausa)
-    print(f"\n{aciertos}/{len(CASOS)} casos con el motivo esperado")
+    print(f"Modelo {g.modelo} · prompt {config.agente.prompt_sistema} · huella {config.huella}")
+    total = 0
+    for n in range(1, args.repeticiones + 1):
+        print(f"\nCorrida {n}")
+        aciertos = 0
+        for esperado, historial, texto in CASOS:
+            turnos = [Turno(r, t) for r, t in historial] + [Turno("cliente", texto)]
+            r = proveedor.generar(
+                sistema,
+                turnos,
+                modelo=g.modelo,
+                temperatura=g.temperatura,
+                max_tokens_salida=g.max_tokens_salida,
+            )
+            limpio, derivacion = extraer(r.texto)
+            obtenido = derivacion.motivo if derivacion else "ninguna"
+            aciertos += obtenido == esperado
+            marca = "OK " if obtenido == esperado else "MAL"
+            print(f"[{marca}] esperado={esperado:8} obtenido={obtenido:8} | {texto}")
+            print(f"      respuesta: {' '.join(limpio.split())[:150]}")
+            if derivacion:
+                print(f"      resumen:   {derivacion.resumen}")
+            time.sleep(args.pausa)
+        print(f"{aciertos}/{len(CASOS)} casos con el motivo esperado")
+        total += aciertos
+    casos = len(CASOS) * args.repeticiones
+    print(f"\nTotal: {total}/{casos} ({100 * total / casos:.1f} %) en {args.repeticiones} corridas")
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ razones de cada decisión están en `04_historial_decisiones.md`.
 rama `ep4` (commit 51059bc y la tesis actualizada): avisos con código y resumen, WhatsApp del
 negocio con mensaje ya escrito, sección Avisos del panel con la conversación completa y Telegram
 del dueño vinculado con un código de un solo uso. Pendiente: desplegar en el servidor (aplica la
-migración 0006 sola al arrancar; la prueba con el modelo real ya dio 8/8, EV-07),
+migración 0006 sola al arrancar; la prueba con el modelo real ya dio 40/40 en 5 corridas, EV-07),
 registrar el WhatsApp y vincular el Telegram del dueño en `moda-demo`, y capturar la pantalla de
 Avisos para la Figura del panel. Siguientes mejoras pedidas en la presentación: subir varias
 fotos a la vez y catálogo web generado con fotos de las prendas en las respuestas.
