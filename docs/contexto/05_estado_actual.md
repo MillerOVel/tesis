@@ -11,8 +11,12 @@ migración 0006 sola al arrancar; la prueba con el modelo real ya dio 40/40 en 5
 registrar el WhatsApp y vincular el Telegram del dueño en `moda-demo`, y capturar la pantalla de
 Avisos para la Figura del panel. Hecho también: alta de varios productos a la vez (hasta 20 fotos, página de
 revisión). Desplegado en el servidor desde la rama `ep4` (PR MillerOVel/tesis#20 abierto; al
-integrarlo, volver el servidor a `main`). Siguiente mejora pedida en la presentación: catálogo
-web generado y fotos de las prendas en las respuestas del agente.
+integrarlo, volver el servidor a `main`). Hecho también (commit d4745d0): fotos de los productos
+en las respuestas (tarjetas en el chat web, álbum en Telegram) y catálogo web público
+`/catalogo/{slug}` imprimible como PDF; prompt v5, migración 0007, RF10, CP-34 a CP-36, 235
+pruebas, EV-08 (fotos 40/40; derivación con v5 39/40). Con esto quedan atendidas las cuatro
+observaciones de la presentación. Pendiente: desplegar d4745d0 y capturar Avisos, revisión en
+lote y catálogo para la Figura del panel.
 
 Antes, 20 de noviembre de 2026 (noche), **EP3 cerrado con datos de campo en la
 sección 3.1.1**: M1 = 5 negocios (N6 descartado; entrevistas del 2 al 6 de noviembre), corpus M2 =

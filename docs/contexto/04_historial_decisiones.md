@@ -561,4 +561,20 @@ al PMV solo si Miller lo pide.
   anterior. En la tesis: RF03 ampliado, CP-32 y CP-33, 223 pruebas, manual de usuario.
 - **2026-11-30 — Despliegue.** El servidor pasó de `main` (EP2) a la rama `ep4` mientras se
   revisa el PR MillerOVel/tesis#20; al integrarlo, volver el servidor a `main`.
+- **2026-11-30 — Fotos en las respuestas y catálogo web (sprint 5, pila 15, RF10).** Tercera
+  observación de la presentación: el agente solo describía las prendas; los compañeros pidieron que
+  envíe fotos y el catálogo. Decisiones: (1) el modelo marca en la misma respuesta
+  `<<FOTOS P12 P7>>` (hasta 3, en el orden en que los nombra) y `<<CATALOGO>>`, sin otra llamada
+  al proveedor; (2) el motor solo acepta códigos de productos recuperados para esa consulta y con
+  foto (descarta inventados o de otro negocio) y no repite fotos ya enviadas en la conversación:
+  con el modelo real, este volvía a marcar a veces la foto ya enviada, así que la regla vive en el
+  motor; (3) el enlace al catálogo sale de una plantilla (`catalogo.mensaje_catalogo`), nunca del
+  modelo; (4) el catálogo web se genera con los productos del panel (sin subir un PDF aparte: la
+  página se imprime o guarda como PDF), con pedido por WhatsApp si el negocio lo registró;
+  (5) D1.3 sigue midiendo hasta que el texto está listo; las fotos las entrega el canal (navegador
+  o bot), igual que el texto. Prompt v5 y migración 0007 (`mensaje.productos_mostrados`).
+  Comprobación con Gemini 3.5 Flash-Lite (EV-08): marcas 40/40 en 5 corridas; la derivación con
+  v5 dio 39/40 (una consulta sin dato respondida sin derivar). En la tesis: RF10, subsección
+  "Fotos de los productos y catálogo web", CP-34 a CP-36, 235 pruebas, D1.1 = 10/10, cobertura
+  16/17.
 

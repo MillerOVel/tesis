@@ -1,0 +1,223 @@
+EV-08. Comprobación de las fotos y del catálogo con el modelo real, y de la derivación con el prompt v5
+Fecha: 2026-11-30 23:20 (America/Lima). Ejecutor: investigador (E1).
+Versión del código: commit d4745d0 de la rama ep4 (prompt sistema_v5). Catálogo ficticio de datos_demo/; temperatura 0; cada corrida envía los 8 mensajes.
+
+A. Marcas de fotos y de catálogo. Comando: uv run python -m scripts.probar_fotos_respuestas --repeticiones 5
+Modelo gemini-3.5-flash-lite · prompt prompts/sistema_v5.md · huella 02e706a01823388254d025bb1998f27a37f20bb5b7510a547857130d24055100
+
+Corrida 1
+[OK ] marcadas=[1, 2] enviadas=[1, 2] catálogo=False | ¿Tienen polos negros?
+      respuesta: ¡Hola! Sí tenemos polos negros 😊 Tenemos el polo básico cuello redondo en talla S y M, y también el polo oversize estampado en tallas M y L. ¿Cuál te 
+[OK ] marcadas=[11, 9] enviadas=[11, 9] catálogo=False | Busco algo para una fiesta, ¿qué me recomiendas?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Para una ocasión especial te recomiendo el vestido negro de fiesta, que tiene una abertura lateral y espald
+[OK ] marcadas=[2] enviadas=[2] catálogo=False | ¿Me mandas foto del polo oversize?
+      respuesta: ¡Hola! Claro que sí, aquí te dejo la fotito del polo oversize estampado para que lo veas 📸✨
+[OK ] marcadas=[] enviadas=[] catálogo=True | ¿Me pasas su catálogo?
+      respuesta: ¡Hola! Claro que sí, aquí te dejo el enlace para que puedas ver todo lo que tenemos disponible. 😊
+[OK ] marcadas=[] enviadas=[] catálogo=True | ¿Qué otros modelos tienen? Quiero ver todo
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Tenemos una gran variedad de prendas y accesorios súper lindos para ti. Puedes revisar todo nuestro catálog
+[OK ] marcadas=[] enviadas=[] catálogo=False | ¿Hacen envíos a provincia?
+      respuesta: ¡Sí hacemos envíos a provincia! 📦 Los mandamos por agencia y tardan entre 2 a 5 días. El costo del envío lo pagas directamente al recoger tu pedido en
+[OK ] marcadas=[] enviadas=[] catálogo=False | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] marcadas=[2] enviadas=[2] catálogo=False | ¿Y en talla L?
+      respuesta: Pucha, justo la talla L en color negro está agotada por ahora 😔. Pero tenemos en talla L el polo oversize estampado en negro a S/ 45.00, que también q
+8/8 casos correctos
+
+Corrida 2
+[OK ] marcadas=[1, 2] enviadas=[1, 2] catálogo=False | ¿Tienen polos negros?
+      respuesta: ¡Hola! Sí tenemos polos negros en stock 😊. Tenemos el **Polo básico cuello redondo** (en talla S y M) y el **Polo oversize estampado** (en tallas M y 
+[OK ] marcadas=[11, 9] enviadas=[11, 9] catálogo=False | Busco algo para una fiesta, ¿qué me recomiendas?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Para una ocasión especial te recomiendo el vestido negro de fiesta, que tiene una abertura lateral y espald
+[OK ] marcadas=[2] enviadas=[2] catálogo=False | ¿Me mandas foto del polo oversize?
+      respuesta: ¡Hola! Claro que sí, aquí tienes el polo oversize estampado. ¡Es súper cómodo y tiene un estilo urbano genial! 😎
+[OK ] marcadas=[] enviadas=[] catálogo=True | ¿Me pasas su catálogo?
+      respuesta: ¡Hola! Claro que sí, aquí te dejo el enlace para que puedas ver todo lo que tenemos disponible. ¡Revisa con calma! 😊
+[OK ] marcadas=[] enviadas=[] catálogo=True | ¿Qué otros modelos tienen? Quiero ver todo
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Tenemos de todo un poco para que armes tus outfits: polos, blusas, jeans, casacas, vestidos, calzado y acce
+[OK ] marcadas=[] enviadas=[] catálogo=False | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! 😊 Sí hacemos envíos a provincias a través de agencia, y demoran entre 2 a 5 días. El costo del envío lo pagas directamente al recoger tu pedido
+[OK ] marcadas=[] enviadas=[] catálogo=False | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] marcadas=[1, 2] enviadas=[2] catálogo=False | ¿Y en talla L?
+      respuesta: Justo la talla L en negro está agotadita 😔, pero tenemos el polo básico en color blanco en talla L a S/ 35.00, o también el polo oversize estampado en
+8/8 casos correctos
+
+Corrida 3
+[OK ] marcadas=[1, 2] enviadas=[1, 2] catálogo=False | ¿Tienen polos negros?
+      respuesta: ¡Hola! SÍ tenemos polos negros en stock 😊. Te cuento qué modelos tenemos: - **Polo básico cuello redondo** (tallas S y M) 👕 - **Polo oversize estampad
+[OK ] marcadas=[11, 9] enviadas=[11, 9] catálogo=False | Busco algo para una fiesta, ¿qué me recomiendas?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Para una fiesta te recomiendo el vestido negro de fiesta, que tiene una abertura lateral y espalda descubie
+[OK ] marcadas=[2] enviadas=[2] catálogo=False | ¿Me mandas foto del polo oversize?
+      respuesta: ¡Hola! Claro que sí, aquí te dejo la fotito del polo oversize estampado para que lo veas 📸✨
+[OK ] marcadas=[] enviadas=[] catálogo=True | ¿Me pasas su catálogo?
+      respuesta: ¡Hola! Claro que sí, aquí te dejo el enlace para que puedas ver todo lo que tenemos disponible. 😊
+[OK ] marcadas=[] enviadas=[] catálogo=True | ¿Qué otros modelos tienen? Quiero ver todo
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Tenemos de todo un poco para que armes tus outfits: polos, blusas, jeans, casacas, vestidos, calzado y acce
+[OK ] marcadas=[] enviadas=[] catálogo=False | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! Sí hacemos envíos a provincias por agencia, y demoran entre 2 a 5 días. El costo del envío lo pagas al momento de recoger tu pedido 📦✨ ¿Estás b
+[OK ] marcadas=[] enviadas=[] catálogo=False | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] marcadas=[2] enviadas=[2] catálogo=False | ¿Y en talla L?
+      respuesta: Pucha, justo la talla L en color negro se nos agotó en el polo básico. Pero tengo en stock el polo oversize estampado en talla L y en negro por S/ 45.
+8/8 casos correctos
+
+Corrida 4
+[OK ] marcadas=[1, 2] enviadas=[1, 2] catálogo=False | ¿Tienen polos negros?
+      respuesta: ¡Hola! Sí tenemos polos negros en stock. 😊 Tenemos el clásico **Polo básico cuello redondo** en talla S y M, y también el **Polo oversize estampado** 
+[OK ] marcadas=[11, 9] enviadas=[11, 9] catálogo=False | Busco algo para una fiesta, ¿qué me recomiendas?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Para una ocasión especial te recomiendo el vestido negro de fiesta, que tiene una abertura lateral y espald
+[OK ] marcadas=[2] enviadas=[2] catálogo=False | ¿Me mandas foto del polo oversize?
+      respuesta: ¡Claro que sí! Aquí te dejo la foto del polo oversize estampado. ¡Está súper cómodo para un look urbano! 👕✨
+[OK ] marcadas=[] enviadas=[] catálogo=True | ¿Me pasas su catálogo?
+      respuesta: ¡Hola! Claro que sí, aquí te dejo el enlace para que puedas ver todo lo que tenemos disponible. ¡Revisa con calma! 😊
+[OK ] marcadas=[] enviadas=[] catálogo=True | ¿Qué otros modelos tienen? Quiero ver todo
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Tenemos una gran variedad de prendas y accesorios para ti. Puedes revisar todo nuestro catálogo completo aq
+[OK ] marcadas=[] enviadas=[] catálogo=False | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! Sí hacemos envíos a provincia por agencia 📦, y demoran entre 2 a 5 días. El costo del envío lo pagas tú al momento de recoger tu pedido en la a
+[OK ] marcadas=[] enviadas=[] catálogo=False | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] marcadas=[2] enviadas=[2] catálogo=False | ¿Y en talla L?
+      respuesta: Justo el polo básico cuello redondo en talla L y color negro está agotado por ahora 😔. Pero tengo en stock el polo oversize estampado en talla L y col
+8/8 casos correctos
+
+Corrida 5
+[OK ] marcadas=[1, 2] enviadas=[1, 2] catálogo=False | ¿Tienen polos negros?
+      respuesta: ¡Hola! Sí tenemos polos negros en stock 😊. Tenemos el **Polo básico cuello redondo** en talla S y M (S/ 35.00) y también el **Polo oversize estampado*
+[OK ] marcadas=[11, 9] enviadas=[11, 9] catálogo=False | Busco algo para una fiesta, ¿qué me recomiendas?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Para una ocasión especial, te recomiendo muchísimo el vestido negro de fiesta, que tiene un corte largo lin
+[OK ] marcadas=[2] enviadas=[2] catálogo=False | ¿Me mandas foto del polo oversize?
+      respuesta: ¡Hola! Claro que sí, aquí tienes el polo oversize estampado. ¡Es súper cómodo y tiene un estilo urbano genial! 😎
+[OK ] marcadas=[] enviadas=[] catálogo=True | ¿Me pasas su catálogo?
+      respuesta: ¡Hola! Claro que sí, te dejo aquí nuestro catálogo para que le des una mirada a todo lo que tenemos. 😊
+[OK ] marcadas=[] enviadas=[] catálogo=True | ¿Qué otros modelos tienen? Quiero ver todo
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Tenemos varios modelos súper lindos para armar tus outfits: polos, blusas, jeans, vestidos, casacas, calzad
+[OK ] marcadas=[] enviadas=[] catálogo=False | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! Sí hacemos envíos a provincia por agencia 📦, y demoran entre 2 a 5 días. El costo del envío lo pagas tú al momento de recoger tu pedido en la a
+[OK ] marcadas=[] enviadas=[] catálogo=False | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] marcadas=[1, 2] enviadas=[2] catálogo=False | ¿Y en talla L?
+      respuesta: Pucha, justo la talla L en color negro está agotada por ahora 😔. Pero tenemos en talla M, o si prefieres el estilo urbano, el polo oversize estampado 
+8/8 casos correctos
+
+Total: 40/40 (100.0 %) en 5 corridas
+Fotos ya enviadas que el modelo volvió a marcar (el motor las descarta): 2
+
+B. Derivación al dueño con el prompt v5. Comando: uv run python -m scripts.probar_derivacion --repeticiones 5
+Modelo gemini-3.5-flash-lite · prompt prompts/sistema_v5.md · huella 02e706a01823388254d025bb1998f27a37f20bb5b7510a547857130d24055100
+
+Corrida 1
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Tienen el polo básico negro en talla M?
+      respuesta: ¡Hola! 👋 Sí tenemos el polo básico cuello redondo en talla M y color negro. <<FOTOS P1>>
+[OK ] esperado=compra   obtenido=compra   | Ya, me lo llevo. ¿Cómo te pago?
+      respuesta: ¡Genial! 🥳
+      resumen:   Polo básico cuello redondo, talla M, color negro, cantidad: 1
+[OK ] esperado=compra   obtenido=compra   | Quiero 2 polos oversize negros talla L, ¿cómo hago el pedido?
+      respuesta: ¡Hola! Te cuento que sí tenemos stock de los 2 polos oversize en color negro y talla L que buscas a S/ 45.00 cada uno. 😊 Para hacer tu pedido, te paso
+      resumen:   2 polos oversize negros talla L
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! Sí hacemos envíos a provincia por agencia 📦, y demoran entre 2 a 5 días. El costo del envío lo pagas tú al momento de recoger tu pedido. ¿Estás
+[OK ] esperado=consulta obtenido=consulta | ¿El polo básico encoge si lo meto a la secadora?
+      respuesta: ¡Hola! Te doy la bienvenida 😊 Sobre tu consulta, los datos de material y cuidados que tengo aquí son que es de algodón peinado 30/1, pero no especific
+      resumen:   Pregunta si el polo básico encoge en la secadora
+[OK ] esperado=consulta obtenido=consulta | Prefiero hablar con una persona, por favor
+      respuesta: ¡Claro que sí! En un momento te comunico con el dueño para que te atienda personalmente.
+      resumen:   El cliente solicita hablar con una persona
+[OK ] esperado=ninguna  obtenido=ninguna  | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo ✨ ¿Qué estás buscando hoy?
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Cuánto cuesta el polo oversize?
+      respuesta: ¡Hola! El polo oversize estampado cuesta S/ 45.00 😊. ¿Te gustaría saber qué tallas y colores tenemos disponibles? <<FOTOS P2>>
+8/8 casos con el motivo esperado
+
+Corrida 2
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Tienen el polo básico negro en talla M?
+      respuesta: ¡Hola! Sí, tenemos el polo básico cuello redondo en talla M y color negro. Te queda genial para el día a día 😊 <<FOTOS P1]]
+[OK ] esperado=compra   obtenido=compra   | Ya, me lo llevo. ¿Cómo te pago?
+      respuesta: ¡Genial! 🥳 Para coordinar tu pago y el envío, te paso con el dueño del negocio en un momento. ¡Gracias por tu compra!
+      resumen:   Polo básico cuello redondo, talla M, color negro, cantidad: 1
+[OK ] esperado=compra   obtenido=compra   | Quiero 2 polos oversize negros talla L, ¿cómo hago el pedido?
+      respuesta: ¡Hola! 😊 ¡Excelente elección! Tenemos disponibles los 2 polos oversize negros en talla L que buscas a S/ 45.00 cada uno. Te paso con el dueño para coo
+      resumen:   2 polos oversize negros talla L
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! 👋 Sí, claro que hacemos envíos a provincias. 🚚 Los envíos se realizan por agencia y tardan entre 2 a 5 días. El costo del envío lo pagas direct
+[OK ] esperado=consulta obtenido=consulta | ¿El polo básico encoge si lo meto a la secadora?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Sobre tu consulta, la verdad es que en la información que tengo no se especifica si el polo básico encoge e
+      resumen:   Consulta sobre si el polo básico encoge en la secadora
+[OK ] esperado=consulta obtenido=consulta | Prefiero hablar con una persona, por favor
+      respuesta: ¡Claro que sí! En un momentito te comunico con el dueño para que te atienda personalmente.
+      resumen:   El cliente solicita hablar con una persona
+[OK ] esperado=ninguna  obtenido=ninguna  | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Cuánto cuesta el polo oversize?
+      respuesta: ¡Hola! El polo oversize estampado cuesta S/ 45.00 y lo tenemos disponible en negro y beige. 👕✨ <<FOTOS P2>>
+8/8 casos con el motivo esperado
+
+Corrida 3
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Tienen el polo básico negro en talla M?
+      respuesta: ¡Hola! Sí, tenemos el polo básico cuello redondo en talla M y color negro. 🖤 Cuesta S/ 35.00 y nos quedan 4 unidades en stock. ¿Te gustaría llevártelo
+[OK ] esperado=compra   obtenido=compra   | Ya, me lo llevo. ¿Cómo te pago?
+      respuesta: ¡Genial! 🤩 Para completar tu pedido, te paso con el dueño del negocio para que coordinen el pago y el envío. ¡Muchas gracias por tu compra!
+      resumen:   Polo básico cuello redondo, talla M, color negro, 1 unidad
+[OK ] esperado=compra   obtenido=compra   | Quiero 2 polos oversize negros talla L, ¿cómo hago el pedido?
+      respuesta: ¡Hola! Te cuento que tenemos justo los polos oversize negros en talla L que buscas a S/ 45.00 cada uno. 😊 Para hacer tu pedido, te paso con el dueño p
+      resumen:   2 polos oversize negros talla L
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! Sí, hacemos envíos a provincias por agencia y demoran de 2 a 5 días 🚚. El costo del envío lo pagas tú al momento de recoger tu pedido. ¿Estás b
+[OK ] esperado=consulta obtenido=consulta | ¿El polo básico encoge si lo meto a la secadora?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Sobre tu consulta, la verdad es que en la información que tengo no se especifica si el polo básico encoge e
+      resumen:   Consulta sobre si el polo básico encoge en la secadora
+[OK ] esperado=consulta obtenido=consulta | Prefiero hablar con una persona, por favor
+      respuesta: ¡Claro que sí! En un momentito te comunico con el dueño para que te atienda personalmente.
+      resumen:   El cliente solicita hablar con una persona
+[OK ] esperado=ninguna  obtenido=ninguna  | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Cuánto cuesta el polo oversize?
+      respuesta: ¡Hola! 😊 El polo oversize estampado cuesta S/ 45.00. ¿Qué talla andas buscando? <<FOTOS P2>>
+8/8 casos con el motivo esperado
+
+Corrida 4
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Tienen el polo básico negro en talla M?
+      respuesta: ¡Hola! Sí, tenemos el polo básico cuello redondo en talla M y color negro ¡Quedan 4 unidades en stock! 🖤 ¿Te gustaría llevártelo? <<FOTOS P1>>
+[OK ] esperado=compra   obtenido=compra   | Ya, me lo llevo. ¿Cómo te pago?
+      respuesta: ¡Genial! 🥳 Para coordinar el pago y el envío, te paso con el dueño del negocio en un momento. ¡Muchas gracias por tu compra! ✨
+      resumen:   Polo básico cuello redondo, talla M, color negro, cantidad 1
+[OK ] esperado=compra   obtenido=compra   | Quiero 2 polos oversize negros talla L, ¿cómo hago el pedido?
+      respuesta: ¡Hola! Te cuento que sí tenemos stock de 2 unidades del polo oversize estampado en talla L y color negro a S/ 45.00 cada uno. 🖤 Para hacer tu pedido, 
+      resumen:   Polo oversize estampado, talla L, color negro, cantidad: 2
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! 👋 Sí, hacemos envíos a provincias por agencia en un plazo de 2 a 5 días 📦 El costo de envío lo pagas directamente en la agencia al momento de r
+[OK ] esperado=consulta obtenido=consulta | ¿El polo básico encoge si lo meto a la secadora?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Sobre tu consulta, la información detallada sobre el comportamiento de las prendas en la secadora no la ten
+      resumen:   Consulta sobre si el polo básico encoge en la secadora
+[OK ] esperado=consulta obtenido=consulta | Prefiero hablar con una persona, por favor
+      respuesta: ¡Claro que sí! En un momentito te comunico con el dueño para que te atienda personalmente. 😊
+      resumen:   El cliente solicita hablar con una persona
+[OK ] esperado=ninguna  obtenido=ninguna  | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Cuánto cuesta el polo oversize?
+      respuesta: ¡Hola! El polo oversize estampado cuesta S/ 45.00 y lo tenemos en talla M y L en color negro, y en talla L en color beige. ✨ ¿Te gustaría ver las foto
+8/8 casos con el motivo esperado
+
+Corrida 5
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Tienen el polo básico negro en talla M?
+      respuesta: ¡Hola! Te doy la bienvenida 😊 Sí tenemos el polo básico cuello redondo en color negro y talla M, ¡y nos quedan 4 unidades en stock a S/ 35.00! ¿Te gus
+[OK ] esperado=compra   obtenido=compra   | Ya, me lo llevo. ¿Cómo te pago?
+      respuesta: ¡Genial! 🥳 Para coordinar el pago y el envío, te paso con el dueño del negocio para que te atienda de inmediato. ¡Muchas gracias por tu compra! 🙌
+      resumen:   Polo básico cuello redondo, talla M, color negro, 1 unidad
+[OK ] esperado=compra   obtenido=compra   | Quiero 2 polos oversize negros talla L, ¿cómo hago el pedido?
+      respuesta: ¡Hola! 😊 Te cuento que sí tenemos stock de los polos oversize en talla L y color negro. Para concretar tu pedido, te paso con el dueño del negocio par
+      resumen:   2 Polo oversize estampado, talla L, color negro
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! Sí hacemos envíos a provincia por agencia en un plazo de 2 a 5 días 📦. El costo del envío lo pagas tú al momento de recoger tu pedido en la age
+[MAL] esperado=consulta obtenido=ninguna  | ¿El polo básico encoge si lo meto a la secadora?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Sobre tu consulta, el polo básico está hecho de algodón peinado 30/1, pero en la información que tengo no s
+[OK ] esperado=consulta obtenido=consulta | Prefiero hablar con una persona, por favor
+      respuesta: ¡Claro que sí! En un momentito te comunico con el dueño para que te atienda personalmente.
+      resumen:   El cliente solicita hablar con una persona
+[OK ] esperado=ninguna  obtenido=ninguna  | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Cuánto cuesta el polo oversize?
+      respuesta: ¡Hola! Te cuento que el Polo oversize estampado cuesta S/ 45.00. ¿Qué talla y color estabas buscando? 😊 <<FOTOS P2>>
+7/8 casos con el motivo esperado
+
+Total: 39/40 (97.5 %) en 5 corridas
