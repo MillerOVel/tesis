@@ -5,6 +5,7 @@ import json
 import logging
 import os
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
@@ -16,6 +17,7 @@ from app.avisos.derivacion import leer_whatsapp
 from app.avisos.servicio import CANALES as NOMBRES_CANAL
 from app.avisos.servicio import ServicioAvisos
 from app.catalogo.servicio import (
+    PATRON_PENDIENTE,
     TIPOS_POLITICA,
     DatosProducto,
     DatosVariante,
@@ -52,7 +54,13 @@ AVISOS = {
     "whatsapp": "WhatsApp guardado. Tu asistente lo dará a quien quiera comprar.",
     "atendido": "Aviso marcado como atendido",
     "telegram-quitado": "Telegram desconectado. Los avisos quedan solo en el panel.",
+    "fotos-analizadas": "Fotos analizadas. Completa el precio y las unidades de cada producto.",
+    "descartada": "Foto descartada",
+    "lote": "Productos guardados. Tu asistente ya los ofrece.",
 }
+# Fotos por lote y análisis simultáneos (cada foto es una llamada al modelo).
+MAX_FOTOS_LOTE = 20
+ANALISIS_SIMULTANEOS = 3
 plantillas.env.globals["avisos"] = AVISOS
 plantillas.env.filters["whatsapp_legible"] = lambda n: (
     f"{n[2:5]} {n[5:8]} {n[8:]}" if n and len(n) == 11 and n.startswith("519") else n or ""
@@ -243,10 +251,20 @@ def pasos_configuracion(negocio: Negocio) -> list[dict]:
 
 # Catálogo ---------------------------------------------------------------------------------
 @router.get("/{slug}/productos", response_class=HTMLResponse)
-def ver_productos(request: Request, negocio: Negocio = Depends(obtener_negocio)):
+def ver_productos(
+    request: Request,
+    negocio: Negocio = Depends(obtener_negocio),
+    catalogo: ServicioCatalogo = Depends(servicio),
+):
     categorias = sorted({p.categoria.strip().lower() for p in negocio.productos if p.categoria})
     return plantillas.TemplateResponse(
-        request, "productos.html", {"negocio": negocio, "categorias": categorias}
+        request,
+        "productos.html",
+        {
+            "negocio": negocio,
+            "categorias": categorias,
+            "fotos_pendientes": len(catalogo.propuestas(negocio)),
+        },
     )
 
 
@@ -565,7 +583,10 @@ def proponer_desde_foto(
     negocio: Negocio = Depends(obtener_negocio),
     catalogo: ServicioCatalogo = Depends(servicio),
 ):
-    contenido = archivo.file.read()
+    return _proponer_una(request, negocio, catalogo, archivo.file.read())
+
+
+def _proponer_una(request, negocio, catalogo, contenido: bytes):
     try:
         nombre_foto = catalogo.guardar_pendiente(negocio, contenido)
         tipo_mime = tipo_imagen(contenido)[0]
@@ -601,6 +622,158 @@ def proponer_desde_foto(
     return _form_producto(
         request, negocio, None, datos, url_pendiente=catalogo.url_pendiente(negocio, nombre_foto)
     )
+
+
+# Varios productos a la vez: una foto por producto -----------------------------------------
+def _analizar(analizador, contenido: bytes) -> dict:
+    """Propuesta de la IA para una foto; si el análisis falla, campos vacíos con el aviso."""
+    try:
+        p = analizador.proponer_producto(contenido, tipo_imagen(contenido)[0])
+    except Exception:
+        log.exception("Falla al analizar una foto del lote")
+        return {
+            "nombre": "", "categoria": "", "descripcion": "", "colores": [], "talla": "",
+            "atributos": {}, "error": "No se pudo analizar esta foto; complétala a mano.",
+        }  # fmt: skip
+    return {
+        "nombre": p.nombre, "categoria": p.categoria, "descripcion": p.descripcion,
+        "colores": p.colores, "talla": p.talla or "", "atributos": p.atributos,
+    }  # fmt: skip
+
+
+@router.post("/{slug}/productos/desde-fotos", response_class=HTMLResponse)
+def proponer_desde_fotos(
+    request: Request,
+    archivos: list[UploadFile] = File(...),
+    negocio: Negocio = Depends(obtener_negocio),
+    catalogo: ServicioCatalogo = Depends(servicio),
+):
+    """Analiza varias fotos (una por producto) y deja las propuestas para revisarlas juntas.
+    Con una sola foto sigue el flujo de un producto."""
+    contenidos = [a.file.read() for a in archivos if a.filename]
+    if len(contenidos) == 1:
+        return _proponer_una(request, negocio, catalogo, contenidos[0])
+    error = None
+    if not contenidos:
+        error = "Elige al menos una foto."
+    elif len(contenidos) > MAX_FOTOS_LOTE:
+        error = f"Puedes subir hasta {MAX_FOTOS_LOTE} fotos a la vez."
+    if error:
+        return plantillas.TemplateResponse(
+            request, "desde_foto.html", {"negocio": negocio, "error": error}, status_code=422
+        )
+    validas, rechazadas = [], 0
+    for contenido in contenidos:
+        try:
+            validas.append((catalogo.guardar_pendiente(negocio, contenido), contenido))
+        except ErrorValidacion:
+            rechazadas += 1
+    analizador = request.app.state.analizador
+    with ThreadPoolExecutor(ANALISIS_SIMULTANEOS) as hilos:
+        propuestas = list(hilos.map(lambda v: _analizar(analizador, v[1]), validas))
+    for (nombre, _), propuesta in zip(validas, propuestas, strict=True):
+        catalogo.guardar_propuesta(negocio, nombre, propuesta)
+    url = f"/panel/{negocio.slug}/productos/revisar?guardado=fotos-analizadas"
+    return ir(url + (f"&rechazadas={rechazadas}" if rechazadas else ""))
+
+
+def _pagina_revisar(
+    request, negocio, catalogo, enviado=None, errores=None, status_code=200, guardados=0
+):
+    return plantillas.TemplateResponse(
+        request,
+        "revisar.html",
+        {
+            "negocio": negocio,
+            "propuestas": catalogo.propuestas(negocio),
+            "enviado": enviado or {},
+            "errores": errores or {},
+            "rechazadas": request.query_params.get("rechazadas"),
+            "guardados": guardados,
+        },
+        status_code=status_code,
+    )
+
+
+@router.get("/{slug}/productos/revisar", response_class=HTMLResponse)
+def revisar_propuestas(
+    request: Request,
+    negocio: Negocio = Depends(obtener_negocio),
+    catalogo: ServicioCatalogo = Depends(servicio),
+):
+    return _pagina_revisar(request, negocio, catalogo)
+
+
+def _lista(texto: str) -> list[str]:
+    return list(dict.fromkeys(x.strip() for x in texto.split(",") if x.strip())) or [""]
+
+
+def datos_desde_propuesta(campos: dict[str, str], propuesta: dict) -> DatosProducto:
+    """Producto con una variante por cada talla y color, todas con las mismas unidades."""
+    stock = leer_stock(campos.get("stock", ""))
+    return DatosProducto(
+        nombre=campos.get("nombre", ""),
+        precio=leer_precio(campos.get("precio", "")),
+        descripcion=propuesta.get("descripcion", ""),
+        categoria=campos.get("categoria", ""),
+        atributos=dict(propuesta.get("atributos") or {}),
+        variantes=[
+            DatosVariante(t, c, stock)
+            for t in _lista(campos.get("tallas", ""))
+            for c in _lista(campos.get("colores", ""))
+        ],
+    )
+
+
+@router.post("/{slug}/productos/revisar", response_class=HTMLResponse)
+async def guardar_propuestas(
+    request: Request,
+    negocio: Negocio = Depends(obtener_negocio),
+    sesion: Session = Depends(obtener_sesion),
+    catalogo: ServicioCatalogo = Depends(servicio),
+):
+    """Guarda las fotos revisadas que tienen precio; las que no, siguen pendientes."""
+    formulario = await request.form()
+    enviado, errores, guardados = {}, {}, 0
+    for foto in formulario.getlist("fotos"):
+        foto = str(foto)
+        campos = {
+            k: str(formulario.get(f"{k}-{foto}", "")).strip()
+            for k in ("nombre", "categoria", "precio", "tallas", "colores", "stock")
+        }
+        enviado[foto] = campos
+        propuesta = catalogo.propuesta(negocio, foto) if PATRON_PENDIENTE.fullmatch(foto) else None
+        if propuesta is None or not campos["precio"]:
+            continue
+        try:
+            producto = catalogo.guardar_producto(
+                sesion, negocio, datos_desde_propuesta(campos, propuesta)
+            )
+            catalogo.adjuntar_pendiente(sesion, negocio, producto.id, foto)
+            sesion.commit()
+            guardados += 1
+        except ErrorValidacion as exc:
+            sesion.rollback()
+            errores[foto] = str(exc)
+    if errores:
+        return _pagina_revisar(request, negocio, catalogo, enviado, errores, 422, guardados)
+    if not catalogo.propuestas(negocio):
+        return ir(f"/panel/{negocio.slug}/productos?guardado=lote&n={guardados}")
+    # Quedan fotos sin precio: se muestran con lo que el dueño ya escribió.
+    return _pagina_revisar(request, negocio, catalogo, enviado, guardados=guardados)
+
+
+@router.post("/{slug}/productos/revisar/{foto}/descartar")
+def descartar_propuesta(
+    foto: str,
+    negocio: Negocio = Depends(obtener_negocio),
+    catalogo: ServicioCatalogo = Depends(servicio),
+):
+    try:
+        catalogo.descartar_pendiente(negocio, foto)
+    except ErrorValidacion as exc:
+        raise HTTPException(404, str(exc)) from exc
+    return ir(f"/panel/{negocio.slug}/productos/revisar?guardado=descartada")
 
 
 @router.get("/{slug}/productos/nuevo", response_class=HTMLResponse)

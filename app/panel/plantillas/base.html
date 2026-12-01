@@ -15,7 +15,7 @@
   {%- set base = "/panel/" ~ request.state.slug -%}
   {%- set ruta = request.url.path -%}
   {%- set seccion = "productos" if "/productos" in ruta else "stock" if ruta.endswith("/stock") else "negocio" if ruta.endswith("/negocio") else "probar" if ruta.endswith("/probar") else "avisos" if "/avisos" in ruta or "/conversaciones/" in ruta else "inicio" -%}
-  {%- set pendientes = request.state.avisos_pendientes or 0 -%}
+  {%- set avisos_pendientes = request.state.avisos_pendientes or 0 -%}
   {%- set enlaces = [
       ("inicio", base, "Inicio", "inicio"),
       ("productos", base ~ "/productos", "Productos", "paquete"),
@@ -30,7 +30,7 @@
       <div class="negocio-actual"><small>Tu negocio</small><strong>{{ request.state.negocio_nombre }}</strong></div>
       <nav class="navegacion">
         {% for clave, url, texto, ic in enlaces %}
-        <a href="{{ url }}" {% if seccion == clave %}aria-current="page"{% endif %}>{{ icono(ic) }} {{ texto }}{% if clave == "avisos" and pendientes %} <span class="contador" aria-label="{{ pendientes }} pendientes">{{ pendientes }}</span>{% endif %}</a>
+        <a href="{{ url }}" {% if seccion == clave %}aria-current="page"{% endif %}>{{ icono(ic) }} {{ texto }}{% if clave == "avisos" and avisos_pendientes %} <span class="contador" aria-label="{{ avisos_pendientes }} pendientes">{{ avisos_pendientes }}</span>{% endif %}</a>
         {% endfor %}
       </nav>
       {{ ramita() }}
@@ -59,7 +59,7 @@
 
     <nav class="barra-movil" aria-label="Secciones">
       {% for clave, url, texto, ic in enlaces %}
-      <a href="{{ url }}" {% if seccion == clave %}aria-current="page"{% endif %}>{{ icono(ic, "icono-lg") }}{% if clave == "avisos" and pendientes %}<span class="contador" aria-label="{{ pendientes }} pendientes">{{ pendientes }}</span>{% endif %}<span>{{ "Probar" if clave == "probar" else "Negocio" if clave == "negocio" else texto }}</span></a>
+      <a href="{{ url }}" {% if seccion == clave %}aria-current="page"{% endif %}>{{ icono(ic, "icono-lg") }}{% if clave == "avisos" and avisos_pendientes %}<span class="contador" aria-label="{{ avisos_pendientes }} pendientes">{{ avisos_pendientes }}</span>{% endif %}<span>{{ "Probar" if clave == "probar" else "Negocio" if clave == "negocio" else texto }}</span></a>
       {% endfor %}
     </nav>
   </div>

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icono %}
+{% from "_ilustraciones.html" import paisaje %}
+{% block titulo %}Revisar fotos{% endblock %}
+{% block contenido %}
+{% set base = "/panel/" ~ negocio.slug %}
+<a class="miga" href="{{ base }}/productos">{{ icono("izquierda", "icono-sm") }} Productos</a>
+<div class="cabecera-pagina">
+  <div>
+    <h1>Revisa tus productos</h1>
+    <p>La IA llenó los datos de cada foto. Corrige lo que haga falta y completa el precio y las unidades.</p>
+  </div>
+</div>
+{% if guardados %}<div class="alerta alerta-ok" role="status" style="margin-bottom: 16px">{{ icono("check-circulo") }}<div>{{ "Se guardó 1 producto" if guardados == 1 else "Se guardaron " ~ guardados ~ " productos" }}. Los que no tienen precio siguen aquí.</div></div>{% endif %}
+{% if rechazadas %}<div class="alerta alerta-error" role="alert" style="margin-bottom: 16px">{{ icono("alerta") }}<div>{{ rechazadas }} archivo{{ "s" if rechazadas != "1" }} no {{ "eran imágenes válidas" if rechazadas != "1" else "era una imagen válida" }} (JPG, PNG o WEBP, hasta 5 MB) y no se {{ "subieron" if rechazadas != "1" else "subió" }}.</div></div>{% endif %}
+
+{% if propuestas %}
+<form method="post" action="{{ base }}/productos/revisar">
+  <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+  {# Enter en un campo usa el primer botón del formulario: que sea "Guardar", no "Descartar". #}
+  <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">Guardar productos</button>
+  <ul class="lote">
+    {% for p in propuestas %}
+    {% set f = p.foto %}
+    {% set e = enviado.get(f, {}) %}
+    <li class="tarjeta lote-item">
+      <input type="hidden" name="fotos" value="{{ f }}">
+      <div class="lote-foto"><img src="{{ p.url }}" alt="Foto del producto {{ loop.index }}" loading="lazy"></div>
+      <div class="lote-datos">
+        {% if errores.get(f) %}<div class="alerta alerta-error" role="alert">{{ icono("alerta") }}<div>{{ errores[f] }}</div></div>
+        {% elif p.error %}<div class="alerta alerta-info">{{ icono("alerta") }}<div>{{ p.error }}</div></div>{% endif %}
+        <div class="campo">
+          <label class="etiqueta" for="nombre-{{ f }}">Nombre</label>
+          <input class="entrada" id="nombre-{{ f }}" name="nombre-{{ f }}" maxlength="160" value="{{ e.get('nombre', p.nombre) }}">
+        </div>
+        <div class="fila-campos">
+          <div class="campo">
+            <label class="etiqueta" for="categoria-{{ f }}">Categoría</label>
+            <input class="entrada" id="categoria-{{ f }}" name="categoria-{{ f }}" maxlength="80" value="{{ e.get('categoria', p.categoria) }}">
+          </div>
+          <div class="campo">
+            <label class="etiqueta" for="precio-{{ f }}">Precio (S/)</label>
+            <input class="entrada" id="precio-{{ f }}" name="precio-{{ f }}" inputmode="decimal" placeholder="0.00" value="{{ e.get('precio', '') }}">
+          </div>
+        </div>
+        <div class="fila-campos">
+          <div class="campo">
+            <label class="etiqueta" for="tallas-{{ f }}">Tallas</label>
+            <input class="entrada" id="tallas-{{ f }}" name="tallas-{{ f }}" placeholder="S, M, L" value="{{ e.get('tallas', p.talla) }}">
+          </div>
+          <div class="campo">
+            <label class="etiqueta" for="colores-{{ f }}">Colores</label>
+            <input class="entrada" id="colores-{{ f }}" name="colores-{{ f }}" placeholder="negro, blanco" value="{{ e.get('colores', p.colores|join(', ')) }}">
+          </div>
+          <div class="campo">
+            <label class="etiqueta" for="stock-{{ f }}">Unidades de cada una</label>
+            <input class="entrada" id="stock-{{ f }}" name="stock-{{ f }}" inputmode="numeric" placeholder="0" value="{{ e.get('stock', '') }}">
+          </div>
+        </div>
+        <div class="fila entre mt-1">
+          <span class="ayuda">Se crea una variante por cada talla y color.</span>
+          <button type="submit" class="btn btn-fantasma btn-sm" formaction="{{ base }}/productos/revisar/{{ f }}/descartar" formnovalidate>{{ icono("basura", "icono-sm") }} Descartar</button>
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="barra-guardar">
+    <span class="ayuda">Se guardan los que tienen precio; los demás quedan aquí para después.</span>
+    <button type="submit" class="btn btn-primario">{{ icono("cargando", "girando") }}{{ icono("check") }} Guardar productos</button>
+  </div>
+</form>
+{% else %}
+<div class="tarjeta"><div class="tarjeta-cuerpo con-paisaje" style="min-height: 200px">{{ paisaje() }}<p class="texto-3 pequeno">No hay fotos por revisar.</p><a class="btn btn-primario mt-1" href="{{ base }}/productos/desde-foto">{{ icono("chispas") }} Agregar desde fotos</a></div></div>
+{% endif %}
+{% endblock %}

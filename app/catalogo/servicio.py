@@ -1,5 +1,6 @@
 """Operaciones del catálogo. Cada cambio en un producto o política actualiza su índice."""
 
+import json
 import re
 import unicodedata
 import uuid
@@ -223,7 +224,43 @@ class ServicioCatalogo:
             return None
         imagen = self.agregar_imagen(sesion, negocio, producto_id, archivo.read_bytes())
         archivo.unlink()
+        self._ruta_propuesta(negocio, nombre).unlink(missing_ok=True)
         return imagen
+
+    # Propuestas en lote (varias fotos a la vez) -----------------------------------------
+    def _ruta_propuesta(self, negocio: Negocio, nombre: str) -> Path:
+        foto = self._ruta_pendiente(negocio, nombre)
+        return foto.with_name(foto.name + ".json")
+
+    def guardar_propuesta(self, negocio: Negocio, nombre: str, datos: dict) -> None:
+        """Guarda junto a la foto pendiente lo que propuso la IA, hasta que el dueño la revise."""
+        self._ruta_propuesta(negocio, nombre).write_text(
+            json.dumps(datos, ensure_ascii=False), encoding="utf-8"
+        )
+
+    def propuestas(self, negocio: Negocio) -> list[dict]:
+        """Fotos subidas en lote que esperan revisión, de la más antigua a la más reciente."""
+        carpeta = self.dir_medios / "pendientes" / str(negocio.id)
+        if not carpeta.is_dir():
+            return []
+        resultado = []
+        for ruta in sorted(carpeta.glob("*.json"), key=lambda r: (r.stat().st_mtime, r.name)):
+            nombre = ruta.name.removesuffix(".json")
+            if not PATRON_PENDIENTE.fullmatch(nombre) or not (carpeta / nombre).exists():
+                continue
+            datos = json.loads(ruta.read_text(encoding="utf-8"))
+            resultado.append({**datos, "foto": nombre, "url": self.url_pendiente(negocio, nombre)})
+        return resultado
+
+    def propuesta(self, negocio: Negocio, nombre: str) -> dict | None:
+        ruta = self._ruta_propuesta(negocio, nombre)
+        if not ruta.exists():
+            return None
+        return json.loads(ruta.read_text(encoding="utf-8"))
+
+    def descartar_pendiente(self, negocio: Negocio, nombre: str) -> None:
+        self._ruta_pendiente(negocio, nombre).unlink(missing_ok=True)
+        self._ruta_propuesta(negocio, nombre).unlink(missing_ok=True)
 
     def eliminar_imagen(self, sesion: Session, negocio: Negocio, imagen_id: int) -> int:
         """Elimina la imagen y devuelve el id de su producto."""

@@ -666,3 +666,16 @@ a.tarjeta:hover { transform: translateY(-3px); }
 .msg-agente .msg-burbuja { background: var(--primario-suave); }
 .msg-burbuja img { display: block; max-width: 220px; border-radius: 10px; margin-bottom: 6px; }
 .msg-burbuja a { color: var(--primario-texto); text-decoration: underline; }
+
+/* Varios productos desde fotos ---------------------------------------------------------- */
+.lote { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.lote-item { display: grid; grid-template-columns: 180px minmax(0, 1fr); overflow: hidden; }
+.lote-foto { position: relative; min-height: 200px; background: var(--superficie-3); }
+.lote-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lote-datos { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.lote-datos .campo + .campo, .lote-datos .fila-campos + .fila-campos { margin-top: 0; }
+@media (max-width: 640px) {
+  .lote-item { grid-template-columns: minmax(0, 1fr); }
+  .lote-foto { min-height: 220px; }
+  .barra-guardar .ayuda { display: none; }
+}
