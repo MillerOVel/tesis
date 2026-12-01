@@ -665,6 +665,9 @@ a.tarjeta:hover { transform: translateY(-3px); }
 .msg-burbuja { padding: 10px 14px; border-radius: 16px; background: var(--superficie-3); overflow-wrap: anywhere; }
 .msg-agente .msg-burbuja { background: var(--primario-suave); }
 .msg-burbuja img { display: block; max-width: 220px; border-radius: 10px; margin-bottom: 6px; }
+.msg-productos { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.msg-productos a { display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: var(--radio-pildora); background: var(--superficie); border: 1px solid var(--borde); font-size: 0.8rem; color: var(--texto); text-decoration: none; }
+.msg-productos img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; margin: 0; }
 .msg-burbuja a { color: var(--primario-texto); text-decoration: underline; }
 
 /* Varios productos desde fotos ---------------------------------------------------------- */

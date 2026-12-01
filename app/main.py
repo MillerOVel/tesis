@@ -61,11 +61,9 @@ def crear_app(
     dir_medios = Path(dir_medios or os.environ.get("VENDE_MEDIOS_DIR", "datos_locales/medios"))
     dir_medios.mkdir(parents=True, exist_ok=True)
     analizador = AnalizadorLLM(config, proveedor)
+    url_publica = os.environ.get("VENDE_URL_PUBLICA") or None
     avisos = avisos or ServicioAvisos(
-        config.agente.derivacion,
-        sesiones,
-        crear_notificador(),
-        os.environ.get("VENDE_URL_PUBLICA"),
+        config.agente.derivacion, sesiones, crear_notificador(), url_publica
     )
 
     @asynccontextmanager
@@ -84,6 +82,7 @@ def crear_app(
     app.state.sesiones = sesiones
     app.state.analizador = analizador
     app.state.avisos = avisos
+    app.state.url_publica = url_publica
     app.state.catalogo = ServicioCatalogo(Indexador(codificador, codificador_imagen), dir_medios)
     app.state.motor = MotorConversacional(
         config,
@@ -93,6 +92,7 @@ def crear_app(
         ComponenteVision(config.vision, analizador, codificador_imagen),
         dir_medios,
         avisos,
+        url_publica,
     )
     app.include_router(router_web)
     app.include_router(router_api)

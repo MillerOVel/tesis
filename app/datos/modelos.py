@@ -232,6 +232,8 @@ class Mensaje(Base):
     tiene_imagen: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     # Foto del cliente en la carpeta de medios (nulo si no se guardan las fotos de clientes).
     imagen_ruta: Mapped[str | None] = mapped_column(String(255))
+    # Productos cuyas fotos acompañaron la respuesta del agente (ids, en orden).
+    productos_mostrados: Mapped[list | None] = mapped_column(JSON(none_as_null=True))
     creado_en: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_ahora)
 
     conversacion: Mapped[Conversacion] = relationship(back_populates="mensajes")

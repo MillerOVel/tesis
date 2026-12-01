@@ -1,6 +1,7 @@
 """Bot de Telegram de un negocio: lee mensajes por sondeo largo y responde con la API del PMV.
 
-Solo atiende chats privados, texto y fotos. El id del chat de un cliente no sale del bot: la
+Solo atiende chats privados, texto y fotos. Si la respuesta trae productos, envía sus fotos
+después del texto (un álbum si son varias). El id del chat de un cliente no sale del bot: la
 API recibe un HMAC del id con el token como clave (seudonimización, Ley N.º 29733), que
 identifica la conversación sin revelar quién es el cliente. La excepción es el dueño: al abrir el
 enlace de vínculo del panel («/start v_…»), su chat se registra para recibir los avisos.
@@ -8,6 +9,7 @@ enlace de vínculo del panel («/start v_…»), su chat se registra para recibi
 
 import hashlib
 import hmac
+import json
 import logging
 import threading
 import time
@@ -22,6 +24,7 @@ CANAL = "telegram"
 TIPOS_IMAGEN = {"image/jpeg", "image/png", "image/webp"}
 MAX_FOTO_BYTES = 5 * 1024 * 1024  # mismo límite que el chat web
 MAX_TEXTO_TELEGRAM = 4096
+MAX_LEYENDA_TELEGRAM = 1024
 
 MENSAJE_BIENVENIDA = (
     "¡Hola! Soy el asistente de {nombre}. Pregúntame por productos, tallas, precios o envíos, "
@@ -54,9 +57,14 @@ class TelegramAPI:
         # La lectura espera más que el sondeo largo (30 s).
         self.http = http or httpx.Client(timeout=httpx.Timeout(15, read=45))
 
-    def _llamar(self, metodo: str, **datos):
+    def _llamar(self, metodo: str, archivos: dict | None = None, **datos):
         try:
-            r = self.http.post(f"{self._base}/{metodo}", json=datos)
+            if archivos:
+                # multipart: los campos van como texto y los archivos aparte.
+                campos = {k: v if isinstance(v, str) else json.dumps(v) for k, v in datos.items()}
+                r = self.http.post(f"{self._base}/{metodo}", data=campos, files=archivos)
+            else:
+                r = self.http.post(f"{self._base}/{metodo}", json=datos)
             cuerpo = r.json()
         except (httpx.HTTPError, ValueError) as exc:
             raise ErrorTelegram(f"{metodo}: {type(exc).__name__}") from None
@@ -79,6 +87,24 @@ class TelegramAPI:
 
     def enviar_mensaje(self, chat_id: int, texto: str) -> None:
         self._llamar("sendMessage", chat_id=chat_id, text=texto[:MAX_TEXTO_TELEGRAM])
+
+    def enviar_fotos(self, chat_id: int, fotos: list[tuple[bytes, str]]) -> None:
+        """Envía fotos (contenido y leyenda): una sola como foto; varias, como álbum."""
+        if len(fotos) == 1:
+            contenido, leyenda = fotos[0]
+            self._llamar(
+                "sendPhoto",
+                {"photo": ("foto", contenido)},
+                chat_id=chat_id,
+                caption=leyenda[:MAX_LEYENDA_TELEGRAM],
+            )
+        elif fotos:
+            media = [
+                {"type": "photo", "media": f"attach://f{i}", "caption": ley[:MAX_LEYENDA_TELEGRAM]}
+                for i, (_, ley) in enumerate(fotos[:10])
+            ]
+            archivos = {f"f{i}": (f"f{i}", c) for i, (c, _) in enumerate(fotos[:10])}
+            self._llamar("sendMediaGroup", archivos, chat_id=chat_id, media=media)
 
     def escribiendo(self, chat_id: int) -> None:
         try:
@@ -122,7 +148,8 @@ class ClienteVende:
         r.raise_for_status()
         return MENSAJE_VINCULADO.format(nombre=r.json()["negocio"])
 
-    def responder(self, ref: str, texto: str, foto: bytes | None = None) -> str:
+    def responder(self, ref: str, texto: str, foto: bytes | None = None) -> dict:
+        """Respuesta de la API: texto y productos cuyas fotos se envían después."""
         r = self.http.post(
             f"/api/{self.slug}/mensajes",
             data={"canal": CANAL, "ref_externa": ref, "texto": texto},
@@ -130,9 +157,22 @@ class ClienteVende:
         )
         if r.status_code == 422:
             # Mensaje para el cliente (p. ej., formato de foto no admitido).
-            return str(r.json().get("detail", MENSAJE_FALLA))
+            return {"texto": str(r.json().get("detail", MENSAJE_FALLA)), "productos": []}
         r.raise_for_status()
-        return r.json()["texto"]
+        return r.json()
+
+    def foto(self, ruta: str) -> bytes:
+        """Foto de un producto (ruta /medios/… de la respuesta)."""
+        r = self.http.get(ruta)
+        r.raise_for_status()
+        return r.content
+
+
+def leyenda(producto: dict) -> str:
+    """Leyenda de la foto: nombre, precio y, si es absoluto, el enlace al catálogo web."""
+    texto = f"{producto['nombre']} · {producto['precio']}"
+    enlace = producto.get("enlace", "")
+    return f"{texto}\n{enlace}" if enlace.startswith("http") else texto
 
 
 def ref_chat(clave: str, chat_id: int) -> str:
@@ -189,7 +229,9 @@ class Bot:
                 return
             self.telegram.escribiendo(chat_id)
             contenido = self.telegram.descargar(foto[0]) if foto else None
-            self.telegram.enviar_mensaje(chat_id, self.vende.responder(ref, texto, contenido))
+            respuesta = self.vende.responder(ref, texto, contenido)
+            self.telegram.enviar_mensaje(chat_id, respuesta["texto"])
+            self._enviar_fotos(chat_id, respuesta.get("productos") or [])
         except Exception as exc:
             # Sin traza: los errores de httpx pueden incluir la URL con el token.
             log.error("Falla al atender un mensaje: %s: %s", type(exc).__name__, exc)
@@ -197,6 +239,18 @@ class Bot:
                 self.telegram.enviar_mensaje(chat_id, MENSAJE_FALLA)
             except ErrorTelegram:
                 pass
+
+    def _enviar_fotos(self, chat_id: int, productos: list[dict]) -> None:
+        """Fotos de los productos de la respuesta. El texto ya llegó: si fallan, solo se
+        registra la falla (el cliente puede verlas en el catálogo web)."""
+        if not productos:
+            return
+        try:
+            self.telegram.escribiendo(chat_id)
+            fotos = [(self.vende.foto(p["foto"]), leyenda(p)) for p in productos]
+            self.telegram.enviar_fotos(chat_id, fotos)
+        except Exception as exc:
+            log.warning("No se enviaron las fotos: %s: %s", type(exc).__name__, exc)
 
     def _atender(self, actualizacion: dict) -> None:
         # Los mensajes de un mismo chat se responden en orden; chats distintos, en paralelo.

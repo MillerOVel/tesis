@@ -1,4 +1,5 @@
-"""Canal de chat web (página con HTMX), uno por negocio: /chat/{slug}.
+"""Canal de chat web (página con HTMX), uno por negocio: /chat/{slug}; y catálogo web público
+generado con los productos del panel: /catalogo/{slug}.
 
 El mensaje del cliente se pinta en el navegador al enviarlo; el servidor devuelve solo la
 respuesta del asistente. Con `metricas=1` (vista previa del panel) la respuesta muestra además
@@ -12,9 +13,13 @@ from pathlib import Path
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 
-from app.datos.modelos import Negocio
+from app.avisos.derivacion import enlace_whatsapp
+from app.catalogo import publico
+from app.datos.modelos import Negocio, Producto
 from app.interfaz import crear_plantillas, formato_chat  # noqa: F401 (lo usan las pruebas)
+from app.recuperacion.indexador import ETIQUETAS_POLITICA
 from app.vision.imagenes import ImagenInvalida
 
 plantillas = crear_plantillas(Path(__file__).parent / "plantillas")
@@ -30,6 +35,7 @@ def iniciales(nombre: str) -> str:
 
 
 plantillas.env.filters["iniciales"] = iniciales
+plantillas.env.globals["publico"] = publico
 
 
 def _negocio(request: Request, slug: str) -> Negocio:
@@ -86,3 +92,52 @@ def enviar_mensaje(
         "_intercambio.html",
         {"resultado": resultado, "metricas": metricas == "1", "hora": hora},
     )
+
+
+@router.get("/catalogo/{slug}", response_class=HTMLResponse)
+def pagina_catalogo(request: Request, slug: str) -> HTMLResponse:
+    """Catálogo web del negocio, generado a partir de sus productos: fotos, precios, tallas y
+    colores con existencias, y políticas. Se puede imprimir o guardar como PDF."""
+    with request.app.state.sesiones() as sesion:
+        negocio = sesion.scalar(
+            select(Negocio)
+            .where(Negocio.slug == slug)
+            .options(
+                selectinload(Negocio.productos).selectinload(Producto.variantes),
+                selectinload(Negocio.productos).selectinload(Producto.imagenes),
+                selectinload(Negocio.politicas),
+            )
+        )
+        if negocio is None:
+            raise HTTPException(404, "Negocio no encontrado")
+        url_publica = request.app.state.url_publica
+        con_foto = [p for p in negocio.productos if p.imagenes]
+
+        def pedir(producto: Producto) -> str | None:
+            if not negocio.whatsapp:
+                return None
+            texto = f"Hola, me interesa «{producto.nombre}» del catálogo de {negocio.nombre}"
+            return enlace_whatsapp(negocio.whatsapp, texto)
+
+        return plantillas.TemplateResponse(
+            request,
+            "catalogo.html",
+            {
+                "negocio": negocio,
+                "grupos": publico.por_categoria(negocio.productos),
+                "politicas": [
+                    (ETIQUETAS_POLITICA.get(p.tipo, p.tipo), p.texto)
+                    for p in negocio.politicas
+                    if p.texto.strip()
+                ],
+                "pedir": pedir,
+                "whatsapp": enlace_whatsapp(
+                    negocio.whatsapp, f"Hola, vi el catálogo de {negocio.nombre}"
+                )
+                if negocio.whatsapp
+                else None,
+                "hoy": datetime.now(UTC).astimezone(HORA_LIMA).strftime("%d/%m/%Y"),
+                "url_publica": url_publica,
+                "imagen_portada": f"/medios/{con_foto[0].imagenes[0].ruta}" if con_foto else None,
+            },
+        )

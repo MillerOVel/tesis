@@ -10,6 +10,7 @@
     <p><span id="contador-productos">{{ negocio.productos|length }}</span> de {{ negocio.productos|length }} productos en tu catálogo</p>
   </div>
   <div class="acciones">
+    <a class="btn btn-fantasma" href="/catalogo/{{ negocio.slug }}" target="_blank" rel="noopener">{{ icono("externo") }} Ver catálogo web</a>
     <a class="btn btn-secundario" href="{{ base }}/productos/nuevo">{{ icono("lapiz") }} Agregar sin foto</a>
     <a class="btn btn-primario" href="{{ base }}/productos/desde-foto">{{ icono("chispas") }} Agregar desde fotos</a>
   </div>

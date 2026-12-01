@@ -1,7 +1,7 @@
 # Instrucciones del agente. El archivo de prompt se versiona; cambiarlo cambia la huella
 # de configuración registrada en cada respuesta.
 # Plantilla con variables: $negocio, $tono, $imagen, $productos, $politicas.
-prompt_sistema: prompts/sistema_v4.md
+prompt_sistema: prompts/sistema_v5.md
 # Tono por defecto si el dueño no configuró uno.
 tono_por_defecto: amable, cercano y respetuoso
 # Mensajes previos de la conversación que se envían al modelo.
@@ -24,3 +24,12 @@ derivacion:
   # Mensaje ya escrito al abrir el WhatsApp del negocio; corto para que el enlace lo sea (el
   # dueño ya tiene el resumen en el aviso).
   texto_whatsapp: "Hola, vengo del asistente de $negocio. Mi código es $codigo"
+
+# Fotos y catálogo web. El modelo marca «<<FOTOS P12 P7>>» con los productos que presenta y
+# «<<CATALOGO>>» cuando el cliente pide el catálogo; el motor quita las marcas, adjunta las fotos
+# (solo de productos recuperados para esa consulta que tienen foto) y agrega el enlace al
+# catálogo web (/catalogo/{negocio}). Plantilla con variables: $negocio y $enlace.
+catalogo:
+  fotos_habilitadas: true
+  max_fotos: 3
+  mensaje_catalogo: "Aquí puedes ver todo el catálogo de $negocio, con fotos y precios: $enlace"

@@ -87,12 +87,22 @@ class ConfigDerivacion(BaseModel):
     texto_whatsapp: str = ""
 
 
+class ConfigCatalogo(BaseModel):
+    """Fotos de los productos en las respuestas y enlace al catálogo web del negocio."""
+
+    fotos_habilitadas: bool = False
+    # Fotos por respuesta (las de los productos que el agente presenta).
+    max_fotos: int = Field(default=3, ge=0, le=10)
+    mensaje_catalogo: str = ""
+
+
 class ConfigAgente(BaseModel):
     prompt_sistema: str
     tono_por_defecto: str
     max_turnos_historial: int = Field(ge=0)
     mensajes_cliente_en_consulta: int = Field(ge=1)
     derivacion: ConfigDerivacion = Field(default_factory=ConfigDerivacion)
+    catalogo: ConfigCatalogo = Field(default_factory=ConfigCatalogo)
 
 
 class Configuracion(BaseModel):

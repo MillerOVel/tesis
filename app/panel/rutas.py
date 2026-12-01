@@ -400,6 +400,7 @@ def probar(request: Request, negocio: Negocio = Depends(obtener_negocio)):
         {
             "negocio": negocio,
             "url_chat": str(request.base_url).rstrip("/") + f"/chat/{negocio.slug}",
+            "url_catalogo": str(request.base_url).rstrip("/") + f"/catalogo/{negocio.slug}",
         },
     )
 
@@ -519,6 +520,14 @@ def ver_conversacion(
     avisos = sesion.scalars(
         select(Aviso).where(Aviso.conversacion_id == conversacion.id).order_by(Aviso.id)
     ).all()
+    # Productos cuyas fotos envió el asistente (pueden haberse borrado después).
+    ids = {i for m in mensajes for i in (m.productos_mostrados or [])}
+    productos = {
+        p.id: p
+        for p in sesion.scalars(
+            select(Producto).where(Producto.negocio_id == negocio.id, Producto.id.in_(ids))
+        )
+    }
     return plantillas.TemplateResponse(
         request,
         "conversacion.html",
@@ -527,6 +536,7 @@ def ver_conversacion(
             "conversacion": conversacion,
             "mensajes": mensajes,
             "lista_avisos": avisos,
+            "productos": productos,
             "canales": NOMBRES_CANAL,
         },
     )

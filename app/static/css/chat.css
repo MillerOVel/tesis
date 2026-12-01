@@ -26,6 +26,14 @@ html, body.cuerpo-chat { height: 100%; }
 .burbuja img { border-radius: 10px; max-width: 240px; max-height: 260px; object-fit: cover; margin: -3px -6px 6px; }
 .burbuja .hora { position: absolute; right: 10px; bottom: 4px; font-size: 0.66rem; opacity: 0.6; }
 .burbuja .texto { white-space: pre-wrap; }
+/* Fotos de los productos que presenta el asistente (enlazan al catálogo web). */
+.productos-chat { display: flex; gap: 8px; margin: 6px 0 0; padding: 0 0 4px; list-style: none; overflow-x: auto; max-width: 100%; scrollbar-width: thin; }
+.productos-chat li { flex: none; }
+.productos-chat a { display: flex; flex-direction: column; width: 132px; background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; color: inherit; text-decoration: none; box-shadow: var(--sombra-1); transition: border-color var(--transicion), transform var(--transicion); }
+.productos-chat a:hover { border-color: var(--primario); transform: translateY(-2px); }
+.productos-chat img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--superficie-3); display: block; }
+.productos-chat .nombre { padding: 6px 8px 0; font-size: 0.8rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.productos-chat .precio { padding: 2px 8px 8px; font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .metricas { margin-top: 4px; font-size: 0.7rem; color: var(--texto-3); font-variant-numeric: tabular-nums; padding-left: 4px; }
 .metricas.error { color: var(--peligro); }
 .mensaje.sistema { align-self: center; max-width: 90%; font-size: 0.8rem; color: var(--peligro); background: var(--peligro-suave); padding: 6px 12px; border-radius: var(--radio-pildora); text-align: center; }

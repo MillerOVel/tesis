@@ -1,0 +1,98 @@
+{% from "_macros.html" import icono, cabeza %}
+<!doctype html>
+<html lang="es">
+<head>
+  {{ cabeza("Catálogo de " ~ negocio.nombre ~ ": fotos, precios, tallas y colores disponibles") }}
+  <title>{{ negocio.nombre }} · Catálogo</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Catálogo de {{ negocio.nombre }}">
+  <meta property="og:description" content="Fotos, precios, tallas y colores disponibles.">
+  {% if url_publica %}
+  <meta property="og:url" content="{{ publico.enlace_catalogo(url_publica, negocio.slug) }}">
+  {% if imagen_portada %}<meta property="og:image" content="{{ url_publica.rstrip('/') }}{{ imagen_portada }}">{% endif %}
+  {% endif %}
+  <link rel="stylesheet" href="{{ estatico('css/catalogo.css') }}">
+</head>
+<body class="cuerpo-catalogo">
+  {% include "_iconos.html" %}
+  {% set total = negocio.productos|length %}
+  <header class="cat-cabecera">
+    <div class="cat-marco cat-barra">
+      <div class="cat-marca">
+        <span class="avatar" aria-hidden="true">{{ negocio.nombre|iniciales }}</span>
+        <div>
+          <h1>{{ negocio.nombre }}</h1>
+          <p>Catálogo · {{ total }} producto{{ "s" if total != 1 }} · precios en soles</p>
+        </div>
+      </div>
+      <div class="cat-acciones">
+        <a class="btn btn-primario" href="/chat/{{ negocio.slug }}">{{ icono("mensaje") }} Preguntar<span class="cat-largo"> al asistente</span></a>
+        {% if whatsapp %}<a class="btn btn-secundario" href="{{ whatsapp }}" target="_blank" rel="noopener">{{ icono("enviar") }} WhatsApp</a>{% endif %}
+        <button type="button" class="btn btn-fantasma" onclick="window.print()" title="Imprimir o guardar como PDF">{{ icono("subir") }} PDF</button>
+      </div>
+    </div>
+    {% if grupos|length > 1 %}
+    <nav class="cat-marco cat-indice" aria-label="Categorías">
+      {% for categoria, productos in grupos %}<a href="#c{{ loop.index }}">{{ categoria|capitalize }} <span>{{ productos|length }}</span></a>{% endfor %}
+    </nav>
+    {% endif %}
+  </header>
+
+  <main class="cat-marco">
+    {% for categoria, productos in grupos %}
+    <section class="cat-seccion" id="c{{ loop.index }}" aria-labelledby="t{{ loop.index }}">
+      <h2 id="t{{ loop.index }}">{{ categoria|capitalize }}</h2>
+      <ul class="cat-rejilla">
+        {% for p in productos %}
+        {% set agotado = publico.agotado(p) %}
+        {% set tallas = publico.disponibles(p, "talla") %}
+        {% set colores = publico.disponibles(p, "color") %}
+        <li class="cat-producto{% if agotado %} agotado{% endif %}" id="p{{ p.id }}">
+          <div class="producto-foto">
+            {% if p.imagenes %}<img src="/medios/{{ p.imagenes[0].ruta }}" alt="{{ p.nombre }}" loading="lazy">
+            {% else %}<div class="sin-foto"><div>{{ icono("imagen", "icono-lg") }}Sin foto</div></div>{% endif %}
+            {% if agotado %}<span class="insignia insignia-peligro">Agotado</span>{% endif %}
+          </div>
+          <div class="cat-datos">
+            <h3>{{ p.nombre }}</h3>
+            <p class="cat-precio">{{ publico.texto_precio(p) }}</p>
+            {% if p.descripcion %}<p class="cat-descripcion">{{ p.descripcion }}</p>{% endif %}
+            {% for titulo, opciones in (("Tallas", tallas), ("Colores", colores)) if opciones %}
+            <div class="cat-opciones">
+              <span>{{ titulo }}</span>
+              <ul>
+                {% for valor, hay in opciones %}<li{% if not hay %} class="sin-stock" title="Agotado"{% endif %}>{{ valor }}{% if not hay %}<span class="sr-only"> (agotado)</span>{% endif %}</li>{% endfor %}
+              </ul>
+            </div>
+            {% endfor %}
+            {% if not p.variantes %}<p class="cat-nota">Consulta la disponibilidad.</p>{% endif %}
+            {% set enlace = pedir(p) %}
+            {% if enlace and not agotado %}<a class="btn btn-sm btn-secundario cat-pedir" href="{{ enlace }}" target="_blank" rel="noopener">{{ icono("enviar", "icono-sm") }} Pedir<span class="cat-largo"> por WhatsApp</span></a>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% else %}
+    <div class="vacio">
+      <span class="burbuja-icono">{{ icono("paquete", "icono-lg") }}</span>
+      <h3>Este catálogo aún no tiene productos</h3>
+      <p>Pregúntale al asistente por lo que buscas.</p>
+    </div>
+    {% endfor %}
+
+    {% if politicas %}
+    <section class="cat-seccion cat-politicas" aria-labelledby="t-politicas">
+      <h2 id="t-politicas">Cómo comprar</h2>
+      <dl>
+        {% for titulo, texto in politicas %}<div><dt>{{ titulo }}</dt><dd>{{ texto }}</dd></div>{% endfor %}
+      </dl>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer class="cat-marco cat-pie">
+    Precios y existencias al {{ hoy }}. Catálogo generado a partir de los productos de {{ negocio.nombre }}.
+  </footer>
+</body>
+</html>

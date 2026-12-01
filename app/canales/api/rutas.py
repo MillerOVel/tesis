@@ -3,6 +3,8 @@
 Igual que el chat web, es pública: atiende a los clientes del negocio en el entorno controlado.
 """
 
+from dataclasses import asdict
+
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from sqlalchemy import select
 
@@ -87,4 +89,6 @@ def enviar_mensaje(
         "tokens_entrada": registro.tokens_entrada,
         "tokens_salida": registro.tokens_salida,
         "costo_pen": registro.costo_pen,
+        # Fotos que el canal envía después del texto: nombre, precio, ruta y enlace.
+        "productos": [asdict(p) for p in resultado.productos],
     }

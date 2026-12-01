@@ -21,6 +21,10 @@ de ventas personalizados con capacidades multimodales para microemprendimientos 
   marca su respuesta (prompt `sistema_v4.md`), el cliente recibe el WhatsApp del negocio con su
   código del pedido ya escrito, y el dueño recibe un aviso con el resumen (sección "Avisos" del
   panel y, si lo conecta, su Telegram). Configuración en `derivacion` de `config/agente.yaml`.
+- Fotos y catálogo web: el agente marca los productos que presenta (prompt `sistema_v5.md`) y el
+  cliente recibe sus fotos (tarjetas en el chat web, álbum en Telegram); si pide el catálogo,
+  recibe el enlace a `/catalogo/{slug}`, que se genera con los productos del panel y se puede
+  guardar como PDF. Configuración en `catalogo` de `config/agente.yaml`.
 
 ## Interfaz
 
@@ -29,6 +33,7 @@ de ventas personalizados con capacidades multimodales para microemprendimientos 
   responsivo, con modo oscuro. Estilos en `app/static/css/vende.css` (tokens de diseño en
   `:root`), comportamiento en `app/static/js/panel.js`.
 - **Chat del cliente** (`/chat/{slug}`): `app/static/css/chat.css` y `app/static/js/chat.js`.
+- **Catálogo web** (`/catalogo/{slug}`, público): `app/static/css/catalogo.css`.
   Con `?metricas=1` (vista previa del panel) muestra tiempo, tokens y costo de cada respuesta.
 
 ## Ejecutar con Docker (recomendado)
@@ -50,6 +55,7 @@ docker compose exec app python -m scripts.cargar_demo
   `.env`; sin esa variable, `cargar_demo` no crea la cuenta). Cada negocio nuevo se registra
   en <http://localhost:8000/panel/registro>.
 - Chat: <http://localhost:8000/chat/moda-demo> (público: es el canal del cliente)
+- Catálogo web: <http://localhost:8000/catalogo/moda-demo> (público)
 
 ### Bot de Telegram
 
@@ -65,7 +71,9 @@ el servidor (los dos se quitan los mensajes). Para trabajar en local sin bot:
 El mismo bot envía los avisos al dueño. En el panel, "Avisos → Conectar mi Telegram" genera un
 enlace de un solo uso (vence en 30 minutos) que registra el chat del dueño. Los enlaces de los
 avisos apuntan a `VENDE_URL_PUBLICA`. Para comprobar con el modelo real que la derivación se
-marca solo cuando corresponde: `docker compose exec app python -m scripts.probar_derivacion`.
+marca solo cuando corresponde: `docker compose exec app python -m scripts.probar_derivacion`;
+para las marcas de fotos y de catálogo: `docker compose exec app python -m
+scripts.probar_fotos_respuestas`.
 
 Ver las métricas registradas:
 

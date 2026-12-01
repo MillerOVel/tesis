@@ -1,0 +1,67 @@
+/* Catálogo web público del negocio (/catalogo/{slug}). Usa los tokens de vende.css. */
+.cuerpo-catalogo { background: var(--fondo); min-height: 100vh; }
+.cat-marco { max-width: 1120px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+
+.cat-cabecera { position: sticky; top: 0; z-index: 3; background: color-mix(in srgb, var(--superficie) 92%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--borde); }
+.cat-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+.cat-marca { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.cat-marca h1 { font-size: 1.15rem; font-weight: 700; line-height: 1.25; }
+.cat-marca p { color: var(--texto-3); font-size: 0.82rem; }
+.cat-marca .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; color: #fff; font-weight: 700; background: linear-gradient(135deg, #6366f1, #7c3aed); }
+.cat-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.cat-indice { display: flex; gap: 8px; overflow-x: auto; padding-top: 2px; padding-bottom: 12px; scrollbar-width: none; }
+.cat-indice::-webkit-scrollbar { display: none; }
+.cat-indice a { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--radio-pildora); border: 1px solid var(--borde-fuerte); background: var(--superficie); color: var(--texto); font-size: 0.85rem; font-weight: 500; text-decoration: none; text-transform: capitalize; }
+.cat-indice a:hover { background: var(--primario-suave); border-color: color-mix(in srgb, var(--primario) 35%, var(--borde)); }
+.cat-indice span { color: var(--texto-3); font-variant-numeric: tabular-nums; }
+
+.cat-seccion { padding-top: 28px; scroll-margin-top: 130px; }
+.cat-seccion h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; }
+.cat-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.cat-producto { display: flex; flex-direction: column; overflow: hidden; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-grande); box-shadow: var(--sombra-1); scroll-margin-top: 140px; }
+.cat-producto:target { border-color: var(--primario); box-shadow: var(--anillo); }
+.cat-producto.agotado .producto-foto img { filter: grayscale(0.7); opacity: 0.75; }
+.cat-producto .producto-foto { aspect-ratio: 1 / 1; }
+.cat-datos { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.cat-datos h3 { font-size: 0.98rem; font-weight: 600; line-height: 1.35; }
+.cat-precio { font-weight: 700; font-size: 1.08rem; font-variant-numeric: tabular-nums; color: var(--primario-texto); }
+.cat-descripcion { color: var(--texto-2); font-size: 0.86rem; line-height: 1.45; }
+.cat-nota { color: var(--texto-3); font-size: 0.82rem; }
+.cat-opciones { display: flex; align-items: baseline; gap: 8px; font-size: 0.8rem; }
+.cat-opciones > span { color: var(--texto-3); flex: none; min-width: 52px; }
+.cat-opciones ul { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.cat-opciones li { padding: 1px 8px; border-radius: var(--radio-pildora); border: 1px solid var(--borde-fuerte); text-transform: capitalize; }
+.cat-opciones li.sin-stock { color: var(--texto-3); text-decoration: line-through; border-style: dashed; }
+.cat-pedir { margin-top: auto; align-self: flex-start; }
+
+.cat-politicas dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0; }
+.cat-politicas dl > div { padding: 14px 16px; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); }
+.cat-politicas dt { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+.cat-politicas dd { margin: 0; color: var(--texto-2); font-size: 0.86rem; line-height: 1.45; }
+
+.cat-pie { padding-top: 28px; padding-bottom: 32px; color: var(--texto-3); font-size: 0.8rem; text-align: center; }
+
+@media (max-width: 640px) {
+  .cat-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cat-datos { padding: 10px 12px 12px; gap: 6px; }
+  .cat-datos h3 { font-size: 0.88rem; }
+  .cat-descripcion { display: none; }
+  .cat-opciones { flex-direction: column; gap: 4px; }
+  .cat-acciones { width: 100%; }
+  .cat-acciones .btn-primario { flex: 1; }
+  .cat-largo { display: none; }
+  .cat-pedir { align-self: stretch; }
+  .cat-seccion, .cat-producto { scroll-margin-top: 190px; }
+}
+
+/* Impresión o «Guardar como PDF»: sin botones ni cabecera fija, tres columnas. */
+@media print {
+  .cuerpo-catalogo { background: #fff; }
+  .cat-cabecera { position: static; backdrop-filter: none; border: 0; }
+  .cat-acciones, .cat-indice, .cat-pedir { display: none !important; }
+  .cat-rejilla { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cat-producto { break-inside: avoid; box-shadow: none; }
+  .cat-seccion { break-before: auto; padding-top: 16px; }
+  .cat-descripcion { display: block; }
+}

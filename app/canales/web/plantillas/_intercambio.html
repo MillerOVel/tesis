@@ -4,6 +4,16 @@
 {% set r = resultado.registro %}
 <div class="mensaje agente">
   <div class="burbuja">{{ resultado.texto|formato_chat }}<span class="hora">{{ hora }}</span></div>
+  {% if resultado.productos %}
+  <ul class="productos-chat" aria-label="Fotos de los productos">
+    {% for p in resultado.productos %}
+    <li><a href="{{ p.enlace }}" target="_blank" rel="noopener" title="Ver en el catálogo">
+      <img src="{{ p.foto }}" alt="{{ p.nombre }}">
+      <span class="nombre">{{ p.nombre }}</span><span class="precio">{{ p.precio }}</span>
+    </a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
   {% if metricas %}
   <div class="metricas{% if r.resultado == 'error' %} error{% endif %}">
     {{ "%.2f"|format(r.t_total_ms / 1000) }} s{% if r.t_imagen_ms is not none %} (imagen {{ "%.2f"|format(r.t_imagen_ms / 1000) }} s){% endif %} ·
