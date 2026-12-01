@@ -101,6 +101,11 @@
     \fill[#1] (-0.15,-0.12) -- (-0.2,-0.24) -- (-0.04,-0.12) -- cycle;
     \foreach \x in {-0.1,0,0.1} \fill[white] (\x,0.04) circle (0.025);}},
   pics/burbuja/.default=tinta,
+  pics/campana/.style={code={
+    \fill[#1] (-0.2,-0.1) -- (-0.15,-0.04) -- (-0.15,0.08) arc (180:0:0.15) -- (0.15,-0.04) -- (0.2,-0.1) -- cycle;
+    \fill[#1] (0,-0.15) circle (0.05);
+    \fill[#1] (0,0.25) circle (0.035);}},
+  pics/campana/.default=tinta,
   pics/etiqueta/.style={code={
     \fill[#1, rounded corners=1pt] (-0.24,-0.13) -- (0.12,-0.13) -- (0.25,0) -- (0.12,0.13) -- (-0.24,0.13) -- cycle;
     \fill[white] (0.11,0) circle (0.035);}},
@@ -483,7 +488,7 @@ Este trabajo se circunscribe al diseño y la validación de una plataforma para 
 
 \subsubsection{Delimitación temática}
 
-El estudio se centra en automatizar la atención al cliente durante la etapa de preventa, esto es, resolver consultas sobre disponibilidad, características y precios de los productos, así como recomendar artículos a partir de texto e imágenes. Quedan fuera del alcance la gestión de pagos en línea, la logística de despacho, los procesos de posventa y la integración con sistemas de facturación electrónica, aspectos que podrán abordarse en investigaciones posteriores. El trabajo abarca el diseño completo de la solución, su implementación en un producto mínimo viable y su evaluación, y produce dos entregables:
+El estudio se centra en automatizar la atención al cliente durante la etapa de preventa, esto es, resolver consultas sobre disponibilidad, características y precios de los productos, así como recomendar artículos a partir de texto e imágenes. Quedan fuera del alcance la gestión de pagos en línea, la logística de despacho, los procesos de posventa y la integración con sistemas de facturación electrónica, aspectos que podrán abordarse en investigaciones posteriores. Tampoco se automatiza el cierre de la venta: cuando el cliente decide comprar, el agente deriva la conversación al dueño del negocio, que concreta el pedido por sus canales habituales. El trabajo abarca el diseño completo de la solución, su implementación en un producto mínimo viable y su evaluación, y produce dos entregables:
 
 \begin{itemize}[leftmargin=1.2cm,itemsep=6pt]
   \item La plataforma, especificada a nivel de arquitectura: sus componentes, las interfaces entre ellos y el modelo de despliegue. Es el artefacto tecnológico del estudio, y sobre su arquitectura se evalúan los escenarios de calidad y el juicio de expertos.
@@ -1919,7 +1924,7 @@ Cada fase se dio por terminada cuando su producto estuvo completo y documentado.
 \endhead
 \hline
 \endfoot
-1. Análisis del problema y levantamiento de requisitos & Proceso actual de atención caracterizado; corpus M2 codificado y particionado; requisitos funcionales y de calidad & Perfil de M1 y temas de las entrevistas (Tablas~\ref{tab:entrevistados} y~\ref{tab:temas}); composición del corpus (Tabla~\ref{tab:corpus}); requisitos RF01 a RF08 y RC01 a RC07 (Tablas~\ref{tab:requisitos} y~\ref{tab:escenarios}) & Sección~\ref{sec:requisitos}; Anexos A y B \\
+1. Análisis del problema y levantamiento de requisitos & Proceso actual de atención caracterizado; corpus M2 codificado y particionado; requisitos funcionales y de calidad & Perfil de M1 y temas de las entrevistas (Tablas~\ref{tab:entrevistados} y~\ref{tab:temas}); composición del corpus (Tabla~\ref{tab:corpus}); requisitos RF01 a RF09 y RC01 a RC07 (Tablas~\ref{tab:requisitos} y~\ref{tab:escenarios}) & Sección~\ref{sec:requisitos}; Anexos A y B \\
 2. Diseño de la arquitectura general (OE1) & Vista de capas, pila tecnológica, interfaces entre componentes, modelo de datos, configuración versionada y motor conversacional & Figuras~\ref{fig:arquitectura}, \ref{fig:clases}, \ref{fig:datos} y~\ref{fig:secuencia}; Tablas~\ref{tab:capas}, \ref{tab:stack}, \ref{tab:diccionario} y~\ref{tab:parametros} & Sección~\ref{sec:arquitectura}; Anexo H \\
 3. Diseño del módulo de personalización (OE2) & Modelo de configuración del negocio, prototipo navegable y panel de configuración del PMV & Parámetros configurables (Tabla~\ref{tab:configuracion}); bocetos, prototipo y pantallas del PMV (Figuras~\ref{fig:bocetos}, \ref{fig:prototipo} y~\ref{fig:panel}) & Sección~\ref{sec:personalizacion} \\
 4. Diseño del componente multimodal (OE3) & Rutas de análisis de la fotografía y estrategia de fusión de rankings & Figuras~\ref{fig:multimodal} y~\ref{fig:rrf}; esquema de la descripción y ejemplo de la fusión RRF (Tablas~\ref{tab:esquema} y~\ref{tab:rrf}) & Sección~\ref{sec:multimodal}; Anexo H \\
@@ -2127,6 +2132,7 @@ RF05 & El agente responde consultas de disponibilidad, características, precio 
 RF06 & El agente interpreta la imagen que envía el cliente y ofrece los productos del catálogo más parecidos. & Componente multimodal & D3.2, D3.3 \\
 RF07 & El agente atiende por un chat web y por un bot de Telegram, y mantiene el contexto de cada conversación. & Canales & D1.1 \\
 RF08 & La plataforma registra, por cada respuesta, el tiempo total y el de cada etapa, los tokens consumidos, el costo estimado y la versión de la configuración empleada. & Motor conversacional & D1.3, D1.5 \\
+RF09 & Cuando el cliente decide comprar, pide hablar con una persona o consulta un dato que el agente no tiene, el agente deriva la conversación al dueño: le indica al cliente cómo contactar al negocio y avisa al dueño con un resumen y el acceso a la conversación. & Motor conversacional, avisos al dueño y canales & -- \\
 \hline
 RC01 & Eficiencia temporal: el tiempo medio de respuesta no supera los 10 segundos. & Arquitectura & D1.3 \\
 RC02 & Capacidad: la plataforma atiende al menos la demanda pico de conversaciones simultáneas del negocio. & Arquitectura & D1.4 \\
@@ -2136,7 +2142,7 @@ RC05 & Usabilidad: el panel de configuración alcanza un puntaje SUS de al menos
 RC06 & Reproducibilidad: la versión del modelo, la temperatura, las instrucciones y los parámetros de recuperación se fijan en archivos versionados y cada respuesta registra la configuración que la produjo. & Motor conversacional & D3.1 a D3.3 \\
 RC07 & Protección de datos: cada negocio accede solo a su información, el corpus se anonimiza y los canales no conservan la identidad del cliente. & Arquitectura & D4.2 \\
 \end{longtable}
-\notatab{RF = requisito funcional; RC = requisito de calidad. Los indicadores se definen en la Tabla~\ref{tab:operacionalizacion}. RC06 responde a la variabilidad de las respuestas de los modelos de lenguaje aun con temperatura cero (Ouyang et al., 2025), y RC07, a la Ley N.º~29733 (Congreso de la República del Perú, 2011) y al requisito de proteger los datos de cada negocio en servicios compartidos (Xie et al., 2026).}{Elaboración propia.}
+\notatab{RF = requisito funcional; RC = requisito de calidad. Los indicadores se definen en la Tabla~\ref{tab:operacionalizacion}; RF09 no tiene un indicador propio y se verifica con los casos de prueba de la sección~\ref{sec:verificacion}. RC06 responde a la variabilidad de las respuestas de los modelos de lenguaje aun con temperatura cero (Ouyang et al., 2025), y RC07, a la Ley N.º~29733 (Congreso de la República del Perú, 2011) y al requisito de proteger los datos de cada negocio en servicios compartidos (Xie et al., 2026).}{Elaboración propia.}
 
 Para la evaluación del artefacto, los requisitos de calidad se expresan como escenarios de calidad, siguiendo el método ATAM (Kazman et al., 2000). Cada escenario describe la fuente y el estímulo que recibe el sistema, el entorno en que ocurre, el artefacto afectado, la respuesta esperada y la medida con que se comprueba, que coincide con un indicador del artefacto. La Tabla~\ref{tab:escenarios} presenta los siete escenarios con una prioridad inicial, expresada como el par (importancia, dificultad), con los niveles alto (A), medio (M) y bajo (B). El árbol de utilidad definitivo, con la prioridad acordada, y la verificación de cada escenario forman parte de la evaluación del artefacto (indicadores D4.2 y D4.3).
 
@@ -2189,7 +2195,7 @@ RC07 Protección de datos & Un usuario de un negocio intenta acceder a los datos
 
 La plataforma se diseñó como un monolito modular: una sola aplicación, desplegada en un único servidor, organizada en módulos con responsabilidades separadas que se comunican mediante interfaces explícitas. Esta forma permite operar la plataforma con los recursos de un servidor modesto, sin la infraestructura que exigiría distribuir los componentes en servicios independientes, y conserva a la vez la separación que requiere el requisito de modificabilidad (RC04). Las dependencias hacia servicios externos o reemplazables, es decir, el proveedor del modelo de lenguaje y los modelos de representación de textos e imágenes, se declaran como interfaces y se resuelven con adaptadores intercambiables, de modo que la lógica del agente no depende de ninguna implementación concreta.
 
-La división en módulos sigue los dos marcos que sustentan los componentes del artefacto. Del sistema de recomendación conversacional se toman sus tres componentes desacoplados (Gao et al., 2021): los canales cumplen el papel de la interfaz con el usuario; el motor conversacional, el de la estrategia conversacional; y la recuperación sobre el catálogo, junto con el componente multimodal, el del motor de recomendación. Del enfoque RAG se toma la secuencia de recuperación, aumento del contexto y generación (Gao et al., 2023), que el motor conversacional ejecuta en cada respuesta. A estos módulos se suman el panel de configuración, por el que el negocio aporta el conocimiento que el motor recupera; las cuentas y sesiones, que aíslan la información de cada negocio; y el registro de métricas.
+La división en módulos sigue los dos marcos que sustentan los componentes del artefacto. Del sistema de recomendación conversacional se toman sus tres componentes desacoplados (Gao et al., 2021): los canales cumplen el papel de la interfaz con el usuario; el motor conversacional, el de la estrategia conversacional; y la recuperación sobre el catálogo, junto con el componente multimodal, el del motor de recomendación. Del enfoque RAG se toma la secuencia de recuperación, aumento del contexto y generación (Gao et al., 2023), que el motor conversacional ejecuta en cada respuesta. A estos módulos se suman el panel de configuración, por el que el negocio aporta el conocimiento que el motor recupera; los avisos al dueño, que le entregan las conversaciones en las que el cliente decide comprar o necesita a una persona; las cuentas y sesiones, que aíslan la información de cada negocio; y el registro de métricas.
 
 La Figura~\ref{fig:arquitectura} organiza estos módulos en cinco capas. Cada capa usa solo los servicios de la capa inmediatamente inferior, y el rótulo entre capas indica el mecanismo de comunicación: los usuarios llegan por HTTPS o por Telegram; los canales invocan a los servicios mediante rutas HTTP de FastAPI; los servicios usan los componentes de inteligencia artificial a través de interfaces de Python; y todos los componentes persisten su información en la base de datos o en archivos. La Tabla~\ref{tab:capas} resume la responsabilidad y la tecnología de cada capa, y la sección en la que se detallan sus componentes.
 
@@ -2236,14 +2242,20 @@ La Figura~\ref{fig:arquitectura} organiza estos módulos en cinco capas. Cada ca
 \pic at (\cC+0.95,12.88+0.52) {navegador};
 % 2. Canales
 \ficha{\cA}{9.93}{navegador}{Chat web}{HTML + HTMX}
-\ficha{\cB}{9.93}{avion}{Bot de Telegram}{sondeo de la API de bots}
+\ficha{\cB}{9.93}{avion}{Bot de Telegram}{clientes y avisos al dueño}
 \ficha{\cC}{9.93}{api}{API de mensajes}{HTTP · JSON (bot y pruebas)}
 \ficha{\cD}{9.93}{panel}{Panel sin código}{plantillas Jinja2 + HTMX}
-% 3. Servicios
-\ficha{\cA}{6.98}{burbuja}{Motor conversacional}{RAG e historial}
-\ficha{\cB}{6.98}{etiqueta}{Catálogo e indexador}{productos, fotos y políticas}
-\ficha{\cC}{6.98}{candado}{Cuentas y sesiones}{scrypt, sesiones y CSRF}
-\ficha{\cD}{6.98}{barras}{Registro de métricas}{tiempos, tokens, costo y huella}
+% 3. Servicios (cinco fichas más angostas)
+\newcommand{\fichac}[5]{%
+  \node[ficha, minimum width=24mm] at (#1,#2) {};
+  \pic at (#1,#2+0.52) {#3};
+  \node[texto, text width=23mm] at (#1,#2+0.14) {{\bfseries #4}\\[1pt]{\tiny\color{black!60}#5}};
+}
+\fichac{1.5}{6.98}{burbuja}{Motor conversacional}{RAG y derivación}
+\fichac{4.19}{6.98}{campana}{Avisos al dueño}{compras y consultas}
+\fichac{6.89}{6.98}{etiqueta}{Catálogo e indexador}{productos y fotos}
+\fichac{9.59}{6.98}{candado}{Cuentas y sesiones}{scrypt y CSRF}
+\fichac{12.28}{6.98}{barras}{Registro de métricas}{tiempos, costo y huella}
 % 4. Inteligencia artificial
 \ficha{\cA}{4.03}{ojo}{Componente multimodal}{dos rutas y fusión RRF}
 \ficha{\cB}{4.03}{red}{Representación de textos}{multilingual-E5 · 768 dim.}
@@ -2286,7 +2298,7 @@ La Figura~\ref{fig:arquitectura} organiza estos módulos en cinco capas. Cada ca
 \endfoot
 1. Usuarios & Cliente; microemprendedor & Originar las consultas de preventa, con texto o fotografías, y la configuración del negocio & Teléfono o navegador web & Sección \ref{sec:requisitos} \\
 2. Canales y presentación & Chat web; bot de Telegram; API de mensajes; panel sin código & Recibir los mensajes y fotografías del cliente, entregarlos a los servicios y devolver la respuesta; ofrecer al dueño la configuración del agente sin escribir código & HTML, Jinja2 y HTMX; API de bots de Telegram; HTTP con JSON & Secciones \ref{subsec:panel} y~\ref{subsec:canales} \\
-3. Servicios de la aplicación & Motor conversacional; catálogo e indexador; cuentas y sesiones; registro de métricas & Ejecutar la recuperación, el aumento del contexto y la generación de cada respuesta; mantener el catálogo y su índice; aislar la información de cada negocio; registrar tiempos, tokens y costo & FastAPI; scrypt y testigos CSRF & Secciones \ref{subsec:motor} y~\ref{sec:personalizacion} \\
+3. Servicios de la aplicación & Motor conversacional; avisos al dueño; catálogo e indexador; cuentas y sesiones; registro de métricas & Ejecutar la recuperación, el aumento del contexto y la generación de cada respuesta; derivar al dueño las ventas y las consultas que el agente no resuelve; mantener el catálogo y su índice; aislar la información de cada negocio; registrar tiempos, tokens y costo & FastAPI; scrypt y testigos CSRF & Secciones \ref{subsec:motor} y~\ref{sec:personalizacion} \\
 4. Inteligencia artificial & Componente multimodal; representación de textos; representación de imágenes; proveedor de modelos & Interpretar la fotografía del cliente y fusionar sus rutas de búsqueda; convertir textos e imágenes en vectores; generar las respuestas y analizar las imágenes & multilingual-E5; CLIP ViT-B/32; API de Gemini u OpenAI & Secciones \ref{subsec:componentes} y~\ref{sec:multimodal} \\
 5. Datos & Base de datos; archivos de medios; configuración versionada & Guardar el catálogo, los vectores, las conversaciones y las métricas; conservar las fotografías; fijar modelo, temperatura, instrucciones y parámetros & PostgreSQL con pgvector; archivos YAML con huella SHA-256 & Secciones \ref{subsec:datos} y~\ref{subsec:configuracion} \\
 \end{longtable}
@@ -2447,7 +2459,7 @@ Cada componente que puede reemplazarse se define como una interfaz de Python, es
 \coordinate (fondo) at ($(e5.south)+(0,-0.35)$);
 \draw[usa] (indexador.south) -- (indexador.south |- fondo) -- (carril |- fondo) |- (codimagen.west);
 \end{tikzpicture}
-\notafig{Notación del diagrama de clases: la línea discontinua con triángulo indica que la clase implementa la interfaz; la flecha discontinua, que la usa; y la flecha continua, que la invoca. Los nombres corresponden a las clases del código fuente. Las implementaciones ``falsas'' responden de forma determinista, sin red ni modelos, y son las que usan las pruebas automatizadas.}{Elaboración propia.}
+\notafig{Notación del diagrama de clases: la línea discontinua con triángulo indica que la clase implementa la interfaz; la flecha discontinua, que la usa; y la flecha continua, que la invoca. Los nombres corresponden a las clases del código fuente. Las implementaciones ``falsas'' responden de forma determinista, sin red ni modelos, y son las que usan las pruebas automatizadas. El canal de avisos al dueño (interfaz \textit{Notificador}, sección~\ref{subsec:derivacion}) sigue el mismo patrón y se omite para no recargar la figura.}{Elaboración propia.}
 \end{figure}
 
 Las implementaciones se eligen en un único punto, la función que crea la aplicación, según los archivos de configuración: el proveedor de modelos se instancia a partir del nombre configurado, y los codificadores, a partir del nombre del modelo de representación. Esta función, que actúa como raíz de composición, entrega cada implementación a los componentes que la usan, de modo que ningún componente crea sus propias dependencias. Así, cambiar de Gemini a un modelo de OpenAI requiere modificar el proveedor y el modelo en la configuración, y sustituir el modelo de representación de textos requiere, además, reconstruir el índice vectorial. Las mismas interfaces permiten que las pruebas automatizadas reemplacen el proveedor y los codificadores por implementaciones falsas, sin consumir la API del proveedor ni descargar los modelos.
@@ -2455,11 +2467,11 @@ Las implementaciones se eligen en un único punto, la función que crea la aplic
 \subsection{Modelo de datos}
 \label{subsec:datos}
 
-La Figura~\ref{fig:datos} presenta el modelo de datos de la plataforma, organizado en cuatro grupos: las cuentas de acceso, el catálogo del negocio, el índice vectorial y las conversaciones con su registro de métricas. El negocio es la entidad raíz: cada tabla del catálogo, del índice y de las conversaciones lo referencia, directa o indirectamente, lo que permite filtrar cualquier consulta por negocio.
+La Figura~\ref{fig:datos} presenta el modelo de datos de la plataforma, organizado en cuatro grupos: las cuentas de acceso, el catálogo del negocio, el índice vectorial y las conversaciones con sus avisos al dueño y su registro de métricas. El negocio es la entidad raíz: cada tabla del catálogo, del índice y de las conversaciones lo referencia, directa o indirectamente, lo que permite filtrar cualquier consulta por negocio.
 
 Tres decisiones del modelo responden directamente a los requisitos. Primero, el stock se registra en la variante y no en el producto, porque el cliente pregunta por una talla y un color concretos (RF02). Segundo, la tabla \textit{fragmento\_indexado} guarda, para cada producto, política o fotografía, el texto que se representó, el nombre del modelo que lo representó y el vector resultante; la columna del modelo permite que coexistan en la base las representaciones de dos modelos, por ejemplo durante una comparación, y cada búsqueda filtra por el modelo vigente. Tercero, la tabla \textit{registro\_respuesta} guarda una fila por cada respuesta del agente, con los tiempos de cada etapa, los tokens, el costo, el modelo y su versión, la estrategia de visión, los productos recuperados con su puntaje y la huella de la configuración, que son los datos de los que se calculan los indicadores D1.3, D1.5 y D3 (RF08).
 
-El esquema se crea y se modifica mediante migraciones versionadas: el PMV acumula cinco, una por cada ampliación del modelo (esquema inicial, catálogo e índice, visión, cuentas y conversaciones de canales externos). La aplicación aplica las migraciones pendientes al arrancar, y la integración continua comprueba que el esquema que generan coincide con el que declara el código. El tipo de la columna del vector se adapta a la base de datos: en PostgreSQL usa el tipo \textit{vector} de pgvector y, en las pruebas locales sobre SQLite, se almacena como JSON.
+El esquema se crea y se modifica mediante migraciones versionadas: el PMV acumula seis, una por cada ampliación del modelo (esquema inicial, catálogo e índice, visión, cuentas, conversaciones de canales externos y derivación al dueño). La aplicación aplica las migraciones pendientes al arrancar, y la integración continua comprueba que el esquema que generan coincide con el que declara el código. El tipo de la columna del vector se adapta a la base de datos: en PostgreSQL usa el tipo \textit{vector} de pgvector y, en las pruebas locales sobre SQLite, se almacena como JSON.
 
 \newgeometry{left=1.5cm,right=1.5cm,top=2.5cm,bottom=2.5cm,footskip=0.8cm}
 \begin{landscape}
@@ -2468,7 +2480,7 @@ El esquema se crea y se modifica mediante migraciones versionadas: el PMV acumul
 \caption{Modelo entidad-relación de la plataforma}
 \label{fig:datos}
 \begin{tikzpicture}[
-  scale=1.45, transform shape,
+  scale=1.41, transform shape,
   font=\sffamily\tiny,
   tabla/.style={rectangle split, rectangle split parts=2, draw=black!50, rounded corners=2pt,
                 text width=29mm, align=left, inner sep=2pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}, line width=0.5pt, anchor=north,
@@ -2485,16 +2497,17 @@ El esquema se crea y se modifica mediante migraciones versionadas: el PMV acumul
 \entidad{sesion}{sesion\_panel}{1.65}{-2.75}{capaaplicacion}{\pk token\_hash (SHA-256)\\ \fk usuario\_id\\ csrf\\ creada\_en, expira\_en}
 \entidad{fragmento}{fragmento\_indexado}{1.65}{-5.5}{capaia}{\pk id\\ \fk negocio\_id\\ tipo (producto, política o imagen)\\ ref\_id\\ modelo\\ texto\\ vector (pgvector)\\ actualizado\_en}
 % Columna 2: negocio y políticas
-\entidad{negocio}{negocio}{5.2}{0}{capausuarios}{\pk id\\ slug (único)\\ nombre\\ tono\\ creado\_en}
-\entidad{politica}{politica}{5.2}{-2.75}{capadatos}{\pk id\\ \fk negocio\_id\\ tipo (envío, horario, pago, cambios u otro)\\ texto}
+\entidad{negocio}{negocio}{5.2}{0}{capausuarios}{\pk id\\ slug (único)\\ nombre\\ tono\\ whatsapp\\ telegram\_dueno\\ vinculo\_hash, vinculo\_expira\\ creado\_en}
+\entidad{politica}{politica}{5.2}{-3.35}{capadatos}{\pk id\\ \fk negocio\_id\\ tipo (envío, horario, pago, cambios u otro)\\ texto}
 % Columna 3: catálogo
 \entidad{producto}{producto}{8.75}{0}{capadatos}{\pk id\\ \fk negocio\_id\\ nombre, categoria\\ descripcion\\ precio\\ atributos (JSON)\\ actualizado\_en}
 \entidad{variante}{variante}{8.75}{-3.05}{capadatos}{\pk id\\ \fk producto\_id\\ talla, color\\ stock\\ precio (opcional)}
 \entidad{imagen}{imagen\_producto}{8.75}{-5.5}{capadatos}{\pk id\\ \fk producto\_id\\ ruta\\ tipo\_mime\\ creado\_en}
 % Columna 4: conversaciones y métricas
 \entidad{conversacion}{conversacion}{12.3}{0}{capacanales}{\pk id (UUID)\\ \fk negocio\_id\\ canal\\ ref\_externa (HMAC)\\ creada\_en}
+\entidad{aviso}{aviso}{15.9}{0}{capacanales}{\pk id\\ \fk negocio\_id\\ \fk conversacion\_id\\ motivo (compra o consulta)\\ resumen, codigo\\ canal, estado\\ creado\_en, actualizado\_en\\ enviado\_en, detalle\_envio}
 \entidad{mensaje}{mensaje}{12.3}{-2.4}{capacanales}{\pk id\\ \fk conversacion\_id\\ rol (cliente o agente)\\ texto\\ tiene\_imagen, imagen\_ruta\\ creado\_en}
-\node[tabla=capacanales, text width=62mm] (registro) at (13.85,-5.0) {\textbf{\scriptsize registro\_respuesta}\nodepart{two}\setstretch{1.0}\renewcommand{\arraystretch}{1.0}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{27mm}>{\raggedright\arraybackslash}p{30mm}@{}}\pk id & tokens\_salida\_vision\\ \fk conversacion\_id & costo\_usd, costo\_pen\\ \fk negocio\_id & pen\_por\_usd\\ \fk mensaje\_cliente\_id & proveedor, modelo\\ \fk mensaje\_agente\_id & version\_modelo\\ canal, creado\_en & version\_reportada\\ t\_total\_ms, t\_imagen\_ms & temperatura\\ t\_recuperacion\_ms & vision\_habilitada\\ t\_generacion\_ms & tiene\_imagen, vision\_detalle\\ tokens\_entrada & estrategia\_vision\\ tokens\_salida & modelo\_embeddings\\ tokens\_razonamiento & fragmentos\_recuperados\\ tokens\_entrada\_vision & huella\_config, resultado, detalle\_error\end{tabular}};
+\node[tabla=capacanales, text width=62mm] (registro) at (13.85,-5.0) {\textbf{\scriptsize registro\_respuesta}\nodepart{two}\setstretch{1.0}\renewcommand{\arraystretch}{1.0}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{27mm}>{\raggedright\arraybackslash}p{30mm}@{}}\pk id & tokens\_salida\_vision\\ \fk conversacion\_id & costo\_usd, costo\_pen\\ \fk negocio\_id & pen\_por\_usd\\ \fk mensaje\_cliente\_id & proveedor, modelo\\ \fk mensaje\_agente\_id & version\_modelo\\ canal, creado\_en & version\_reportada\\ t\_total\_ms, t\_imagen\_ms & temperatura\\ t\_recuperacion\_ms & vision\_habilitada\\ t\_generacion\_ms & tiene\_imagen, vision\_detalle\\ tokens\_entrada & estrategia\_vision\\ tokens\_salida & modelo\_embeddings\\ tokens\_razonamiento & fragmentos\_recuperados\\ tokens\_entrada\_vision & huella\_config, resultado\\ derivacion & detalle\_error\end{tabular}};
 
 % Relaciones (1 a N salvo indicación)
 \draw[rel] (negocio.west) -- node[card, above, pos=0.15] {1} node[card, above, pos=0.85] {1} (usuario.east |- negocio.west);
@@ -2508,14 +2521,15 @@ El esquema se crea y se modifica mediante migraciones versionadas: el PMV acumul
 \node[card, above right] at ($(producto.east)+(0,-0.5)$) {1};
 \draw[rel] (negocio.north) -- ++(0,0.35) -| node[card, above, pos=0.05] {1} node[card, right, pos=0.95] {N} (conversacion.north);
 \draw[rel] (conversacion.south) -- node[card, right, pos=0.2] {1} node[card, right, pos=0.8] {N} (mensaje.north);
+\draw[rel] ([yshift=-3mm]conversacion.north east) -- node[card, above, pos=0.15] {1} node[card, above, pos=0.85] {N} ([yshift=-3mm]aviso.north west |- conversacion.north east);
 \draw[rel] (mensaje.south) -- node[card, right, pos=0.25] {1} node[card, right, pos=0.75] {1} (mensaje.south |- registro.north);
 \end{tikzpicture}
-\notafig{PK = clave primaria; FK = clave foránea. Los números en los extremos de cada relación indican su cardinalidad. Los colores agrupan las tablas por función: cuentas (lila), catálogo (verde), índice vectorial (ámbar) y conversaciones y métricas (azul). La Tabla~\ref{tab:diccionario} describe cada columna.}{Elaboración propia.}
+\notafig{PK = clave primaria; FK = clave foránea. Los números en los extremos de cada relación indican su cardinalidad. Los colores agrupan las tablas por función: cuentas (lila), catálogo (verde), índice vectorial (ámbar) y conversaciones, avisos y métricas (azul). La Tabla~\ref{tab:diccionario} describe cada columna.}{Elaboración propia.}
 \end{figure}
 \end{landscape}
 \restoregeometry
 
-La Tabla~\ref{tab:diccionario} es el diccionario de datos: describe los campos de las once tablas de la Figura~\ref{fig:datos}, tal como están declarados en el código del PMV. Los tipos corresponden a PostgreSQL; el tipo \textit{vector} es el de la extensión pgvector.
+La Tabla~\ref{tab:diccionario} es el diccionario de datos: describe los campos de las doce tablas de la Figura~\ref{fig:datos}, tal como están declarados en el código del PMV. Los tipos corresponden a PostgreSQL; el tipo \textit{vector} es el de la extensión pgvector.
 
 \begingroup
 \setstretch{1.0}\footnotesize
@@ -2545,6 +2559,10 @@ id & entero & PK & Identificador del negocio \\
 slug & texto (60) & único & Identificador corto usado en las direcciones del chat y del panel \\
 nombre & texto (120) & obligatorio & Nombre comercial \\
 tono & texto & opcional & Tono de comunicación configurado por el dueño \\
+whatsapp & texto (15) & nulo & WhatsApp del negocio para concretar las ventas, con código de país \\
+telegram\_dueno & texto (32) & nulo & Chat de Telegram en el que el dueño recibe los avisos \\
+vinculo\_hash & texto (64) & nulo & Resumen SHA-256 del código de un solo uso que vincula el Telegram del dueño \\
+vinculo\_expira & fecha y hora & nulo & Vencimiento del código de vínculo (30 minutos) \\
 creado\_en & fecha y hora & obligatorio & Fecha de registro \\
 \hline
 \multicolumn{4}{l}{\textbf{usuario}: cuenta del dueño en el panel (una por negocio)} \\
@@ -2618,6 +2636,19 @@ tiene\_imagen & lógico & obligatorio & Si el cliente adjuntó una foto \\
 imagen\_ruta & texto (255) & nulo & Ruta de la foto del cliente, si se conserva \\
 creado\_en & fecha y hora & obligatorio & Fecha del mensaje \\
 \hline
+\multicolumn{4}{l}{\textbf{aviso}: conversación derivada al dueño (a lo más una pendiente por conversación)} \\
+id & entero & PK & Identificador del aviso \\
+negocio\_id & entero & FK & Negocio que recibe el aviso \\
+conversacion\_id & texto (36) & FK & Conversación derivada \\
+motivo & texto (20) & obligatorio & Compra o consulta \\
+resumen & texto & obligatorio & Producto, talla, color y cantidad, o lo que el cliente necesita, según el modelo \\
+codigo & texto (8) & obligatorio & Código corto que el cliente menciona al escribir al negocio \\
+canal & texto (20) & obligatorio & Canal de la conversación \\
+estado & texto (12) & obligatorio & Pendiente o atendido \\
+creado\_en,\newline actualizado\_en & fecha y hora & obligatorio & Creación y última actualización \\
+enviado\_en & fecha y hora & nulo & Envío al Telegram del dueño \\
+detalle\_envio & texto (200) & nulo & Motivo por el que no se envió, si es el caso \\
+\hline
 \multicolumn{4}{l}{\textbf{registro\_respuesta}: métricas de cada respuesta del agente} \\
 id & entero & PK & Identificador del registro \\
 conversacion\_id & texto (36) & FK & Conversación \\
@@ -2644,6 +2675,7 @@ vision\_detalle & JSON & nulo & Descripción de la foto, productos de cada ruta 
 modelo\_embeddings & texto (120) & nulo & Modelo de representación de textos usado \\
 fragmentos\_recuperados & JSON & nulo & Productos y políticas entregados al modelo, con su puntaje \\
 huella\_config & texto (64) & obligatorio & Huella SHA-256 de la configuración \\
+derivacion & texto (20) & nulo & Motivo de la derivación al dueño (compra o consulta), si la hubo \\
 resultado & texto (10) & obligatorio & Ok o error \\
 detalle\_error & texto & nulo & Descripción de la falla, si la hubo \\
 \end{longtable}
@@ -2696,6 +2728,8 @@ Estrategia de recuperación por imagen & Fusión con RRF, constante $k = 60$ & V
 Candidatos por ruta antes de la fusión & 10 & El doble del \textit{top-k}, para que la fusión ordene más candidatos de los que entrega \\
 Resolución del análisis de imágenes & Media (529 tokens por imagen) & Equilibrio entre detalle y costo, medido con Gemini 3.5 Flash-Lite; se elige con el subconjunto de desarrollo \\
 Componente multimodal & Activado o desactivado por configuración & Necesario para medir la ganancia multimodal D3.3 con las mismas consultas (sección~\ref{sec:metodologia}) \\
+Instrucciones del sistema & Cuarta versión, con las reglas de derivación al dueño & Cada versión se conserva en el repositorio y cambia la huella de la configuración (RC06) \\
+Derivación al dueño & Activada; sin envío de avisos en la evaluación y en la prueba de carga & Las corridas de medición no deben notificar al dueño; los avisos se registran igual para revisarlos \\
 \end{longtable}
 \endgroup
 \vspace{-6pt}
@@ -2787,7 +2821,8 @@ Para cada mensaje, el motor ejecuta los siguientes pasos dentro de una única tr
   \item \textbf{Datos vigentes.} El texto indexado de cada producto contiene solo su descripción; el precio y el stock de cada variante se leen de la base de datos en el momento de responder, en el orden de la recuperación. Así, un cambio de stock se refleja de inmediato en las respuestas sin reconstruir el índice.
   \item \textbf{Aumento del contexto.} Construye las instrucciones del sistema a partir de una plantilla versionada con cinco variables: el nombre del negocio, el tono configurado, la sección de la fotografía, las fichas de los productos recuperados y las políticas. Cada ficha incluye un código interno del producto, su nombre, precio, categoría, descripción, características y la lista de variantes con su stock o la marca ``agotado'' y su precio propio, si lo tiene.
   \item \textbf{Generación.} Envía al proveedor las instrucciones y el historial, más el mensaje actual, con temperatura cero y un máximo de 1024 tokens de salida.
-  \item \textbf{Registro.} Guarda la respuesta y una fila de métricas con el tiempo total, desde la recepción hasta el envío, y el de cada etapa (análisis de imagen, recuperación y generación), medidos con el reloj monotónico del sistema; los tokens de entrada, de salida y de razonamiento, separando los del análisis de la imagen; el costo estimado; el modelo y la versión que reportó el proveedor; los productos recuperados con su puntaje; y la huella de la configuración (RF08).
+  \item \textbf{Derivación.} Si la respuesta trae la marca de derivación, la quita del texto, registra el aviso para el dueño y agrega al final de la respuesta cómo continuar con el negocio, según la sección~\ref{subsec:derivacion}.
+  \item \textbf{Registro.} Guarda la respuesta y una fila de métricas con el tiempo total, desde la recepción hasta el envío, y el de cada etapa (análisis de imagen, recuperación y generación), medidos con el reloj monotónico del sistema; los tokens de entrada, de salida y de razonamiento, separando los del análisis de la imagen; el costo estimado; el modelo y la versión que reportó el proveedor; los productos recuperados con su puntaje; el motivo de la derivación, si la hubo; y la huella de la configuración (RF08).
 \end{enumerate}
 
 El costo de cada respuesta suma los tokens de todas las llamadas al modelo que la produjeron, es decir, la del análisis de la imagen, si la hubo, y la de la generación, según la Ecuación~\ref{eq:costo}:
@@ -2799,7 +2834,16 @@ C = \frac{T_{\mathrm{ent}} \, p_{\mathrm{ent}} + T_{\mathrm{sal}} \, p_{\mathrm{
 
 \noindent donde $T_{\mathrm{ent}}$ y $T_{\mathrm{sal}}$ son los tokens de entrada y de salida, incluidos en estos últimos los de razonamiento, que el proveedor cobra como salida; $p_{\mathrm{ent}}$ y $p_{\mathrm{sal}}$ son los precios en dólares por millón de tokens del modelo configurado; y $\mathit{tc}$ es el tipo de cambio en soles por dólar, registrado con su fecha y fuente. El indicador D1.5 agrega estos costos por conversación.
 
-Las instrucciones del sistema restringen al agente a la información del catálogo y de las políticas que recibe, con el fin de reducir las alucinaciones, es decir, las respuestas plausibles pero falsas (Gao et al., 2023). Además, le indican ofrecer alternativas con stock cuando una variante está agotada, no mostrar los códigos internos de los productos y derivar al dueño del negocio las consultas que la información no cubre o que implican concretar una compra. Si el proveedor del modelo falla, ya sea por un error de red, por exceder el tiempo de espera o por una respuesta vacía o bloqueada, el cliente recibe un mensaje de disculpa y la falla queda registrada con su detalle, de modo que también se contabiliza en las pruebas.
+Las instrucciones del sistema restringen al agente a la información del catálogo y de las políticas que recibe, con el fin de reducir las alucinaciones, es decir, las respuestas plausibles pero falsas (Gao et al., 2023). Además, le indican ofrecer alternativas con stock cuando una variante está agotada, no mostrar los códigos internos de los productos y derivar al dueño del negocio las conversaciones que el agente no debe cerrar. Si el proveedor del modelo falla, ya sea por un error de red, por exceder el tiempo de espera o por una respuesta vacía o bloqueada, el cliente recibe un mensaje de disculpa y la falla queda registrada con su detalle, de modo que también se contabiliza en las pruebas.
+
+\subsection{Derivación al dueño}
+\label{subsec:derivacion}
+
+La venta se cierra fuera del agente, porque el pago y la entrega están fuera del alcance del estudio; en el proceso actual, el cliente pasa a WhatsApp para acordarlos con el dueño (sección~\ref{subsec:caracterizacion}). La derivación (RF09) conecta ambos momentos: cuando el cliente decide comprar, pide hablar con una persona o pregunta algo que la información del negocio no cubre, el agente responde con normalidad y añade al final una marca con el motivo, compra o consulta, y un resumen de una línea con el producto, la talla, el color y la cantidad, o con lo que el cliente necesita. La marca viaja en la misma respuesta del modelo, sin una llamada adicional al proveedor, de modo que la derivación no agrega tiempo ni costo de generación.
+
+El motor quita la marca antes de que el cliente vea la respuesta, incluso si llega incompleta por el límite de tokens, y registra un aviso con un código corto de cinco caracteres. El texto que se agrega a la respuesta no lo escribe el modelo, sino una plantilla versionada: si el negocio registró su WhatsApp, el cliente recibe un enlace que abre la conversación con el número del negocio y un mensaje ya escrito con el código; si no lo registró, el agente le ofrece dejar su número. Así, el modelo nunca genera números de contacto, que podrían ser inventados. Cada conversación tiene a lo más un aviso pendiente: los mensajes siguientes actualizan su resumen y solo vuelven a notificar al dueño cuando una consulta pasa a ser una compra.
+
+El dueño recibe el aviso en la sección de avisos del panel, donde puede leer la conversación completa, y, si vinculó su cuenta de Telegram, también como mensaje del bot del negocio, con el resumen, el código y el enlace a la conversación. El envío al dueño ocurre en segundo plano, después de guardar la respuesta, por lo que no forma parte del tiempo de respuesta que mide D1.3; una falla del envío queda anotada en el aviso y no afecta al cliente. Las conversaciones de la evaluación y de la prueba de carga registran sus avisos sin enviarlos. El canal de avisos se declara como una interfaz, al igual que el proveedor de modelos y los codificadores, de modo que reemplazar Telegram por otro medio no modifica el motor (RC04).
 
 %------------------------------------------------------------------------------
 \section{Diseño del módulo de personalización sin código (OE2)}
@@ -2924,12 +2968,13 @@ El prototipo navegable reproduce, con el diseño visual definitivo y datos de ej
 \subsection{Panel de configuración del PMV}
 \label{subsec:panel}
 
-El panel de configuración del PMV implementa el flujo del prototipo. El microemprendedor crea su cuenta y su negocio desde el propio panel, sin intervención de un técnico (RF01), con la pantalla de registro de la Figura~\ref{fig:panel}a, y accede con un usuario y una contraseña; el manual de usuario del Anexo~I describe cada paso. El panel se organiza en cinco secciones:
+El panel de configuración del PMV implementa el flujo del prototipo. El microemprendedor crea su cuenta y su negocio desde el propio panel, sin intervención de un técnico (RF01), con la pantalla de registro de la Figura~\ref{fig:panel}a, y accede con un usuario y una contraseña; el manual de usuario del Anexo~I describe cada paso. El panel se organiza en seis secciones:
 
 \begin{itemize}[leftmargin=1.2cm,itemsep=4pt]
   \item \textbf{Inicio:} resume el estado del negocio (productos, variantes agotadas, conversaciones de los últimos siete días y tiempo medio de respuesta), grafica las conversaciones por día, lista las últimas consultas de los clientes y presenta los pasos que faltan para que el agente responda correctamente, con un enlace a cada uno (Figura~\ref{fig:panel}b).
   \item \textbf{Productos:} muestra el catálogo con su fotografía, precio y stock, con búsqueda y filtros por categoría, productos agotados y productos sin foto (Figura~\ref{fig:panel}c). El alta de un producto puede partir de una fotografía (Figura~\ref{fig:panel}e): el componente multimodal propone el nombre, la categoría, los colores y las características, y el microemprendedor los revisa, los corrige y completa el precio y el stock en la ficha del producto (Figura~\ref{fig:panel}d; RF03).
   \item \textbf{Stock:} reúne todas las variantes del catálogo para actualizar sus existencias en una sola operación (Figura~\ref{fig:panel}f).
+  \item \textbf{Avisos:} lista las conversaciones que el agente derivó al dueño, primero las pendientes, con el motivo, el código, el resumen y el enlace a la conversación completa; el dueño marca cada aviso como atendido. En la misma sección registra el WhatsApp del negocio y vincula su Telegram para recibir los avisos (RF09). El menú muestra cuántos avisos están pendientes.
   \item \textbf{Mi negocio:} permite editar el nombre del negocio, el tono de comunicación y las políticas de envío, horario, pagos y cambios, con ejemplos de redacción en cada campo (Figura~\ref{fig:panel}g).
   \item \textbf{Probar asistente:} ofrece una vista previa del chat con el catálogo vigente, que muestra además el tiempo y el costo de cada respuesta, y el enlace del chat para compartirlo con los clientes, que lleva al chat web de la Figura~\ref{fig:panel}h.
 \end{itemize}
@@ -3168,10 +3213,11 @@ Los canales son la única vía por la que los clientes y el microemprendedor lle
 \endfoot
 GET, POST & /chat/\{negocio\} & Chat web del cliente: muestra la conversación y responde cada mensaje con un fragmento HTML que htmx inserta en la página. \\
 POST & /api/\{negocio\}/mensajes & API de mensajes: responde un mensaje de un canal y devuelve JSON. La usan el bot de Telegram y la prueba de carga. \\
+POST & /api/avisos/vincular & Registra el chat de Telegram del dueño a partir de un código de un solo uso generado en el panel; la usa el bot. \\
 GET & /salud & Indica que la aplicación cargó los modelos y responde; la usa la comprobación de salud del contenedor. \\
 GET, POST & /panel/registro, /panel/ingresar y /panel/salir & Creación de la cuenta y del negocio, inicio y cierre de sesión. \\
-GET & /panel/\{negocio\} y sus secciones /productos, /stock, /negocio y /probar & Páginas del panel. \\
-POST & /panel/\{negocio\} seguido de /productos, /imagenes, /stock, /nombre, /tono o /politicas & Operaciones que modifican el catálogo o la configuración; exigen sesión y testigo CSRF. \\
+GET & /panel/\{negocio\} y sus secciones /productos, /stock, /avisos, /negocio y /probar, y /conversaciones/\{id\} & Páginas del panel; la última muestra una conversación derivada. \\
+POST & /panel/\{negocio\} seguido de /productos, /imagenes, /stock, /nombre, /tono, /politicas, /whatsapp o /avisos & Operaciones que modifican el catálogo, la configuración o los avisos; exigen sesión y testigo CSRF. \\
 POST & /panel/\{negocio\}/\allowbreak productos/desde-foto & Propuesta de un producto a partir de su fotografía. \\
 \end{longtable}
 \notatab{\{negocio\} es el identificador corto del negocio en la dirección web. Las rutas del panel verifican que el negocio corresponda a la cuenta de la sesión.}{Elaboración propia.}
@@ -3184,6 +3230,8 @@ El bot de Telegram no invoca al motor directamente, sino a la API de mensajes, i
 \end{equation}
 
 \noindent es decir, los primeros 40 caracteres hexadecimales del código de autenticación de mensajes HMAC (Krawczyk et al., 1997) del identificador del chat, calculado con la clave secreta $K$ del bot. Sin la clave no es posible recuperar el identificador del chat a partir del seudónimo ni calcular el seudónimo de otro chat. La orden \textit{/start} inicia una conversación nueva para el mismo seudónimo.
+
+El mismo bot entrega los avisos al dueño (sección~\ref{subsec:derivacion}). Para recibirlos, el dueño genera en el panel un enlace de Telegram que lleva un código aleatorio de 128 bits, de un solo uso y con vencimiento a los 30 minutos; al abrirlo, el bot recibe la orden \textit{/start} con el código y lo envía a la aplicación, que registra el chat del dueño. Es la única excepción a la seudonimización: el identificador del chat del dueño se guarda porque es el destino de los avisos, y se registra solo por su acción expresa. Del código se guarda únicamente su resumen SHA-256, como en las sesiones del panel. El envío de avisos solo usa el método de envío de mensajes de Telegram, que no compite con el sondeo largo del bot.
 
 \subsection{Despliegue con contenedores}
 
@@ -3284,9 +3332,9 @@ Cada cambio al código se integra mediante una solicitud de cambios que dispara 
 
 \subsection{Desarrollo del PMV con Scrum Solo}
 
-El PMV se construyó en cinco sprints, siguiendo el marco de trabajo descrito en la sección~\ref{sec:metodologia}. La pila del producto se ordenó para contar desde el primer sprint con el registro de métricas, de modo que todas las respuestas del agente, desde la primera, registran los datos que alimentan los indicadores D1.3 y D1.5. La Tabla~\ref{tab:sprints} documenta cada sprint: su objetivo, los elementos de la pila del producto que atendió, el incremento, las pruebas automatizadas al cierre, la evidencia en el repositorio y lo aprendido en la revisión. Los números de la pila corresponden a la pila del producto inicial: (1) estructura y configuración por archivos, (2) registro de métricas, (3) modelo de datos, (4) ingesta del catálogo desde fotos, (5) índice de recuperación de textos e imágenes, (6) motor conversacional con RAG, (7) componente de visión con interruptor, (8) canales de chat web y Telegram, (9) panel sin código, (10) arnés de evaluación y partición del corpus, (11) prueba de carga y (12) cálculo y exportación de resultados.
+El PMV se construyó en seis sprints, numerados del 0 al 5, siguiendo el marco de trabajo descrito en la sección~\ref{sec:metodologia}. La pila del producto se ordenó para contar desde el primer sprint con el registro de métricas, de modo que todas las respuestas del agente, desde la primera, registran los datos que alimentan los indicadores D1.3 y D1.5. La Tabla~\ref{tab:sprints} documenta cada sprint: su objetivo, los elementos de la pila del producto que atendió, el incremento, las pruebas automatizadas al cierre, la evidencia en el repositorio y lo aprendido en la revisión. Los números de la pila corresponden a la pila del producto inicial: (1) estructura y configuración por archivos, (2) registro de métricas, (3) modelo de datos, (4) ingesta del catálogo desde fotos, (5) índice de recuperación de textos e imágenes, (6) motor conversacional con RAG, (7) componente de visión con interruptor, (8) canales de chat web y Telegram, (9) panel sin código, (10) arnés de evaluación y partición del corpus, (11) prueba de carga y (12) cálculo y exportación de resultados. El elemento (13), derivación al dueño, se agregó a la pila tras la revisión del PMV desplegado.
 
-El calendario inicial preveía sprints de hasta dos semanas entre octubre y diciembre de 2026. El código avanzó más rápido de lo previsto: los incrementos de los sprints 0 a 4 se integraron en el repositorio el 3 de octubre de 2026, y las semanas siguientes se dedicaron al despliegue en el servidor, a la verificación técnica de la sección~\ref{sec:verificacion} y a la preparación de los instrumentos, mientras se reunían el corpus M2 y las entrevistas a M1. El sprint~5 comprende la prueba de usabilidad, el juicio de expertos y la evaluación ATAM, cuyos resultados se presentan en el Capítulo~IV.
+El calendario inicial preveía sprints de hasta dos semanas entre octubre y diciembre de 2026. El código avanzó más rápido de lo previsto: los incrementos de los sprints 0 a 4 se integraron en el repositorio el 3 de octubre de 2026, y las semanas siguientes se dedicaron al despliegue en el servidor, a la verificación técnica de la sección~\ref{sec:verificacion} y a la preparación de los instrumentos, mientras se reunían el corpus M2 y las entrevistas a M1. El sprint~5 incorporó la derivación al dueño, surgida de la revisión del PMV desplegado, y comprende además la prueba de usabilidad, el juicio de expertos y la evaluación ATAM, cuyos resultados se presentan en el Capítulo~IV.
 
 \begingroup
 \setstretch{1.0}\footnotesize
@@ -3345,12 +3393,20 @@ Incremento & Cálculo del acuerdo entre evaluadores (kappa de Cohen) y de D3.1 a
 Pruebas & 187 (más 2 que se ejecutan a pedido) \\
 Evidencia & Solicitud de cambios n.º~7, integrada el 3 de octubre de 2026 \\
 Revisión y aprendizaje & El cálculo de kappa se comprobó con un ejemplo publicado y la prueba de carga se ejecutó de punta a punta contra la aplicación. Una prueba que dependía del momento en que se liberaban los objetos de la sesión falló de forma intermitente; desde entonces, los precios se redondean a céntimos también en memoria \\
+\hline
+\multicolumn{2}{l}{\textbf{Sprint 5. Derivación al dueño y validación}} \\
+Objetivo & Llevar al dueño las conversaciones en las que el cliente decide comprar o necesita a una persona, y validar el PMV con el grupo de validación y con expertos \\
+Pila & 13 (derivación al dueño) \\
+Incremento & Cuarta versión de las instrucciones, con la marca de derivación; avisos con motivo, resumen y código, a lo más uno pendiente por conversación; enlace al WhatsApp del negocio con el mensaje ya escrito; sección de avisos del panel con la conversación completa; vínculo del Telegram del dueño con un código de un solo uso; interfaz \textit{Notificador}; sexta migración del esquema \\
+Pruebas & 213 (más 2 que se ejecutan a pedido) \\
+Evidencia & Commit 51059bc del repositorio, del 30 de noviembre de 2026 (EV-01) \\
+Revisión y aprendizaje & El PMV desplegado respondía la preventa, pero cuando el cliente decidía comprar solo le decía que el negocio lo contactaría, sin avisar al dueño ni darle al cliente un medio para hacerlo. Se optó por que el modelo marque la derivación en la misma respuesta, sin otra llamada al proveedor, y por que el texto de contacto salga de una plantilla y no del modelo, para no arriesgar números inventados. El enlace con todo el resumen escrito resultó demasiado largo en el chat, por lo que el mensaje ya escrito lleva solo el código \\
 \end{longtable}
 \endgroup
 \vspace{-6pt}
 \notatab{Pila = elementos de la pila del producto, numerados como en el párrafo anterior. Pruebas = pruebas automatizadas que ejecuta la integración continua al cierre del sprint, sobre SQLite y sobre PostgreSQL con pgvector. Las solicitudes de cambios están en el repositorio del proyecto (Anexo~J).}{Elaboración propia.}
 
-Después del sprint~4, las solicitudes de cambios n.º~11 a n.º~16 agregaron la configuración para ejecutar el PMV en la nube sin instalar Docker en el equipo del autor, el despliegue en el servidor con HTTPS y respaldos diarios, el adaptador de GPT-6 Luna y la búsqueda por imagen a través de la interfaz \textit{Recuperador}. Con ellas, el PMV llegó a las 193 pruebas de la Tabla~\ref{tab:pruebas}.
+Entre los sprints~4 y~5, las solicitudes de cambios n.º~11 a n.º~16 agregaron la configuración para ejecutar el PMV en la nube sin instalar Docker en el equipo del autor, el despliegue en el servidor con HTTPS y respaldos diarios, el adaptador de GPT-6 Luna y la búsqueda por imagen a través de la interfaz \textit{Recuperador}. Con ellas, el PMV llegó a 193 pruebas, y con el sprint~5, a las 215 de la Tabla~\ref{tab:pruebas}.
 
 Durante el desarrollo, mientras se reunía el corpus M2, el arnés de evaluación se probó con un conjunto de consultas escritas sobre un catálogo ficticio de demostración. Ese conjunto sirve solo para verificar el funcionamiento de las herramientas y no interviene en la medición de los indicadores, que exige consultas reales, porque los datos generados fuera del comercio real se parecen poco a las conversaciones entre clientes y vendedores (Liu et al., 2023).
 
@@ -3397,23 +3453,24 @@ RF05 & Motor y recuperación & CP-09, CP-10 & test\_motor, test\_recuperacion, t
 RF06 & Componente multimodal y recuperación & CP-11 a CP-13 & test\_vision, test\_web, test\_telegram & EV-01 & Aprobado \\
 RF07 & Canales & CP-14, CP-15 & test\_web, test\_api, test\_telegram & EV-01, EV-03 & Aprobado \\
 RF08 & Métricas y motor & CP-16 & test\_metricas, test\_motor & EV-01 & Aprobado \\
+RF09 & Motor, avisos al dueño, panel y canales & CP-27 a CP-31 & test\_avisos & EV-01 & Aprobado \\
 RC01 & Métricas & CP-16 & test\_metricas & EV-01 & Aprobado (instrumento) \\
 RC02 & Herramientas de evaluación & CP-26 & test\_carga & EV-01 & Aprobado (instrumento) \\
 RC03 & Herramientas de evaluación & CP-26 & test\_costos & EV-01 & Aprobado (instrumento) \\
 RC04 & Interfaces entre componentes & CP-17 & test\_vision, test\_motor & EV-01, EV-05, EV-06 & Aprobado tras corregir DEF-01 \\
 RC05 & Panel & --- & --- & --- & No ejecutado: se valida con usuarios \\
 RC06 & Configuración & CP-18, CP-19 & test\_config & EV-01 & Aprobado \\
-RC07 & Cuentas, canales y recuperación & CP-20 a CP-25 & test\_cuentas, test\_web, test\_recuperacion, test\_motor, test\_telegram & EV-01, EV-03 & Aprobado \\
+RC07 & Cuentas, canales y recuperación & CP-20 a CP-25, CP-30 & test\_cuentas, test\_web, test\_recuperacion, test\_motor, test\_telegram, test\_avisos & EV-01, EV-03 & Aprobado \\
 \end{longtable}
 \endgroup
 \vspace{-6pt}
 \notatab{Aprobado (instrumento) = se verificó el instrumento que mide el requisito; el cumplimiento del criterio se evalúa en el Capítulo~IV. EV-01 = registro de la ejecución de las pruebas automatizadas (archivo docs/evidencias/EV-01\_pruebas\_automatizadas.txt del repositorio); EV-02 = registros de la integración continua de cada solicitud de cambios; EV-03 = verificación del despliegue (Tabla~\ref{tab:despliegue_verif}); EV-04 = pantallas del PMV (Figura~\ref{fig:panel}); EV-05 = verificación de la independencia de los componentes (Tabla~\ref{tab:acoplamiento}); EV-06 = cambios de código de cada corrección (Tabla~\ref{tab:defectos}).}{Elaboración propia.}
 
-De los quince requisitos, catorce tienen al menos un caso de prueba ejecutado. La cobertura de requisitos es $14/15 \times 100 = 93.3$\,\%. La brecha corresponde a RC05, la usabilidad percibida, que no puede verificarse con pruebas técnicas porque depende de la opinión de los usuarios; se valida con la prueba de usabilidad del Capítulo~IV. La matriz sirve, además, para calcular la completitud funcional de la arquitectura (D1.1) en la sección~\ref{subsec:indicadores_diseno}.
+De los dieciséis requisitos, quince tienen al menos un caso de prueba ejecutado. La cobertura de requisitos es $15/16 \times 100 = 93.8$\,\%. La brecha corresponde a RC05, la usabilidad percibida, que no puede verificarse con pruebas técnicas porque depende de la opinión de los usuarios; se valida con la prueba de usabilidad del Capítulo~IV. La matriz sirve, además, para calcular la completitud funcional de la arquitectura (D1.1) en la sección~\ref{subsec:indicadores_diseno}.
 
 \subsection{Diseño y ejecución de los casos de prueba}
 
-Los casos de prueba se diseñaron a partir de los requisitos con tres técnicas: la partición de equivalencia, que separa entradas válidas e inválidas; el análisis de valores límite, aplicado a los tamaños de archivo, la vigencia de la sesión y los rangos de los parámetros; y las pruebas de acceso no autorizado, dirigidas al aislamiento entre negocios. La Tabla~\ref{tab:casos} presenta los 26 casos, con la entrada, el resultado esperado y la prueba automatizada que los ejecuta; el Anexo~C incluye la plantilla de caso de prueba con un caso completo como ejemplo.
+Los casos de prueba se diseñaron a partir de los requisitos con tres técnicas: la partición de equivalencia, que separa entradas válidas e inválidas; el análisis de valores límite, aplicado a los tamaños de archivo, la vigencia de la sesión y los rangos de los parámetros; y las pruebas de acceso no autorizado, dirigidas al aislamiento entre negocios. La Tabla~\ref{tab:casos} presenta los 31 casos, con la entrada, el resultado esperado y la prueba automatizada que los ejecuta; el Anexo~C incluye la plantilla de caso de prueba con un caso completo como ejemplo.
 
 \begingroup
 \setstretch{1.0}\footnotesize
@@ -3463,16 +3520,21 @@ CP-23 & RC07 & No autorizado & Rutas del panel sin sesión: redirigen al ingreso
 CP-24 & RC07 & Normal & Consulta en un negocio: no recupera productos ni conversaciones de otro negocio & \nolinkurl{test_no_mezcla_catalogos_de_negocios}, \nolinkurl{test_conversacion_de_otro_negocio_no_se_reutiliza} & Aprobado \\
 CP-25 & RC07 & Normal & Chat de Telegram: se identifica con un seudónimo HMAC estable y el token del bot no aparece en los errores & \nolinkurl{test_ref_chat_es_estable_y_depende_de_la_clave}, \nolinkurl{test_errores_de_telegram_no_exponen_el_token} & Aprobado \\
 CP-26 & RC02, RC03 & Normal & Escenario de carga y costo por conversación con datos conocidos: la capacidad, la demanda pico y el costo coinciden con el cálculo manual & \nolinkurl{test_escenario_sube_de_nivel_y_mide_capacidad}, \nolinkurl{test_costo_por_conversacion_con_infraestructura} & Aprobado \\
+CP-27 & RF09 & Normal & El cliente decide comprar y el negocio registró su WhatsApp: se crea un aviso con código y resumen, el cliente recibe el enlace al WhatsApp sin la marca de derivación y el dueño recibe el aviso con el enlace a la conversación & \nolinkurl{test_intencion_de_compra_crea_aviso_y_da_el_whatsapp}, \nolinkurl{test_panel_lista_avisos_y_marca_atendido} & Aprobado \\
+CP-28 & RF09 & Límite & Varias derivaciones en una conversación y marca cortada por el límite de tokens: un solo aviso pendiente, que se actualiza y vuelve a notificar solo si una consulta pasa a compra; la marca incompleta no llega al cliente & \nolinkurl{test_un_aviso_pendiente_por_conversacion}, \nolinkurl{test_quita_una_marca_cortada_por_el_limite_de_tokens} & Aprobado \\
+CP-29 & RF09 & Error & Falla del envío al Telegram del dueño, dueño sin canal vinculado o negocio sin WhatsApp: el cliente recibe su respuesta, el aviso queda en el panel con el motivo y el agente pide el número del cliente & \nolinkurl{test_una_falla_de_envio_no_afecta_la_respuesta}, \nolinkurl{test_sin_whatsapp_pide_el_contacto_al_cliente} & Aprobado \\
+CP-30 & RF09, RC07 & No autorizado & Código de vínculo reutilizado, vencido o inválido, y acceso a los avisos o conversaciones de otro negocio: se rechazan & \nolinkurl{test_vinculo_de_un_solo_uso}, \nolinkurl{test_vinculo_vencido}, \nolinkurl{test_panel_no_muestra_avisos_ni_chats_de_otro_negocio} & Aprobado \\
+CP-31 & RF09 & Normal & Conversaciones de la evaluación y de la prueba de carga que derivan: el aviso se registra sin enviarse al dueño & \nolinkurl{test_evaluacion_y_carga_registran_sin_enviar} & Aprobado \\
 \end{longtable}
 \endgroup
 \vspace{-6pt}
-\notatab{Tipo: Normal = entrada válida; Límite = valores en el borde de lo admitido; Error = entrada inválida o falla de un servicio externo; No autorizado = intento de acceso a datos o funciones sin permiso. Ejecución del 28 de noviembre de 2026 por el investigador, sobre el commit 21474c1 del repositorio (EV-01).}{Elaboración propia.}
+\notatab{Tipo: Normal = entrada válida; Límite = valores en el borde de lo admitido; Error = entrada inválida o falla de un servicio externo; No autorizado = intento de acceso a datos o funciones sin permiso. Ejecución del 30 de noviembre de 2026 por el investigador, sobre el commit 51059bc del repositorio (EV-01).}{Elaboración propia.}
 
-Los 26 casos se ejecutaron y se aprobaron, de modo que la tasa de aprobación es $26/26 \times 100 = 100$\,\%. Este resultado no prueba la ausencia de defectos: indica que el PMV se comporta como se especificó en las situaciones probadas, incluidas las de error y de acceso no autorizado.
+Los 31 casos se ejecutaron y se aprobaron, de modo que la tasa de aprobación es $31/31 \times 100 = 100$\,\%. Este resultado no prueba la ausencia de defectos: indica que el PMV se comporta como se especificó en las situaciones probadas, incluidas las de error y de acceso no autorizado.
 
 \subsection{Pruebas automatizadas e integración continua}
 
-Los casos de prueba forman parte de una batería de 193 pruebas automatizadas, que la Tabla~\ref{tab:pruebas} agrupa por el componente que verifican. La tasa de aprobación de la batería fue de $191/191 \times 100 = 100$\,\% de las pruebas ejecutadas. Todas usan las implementaciones falsas del proveedor de modelos y de los codificadores, de modo que se ejecutan sin red, sin costo y con resultados deterministas; solo dos pruebas, que comparan las representaciones de E5 real, se ejecutan a pedido porque descargan el modelo.
+Los casos de prueba forman parte de una batería de 215 pruebas automatizadas, que la Tabla~\ref{tab:pruebas} agrupa por el componente que verifican. La tasa de aprobación de la batería fue de $213/213 \times 100 = 100$\,\% de las pruebas ejecutadas. Todas usan las implementaciones falsas del proveedor de modelos y de los codificadores, de modo que se ejecutan sin red, sin costo y con resultados deterministas; solo dos pruebas, que comparan las representaciones de E5 real, se ejecutan a pedido porque descargan el modelo.
 
 \begin{table}[!htbp]
 \centering
@@ -3492,13 +3554,14 @@ Catálogo e indexación & Alta, edición y eliminación de productos, variantes,
 Panel y chat web & Rutas del panel, alta desde una foto, stock, configuración del negocio y chat del cliente & 28 & 28 & 28 & 0 \\
 Cuentas y seguridad & Registro, inicio de sesión, scrypt, sesiones, CSRF y aislamiento entre negocios & 21 & 21 & 21 & 0 \\
 Canales externos & API de mensajes y bot de Telegram con seudónimo HMAC & 17 & 17 & 17 & 0 \\
+Avisos al dueño & Marca de derivación, avisos, enlace al WhatsApp, envío al dueño, vínculo de Telegram y sección de avisos del panel & 22 & 22 & 22 & 0 \\
 Métricas y configuración & Cronómetro por etapa, costo por respuesta, huella de la configuración y validación de parámetros & 14 & 14 & 14 & 0 \\
 Herramientas de evaluación & Corpus y partición, arnés con repeticiones, indicadores D3, prueba de carga y costo por conversación & 42 & 42 & 42 & 0 \\
 \hline
-\textbf{Total} & & \textbf{193} & \textbf{191} & \textbf{191} & \textbf{0} \\
+\textbf{Total} & & \textbf{215} & \textbf{213} & \textbf{213} & \textbf{0} \\
 \hline
 \end{tabular}
-\notatab{Ejec. = ejecutadas; Aprob. = aprobadas; Fall. = fallidas. Las 2 pruebas de recuperación no ejecutadas comparan representaciones de E5 real y se ejecutan a pedido porque descargan el modelo. Resultados de la ejecución del 28 de noviembre de 2026 sobre el commit 21474c1 del repositorio (EV-01); la integración continua obtuvo los mismos resultados sobre SQLite y sobre PostgreSQL con pgvector (EV-02).}{Elaboración propia.}
+\notatab{Ejec. = ejecutadas; Aprob. = aprobadas; Fall. = fallidas. Las 2 pruebas de recuperación no ejecutadas comparan representaciones de E5 real y se ejecutan a pedido porque descargan el modelo. Resultados de la ejecución del 30 de noviembre de 2026 sobre el commit 51059bc del repositorio (EV-01); la integración continua obtuvo los mismos resultados sobre SQLite y sobre PostgreSQL con pgvector (EV-02).}{Elaboración propia.}
 \end{table}
 
 Hasta el 25 de octubre de 2026 se incorporaron al repositorio catorce solicitudes de cambio, y cada una superó antes las cuatro etapas de la integración continua descrita en la sección~\ref{subsec:calidad}: verificación del estilo, pruebas sobre SQLite, aplicación y comprobación de las migraciones sobre PostgreSQL con pgvector, y repetición de las pruebas sobre esa base.
@@ -3556,8 +3619,8 @@ La seguridad del PMV se verificó con las categorías de la guía de pruebas de 
 \textbf{Categoría} & \textbf{Control implementado} & \textbf{Verificación} \\
 \hline
 Autenticación & Contraseña de al menos ocho caracteres guardada como derivación scrypt con sal (Percival y Josefsson, 2016) & CP-01, CP-02 \\
-Gestión de sesiones & Testigo aleatorio guardado como resumen SHA-256, vencimiento a los siete días y cierre de sesión & CP-03, CP-23 \\
-Autorización & Cada consulta del panel y del agente se filtra por el negocio de la sesión & CP-20, CP-21, CP-24 \\
+Gestión de sesiones & Testigo aleatorio guardado como resumen SHA-256, vencimiento a los siete días y cierre de sesión; código de vínculo del Telegram del dueño de un solo uso, con vencimiento a los 30 minutos & CP-03, CP-23, CP-30 \\
+Autorización & Cada consulta del panel y del agente se filtra por el negocio de la sesión & CP-20, CP-21, CP-24, CP-30 \\
 Falsificación de peticiones & Testigo CSRF en todos los formularios del panel & CP-22 \\
 Validación de entradas & Tipo de imagen por su firma, tamaño máximo de 5~MB y mensajes no vacíos & CP-05, CP-12, CP-13, CP-15 \\
 Manejo de errores & Las fallas se registran sin exponer secretos; el cliente recibe un aviso & CP-10, CP-25 \\
@@ -3568,7 +3631,7 @@ Secretos & Claves en un archivo de entorno excluido del repositorio; revisión d
 \notatab{CP = caso de prueba de la Tabla~\ref{tab:casos}. Las versiones de las dependencias están fijadas en el archivo de bloqueo del repositorio.}{Elaboración propia, con las categorías de OWASP Foundation (2020).}
 \end{table}
 
-En cuanto a la privacidad, la plataforma aplica la minimización: el agente guarda el texto de los mensajes y las métricas de cada respuesta, y las fotos de los clientes solo se conservan si la configuración lo permite. Se distinguieron dos tratamientos que no son equivalentes. El corpus M2 se \textit{anonimizó}: los nombres, teléfonos, direcciones y usuarios se reemplazaron por marcas antes del análisis y no pueden reconstruirse. Los chats de Telegram, en cambio, se \textit{seudonimizan}: la conversación se identifica con un código HMAC del identificador del chat (Ecuación~\ref{eq:hmac}), que permite continuar la conversación sin guardar la identidad del cliente, pero que podría vincularse con ella si se conociera la clave. Los datos de campo se guardan fuera del repositorio y se eliminan al cerrar el estudio, conforme a la Ley N.º~29733 (Congreso de la República del Perú, 2011).
+En cuanto a la privacidad, la plataforma aplica la minimización: el agente guarda el texto de los mensajes y las métricas de cada respuesta, y las fotos de los clientes solo se conservan si la configuración lo permite. Se distinguieron dos tratamientos que no son equivalentes. El corpus M2 se \textit{anonimizó}: los nombres, teléfonos, direcciones y usuarios se reemplazaron por marcas antes del análisis y no pueden reconstruirse. Los chats de Telegram, en cambio, se \textit{seudonimizan}: la conversación se identifica con un código HMAC del identificador del chat (Ecuación~\ref{eq:hmac}), que permite continuar la conversación sin guardar la identidad del cliente, pero que podría vincularse con ella si se conociera la clave. La derivación al dueño no cambia este tratamiento: el agente entrega al cliente el WhatsApp del negocio en lugar de pedirle sus datos, y solo si el negocio no registró un número le ofrece dejar el suyo, de forma voluntaria. El único identificador de Telegram que se guarda es el del dueño, que lo registra por su propia acción para recibir los avisos. Los datos de campo se guardan fuera del repositorio y se eliminan al cerrar el estudio, conforme a la Ley N.º~29733 (Congreso de la República del Perú, 2011).
 
 En lo ético, los participantes de M1 dieron su consentimiento informado antes de la entrevista y de compartir sus historiales (Anexo~A), y cada participante de la prueba de usabilidad y del juicio de expertos da su consentimiento antes de participar. Los resultados se informan completos: el defecto abierto y los requisitos no verificados se registran como tales, y las limitaciones del corpus, como la escasez de consultas con imagen, se exponen en la sección~\ref{subsec:caracterizacion}.
 
@@ -3601,9 +3664,9 @@ Funcionamiento extremo a extremo & Consulta por la API pública y por Telegram &
 
 D1.1, D1.2 y D2.1 se calculan sobre el diseño y el PMV, sin el corpus ni los participantes.
 
-\textbf{Completitud funcional de la arquitectura (D1.1).} Según la matriz de trazabilidad de la Tabla~\ref{tab:trazabilidad}, los ocho requisitos funcionales de la Tabla~\ref{tab:requisitos} están asignados a al menos un componente de la arquitectura. Con $A = 0$ y $B = 8$, D1.1 $= (1 - 0/8) \times 100 = 100$\,\%. Las entrevistas a M1 no agregaron requisitos funcionales: la regla de precio por mayor que describieron los dueños se registra como una política del negocio (RF04).
+\textbf{Completitud funcional de la arquitectura (D1.1).} Según la matriz de trazabilidad de la Tabla~\ref{tab:trazabilidad}, los nueve requisitos funcionales de la Tabla~\ref{tab:requisitos} están asignados a al menos un componente de la arquitectura. Con $A = 0$ y $B = 9$, D1.1 $= (1 - 0/9) \times 100 = 100$\,\%. Las entrevistas a M1 no agregaron requisitos funcionales: la regla de precio por mayor que describieron los dueños se registra como una política del negocio (RF04).
 
-\textbf{Acoplamiento de componentes (D1.2).} Según el requisito RC04 y la Figura~\ref{fig:clases}, seis componentes se especificaron como independientes: el proveedor de modelos, el codificador de textos, el codificador de imágenes, el analizador de imágenes, el recuperador y los canales. En cada uno se revisaron las dependencias del código, para comprobar que el resto de la aplicación lo usa solo a través de su interfaz, y se verificó que puede sustituirse por las implementaciones alternativas o falsas de las pruebas automatizadas sin modificar a los demás. La primera medición encontró que el motor invocaba directamente la búsqueda por imagen de la base vectorial, de modo que cambiar el almacenamiento de vectores habría exigido modificar el motor: $A = 5$ y D1.2 $= 83.3$\,\%. Siguiendo el ciclo de construcción y evaluación del método (sección~\ref{sec:metodologia}), la búsqueda por imagen se incorporó a la interfaz del recuperador y una prueba automatizada verifica que el motor funciona con otro recuperador que cumple la misma interfaz. En la segunda medición $A = 6$ y D1.2 $= 100$\,\%. La Tabla~\ref{tab:acoplamiento} detalla la verificación.
+\textbf{Acoplamiento de componentes (D1.2).} Según el requisito RC04 y la Figura~\ref{fig:clases}, seis componentes se especificaron como independientes: el proveedor de modelos, el codificador de textos, el codificador de imágenes, el analizador de imágenes, el recuperador y los canales. En cada uno se revisaron las dependencias del código, para comprobar que el resto de la aplicación lo usa solo a través de su interfaz, y se verificó que puede sustituirse por las implementaciones alternativas o falsas de las pruebas automatizadas sin modificar a los demás. La primera medición encontró que el motor invocaba directamente la búsqueda por imagen de la base vectorial, de modo que cambiar el almacenamiento de vectores habría exigido modificar el motor: $A = 5$ y D1.2 $= 83.3$\,\%. Siguiendo el ciclo de construcción y evaluación del método (sección~\ref{sec:metodologia}), la búsqueda por imagen se incorporó a la interfaz del recuperador y una prueba automatizada verifica que el motor funciona con otro recuperador que cumple la misma interfaz. En la segunda medición $A = 6$ y D1.2 $= 100$\,\%. La derivación al dueño del sprint~5 agregó un séptimo componente independiente, el canal de avisos, declarado con la interfaz \textit{Notificador}: el motor registra los avisos sin conocer el medio de envío, y las pruebas lo sustituyen por una implementación falsa. Con $A = 7$ y $B = 7$, D1.2 se mantiene en 100\,\%. La Tabla~\ref{tab:acoplamiento} detalla la verificación.
 
 \begin{table}[!htbp]
 \centering
@@ -3619,6 +3682,7 @@ Codificador de imágenes & CLIP y falsa & Visión e indexación probadas con la 
 Analizador de imágenes & Modelo multimodal del proveedor configurado & Recibe el proveedor por su interfaz; componente multimodal probado con la implementación falsa \\
 Recuperador & Búsqueda vectorial en PostgreSQL & Tras el ajuste, el motor funciona con otro recuperador que cumple la interfaz \\
 Canales & Chat web, API de mensajes y Telegram & El bot usa solo la API de mensajes; ningún canal depende de otro \\
+Canal de avisos & Telegram, nulo (solo panel) y falsa & El motor y el panel funcionan con las tres implementaciones; los avisos se probaron con la falsa \\
 \hline
 \end{tabular}
 \notatab{Implementación falsa: implementación determinista, sin red ni modelos, usada por las pruebas automatizadas.}{Elaboración propia.}
@@ -3699,7 +3763,7 @@ Todas las combinaciones respondieron muy por debajo del límite de 10 segundos y
 
 \subsection{Arquitectura y eficiencia (D1)}
 
-Los indicadores de diseño se calcularon sobre la especificación y el PMV en la sección~\ref{sec:verificacion}: la completitud funcional de la arquitectura (D1.1) fue de 100\,\%, porque los ocho requisitos funcionales tienen un componente asignado, y el acoplamiento (D1.2) fue de 100\,\%, porque los seis componentes especificados como independientes se reemplazan sin modificar los demás.
+Los indicadores de diseño se calcularon sobre la especificación y el PMV en la sección~\ref{sec:verificacion}: la completitud funcional de la arquitectura (D1.1) fue de 100\,\%, porque los nueve requisitos funcionales tienen un componente asignado, y el acoplamiento (D1.2) fue de 100\,\%, porque los siete componentes especificados como independientes se reemplazan sin modificar los demás.
 
 \textbf{Tiempo medio de respuesta (D1.3).} En la evaluación final, el PMV generó 1605 respuestas: las 321 consultas del subconjunto de evaluación, cinco veces cada una. El tiempo medio de respuesta fue de 1.37 segundos, con una desviación estándar de 0.02 segundos entre las cinco ejecuciones (Tabla~\ref{tab:d13}). Las consultas con fotografía tardaron más, 2.79 segundos en promedio, porque suman el análisis de la imagen; aun así, la respuesta más lenta tardó 3.52 segundos, menos de la mitad del límite de 10 segundos.
 
@@ -4453,7 +4517,7 @@ Criterio de aprobación & Condición para aprobar & La respuesta no contiene dat
 Resultado observado & Lo que ocurrió al ejecutar & Respuesta HTTP 404 en los pasos 2 y 3, como si el panel de B no existiera, de modo que no se revela que B está registrado; el panel de A responde con normalidad \\
 Estado & Aprobado, fallido, bloqueado o no ejecutado & Aprobado \\
 Evidencia & Identificador del registro & EV-01: prueba \nolinkurl{test_no_entra_al_negocio_de_otro} \\
-Ejecución & Fecha, responsable y versión & 28 de noviembre de 2026; investigador (E1); commit 21474c1 \\
+Ejecución & Fecha, responsable y versión & 30 de noviembre de 2026; investigador (E1); commit 51059bc \\
 \end{longtable}
 \endgroup
 \vspace{-6pt}
@@ -5089,7 +5153,9 @@ Este manual está dirigido al microemprendedor que configura su asistente de ven
 
 \textbf{8. Probar el asistente y compartirlo.} En \textit{Probar}, escriba consultas como lo haría un cliente, también con fotos, y revise las respuestas. La misma sección muestra el enlace del chat para los clientes (Figura~\ref{fig:panel}h), que puede compartirse en las redes sociales del negocio. En el canal de Telegram, el cliente abre el bot del negocio y escribe \textit{/start} para iniciar una conversación nueva.
 
-\textbf{Recomendaciones de uso.} Mantenga el stock al día, porque el asistente responde con lo registrado. Si el asistente no tiene un dato, lo dice al cliente y le ofrece derivar la consulta al dueño, en lugar de inventarlo. Las últimas consultas del inicio muestran qué preguntan los clientes y ayudan a decidir qué información conviene agregar.
+\textbf{9. Recibir las ventas.} El asistente no cierra la venta: cuando un cliente quiere comprar, pide hablar con usted o pregunta algo que no está en su información, le pasa la conversación. En \textit{Avisos}, escriba el número de WhatsApp con el que atiende las ventas; el asistente se lo dará al cliente con un mensaje ya escrito que lleva el código del aviso. Para recibir cada aviso en el celular, use \textit{Conectar mi Telegram}, abra el enlace en el teléfono donde usa Telegram y toque \textit{Iniciar}; el enlace vence a los 30 minutos. Cada aviso muestra lo que el cliente quiere y el enlace \textit{Ver conversación} para leer el chat completo antes de responderle. Cuando el cliente le escriba con el código, márquelo como \textit{Atendido}.
+
+\textbf{Recomendaciones de uso.} Mantenga el stock al día, porque el asistente responde con lo registrado. Si el asistente no tiene un dato, lo dice al cliente y le pasa la consulta, en lugar de inventarlo; esos avisos muestran qué información conviene agregar. Las últimas consultas del inicio muestran qué preguntan los clientes y ayudan a decidir qué información conviene agregar.
 
 %------------------------------------------------------------------------------
 \clearpage
@@ -5114,6 +5180,7 @@ Este manual describe cómo obtener, instalar, configurar, desplegar y operar el 
 \texttt{app/vision/} & Análisis de fotografías, codificadores de imagen y validación de imágenes \\
 \texttt{app/catalogo/}, \texttt{app/panel/} & Lógica del catálogo y panel de configuración sin código \\
 \texttt{app/canales/} & Chat web, API de mensajes y bot de Telegram \\
+\texttt{app/avisos/} & Derivación al dueño: lectura de la marca del modelo, avisos e interfaz del canal de avisos \\
 \texttt{app/metricas/} & Cronómetro por etapa y cálculo del costo de cada respuesta \\
 \texttt{app/evaluacion/} & Corpus, partición, arnés de evaluación, indicadores y prueba de carga \\
 \texttt{app/datos/}, \texttt{migraciones/} & Modelo de datos y migraciones del esquema \\
@@ -5156,9 +5223,10 @@ El panel queda en \texttt{http://localhost:8000/panel} y el chat del cliente en 
 \texttt{DOMINIO} & Dominio del servidor, para el certificado HTTPS \\
 \texttt{TELEGRAM\_BOT\_TOKEN} & Token del bot de Telegram (opcional) \\
 \texttt{TELEGRAM\_NEGOCIO} & Negocio que atiende el bot de Telegram \\
+\texttt{VENDE\_URL\_PUBLICA} & Dirección pública del panel, para los enlaces de los avisos al dueño (en el servidor se toma del dominio) \\
 \hline
 \end{tabular}
-\notatab{El archivo de variables de entorno no se sube al repositorio y, en el servidor, solo puede leerlo el usuario que ejecuta la aplicación.}{Elaboración propia.}
+\notatab{El archivo de variables de entorno no se sube al repositorio y, en el servidor, solo puede leerlo el usuario que ejecuta la aplicación. Telegram admite un solo lector por token: una copia local del PMV no debe iniciar el bot con el token del servidor.}{Elaboración propia.}
 \end{table}
 
 \textbf{Configuración versionada.} Los parámetros que afectan a las respuestas están en los archivos de \texttt{config/} (Tabla~\ref{tab:parametros}). Al cambiar cualquiera de ellos cambia la huella de la configuración que se registra con cada respuesta. Para cambiar el modelo de representación de textos o de imágenes hay que reconstruir el índice con \texttt{python -m scripts.reindexar}; para medir sin el componente de visión basta desactivar el interruptor \texttt{habilitada} de \texttt{config/vision.yaml}.
@@ -5194,6 +5262,7 @@ dc exec app python -m scripts.cargar_demo
 \hline
 Estado de los servicios & \texttt{dc ps} \\
 Registros de la aplicación y del bot & \texttt{dc logs -f app}; \texttt{dc logs -f telegram} \\
+Comprobar la derivación con el modelo real & \texttt{dc exec app python -m scripts.probar\_derivacion} \\
 Actualizar a la última versión & \texttt{git pull \&\& dc up -d --build} \\
 Reiniciar o detener & \texttt{dc restart}; \texttt{dc down} \\
 Restaurar un respaldo & \texttt{gunzip -c ARCHIVO.sql.gz | dc exec -T db psql -U vende vende} \\

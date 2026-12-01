@@ -215,7 +215,7 @@ c4.append("""Todas las combinaciones respondieron muy por debajo del límite de 
 
 \\subsection{Arquitectura y eficiencia (D1)}
 
-Los indicadores de diseño se calcularon sobre la especificación y el PMV en la sección~\\ref{sec:verificacion}: la completitud funcional de la arquitectura (D1.1) fue de 100\\,\\%, porque los ocho requisitos funcionales tienen un componente asignado, y el acoplamiento (D1.2) fue de 100\\,\\%, porque los seis componentes especificados como independientes se reemplazan sin modificar los demás.
+Los indicadores de diseño se calcularon sobre la especificación y el PMV en la sección~\\ref{sec:verificacion}: la completitud funcional de la arquitectura (D1.1) fue de 100\\,\\%, porque los nueve requisitos funcionales tienen un componente asignado, y el acoplamiento (D1.2) fue de 100\\,\\%, porque los siete componentes especificados como independientes se reemplazan sin modificar los demás.
 """)
 c4.append(f"""\\textbf{{Tiempo medio de respuesta (D1.3).}} En la evaluación final, el PMV generó {d13['respuestas']} respuestas: las {tot_ev} consultas del subconjunto de evaluación, cinco veces cada una. El tiempo medio de respuesta fue de {n(d13['media'])} segundos, con una desviación estándar de {n(d13['de'])} segundos entre las cinco ejecuciones (Tabla~\\ref{{tab:d13}}). Las consultas con fotografía tardaron más, {n(d13['imagen'])} segundos en promedio, porque suman el análisis de la imagen; aun así, la respuesta más lenta tardó {n(d13['max'])} segundos, menos de la mitad del límite de 10 segundos.
 """)

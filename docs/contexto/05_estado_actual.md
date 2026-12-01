@@ -3,7 +3,16 @@
 Documento de traspaso entre sesiones de trabajo. Actualizarlo al cerrar cada sprint. Las
 razones de cada decisión están en `04_historial_decisiones.md`.
 
-Última actualización: 20 de noviembre de 2026 (noche), **EP3 cerrado con datos de campo en la
+Última actualización: 30 de noviembre de 2026, **derivación al dueño (RF09, sprint 5)** en la
+rama `ep4` (commit 51059bc y la tesis actualizada): avisos con código y resumen, WhatsApp del
+negocio con mensaje ya escrito, sección Avisos del panel con la conversación completa y Telegram
+del dueño vinculado con un código de un solo uso. Pendiente: desplegar en el servidor (aplica la
+migración 0006 sola al arrancar), correr `python -m scripts.probar_derivacion` con el modelo real,
+registrar el WhatsApp y vincular el Telegram del dueño en `moda-demo`, y capturar la pantalla de
+Avisos para la Figura del panel. Siguientes mejoras pedidas en la presentación: subir varias
+fotos a la vez y catálogo web generado con fotos de las prendas en las respuestas.
+
+Antes, 20 de noviembre de 2026 (noche), **EP3 cerrado con datos de campo en la
 sección 3.1.1**: M1 = 5 negocios (N6 descartado; entrevistas del 2 al 6 de noviembre), corpus M2 =
 401 consultas de preventa de 223 conversaciones (sin duplicados; N2 venía repetido en el JSONL
 principal). Datos en `datos_locales/` (plantilla Excel, `chats/` con capturas y JSONL de Gemini,
@@ -42,12 +51,13 @@ de la evaluación esperan el corpus real, las entrevistas a M1 y el nivel de pag
 | 2 | Componente de visión: foto del cliente → CLIP (imagen contra fotos del catálogo) y descripción con Gemini (buscada con E5), fusionadas con RRF; estrategias `clip`, `descripcion`, `fusion`; interruptor `habilitada` (D3.3); producto desde foto en el panel; precarga de modelos; 38 fotos de catálogo y 9 consultas con imagen de prueba | MillerOVel/tesis#3 |
 | 3 | Inicio de sesión y registro abierto en el panel (scrypt, sesiones en la base, CSRF); bot de Telegram (servicio aparte) y API JSON de mensajes; panel en secciones (Productos, Stock, Mi negocio, Probar) con stock rápido, búsqueda, ayudas y diseño para celular; cargador y validación del corpus, partición 20/80 estratificada y corpus sintético; adaptador GPT-4o; arnés de evaluación y selección con variantes | MillerOVel/tesis#5 |
 
-Pruebas automatizadas: 187 (SQLite y Postgres con pgvector). No llaman a ninguna API ni
+Pruebas automatizadas: 215 al 30 de noviembre de 2026; 187 al cierre del sprint 4 (SQLite y Postgres con pgvector). No llaman a ninguna API ni
 descargan modelos (proveedores y codificadores falsos); `tests/test_e5.py` usa E5 real con
 `VENDE_PROBAR_E5=1`.
 
 | Front | Sistema de diseño propio, panel con inicio e indicadores (modo oscuro, celular), chat estilo mensajería, microinteracciones y toques acogedores (mascota, fondo cálido, marcas de agua) | MillerOVel/tesis#6 |
 | 4 | Indicadores D3 desde las planillas (κ de Cohen, consenso, D3.1–D3.3 por repetición); prueba de carga D1.4 con tiempos bajo carga y costo por conversación D1.5; demanda pico L = λ·W; costo de atención manual | rama `sprint-4` |
+| 5 | Derivación al dueño (RF09): prompt `sistema_v4`, avisos con código, WhatsApp del negocio, sección Avisos del panel, vínculo del Telegram del dueño, interfaz `Notificador`, migración 0006 | rama `ep4` |
 
 ## Configuración vigente
 

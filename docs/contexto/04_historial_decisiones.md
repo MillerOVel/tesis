@@ -533,3 +533,20 @@ al PMV solo si Miller lo pide.
   componentes principales (letra de 7 pt); URL de la Constitución corregida. Evidencia EV-01 en
   `docs/evidencias/`. Pendiente: Anexo F (SUS), dedicatoria y agradecimiento, auditoría de
   dependencias (pip-audit), resultados de campo del Cap. IV y resultados en la introducción.
+- **2026-11-30 — Derivación al dueño (sprint 5, RF09).** Origen: observación en la presentación
+  del PMV en el curso ("que el agente avise al vendedor cuando hay una venta"). Se consideró
+  dentro del alcance porque no cierra la venta: la deriva, que es donde termina la preventa (en
+  el proceso actual el cliente pasa a WhatsApp). Decisiones: (1) el modelo marca la derivación en
+  la misma respuesta (`<<DERIVAR compra|consulta | resumen>>`, prompt `sistema_v4.md`), sin una
+  segunda llamada, para no sumar tiempo ni costo; (2) el texto para el cliente sale de plantillas
+  en `config/agente.yaml`, no del modelo, para no arriesgar números inventados; el enlace wa.me
+  lleva solo el código (con el resumen era demasiado largo); (3) un aviso pendiente por
+  conversación, que solo vuelve a notificar si una consulta pasa a compra; (4) el envío al dueño
+  va en segundo plano tras guardar la respuesta (fuera de D1.3) y no se envía en `evaluacion` ni
+  `carga`; (5) interfaz `Notificador` (Telegram, nulo, falsa), séptimo componente de D1.2;
+  (6) privacidad: al cliente se le da el WhatsApp del negocio en lugar de pedirle datos; solo se
+  guarda el chat de Telegram del dueño, que lo vincula con un código de un solo uso (128 bits,
+  30 min, se guarda su SHA-256). En la tesis: RF09 sin indicador propio (se verifica con CP-27 a
+  CP-31), D1.1 = 9/9, D1.2 = 7/7, 215 pruebas, cobertura 15/16 = 93.8 %, sexta migración. La
+  clave de Gemini del `.env` local no es válida (401): la comprobación con el modelo real
+  (`scripts.probar_derivacion`) se corre en el servidor después de desplegar.
