@@ -76,11 +76,23 @@ class ConfigVision(BaseModel):
     guardar_imagenes_clientes: bool
 
 
+class ConfigDerivacion(BaseModel):
+    """Derivación al dueño: plantillas del texto que se agrega a la respuesta del cliente."""
+
+    habilitada: bool = False
+    canales_sin_envio: list[str] = Field(default_factory=list)
+    mensaje_compra: str = ""
+    mensaje_consulta: str = ""
+    mensaje_sin_whatsapp: str = ""
+    texto_whatsapp: str = ""
+
+
 class ConfigAgente(BaseModel):
     prompt_sistema: str
     tono_por_defecto: str
     max_turnos_historial: int = Field(ge=0)
     mensajes_cliente_en_consulta: int = Field(ge=1)
+    derivacion: ConfigDerivacion = Field(default_factory=ConfigDerivacion)
 
 
 class Configuracion(BaseModel):

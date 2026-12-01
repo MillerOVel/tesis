@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icono %}
+{% block titulo %}Conversación{% endblock %}
+{% block contenido %}
+{% set base = "/panel/" ~ negocio.slug %}
+<a class="miga" href="{{ base }}/avisos">{{ icono("izquierda", "icono-sm") }} Avisos</a>
+<div class="cabecera-pagina">
+  <div>
+    <h1>Conversación</h1>
+    <p>{{ canales.get(conversacion.canal, conversacion.canal) }} · empezó el {{ conversacion.creada_en|en_lima }}</p>
+  </div>
+</div>
+
+{% for a in lista_avisos %}
+<div class="alerta {{ 'alerta-ok' if a.motivo == 'compra' else 'alerta-info' }}" style="margin-bottom: 16px">
+  {{ icono("check-circulo" if a.motivo == "compra" else "mensaje") }}
+  <div><strong>{{ "Quiere comprar" if a.motivo == "compra" else "Consulta" }} · código {{ a.codigo }}</strong>{% if a.estado == "atendido" %} (atendido){% endif %}<br>{{ a.resumen }}</div>
+</div>
+{% endfor %}
+
+<section class="tarjeta" aria-label="Mensajes">
+  <div class="tarjeta-cuerpo hilo">
+    {% for m in mensajes %}
+    <div class="msg msg-{{ m.rol }}">
+      <span class="msg-autor">{{ "Cliente" if m.rol == "cliente" else "Tu asistente" }} · {{ m.creado_en|en_lima }}</span>
+      <div class="msg-burbuja">
+        {% if m.tiene_imagen %}
+          {% if m.imagen_ruta %}<img src="/medios/{{ m.imagen_ruta }}" alt="Foto que envió el cliente" loading="lazy">
+          {% else %}<span class="texto-3">{{ icono("imagen", "icono-sm") }} Envió una foto</span>{% endif %}
+        {% endif %}
+        {% if m.texto %}<div>{{ m.texto|formato_chat }}</div>{% endif %}
+      </div>
+    </div>
+    {% else %}
+    <p class="texto-3">La conversación no tiene mensajes.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

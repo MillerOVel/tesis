@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icono %}
+{% from "_ilustraciones.html" import paisaje %}
+{% block titulo %}Avisos{% endblock %}
+{% block contenido %}
+{% set base = "/panel/" ~ negocio.slug %}
+<div class="cabecera-pagina">
+  <div>
+    <h1>Avisos</h1>
+    <p>Cuando un cliente quiere comprar o necesita hablar contigo, tu asistente te avisa aquí{% if negocio.telegram_dueno %} y por Telegram{% endif %}.</p>
+  </div>
+</div>
+{% if error %}<div class="alerta alerta-error" role="alert" style="margin-bottom: 20px">{{ icono("alerta") }}<div>{{ error }}</div></div>{% endif %}
+
+<div class="rejilla-2">
+  <section class="tarjeta" aria-labelledby="titulo-avisos">
+    <div class="tarjeta-cabecera">
+      <div>
+        <h2 id="titulo-avisos">Clientes que te esperan</h2>
+        <p>Primero los pendientes. El cliente te escribirá por WhatsApp con el código del aviso.</p>
+      </div>
+    </div>
+    {% if lista_avisos %}
+    <ul class="lista">
+      {% for a in lista_avisos %}
+      <li class="aviso{% if a.estado == 'atendido' %} aviso-atendido{% endif %}">
+        <div class="fila entre">
+          <div class="fila">
+            {% if a.motivo == "compra" %}<span class="insignia insignia-exito">Quiere comprar</span>
+            {% else %}<span class="insignia insignia-aviso">Consulta</span>{% endif %}
+            <strong class="codigo-aviso">{{ a.codigo }}</strong>
+          </div>
+          <span class="texto-3 pequeno">{{ a.actualizado_en|en_lima }}</span>
+        </div>
+        <p class="mt-1">{{ a.resumen or "Sin resumen" }}</p>
+        <div class="fila entre mt-1">
+          <div class="fila">
+            <span class="insignia sin-punto">{{ icono("enviar" if a.canal == "telegram" else "mensaje", "icono-sm") }} {{ canales.get(a.canal, a.canal) }}</span>
+            <a class="btn btn-fantasma btn-sm" href="{{ base }}/conversaciones/{{ a.conversacion_id }}">{{ icono("ojo", "icono-sm") }} Ver conversación</a>
+          </div>
+          {% if a.estado == "pendiente" %}
+          <form method="post" action="{{ base }}/avisos/{{ a.id }}/atendido">
+            <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+            <button type="submit" class="btn btn-secundario btn-sm">{{ icono("check", "icono-sm") }} Atendido</button>
+          </form>
+          {% else %}
+          <span class="insignia sin-punto">{{ icono("check-circulo", "icono-sm") }} Atendido</span>
+          {% endif %}
+        </div>
+        {% if a.estado == "pendiente" and negocio.telegram_dueno and not a.enviado_en and a.detalle_envio %}
+        <p class="ayuda mt-1">No llegó a tu Telegram: {{ a.detalle_envio }}</p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="tarjeta-cuerpo con-paisaje" style="min-height: 180px">{{ paisaje() }}<p class="texto-3 pequeno">Aún no hay avisos. Aparecerán cuando un cliente quiera comprar o pida hablar contigo.</p></div>
+    {% endif %}
+  </section>
+
+  <div class="pila">
+    <form class="tarjeta" id="whatsapp" method="post" action="{{ base }}/whatsapp" hx-post="{{ base }}/whatsapp" hx-swap="none">
+      <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+      <div class="tarjeta-cabecera"><div><h2>Tu WhatsApp para cerrar ventas</h2><p>Tu asistente se lo da al cliente que quiere comprar, con el código de su pedido ya escrito.</p></div></div>
+      <div class="tarjeta-cuerpo">
+        <div class="campo">
+          <label class="etiqueta" for="numero-whatsapp">Número de WhatsApp</label>
+          <input class="entrada" type="tel" id="numero-whatsapp" name="whatsapp" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="987 654 321" value="{{ negocio.whatsapp|whatsapp_legible }}">
+          <p class="ayuda">Si lo dejas vacío, el asistente le pedirá al cliente su número.</p>
+        </div>
+      </div>
+      <div class="tarjeta-pie">
+        <button type="submit" class="btn btn-primario">{{ icono("cargando", "girando") }}{{ icono("check") }} Guardar</button>
+      </div>
+    </form>
+
+    <section class="tarjeta" aria-labelledby="titulo-telegram">
+      <div class="tarjeta-cabecera"><div><h2 id="titulo-telegram">Avisos en tu celular</h2><p>Recibe cada aviso al instante en Telegram.</p></div></div>
+      <div class="tarjeta-cuerpo">
+        {% if negocio.telegram_dueno %}
+        <p class="fila">{{ icono("check-circulo") }} Tu Telegram está conectado.</p>
+        {% elif enlace_telegram %}
+        <p>Abre este enlace en el celular donde usas Telegram y toca <strong>Iniciar</strong>. Vence en 30 minutos.</p>
+        <a class="btn btn-primario mt-1" href="{{ enlace_telegram }}" target="_blank" rel="noopener">{{ icono("enviar") }} Abrir Telegram</a>
+        <p class="ayuda mt-1">Cuando lo hayas hecho, recarga esta página.</p>
+        {% elif canal_disponible %}
+        <p class="texto-2">Aún no conectas tu Telegram: los avisos solo se ven en esta página.</p>
+        {% else %}
+        <p class="texto-2">El canal de Telegram no está configurado en esta instalación; los avisos se ven en esta página.</p>
+        {% endif %}
+      </div>
+      {% if canal_disponible %}
+      <div class="tarjeta-pie">
+        {% if negocio.telegram_dueno %}
+        <form method="post" action="{{ base }}/avisos/telegram/quitar">
+          <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+          <button type="submit" class="btn btn-fantasma">{{ icono("cerrar") }} Desconectar</button>
+        </form>
+        {% elif not enlace_telegram %}
+        <form method="post" action="{{ base }}/avisos/telegram">
+          <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+          <button type="submit" class="btn btn-secundario">{{ icono("enlace") }} Conectar mi Telegram</button>
+        </form>
+        {% endif %}
+      </div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

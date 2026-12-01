@@ -24,6 +24,8 @@ services:
       # uvicorn confía en los encabezados X-Forwarded-* de Caddy (HTTPS y dirección del
       # cliente); sin esto el enlace del chat del panel saldría con http://.
       FORWARDED_ALLOW_IPS: "*"
+      # Enlace a la conversación en los avisos que recibe el dueño por Telegram.
+      VENDE_URL_PUBLICA: https://${DOMINIO}
     ports: !reset []
     restart: unless-stopped
 

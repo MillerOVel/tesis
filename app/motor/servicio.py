@@ -11,8 +11,11 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload, sessionmaker
 
+from app.avisos import derivacion as marca
+from app.avisos.servicio import ServicioAvisos
 from app.config import Configuracion
 from app.datos.modelos import (
+    Aviso,
     Conversacion,
     Mensaje,
     Negocio,
@@ -46,6 +49,8 @@ class Resultado:
     conversacion_id: str
     texto: str
     registro: RegistroRespuesta
+    # Aviso al dueño registrado o actualizado con esta respuesta (None si no se derivó).
+    aviso: Aviso | None = None
 
 
 @dataclass
@@ -57,6 +62,7 @@ class _Estado:
     foto: AnalisisFoto | None = None
     rutas: dict[str, list[int]] = field(default_factory=dict)
     error: str | None = None
+    derivacion: marca.Derivacion | None = None
 
 
 class MotorConversacional:
@@ -68,6 +74,7 @@ class MotorConversacional:
         recuperador: Recuperador,
         vision: ComponenteVision | None = None,
         dir_medios: Path | None = None,
+        avisos: ServicioAvisos | None = None,
     ) -> None:
         self.config = config
         self.proveedor = proveedor
@@ -75,6 +82,8 @@ class MotorConversacional:
         self.recuperador = recuperador
         self.vision = vision
         self.dir_medios = Path(dir_medios) if dir_medios else None
+        # Sin servicio de avisos (scripts, pruebas): se registran pero no se envían.
+        self.avisos = avisos or ServicioAvisos.en_el_acto(config.agente.derivacion, sesiones)
 
     @property
     def vision_activa(self) -> bool:
@@ -142,10 +151,17 @@ class MotorConversacional:
                 log.exception("Falla al responder")
                 estado.error = f"{type(exc).__name__}: {exc}"
 
-            mensaje_agente = None
+            mensaje_agente, aviso, enviar_aviso = None, None, False
             if estado.respuesta is not None:
+                texto_cliente, estado.derivacion = marca.extraer(estado.respuesta.texto)
+                if estado.derivacion and self.config.agente.derivacion.habilitada:
+                    aviso, enviar_aviso = self.avisos.registrar(
+                        sesion, negocio, conversacion.id, estado.derivacion, canal
+                    )
+                    agregado = self.avisos.mensaje_cliente(negocio, aviso)
+                    texto_cliente = "\n\n".join(x for x in (texto_cliente, agregado) if x)
                 mensaje_agente = Mensaje(
-                    conversacion_id=conversacion.id, rol="agente", texto=estado.respuesta.texto
+                    conversacion_id=conversacion.id, rol="agente", texto=texto_cliente
                 )
                 sesion.add(mensaje_agente)
                 sesion.flush()
@@ -156,10 +172,13 @@ class MotorConversacional:
             )
             sesion.add(registro)
             sesion.commit()
+            if aviso is not None and enviar_aviso:
+                self.avisos.enviar_en_segundo_plano(aviso.id, canal)
             return Resultado(
                 conversacion_id=conversacion.id,
-                texto=estado.respuesta.texto if estado.respuesta else MENSAJE_FALLA,
+                texto=mensaje_agente.texto if mensaje_agente else MENSAJE_FALLA,
                 registro=registro,
+                aviso=aviso,
             )
 
     def _guardar_foto(self, negocio_id: int, imagen: bytes | None) -> str | None:
@@ -351,6 +370,7 @@ class MotorConversacional:
                 {"tipo": x.tipo, "ref_id": x.ref_id, "puntaje": round(x.puntaje, 6)}
                 for x in estado.recuperados
             ],
+            derivacion=estado.derivacion.motivo if estado.derivacion else None,
             resultado="ok" if respuesta else "error",
             detalle_error=estado.error,
         )

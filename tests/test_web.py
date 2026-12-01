@@ -280,13 +280,13 @@ def test_precarga_los_modelos_al_arrancar(config, sesiones, tmp_path):
 def test_panel_inicio_con_pasos_e_indicadores(panel, sesiones, tienda):
     pagina = panel.get("/panel/tienda-prueba").text
     # La tienda de prueba tiene productos sin foto, envío, sin horario y con tono.
-    assert "Prepara tu asistente" in pagina and "3 de 5 listos" in pagina
+    assert "Prepara tu asistente" in pagina and "3 de 6 listos" in pagina
     assert "Sube una foto de cada producto (faltan 3)" in pagina
     assert 'href="/panel/tienda-prueba/negocio#pol-horario"' in pagina
     assert 'aria-current="page">' in pagina and "Variantes agotadas" in pagina
     assert "Todavía no hay conversaciones" in pagina
     panel.post("/panel/tienda-prueba/politicas", data={"envio": "x", "horario": "9 a 6"})
-    assert "4 de 5 listos" in panel.get("/panel/tienda-prueba").text
+    assert "4 de 6 listos" in panel.get("/panel/tienda-prueba").text
 
     # Una conversación de un cliente aparece en el gráfico y en las últimas consultas.
     panel.post("/chat/tienda-prueba", data={"texto": "¿tienen jeans?"})

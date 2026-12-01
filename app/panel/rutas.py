@@ -9,8 +9,12 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.avisos.derivacion import leer_whatsapp
+from app.avisos.servicio import CANALES as NOMBRES_CANAL
+from app.avisos.servicio import ServicioAvisos
 from app.catalogo.servicio import (
     TIPOS_POLITICA,
     DatosProducto,
@@ -22,7 +26,7 @@ from app.catalogo.servicio import (
     leer_stock,
 )
 from app.cuentas import servicio as cuentas
-from app.datos.modelos import Negocio, Producto
+from app.datos.modelos import Aviso, Conversacion, Mensaje, Negocio, Producto
 from app.interfaz import crear_plantillas
 from app.panel import resumen
 from app.recuperacion.indexador import ETIQUETAS_POLITICA
@@ -45,8 +49,15 @@ AVISOS = {
     "nombre": "Nombre actualizado",
     "tono": "Tono guardado. Tu asistente ya habla así.",
     "politicas": "Políticas guardadas. Tu asistente ya las usa.",
+    "whatsapp": "WhatsApp guardado. Tu asistente lo dará a quien quiera comprar.",
+    "atendido": "Aviso marcado como atendido",
+    "telegram-quitado": "Telegram desconectado. Los avisos quedan solo en el panel.",
 }
 plantillas.env.globals["avisos"] = AVISOS
+plantillas.env.filters["whatsapp_legible"] = lambda n: (
+    f"{n[2:5]} {n[5:8]} {n[8:]}" if n and len(n) == 11 and n.startswith("519") else n or ""
+)
+plantillas.env.filters["en_lima"] = lambda f: resumen.en_lima(f).strftime("%d/%m %H:%M")
 
 
 def obtener_sesion(request: Request) -> Iterator[Session]:
@@ -76,6 +87,11 @@ async def obtener_negocio(
     request.state.csrf = abierta.csrf
     request.state.slug = negocio.slug
     request.state.negocio_nombre = negocio.nombre
+    request.state.avisos_pendientes = sesion.scalar(
+        select(func.count())
+        .select_from(Aviso)
+        .where(Aviso.negocio_id == negocio.id, Aviso.estado == "pendiente")
+    )
     return negocio
 
 
@@ -220,6 +236,8 @@ def pasos_configuracion(negocio: Negocio) -> list[dict]:
          "url": f"{base}/negocio#pol-horario"},
         {"listo": bool(negocio.tono), "texto": "Elige cómo habla tu asistente",
          "url": f"{base}/negocio#tono"},
+        {"listo": bool(negocio.whatsapp), "texto": "Registra tu WhatsApp para cerrar ventas",
+         "url": f"{base}/avisos#whatsapp"},
     ]  # fmt: skip
 
 
@@ -364,6 +382,134 @@ def probar(request: Request, negocio: Negocio = Depends(obtener_negocio)):
         {
             "negocio": negocio,
             "url_chat": str(request.base_url).rstrip("/") + f"/chat/{negocio.slug}",
+        },
+    )
+
+
+# Avisos: ventas y consultas derivadas al dueño ---------------------------------------------
+def avisos_servicio(request: Request) -> ServicioAvisos:
+    return request.app.state.avisos
+
+
+def _pagina_avisos(
+    request, negocio, sesion, avisos, enlace_telegram=None, error=None, status_code=200
+):
+    filas = sesion.scalars(
+        select(Aviso)
+        .where(Aviso.negocio_id == negocio.id)
+        .order_by((Aviso.estado == "pendiente").desc(), Aviso.actualizado_en.desc())
+        .limit(50)
+    ).all()
+    return plantillas.TemplateResponse(
+        request,
+        "avisos.html",
+        {
+            "negocio": negocio,
+            "lista_avisos": filas,
+            "canales": NOMBRES_CANAL,
+            "canal_disponible": avisos.canal_disponible,
+            "enlace_telegram": enlace_telegram,
+            "error": error,
+        },
+        status_code=status_code,
+    )
+
+
+@router.get("/{slug}/avisos", response_class=HTMLResponse)
+def ver_avisos(
+    request: Request,
+    negocio: Negocio = Depends(obtener_negocio),
+    sesion: Session = Depends(obtener_sesion),
+    avisos: ServicioAvisos = Depends(avisos_servicio),
+):
+    return _pagina_avisos(request, negocio, sesion, avisos)
+
+
+@router.post("/{slug}/whatsapp")
+def guardar_whatsapp(
+    request: Request,
+    whatsapp: str = Form("", max_length=30),
+    negocio: Negocio = Depends(obtener_negocio),
+    sesion: Session = Depends(obtener_sesion),
+    avisos: ServicioAvisos = Depends(avisos_servicio),
+):
+    try:
+        negocio.whatsapp = leer_whatsapp(whatsapp)
+    except ValueError as exc:
+        if request.headers.get("hx-request"):
+            return error_htmx(str(exc))
+        sesion.rollback()
+        return _pagina_avisos(request, negocio, sesion, avisos, error=str(exc), status_code=422)
+    sesion.commit()
+    return guardado(request, f"/panel/{negocio.slug}/avisos?guardado=whatsapp", AVISOS["whatsapp"])
+
+
+@router.post("/{slug}/avisos/telegram", response_class=HTMLResponse)
+def conectar_telegram(
+    request: Request,
+    negocio: Negocio = Depends(obtener_negocio),
+    sesion: Session = Depends(obtener_sesion),
+    avisos: ServicioAvisos = Depends(avisos_servicio),
+):
+    """Genera el enlace de un solo uso que registra el Telegram del dueño (vence en 30 min).
+    Se muestra en la respuesta, sin redirección, para que el código no quede en la URL."""
+    enlace = avisos.generar_vinculo(negocio)
+    if enlace is None:
+        error = "El canal de Telegram no está disponible ahora. Intenta más tarde."
+        return _pagina_avisos(request, negocio, sesion, avisos, error=error, status_code=503)
+    sesion.commit()
+    return _pagina_avisos(request, negocio, sesion, avisos, enlace_telegram=enlace)
+
+
+@router.post("/{slug}/avisos/telegram/quitar")
+def quitar_telegram(
+    negocio: Negocio = Depends(obtener_negocio),
+    sesion: Session = Depends(obtener_sesion),
+):
+    ServicioAvisos.desvincular(negocio)
+    sesion.commit()
+    return ir(f"/panel/{negocio.slug}/avisos?guardado=telegram-quitado")
+
+
+@router.post("/{slug}/avisos/{aviso_id}/atendido")
+def marcar_atendido(
+    aviso_id: int,
+    negocio: Negocio = Depends(obtener_negocio),
+    sesion: Session = Depends(obtener_sesion),
+):
+    aviso = sesion.get(Aviso, aviso_id)
+    if aviso is None or aviso.negocio_id != negocio.id:
+        raise HTTPException(404, "Aviso no encontrado")
+    aviso.estado = "atendido"
+    sesion.commit()
+    return ir(f"/panel/{negocio.slug}/avisos?guardado=atendido")
+
+
+@router.get("/{slug}/conversaciones/{conversacion_id}", response_class=HTMLResponse)
+def ver_conversacion(
+    request: Request,
+    conversacion_id: str,
+    negocio: Negocio = Depends(obtener_negocio),
+    sesion: Session = Depends(obtener_sesion),
+):
+    conversacion = sesion.get(Conversacion, conversacion_id)
+    if conversacion is None or conversacion.negocio_id != negocio.id:
+        raise HTTPException(404, "Conversación no encontrada")
+    mensajes = sesion.scalars(
+        select(Mensaje).where(Mensaje.conversacion_id == conversacion.id).order_by(Mensaje.id)
+    ).all()
+    avisos = sesion.scalars(
+        select(Aviso).where(Aviso.conversacion_id == conversacion.id).order_by(Aviso.id)
+    ).all()
+    return plantillas.TemplateResponse(
+        request,
+        "conversacion.html",
+        {
+            "negocio": negocio,
+            "conversacion": conversacion,
+            "mensajes": mensajes,
+            "lista_avisos": avisos,
+            "canales": NOMBRES_CANAL,
         },
     )
 

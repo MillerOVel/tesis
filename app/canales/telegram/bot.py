@@ -1,8 +1,9 @@
 """Bot de Telegram de un negocio: lee mensajes por sondeo largo y responde con la API del PMV.
 
-Solo atiende chats privados, texto y fotos. El id del chat no sale del bot: la API recibe un
-HMAC del id con el token como clave (seudonimización, Ley N.º 29733), que identifica la
-conversación sin revelar quién es el cliente.
+Solo atiende chats privados, texto y fotos. El id del chat de un cliente no sale del bot: la
+API recibe un HMAC del id con el token como clave (seudonimización, Ley N.º 29733), que
+identifica la conversación sin revelar quién es el cliente. La excepción es el dueño: al abrir el
+enlace de vínculo del panel («/start v_…»), su chat se registra para recibir los avisos.
 """
 
 import hashlib
@@ -29,6 +30,15 @@ MENSAJE_BIENVENIDA = (
 MENSAJE_NO_SOPORTADO = "Por ahora solo puedo leer mensajes de texto y fotos."
 MENSAJE_FOTO_GRANDE = "La foto pesa más de 5 MB. ¿Puedes enviarla como foto normal o más liviana?"
 MENSAJE_FALLA = "Disculpa, en este momento no puedo responder. Inténtalo en unos minutos."
+MENSAJE_VINCULADO = (
+    "Listo. Te avisaré por aquí cuando un cliente de {nombre} quiera comprar o necesite "
+    "hablar contigo."
+)
+MENSAJE_VINCULO_VENCIDO = (
+    "El enlace venció o ya se usó. Genera uno nuevo en la sección Avisos del panel."
+)
+# Mismo prefijo que app.avisos.servicio.PREFIJO_VINCULO.
+PREFIJO_VINCULO = "v_"
 
 
 class ErrorTelegram(Exception):
@@ -53,6 +63,10 @@ class TelegramAPI:
         if not cuerpo.get("ok"):
             raise ErrorTelegram(f"{metodo}: {cuerpo.get('description', 'error')}")
         return cuerpo["result"]
+
+    def usuario_bot(self) -> str:
+        """Nombre de usuario del bot (sin @), para armar enlaces t.me."""
+        return self._llamar("getMe")["username"]
 
     def borrar_webhook(self) -> None:
         # Con un webhook activo, getUpdates falla (409).
@@ -99,6 +113,14 @@ class ClienteVende:
             f"/api/{self.slug}/mensajes", data={"canal": CANAL, "ref_externa": ref, "nueva": "true"}
         )
         r.raise_for_status()
+
+    def vincular_dueno(self, codigo: str, chat_id: int) -> str:
+        """Registra este chat como el del dueño que generó el código en el panel."""
+        r = self.http.post("/api/avisos/vincular", data={"codigo": codigo, "destino": chat_id})
+        if r.status_code == 404:
+            return MENSAJE_VINCULO_VENCIDO
+        r.raise_for_status()
+        return MENSAJE_VINCULADO.format(nombre=r.json()["negocio"])
 
     def responder(self, ref: str, texto: str, foto: bytes | None = None) -> str:
         r = self.http.post(
@@ -151,6 +173,10 @@ class Bot:
         texto = (mensaje.get("text") or mensaje.get("caption") or "").strip()
         try:
             if texto.startswith("/start"):
+                carga = texto.removeprefix("/start").strip()
+                if carga.startswith(PREFIJO_VINCULO):
+                    self.telegram.enviar_mensaje(chat_id, self.vende.vincular_dueno(carga, chat_id))
+                    return
                 self.vende.reiniciar(ref)
                 self.telegram.enviar_mensaje(chat_id, MENSAJE_BIENVENIDA.format(nombre=self.nombre))
                 return

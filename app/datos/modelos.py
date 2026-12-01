@@ -64,6 +64,13 @@ class Negocio(Base):
     nombre: Mapped[str] = mapped_column(String(120))
     # Tono de comunicación configurado por el dueño (texto libre).
     tono: Mapped[str] = mapped_column(Text, default="")
+    # WhatsApp del negocio para cerrar ventas (solo dígitos, con código de país: 51987654321).
+    whatsapp: Mapped[str | None] = mapped_column(String(15))
+    # Chat de Telegram del dueño que recibe los avisos; lo registra el dueño con un código de
+    # un solo uso que genera el panel (se guarda su SHA-256, nunca el código).
+    telegram_dueno: Mapped[str | None] = mapped_column(String(32))
+    vinculo_hash: Mapped[str | None] = mapped_column(String(64))
+    vinculo_expira: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     creado_en: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_ahora)
 
     productos: Mapped[list["Producto"]] = relationship(
@@ -230,6 +237,35 @@ class Mensaje(Base):
     conversacion: Mapped[Conversacion] = relationship(back_populates="mensajes")
 
 
+class Aviso(Base):
+    """Aviso al dueño: el agente derivó la conversación (intención de compra o consulta que no
+    pudo resolver). Hay a lo más uno pendiente por conversación."""
+
+    __tablename__ = "aviso"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    negocio_id: Mapped[int] = mapped_column(ForeignKey("negocio.id"), index=True)
+    conversacion_id: Mapped[str] = mapped_column(ForeignKey("conversacion.id"), index=True)
+    # "compra" o "consulta"
+    motivo: Mapped[str] = mapped_column(String(20))
+    # Resumen escrito por el modelo para el dueño (producto, talla, color, cantidad).
+    resumen: Mapped[str] = mapped_column(Text, default="")
+    # Código corto que el cliente menciona al escribir al WhatsApp del negocio.
+    codigo: Mapped[str] = mapped_column(String(8))
+    canal: Mapped[str] = mapped_column(String(20))
+    # "pendiente" o "atendido"
+    estado: Mapped[str] = mapped_column(String(12), default="pendiente", index=True)
+    creado_en: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_ahora)
+    actualizado_en: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_ahora, onupdate=_ahora
+    )
+    # Envío al dueño: fecha de envío o motivo por el que no se envió.
+    enviado_en: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    detalle_envio: Mapped[str | None] = mapped_column(String(200))
+
+    conversacion: Mapped[Conversacion] = relationship()
+
+
 class RegistroRespuesta(Base):
     """Una fila por respuesta del agente. Alimenta D1.3 (tiempo) y D1.5 (costo)."""
 
@@ -280,6 +316,9 @@ class RegistroRespuesta(Base):
     modelo_embeddings: Mapped[str | None] = mapped_column(String(120))
     fragmentos_recuperados: Mapped[list | None] = mapped_column(JSON)
     huella_config: Mapped[str] = mapped_column(String(64), index=True)
+
+    # Motivo de la derivación al dueño ("compra" o "consulta"); nulo si no se derivó.
+    derivacion: Mapped[str | None] = mapped_column(String(20))
 
     # "ok" o "error"
     resultado: Mapped[str] = mapped_column(String(10))

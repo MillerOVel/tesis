@@ -11,11 +11,10 @@ from pathlib import Path
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, RedirectResponse
-from markupsafe import Markup, escape
 from sqlalchemy import select
 
 from app.datos.modelos import Negocio
-from app.interfaz import crear_plantillas
+from app.interfaz import crear_plantillas, formato_chat  # noqa: F401 (lo usan las pruebas)
 from app.vision.imagenes import ImagenInvalida
 
 plantillas = crear_plantillas(Path(__file__).parent / "plantillas")
@@ -23,18 +22,6 @@ router = APIRouter()
 
 CANAL = "web"
 HORA_LIMA = timezone(timedelta(hours=-5))
-VINETA = re.compile(r"^\s*[*\-•]\s+")
-NEGRITA = re.compile(r"\*\*(.+?)\*\*")
-
-
-def formato_chat(texto: str) -> Markup:
-    """Texto del modelo como HTML seguro: escapa todo y solo interpreta **negrita** y
-    viñetas al inicio de línea (* o -)."""
-    lineas = []
-    for linea in str(escape(texto)).splitlines():
-        linea = VINETA.sub("• ", linea)
-        lineas.append(NEGRITA.sub(r"<strong>\1</strong>", linea))
-    return Markup("<br>".join(lineas))
 
 
 def iniciales(nombre: str) -> str:
@@ -42,7 +29,6 @@ def iniciales(nombre: str) -> str:
     return "".join(p[0] for p in palabras[:2]).upper() or "?"
 
 
-plantillas.env.filters["formato_chat"] = formato_chat
 plantillas.env.filters["iniciales"] = iniciales
 
 
