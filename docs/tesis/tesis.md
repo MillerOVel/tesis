@@ -2190,7 +2190,7 @@ Los requisitos de la plataforma se obtienen de dos fuentes. Los requisitos funci
 \endfoot
 RF01 & El microemprendedor registra su negocio y su cuenta desde el panel, sin intervención de un técnico. & Personalización & D2.2 \\
 RF02 & El microemprendedor registra sus productos con nombre, categoría, descripción, características, precio y variantes de talla y color, cada una con su stock. & Personalización & D2.1 \\
-RF03 & A partir de la fotografía de un producto, la plataforma propone su nombre, categoría, colores y características para que el microemprendedor los revise. & Personalización y visión & D2.2, D2.4 \\
+RF03 & A partir de la fotografía de un producto, la plataforma propone su nombre, categoría, colores y características para que el microemprendedor los revise; varias fotografías, una por producto, pueden subirse y revisarse a la vez. & Personalización y visión & D2.2, D2.4 \\
 RF04 & El microemprendedor configura las políticas de envío, el horario de atención, los medios de pago, las condiciones de cambio y el tono de comunicación del agente. & Personalización & D2.1 \\
 RF05 & El agente responde consultas de disponibilidad, características, precio y recomendación con la información vigente del catálogo del negocio. & Motor conversacional & D3.1 \\
 RF06 & El agente interpreta la imagen que envía el cliente y ofrece los productos del catálogo más parecidos. & Componente multimodal & D3.2, D3.3 \\
@@ -3057,7 +3057,7 @@ El panel de configuración del PMV implementa el flujo del prototipo. El microem
 
 <!-- lista: itemize [leftmargin=1.2cm,itemsep=4pt] -->
 - **Inicio:** resume el estado del negocio (productos, variantes agotadas, conversaciones de los últimos siete días y tiempo medio de respuesta), grafica las conversaciones por día, lista las últimas consultas de los clientes y presenta los pasos que faltan para que el agente responda correctamente, con un enlace a cada uno (Figura~\ref{fig:panel}b).
-- **Productos:** muestra el catálogo con su fotografía, precio y stock, con búsqueda y filtros por categoría, productos agotados y productos sin foto (Figura~\ref{fig:panel}c). El alta de un producto puede partir de una fotografía (Figura~\ref{fig:panel}e): el componente multimodal propone el nombre, la categoría, los colores y las características, y el microemprendedor los revisa, los corrige y completa el precio y el stock en la ficha del producto (Figura~\ref{fig:panel}d; RF03).
+- **Productos:** muestra el catálogo con su fotografía, precio y stock, con búsqueda y filtros por categoría, productos agotados y productos sin foto (Figura~\ref{fig:panel}c). El alta de un producto puede partir de una fotografía (Figura~\ref{fig:panel}e): el componente multimodal propone el nombre, la categoría, los colores y las características, y el microemprendedor los revisa, los corrige y completa el precio y el stock en la ficha del producto (Figura~\ref{fig:panel}d; RF03). Para registrar el catálogo de una vez, el microemprendedor puede subir hasta 20 fotografías, una por producto: el componente las analiza en paralelo y el panel las presenta en una sola página de revisión, en la que basta completar el precio y las unidades de cada producto, con una variante por cada combinación de talla y color; los productos sin precio quedan pendientes para después.
 - **Stock:** reúne todas las variantes del catálogo para actualizar sus existencias en una sola operación (Figura~\ref{fig:panel}f).
 - **Avisos:** lista las conversaciones que el agente derivó al dueño, primero las pendientes, con el motivo, el código, el resumen y el enlace a la conversación completa; el dueño marca cada aviso como atendido. En la misma sección registra el WhatsApp del negocio y vincula su Telegram para recibir los avisos (RF09). El menú muestra cuántos avisos están pendientes.
 - **Mi negocio:** permite editar el nombre del negocio, el tono de comunicación y las políticas de envío, horario, pagos y cambios, con ejemplos de redacción en cada campo (Figura~\ref{fig:panel}g).
@@ -3314,7 +3314,8 @@ GET & /salud & Indica que la aplicación cargó los modelos y responde; la usa l
 GET, POST & /panel/registro, /panel/ingresar y /panel/salir & Creación de la cuenta y del negocio, inicio y cierre de sesión. \\
 GET & /panel/\{negocio\} y sus secciones /productos, /stock, /avisos, /negocio y /probar, y /conversaciones/\{id\} & Páginas del panel; la última muestra una conversación derivada. \\
 POST & /panel/\{negocio\} seguido de /productos, /imagenes, /stock, /nombre, /tono, /politicas, /whatsapp o /avisos & Operaciones que modifican el catálogo, la configuración o los avisos; exigen sesión y testigo CSRF. \\
-POST & /panel/\{negocio\}/\allowbreak productos/desde-foto & Propuesta de un producto a partir de su fotografía. \\
+POST & /panel/\{negocio\}/\allowbreak productos/desde-foto y /desde-fotos & Propuesta de uno o de varios productos a partir de sus fotografías. \\
+GET, POST & /panel/\{negocio\}/\allowbreak productos/revisar & Revisión conjunta de las propuestas de varias fotografías; guarda las que tienen precio o descarta una. \\
 \end{longtable}
 \notatab{\{negocio\} es el identificador corto del negocio en la dirección web. Las rutas del panel verifican que el negocio corresponda a la cuenta de la sesión.}{Elaboración propia.}
 ```
@@ -3432,7 +3433,7 @@ Cada cambio al código se integra mediante una solicitud de cambios que dispara 
 
 ### Desarrollo del PMV con Scrum Solo
 
-El PMV se construyó en seis sprints, numerados del 0 al 5, siguiendo el marco de trabajo descrito en la sección~\ref{sec:metodologia}. La pila del producto se ordenó para contar desde el primer sprint con el registro de métricas, de modo que todas las respuestas del agente, desde la primera, registran los datos que alimentan los indicadores D1.3 y D1.5. La Tabla~\ref{tab:sprints} documenta cada sprint: su objetivo, los elementos de la pila del producto que atendió, el incremento, las pruebas automatizadas al cierre, la evidencia en el repositorio y lo aprendido en la revisión. Los números de la pila corresponden a la pila del producto inicial: (1) estructura y configuración por archivos, (2) registro de métricas, (3) modelo de datos, (4) ingesta del catálogo desde fotos, (5) índice de recuperación de textos e imágenes, (6) motor conversacional con RAG, (7) componente de visión con interruptor, (8) canales de chat web y Telegram, (9) panel sin código, (10) arnés de evaluación y partición del corpus, (11) prueba de carga y (12) cálculo y exportación de resultados. El elemento (13), derivación al dueño, se agregó a la pila tras la revisión del PMV desplegado.
+El PMV se construyó en seis sprints, numerados del 0 al 5, siguiendo el marco de trabajo descrito en la sección~\ref{sec:metodologia}. La pila del producto se ordenó para contar desde el primer sprint con el registro de métricas, de modo que todas las respuestas del agente, desde la primera, registran los datos que alimentan los indicadores D1.3 y D1.5. La Tabla~\ref{tab:sprints} documenta cada sprint: su objetivo, los elementos de la pila del producto que atendió, el incremento, las pruebas automatizadas al cierre, la evidencia en el repositorio y lo aprendido en la revisión. Los números de la pila corresponden a la pila del producto inicial: (1) estructura y configuración por archivos, (2) registro de métricas, (3) modelo de datos, (4) ingesta del catálogo desde fotos, (5) índice de recuperación de textos e imágenes, (6) motor conversacional con RAG, (7) componente de visión con interruptor, (8) canales de chat web y Telegram, (9) panel sin código, (10) arnés de evaluación y partición del corpus, (11) prueba de carga y (12) cálculo y exportación de resultados. Los elementos (13), derivación al dueño, y (14), alta de varios productos a la vez, se agregaron a la pila tras la revisión del PMV desplegado.
 
 El calendario inicial preveía sprints de hasta dos semanas entre octubre y diciembre de 2026. El código avanzó más rápido de lo previsto: los incrementos de los sprints 0 a 4 se integraron en el repositorio el 3 de octubre de 2026, y las semanas siguientes se dedicaron al despliegue en el servidor, a la verificación técnica de la sección~\ref{sec:verificacion} y a la preparación de los instrumentos, mientras se reunían el corpus M2 y las entrevistas a M1. El sprint~5 incorporó la derivación al dueño, surgida de la revisión del PMV desplegado, y comprende además la prueba de usabilidad, el juicio de expertos y la evaluación ATAM, cuyos resultados se presentan en el Capítulo~IV.
 
@@ -3495,20 +3496,20 @@ Pruebas & 187 (más 2 que se ejecutan a pedido) \\
 Evidencia & Solicitud de cambios n.º~7, integrada el 3 de octubre de 2026 \\
 Revisión y aprendizaje & El cálculo de kappa se comprobó con un ejemplo publicado y la prueba de carga se ejecutó de punta a punta contra la aplicación. Una prueba que dependía del momento en que se liberaban los objetos de la sesión falló de forma intermitente; desde entonces, los precios se redondean a céntimos también en memoria \\
 \hline
-\multicolumn{2}{l}{\textbf{Sprint 5. Derivación al dueño y validación}} \\
-Objetivo & Llevar al dueño las conversaciones en las que el cliente decide comprar o necesita a una persona, y validar el PMV con el grupo de validación y con expertos \\
-Pila & 13 (derivación al dueño) \\
-Incremento & Cuarta versión de las instrucciones, con la marca de derivación; avisos con motivo, resumen y código, a lo más uno pendiente por conversación; enlace al WhatsApp del negocio con el mensaje ya escrito; sección de avisos del panel con la conversación completa; vínculo del Telegram del dueño con un código de un solo uso; interfaz \textit{Notificador}; sexta migración del esquema \\
-Pruebas & 213 (más 2 que se ejecutan a pedido) \\
-Evidencia & Commit 51059bc del repositorio, del 30 de noviembre de 2026 (EV-01 y EV-07) \\
-Revisión y aprendizaje & El PMV desplegado respondía la preventa, pero cuando el cliente decidía comprar solo le decía que el negocio lo contactaría, sin avisar al dueño ni darle al cliente un medio para hacerlo. Se optó por que el modelo marque la derivación en la misma respuesta, sin otra llamada al proveedor, y por que el texto de contacto salga de una plantilla y no del modelo, para no arriesgar números inventados. El enlace con todo el resumen escrito resultó demasiado largo en el chat, por lo que el mensaje ya escrito lleva solo el código. Con el modelo real, el agente derivaba a veces una pregunta de disponibilidad, ofrecía separar productos y saludaba con un trato marcado por género; tras ajustar las instrucciones, la derivación se marcó con el motivo esperado en 40 de 40 casos (EV-07) \\
+\multicolumn{2}{l}{\textbf{Sprint 5. Derivación al dueño, alta en lote y validación}} \\
+Objetivo & Llevar al dueño las conversaciones en las que el cliente decide comprar o necesita a una persona, acortar el registro del catálogo y validar el PMV con el grupo de validación y con expertos \\
+Pila & 13 (derivación al dueño) y 14 (alta de varios productos a la vez) \\
+Incremento & Cuarta versión de las instrucciones, con la marca de derivación; avisos con motivo, resumen y código, a lo más uno pendiente por conversación; enlace al WhatsApp del negocio con el mensaje ya escrito; sección de avisos del panel con la conversación completa; vínculo del Telegram del dueño con un código de un solo uso; interfaz \textit{Notificador}; sexta migración del esquema; alta de hasta 20 productos desde sus fotografías, con análisis en paralelo y una página de revisión conjunta \\
+Pruebas & 221 (más 2 que se ejecutan a pedido) \\
+Evidencia & Commits 51059bc y dfed42f del repositorio, del 30 de noviembre de 2026 (EV-01 y EV-07) \\
+Revisión y aprendizaje & El PMV desplegado respondía la preventa, pero cuando el cliente decidía comprar solo le decía que el negocio lo contactaría, sin avisar al dueño ni darle al cliente un medio para hacerlo. Se optó por que el modelo marque la derivación en la misma respuesta, sin otra llamada al proveedor, y por que el texto de contacto salga de una plantilla y no del modelo, para no arriesgar números inventados. El enlace con todo el resumen escrito resultó demasiado largo en el chat, por lo que el mensaje ya escrito lleva solo el código. Con el modelo real, el agente derivaba a veces una pregunta de disponibilidad, ofrecía separar productos y saludaba con un trato marcado por género; tras ajustar las instrucciones, la derivación se marcó con el motivo esperado en 40 de 40 casos (EV-07). Registrar los productos de uno en uno alargaba la carga de un catálogo de 14 a 20 prendas como los de M1, por lo que se agregó el alta en lote \\
 \end{longtable}
 \endgroup
 \vspace{-6pt}
 \notatab{Pila = elementos de la pila del producto, numerados como en el párrafo anterior. Pruebas = pruebas automatizadas que ejecuta la integración continua al cierre del sprint, sobre SQLite y sobre PostgreSQL con pgvector. Las solicitudes de cambios están en el repositorio del proyecto (Anexo~J).}{Elaboración propia.}
 ```
 
-Entre los sprints~4 y~5, las solicitudes de cambios n.º~11 a n.º~16 agregaron la configuración para ejecutar el PMV en la nube sin instalar Docker en el equipo del autor, el despliegue en el servidor con HTTPS y respaldos diarios, el adaptador de GPT-6 Luna y la búsqueda por imagen a través de la interfaz *Recuperador*. Con ellas, el PMV llegó a 193 pruebas, y con el sprint~5, a las 215 de la Tabla~\ref{tab:pruebas}.
+Entre los sprints~4 y~5, las solicitudes de cambios n.º~11 a n.º~16 agregaron la configuración para ejecutar el PMV en la nube sin instalar Docker en el equipo del autor, el despliegue en el servidor con HTTPS y respaldos diarios, el adaptador de GPT-6 Luna y la búsqueda por imagen a través de la interfaz *Recuperador*. Con ellas, el PMV llegó a 193 pruebas, y con el sprint~5, a las 223 de la Tabla~\ref{tab:pruebas}.
 
 Durante el desarrollo, mientras se reunía el corpus M2, el arnés de evaluación se probó con un conjunto de consultas escritas sobre un catálogo ficticio de demostración. Ese conjunto sirve solo para verificar el funcionamiento de las herramientas y no interviene en la medición de los indicadores, que exige consultas reales, porque los datos generados fuera del comercio real se parecen poco a las conversaciones entre clientes y vendedores (Liu et al., 2023).
 
@@ -3551,7 +3552,7 @@ La Tabla~\ref{tab:trazabilidad} relaciona cada requisito funcional y de calidad 
 \endfoot
 RF01 & Panel y cuentas & CP-01 a CP-03 & test\_cuentas, test\_web & EV-01, EV-04 & Aprobado \\
 RF02 & Catálogo y panel & CP-04, CP-05 & test\_catalogo, test\_web, test\_recuperacion & EV-01, EV-04 & Aprobado \\
-RF03 & Componente multimodal y panel & CP-06, CP-07 & test\_vision, test\_web & EV-01, EV-04 & Aprobado \\
+RF03 & Componente multimodal y panel & CP-06, CP-07, CP-32, CP-33 & test\_vision, test\_web, test\_lote & EV-01, EV-04 & Aprobado \\
 RF04 & Panel y catálogo & CP-08 & test\_catalogo, test\_motor & EV-01, EV-04 & Aprobado \\
 RF05 & Motor y recuperación & CP-09, CP-10 & test\_motor, test\_recuperacion, test\_contexto & EV-01, EV-03 & Aprobado \\
 RF06 & Componente multimodal y recuperación & CP-11 a CP-13 & test\_vision, test\_web, test\_telegram & EV-01 & Aprobado \\
@@ -3575,7 +3576,7 @@ De los dieciséis requisitos, quince tienen al menos un caso de prueba ejecutado
 
 ### Diseño y ejecución de los casos de prueba
 
-Los casos de prueba se diseñaron a partir de los requisitos con tres técnicas: la partición de equivalencia, que separa entradas válidas e inválidas; el análisis de valores límite, aplicado a los tamaños de archivo, la vigencia de la sesión y los rangos de los parámetros; y las pruebas de acceso no autorizado, dirigidas al aislamiento entre negocios. La Tabla~\ref{tab:casos} presenta los 31 casos, con la entrada, el resultado esperado y la prueba automatizada que los ejecuta; el Anexo~C incluye la plantilla de caso de prueba con un caso completo como ejemplo.
+Los casos de prueba se diseñaron a partir de los requisitos con tres técnicas: la partición de equivalencia, que separa entradas válidas e inválidas; el análisis de valores límite, aplicado a los tamaños de archivo, la vigencia de la sesión y los rangos de los parámetros; y las pruebas de acceso no autorizado, dirigidas al aislamiento entre negocios. La Tabla~\ref{tab:casos} presenta los 33 casos, con la entrada, el resultado esperado y la prueba automatizada que los ejecuta; el Anexo~C incluye la plantilla de caso de prueba con un caso completo como ejemplo.
 
 ```latex
 \begingroup
@@ -3631,17 +3632,19 @@ CP-28 & RF09 & Límite & Varias derivaciones en una conversación y marca cortad
 CP-29 & RF09 & Error & Falla del envío al Telegram del dueño, dueño sin canal vinculado o negocio sin WhatsApp: el cliente recibe su respuesta, el aviso queda en el panel con el motivo y el agente pide el número del cliente & \nolinkurl{test_una_falla_de_envio_no_afecta_la_respuesta}, \nolinkurl{test_sin_whatsapp_pide_el_contacto_al_cliente} & Aprobado \\
 CP-30 & RF09, RC07 & No autorizado & Código de vínculo reutilizado, vencido o inválido, y acceso a los avisos o conversaciones de otro negocio: se rechazan & \nolinkurl{test_vinculo_de_un_solo_uso}, \nolinkurl{test_vinculo_vencido}, \nolinkurl{test_panel_no_muestra_avisos_ni_chats_de_otro_negocio} & Aprobado \\
 CP-31 & RF09 & Normal & Conversaciones de la evaluación y de la prueba de carga que derivan: el aviso se registra sin enviarse al dueño & \nolinkurl{test_evaluacion_y_carga_registran_sin_enviar} & Aprobado \\
+CP-32 & RF03 & Normal & Tres fotografías subidas a la vez: quedan tres propuestas para revisar; se guardan las que tienen precio, con una variante por talla y color y su foto, y la que no lo tiene sigue pendiente con lo ya escrito & \nolinkurl{test_varias_fotos_quedan_para_revisar}, \nolinkurl{test_guarda_los_que_tienen_precio_y_deja_los_demas} & Aprobado \\
+CP-33 & RF03 & Límite & Más de 20 fotografías, un archivo que no es imagen, un precio inválido o una falla del análisis: se rechaza el lote, se descarta el archivo, se conserva lo escrito o se pide completar a mano & \nolinkurl{test_limites_del_lote}, \nolinkurl{test_precio_invalido_se_muestra_sin_perder_datos}, \nolinkurl{test_si_falla_el_analisis_se_completa_a_mano} & Aprobado \\
 \end{longtable}
 \endgroup
 \vspace{-6pt}
-\notatab{Tipo: Normal = entrada válida; Límite = valores en el borde de lo admitido; Error = entrada inválida o falla de un servicio externo; No autorizado = intento de acceso a datos o funciones sin permiso. Ejecución del 30 de noviembre de 2026 por el investigador, sobre el commit 51059bc del repositorio (EV-01).}{Elaboración propia.}
+\notatab{Tipo: Normal = entrada válida; Límite = valores en el borde de lo admitido; Error = entrada inválida o falla de un servicio externo; No autorizado = intento de acceso a datos o funciones sin permiso. Ejecución del 30 de noviembre de 2026 por el investigador, sobre el commit dfed42f del repositorio (EV-01).}{Elaboración propia.}
 ```
 
-Los 31 casos se ejecutaron y se aprobaron, de modo que la tasa de aprobación es $31/31 \times 100 = 100$\,%. Este resultado no prueba la ausencia de defectos: indica que el PMV se comporta como se especificó en las situaciones probadas, incluidas las de error y de acceso no autorizado.
+Los 33 casos se ejecutaron y se aprobaron, de modo que la tasa de aprobación es $33/33 \times 100 = 100$\,%. Este resultado no prueba la ausencia de defectos: indica que el PMV se comporta como se especificó en las situaciones probadas, incluidas las de error y de acceso no autorizado.
 
 ### Pruebas automatizadas e integración continua
 
-Los casos de prueba forman parte de una batería de 215 pruebas automatizadas, que la Tabla~\ref{tab:pruebas} agrupa por el componente que verifican. La tasa de aprobación de la batería fue de $213/213 \times 100 = 100$\,% de las pruebas ejecutadas. Todas usan las implementaciones falsas del proveedor de modelos y de los codificadores, de modo que se ejecutan sin red, sin costo y con resultados deterministas; solo dos pruebas, que comparan las representaciones de E5 real, se ejecutan a pedido porque descargan el modelo.
+Los casos de prueba forman parte de una batería de 223 pruebas automatizadas, que la Tabla~\ref{tab:pruebas} agrupa por el componente que verifican. La tasa de aprobación de la batería fue de $221/221 \times 100 = 100$\,% de las pruebas ejecutadas. Todas usan las implementaciones falsas del proveedor de modelos y de los codificadores, de modo que se ejecutan sin red, sin costo y con resultados deterministas; solo dos pruebas, que comparan las representaciones de E5 real, se ejecutan a pedido porque descargan el modelo.
 
 ```latex
 \begin{table}[!htbp]
@@ -3659,17 +3662,17 @@ Recuperación & Búsqueda por similitud coseno, índice por negocio y por modelo
 Componente multimodal & Validación de imágenes, análisis estructurado, estrategias, fusión RRF, interruptor de visión y búsqueda por imagen a través de la interfaz & 20 & 20 & 20 & 0 \\
 Proveedores de modelos & Peticiones a las API de Gemini y OpenAI, esquema JSON estricto, razonamiento y temperatura & 14 & 14 & 14 & 0 \\
 Catálogo e indexación & Alta, edición y eliminación de productos, variantes, fotos y políticas, con la actualización del índice & 14 & 14 & 14 & 0 \\
-Panel y chat web & Rutas del panel, alta desde una foto, stock, configuración del negocio y chat del cliente & 28 & 28 & 28 & 0 \\
+Panel y chat web & Rutas del panel, alta desde una o varias fotos, stock, configuración del negocio y chat del cliente & 36 & 36 & 36 & 0 \\
 Cuentas y seguridad & Registro, inicio de sesión, scrypt, sesiones, CSRF y aislamiento entre negocios & 21 & 21 & 21 & 0 \\
 Canales externos & API de mensajes y bot de Telegram con seudónimo HMAC & 17 & 17 & 17 & 0 \\
 Avisos al dueño & Marca de derivación, avisos, enlace al WhatsApp, envío al dueño, vínculo de Telegram y sección de avisos del panel & 22 & 22 & 22 & 0 \\
 Métricas y configuración & Cronómetro por etapa, costo por respuesta, huella de la configuración y validación de parámetros & 14 & 14 & 14 & 0 \\
 Herramientas de evaluación & Corpus y partición, arnés con repeticiones, indicadores D3, prueba de carga y costo por conversación & 42 & 42 & 42 & 0 \\
 \hline
-\textbf{Total} & & \textbf{215} & \textbf{213} & \textbf{213} & \textbf{0} \\
+\textbf{Total} & & \textbf{223} & \textbf{221} & \textbf{221} & \textbf{0} \\
 \hline
 \end{tabular}
-\notatab{Ejec. = ejecutadas; Aprob. = aprobadas; Fall. = fallidas. Las 2 pruebas de recuperación no ejecutadas comparan representaciones de E5 real y se ejecutan a pedido porque descargan el modelo. Resultados de la ejecución del 30 de noviembre de 2026 sobre el commit 51059bc del repositorio (EV-01); la integración continua obtuvo los mismos resultados sobre SQLite y sobre PostgreSQL con pgvector (EV-02).}{Elaboración propia.}
+\notatab{Ejec. = ejecutadas; Aprob. = aprobadas; Fall. = fallidas. Las 2 pruebas de recuperación no ejecutadas comparan representaciones de E5 real y se ejecutan a pedido porque descargan el modelo. Resultados de la ejecución del 30 de noviembre de 2026 sobre el commit dfed42f del repositorio (EV-01); la integración continua obtuvo los mismos resultados sobre SQLite y sobre PostgreSQL con pgvector (EV-02).}{Elaboración propia.}
 \end{table}
 ```
 
@@ -4672,7 +4675,7 @@ Criterio de aprobación & Condición para aprobar & La respuesta no contiene dat
 Resultado observado & Lo que ocurrió al ejecutar & Respuesta HTTP 404 en los pasos 2 y 3, como si el panel de B no existiera, de modo que no se revela que B está registrado; el panel de A responde con normalidad \\
 Estado & Aprobado, fallido, bloqueado o no ejecutado & Aprobado \\
 Evidencia & Identificador del registro & EV-01: prueba \nolinkurl{test_no_entra_al_negocio_de_otro} \\
-Ejecución & Fecha, responsable y versión & 30 de noviembre de 2026; investigador (E1); commit 51059bc \\
+Ejecución & Fecha, responsable y versión & 30 de noviembre de 2026; investigador (E1); commit dfed42f \\
 \end{longtable}
 \endgroup
 \vspace{-6pt}
@@ -5304,7 +5307,7 @@ Este manual está dirigido al microemprendedor que configura su asistente de ven
 
 \textbf{2. Revisar el inicio.} La pantalla de inicio (Figura~\ref{fig:panel}b) muestra las conversaciones por día y las últimas consultas de los clientes. Mientras el asistente no esté listo, la guía \textit{Prepara tu asistente} indica qué falta configurar.
 
-\textbf{3. Agregar un producto desde una foto.} En \textit{Productos} (Figura~\ref{fig:panel}c), elija \textit{Agregar desde una foto} y arrastre o seleccione la foto del producto (Figura~\ref{fig:panel}e). La foto debe mostrar un solo producto, centrado, con buena luz, fondo liso y sin filtros. En unos segundos, la IA propone el nombre, la categoría, la descripción y las características; revíselos y corrija lo que haga falta antes de guardar (Figura~\ref{fig:panel}d). Si prefiere no usar la foto, elija \textit{Prefiero llenarlo a mano}.
+\textbf{3. Agregar productos desde fotos.} En \textit{Productos} (Figura~\ref{fig:panel}c), elija \textit{Agregar desde fotos} y arrastre o seleccione la foto del producto (Figura~\ref{fig:panel}e). La foto debe mostrar un solo producto, centrado, con buena luz, fondo liso y sin filtros. En unos segundos, la IA propone el nombre, la categoría, la descripción y las características; revíselos y corrija lo que haga falta antes de guardar (Figura~\ref{fig:panel}d). Si prefiere no usar la foto, elija \textit{Prefiero llenarlo a mano}. Para registrar varios productos de una vez, seleccione hasta 20 fotos, una por producto: el panel muestra una tarjeta por foto con los datos propuestos, donde solo falta escribir el precio, las tallas, los colores y las unidades de cada una; \textit{Guardar productos} guarda los que tienen precio y deja los demás para después, y \textit{Descartar} quita una foto que no sirve.
 
 \textbf{4. Registrar tallas, colores y stock.} En la sección \textit{Variantes y stock} del producto, agregue una fila por cada combinación de talla y color, con las unidades disponibles. El precio de la variante es opcional: déjelo vacío si es igual al del producto. Las características se escriben una por línea, con la forma \textit{nombre: valor} (por ejemplo, \textit{material: algodón}).
 

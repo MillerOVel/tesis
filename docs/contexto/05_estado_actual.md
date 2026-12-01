@@ -9,8 +9,10 @@ negocio con mensaje ya escrito, sección Avisos del panel con la conversación c
 del dueño vinculado con un código de un solo uso. Pendiente: desplegar en el servidor (aplica la
 migración 0006 sola al arrancar; la prueba con el modelo real ya dio 40/40 en 5 corridas, EV-07),
 registrar el WhatsApp y vincular el Telegram del dueño en `moda-demo`, y capturar la pantalla de
-Avisos para la Figura del panel. Siguientes mejoras pedidas en la presentación: subir varias
-fotos a la vez y catálogo web generado con fotos de las prendas en las respuestas.
+Avisos para la Figura del panel. Hecho también: alta de varios productos a la vez (hasta 20 fotos, página de
+revisión). Desplegado en el servidor desde la rama `ep4` (PR MillerOVel/tesis#20 abierto; al
+integrarlo, volver el servidor a `main`). Siguiente mejora pedida en la presentación: catálogo
+web generado y fotos de las prendas en las respuestas del agente.
 
 Antes, 20 de noviembre de 2026 (noche), **EP3 cerrado con datos de campo en la
 sección 3.1.1**: M1 = 5 negocios (N6 descartado; entrevistas del 2 al 6 de noviembre), corpus M2 =

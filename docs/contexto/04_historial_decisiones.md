@@ -550,3 +550,15 @@ al PMV solo si Miller lo pide.
   CP-31), D1.1 = 9/9, D1.2 = 7/7, 215 pruebas, cobertura 15/16 = 93.8 %, sexta migración. La
   clave de Gemini del `.env` local era otra (401); se copió la del servidor y la comprobación con el modelo real
   (`scripts.probar_derivacion`) dio 40 de 40 en 5 corridas (EV-07), tras ajustar el prompt: trato neutro en género, no ofrecer separar y no derivar una pregunta de disponibilidad.
+- **2026-11-30 — Alta de varios productos a la vez (sprint 5, pila 14).** Segunda observación de
+  la presentación: subir las fotos de una en una alarga la carga de un catálogo de 14 a 20 prendas
+  (el tamaño de los de M1). Decisión: una foto = un producto; hasta 20 por lote, analizadas en
+  paralelo (3 a la vez, por el límite de solicitudes de la API); la propuesta de la IA se guarda
+  como JSON junto a la foto pendiente (sin tabla nueva ni estado "borrador" en la base, para que el
+  agente nunca ofrezca un producto sin precio); una página de revisión con una tarjeta por foto,
+  donde se completa precio, tallas, colores y unidades (una variante por talla y color); se
+  guardan los que tienen precio y el resto queda pendiente. Con una sola foto se mantiene el flujo
+  anterior. En la tesis: RF03 ampliado, CP-32 y CP-33, 223 pruebas, manual de usuario.
+- **2026-11-30 — Despliegue.** El servidor pasó de `main` (EP2) a la rama `ep4` mientras se
+  revisa el PR MillerOVel/tesis#20; al integrarlo, volver el servidor a `main`.
+
