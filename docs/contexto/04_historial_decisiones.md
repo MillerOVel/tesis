@@ -578,3 +578,24 @@ al PMV solo si Miller lo pide.
   "Fotos de los productos y catálogo web", CP-34 a CP-36, 235 pruebas, D1.1 = 10/10, cobertura
   16/17.
 
+- **2026-12-04 — Catálogos de M1 cargados desde la plantilla.** Nuevo
+  `scripts/plantilla_a_yaml.py`: convierte las hojas 3_Catalogo y 3b_Politicas de la plantilla de
+  campo al YAML que carga el PMV (`datos_locales/catalogos/N1…N5/catalogo.yaml`, slug `n1`…`n5`;
+  la columna "otras" va a la política `otro`) y avisa si el corpus nombra productos que no están en
+  el catálogo, porque el arnés compara por nombre. Cada negocio quedó con 6 productos, 12 variantes,
+  5 políticas y 14 a 16 fotos, cargados en la base local con `scripts.cargar_demo`.
+- **2026-12-04 — Corpus construido y particionado.** 500 consultas reales anonimizadas de N1–N5
+  (378 de texto y 122 con imagen; meta ≥ 482 y ≥ 122). De las 396 consultas de texto válidas de la
+  transcripción se descartaron 18 (14 duplicadas, 2 dependían de una imagen no adjunta, 1 no era
+  de preventa, 1 incompleta). Decisiones: (1) cuando la consulta no nombra el producto ("¿Sigue
+  disponible?"), el texto lleva al final `[Publicación: título]`, que es lo que el vendedor ve en
+  Marketplace; sin eso ni una persona podría responderla (365 de 378); (2) las respuestas de
+  referencia se escriben solo con el catálogo de la plantilla (fecha de corte), no con la respuesta
+  real de la tienda; (3) 20 consultas de N2 preguntan por productos de publicaciones reales que no
+  están en su catálogo de la plantilla (tapetera, joggers drill, abrigos, Susy oveja): se dejan
+  como consultas de producto fuera del catálogo, con respuesta de referencia "no lo tenemos" y sin
+  productos esperados; miden que el agente no invente productos (limitación a declarar en la
+  tesis); (4) "recomendación" tiene solo 4 consultas (1 en desarrollo): se conserva el tipo y se
+  declara como limitación. Partición 20/80 estratificada por tipo, hecha una sola vez: 99 de
+  desarrollo y 401 de evaluación (`datos_locales/corpus/corpus_particionado.csv` y su manifiesto).
+  Falta la confirmación de las respuestas de referencia por cada dueño.
