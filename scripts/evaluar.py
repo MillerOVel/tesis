@@ -7,7 +7,9 @@
 
     # Evaluación final (una sola vez, con la configuración de config/):
     python -m scripts.evaluar CORPUS.csv --particion evaluacion --evaluacion-final
-    python -m scripts.evaluar CORPUS.csv --particion evaluacion --evaluacion-final --sin-vision
+    # D3.3: solo las consultas con imagen y la visión desactivada (el texto no cambia sin visión):
+    python -m scripts.evaluar CORPUS.csv --particion evaluacion --evaluacion-final --sin-vision \\
+        --solo-tipo imagen
 
 Por cada variante crea una carpeta en --salida con `ejecuciones.csv`, `resumen.json` y dos
 planillas de calificación (una por evaluador). Las respuestas quedan en registro_respuesta con
@@ -26,7 +28,13 @@ import yaml
 from app.config import cargar_configuracion
 from app.datos.db import crear_fabrica_sesiones, crear_motor
 from app.evaluacion import arnes
-from app.evaluacion.corpus import ErrorCorpus, cargar_config_evaluacion, huella_archivo, leer_corpus
+from app.evaluacion.corpus import (
+    TIPOS,
+    ErrorCorpus,
+    cargar_config_evaluacion,
+    huella_archivo,
+    leer_corpus,
+)
 from app.motor.fabrica import crear_proveedor
 from app.motor.proveedor import ErrorProveedor
 from app.motor.servicio import MotorConversacional
@@ -100,6 +108,11 @@ def main() -> None:
     parser.add_argument("--solo", nargs="*", help="nombres de variantes a ejecutar")
     parser.add_argument("--repeticiones", type=int, help="por defecto, config/evaluacion.yaml")
     parser.add_argument("--sin-vision", action="store_true", help="visión desactivada (D3.3)")
+    parser.add_argument(
+        "--solo-tipo",
+        choices=TIPOS,
+        help="solo las consultas de ese tipo (p. ej., imagen en la corrida sin visión de D3.3)",
+    )
     parser.add_argument("--pausa", type=float, default=0, help="segundos entre consultas")
     parser.add_argument("--salida", type=Path, default=Path("datos_locales/evaluaciones"))
     parser.add_argument(
@@ -113,6 +126,8 @@ def main() -> None:
         consultas = [c for c in leer_corpus(args.corpus) if c.particion == args.particion]
     except ErrorCorpus as exc:
         raise SystemExit("El corpus tiene errores:\n- " + "\n- ".join(exc.errores)) from exc
+    if args.solo_tipo:
+        consultas = [c for c in consultas if c.tipo == args.solo_tipo]
     if not consultas:
         raise SystemExit(f"No hay consultas de {args.particion}: ¿particionaste el corpus?")
 

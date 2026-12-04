@@ -165,7 +165,7 @@ en la base. `particionar` aplica la partición 20/80 estratificada por tipo con 
 ```bash
 # Selección con el subconjunto de desarrollo (variantes de config/variantes_seleccion.yaml):
 docker compose exec app python -m scripts.evaluar datos_demo/corpus_sintetico/consultas_particionado.csv   --variantes config/variantes_seleccion.yaml --solo flash-lite-fusion flash-lite-clip --pausa 8
-# Evaluación final (una sola vez, con la configuración de config/; repetir con --sin-vision para D3.3):
+# Evaluación final (una sola vez, con la configuración de config/; repetir con --sin-vision --solo-tipo imagen para D3.3):
 docker compose exec app python -m scripts.evaluar datos_locales/corpus/consultas_particionado.csv   --particion evaluacion --evaluacion-final
 ```
 
