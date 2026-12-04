@@ -46,7 +46,7 @@ R["demanda_pico_entera"] = math.ceil(demanda_pico(lam, w_min))
 TIPOS = ["disponibilidad", "caracteristicas", "precio", "recomendacion", "imagen"]
 # DATOS DE CAMPO: corpus final (datos_locales/corpus/corpus_particionado.csv y su manifiesto,
 # 4 de diciembre de 2026). Texto: historiales de Marketplace; imagen: esos historiales más los
-# historiales adicionales con fotos que compartieron los mismos negocios.
+# historiales adicionales de WhatsApp con fotos que compartieron los mismos negocios.
 conteo = {"disponibilidad": 257, "caracteristicas": 47, "precio": 70, "recomendacion": 4, "imagen": 122}
 R["corpus_detalle"] = {"conversaciones": 223, "capturas": 462, "texto_transcritas": 396, "texto": 378,
                        "duplicadas": 14, "imagen_no_adjunta": 2, "no_preventa": 1, "incompleta": 1,
