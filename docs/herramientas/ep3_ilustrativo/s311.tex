@@ -111,7 +111,9 @@ Capturas e imágenes como referencia & 5 de 5 & El cliente envía la captura de 
 
 Las entrevistas mostraron, además, una regla de precio que se repite en cinco de los cinco negocios: el precio baja cuando el cliente compra varias unidades, aun combinando modelos (por ejemplo, S/~27 la unidad y S/~24 desde tres unidades). En el PMV, esta regla se registra como una política del negocio, de modo que el agente la tiene disponible al responder.
 
-Los dueños compartieron 462 capturas de pantalla de 223 conversaciones con clientes, de las que se extrajeron las consultas de preventa que forman el corpus M2. Las capturas se transcribieron con un modelo multimodal, con instrucciones fijas que anonimizan los datos personales conforme a la Ley N.º~29733 y codifican cada consulta según las reglas del Anexo~B; luego se revisó la transcripción y se eliminaron las conversaciones duplicadas. De los 531 mensajes de clientes registrados, se excluyeron 130: 128 porque no eran consultas de preventa (coordinación de entregas, pagos o saludos) y 2 porque la foto mostraba datos personales. El corpus reúne 401 consultas de preventa, de N1 a N5 (95, 46, 93, 78, 89, respectivamente). La Tabla~\ref{tab:corpus} muestra su composición y su partición estratificada en los subconjuntos de desarrollo y de evaluación. La Tabla~\ref{tab:muestra_corpus} presenta una muestra de las consultas de cada tipo. Para cada consulta, la respuesta de referencia se construye con el catálogo del negocio en la fecha de corte acordada con su dueño, el 7 o el 8 de noviembre de 2026, y el dueño la confirma.
+Los dueños compartieron 462 capturas de pantalla de 223 conversaciones con clientes de Facebook Marketplace, de las que se extrajeron las consultas de preventa de texto. Las capturas se transcribieron con un modelo multimodal, con instrucciones fijas que anonimizan los datos personales conforme a la Ley N.º~29733 y codifican cada consulta según las reglas del Anexo~B; luego se revisó la transcripción. De las 396 consultas de texto transcritas se descartaron 18: 14 duplicadas, 2 que dependían de una imagen no adjunta, 1 que no era de preventa y 1 incompleta. Como esos historiales tenían pocas consultas con fotografía, los mismos negocios compartieron historiales adicionales con fotos de clientes, que se transcribieron con las mismas instrucciones; de ambos se obtuvieron 122 consultas con imagen, de 106 conversaciones. El corpus reúne 500 consultas de preventa, de N1 a N5 (110, 56, 110, 114, 110, respectivamente). La Tabla~\ref{tab:corpus} muestra su composición y su partición estratificada en los subconjuntos de desarrollo y de evaluación. La Tabla~\ref{tab:muestra_corpus} presenta una muestra de las consultas de cada tipo.
+
+La respuesta de referencia de cada consulta se escribió solo con el catálogo del negocio en la fecha de corte acordada con su dueño, el 7 o el 8 de noviembre de 2026, y no con la respuesta que dio la tienda. Cada dueño revisó una muestra de 20 de sus consultas con su respuesta de referencia y confirmó 89 de las 100; con sus correcciones y la revisión del precio de las variantes que tienen precio propio, se corrigieron 20 respuestas de referencia antes de la evaluación final, sin cambiar la partición.
 
 \begin{table}[!htbp]
 \centering
@@ -122,12 +124,12 @@ Los dueños compartieron 462 capturas de pantalla de 223 conversaciones con clie
 \hline
 \textbf{Tipo de consulta} & \textbf{Consultas} & \textbf{\%} & \textbf{Desarrollo} & \textbf{Evaluación} \\
 \hline
-Disponibilidad & 262 & 65.3 & 52 & 210 \\
-Características & 50 & 12.5 & 10 & 40 \\
-Precio & 71 & 17.7 & 14 & 57 \\
-Recomendación & 3 & 0.7 & 1 & 2 \\
-Consulta con imagen & 15 & 3.7 & 3 & 12 \\
-\textbf{Total} & \textbf{401} & \textbf{100.0} & \textbf{80} & \textbf{321} \\
+Disponibilidad & 257 & 51.4 & 51 & 206 \\
+Características & 47 & 9.4 & 9 & 38 \\
+Precio & 70 & 14.0 & 14 & 56 \\
+Recomendación & 4 & 0.8 & 1 & 3 \\
+Consulta con imagen & 122 & 24.4 & 24 & 98 \\
+\textbf{Total} & \textbf{500} & \textbf{100.0} & \textbf{99} & \textbf{401} \\
 \hline
 \end{tabular}
 \notatab{Partición 20/80 estratificada por tipo de consulta, con semilla fija.}{Elaboración propia.}
@@ -157,7 +159,7 @@ Consulta con imagen & N1 & [foto] Quiero esto Quiero dos En colores diferentes \
 \notatab{Mensajes transcritos de forma literal, con la ortografía original del cliente; [foto] indica que el cliente envió una imagen junto con el texto. Ninguno contiene datos personales.}{Elaboración propia.}
 \end{table}
 
-Las consultas de disponibilidad son las más frecuentes, con el 65.3\,\% del corpus, seguidas de las de precio. Buena parte de ellas, 185 consultas (46.1\,\%), es el mensaje que Facebook Marketplace propone al cliente, «¿Sigue estando disponible?», cuyo producto es el de la publicación desde la que escribe; por eso, el caso de prueba de cada consulta incluye el producto de la publicación. Las consultas de recomendación son casi inexistentes: los clientes llegan desde un producto concreto y no piden sugerencias.
+Entre las consultas de texto, las de disponibilidad son las más frecuentes (68.0\,\%), seguidas de las de precio. Buena parte de ellas, 192 consultas (38.4\,\% del corpus), es el mensaje que Facebook Marketplace propone al cliente, «¿Sigue estando disponible?». En 365 de las 378 consultas de texto el cliente no nombra el producto, que es el de la publicación desde la que escribe; por eso, el caso de prueba de cada una incluye al final el título de esa publicación, que es lo que ve el vendedor. Las consultas de recomendación son casi inexistentes (4): los clientes llegan desde un producto concreto y no piden sugerencias. Además, 30 consultas (6.0\,\%), 21 de ellas de N2, piden productos que no están en el catálogo del negocio; su respuesta de referencia indica que el producto no se ofrece, de modo que miden si el agente evita inventar productos.
 
-Las consultas con fotografía fueron 15 (3.7\,\%), muy por debajo del 20 a 30\,\% que estimaron los dueños. La diferencia se explica, al menos en parte, por el canal: en Marketplace la conversación nace de la publicación, que ya muestra la foto del producto, mientras que las capturas e imágenes de referencia que describieron los dueños circulan sobre todo por WhatsApp. Con 321 consultas en el subconjunto de evaluación, el margen de error de D3.1 es de 5.5\,\%, cercano al 5\,\% previsto; en cambio, las 12 consultas con imagen de evaluación darían a D3.2 un margen de 28\,\%, lejos del 10\,\% fijado en la sección de población y muestra. Por ello, el subconjunto de consultas con imagen se completa con historiales de WhatsApp de los mismos negocios, hasta alcanzar el tamaño mínimo calculado.
+En los historiales de Marketplace, las consultas con fotografía fueron solo 15 de 393 (3.8\,\%), muy por debajo del 20 a 30\,\% que estimaron los dueños. La diferencia se explica, al menos en parte, por el canal: en Marketplace la conversación nace de la publicación, que ya muestra la foto del producto, mientras que las capturas e imágenes de referencia que describieron los dueños circulan sobre todo por otros canales, como WhatsApp. Con los historiales adicionales, las consultas con imagen llegaron a 122, el mínimo calculado en la sección de población y muestra: las 98 del subconjunto de evaluación dan a D3.2 un margen de error de 9.9\,\%, dentro del 10\,\% fijado, y las 401 consultas de evaluación dan a D3.1 un margen de 4.9\,\%, dentro del 5\,\% previsto.
 

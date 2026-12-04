@@ -44,11 +44,17 @@ R["demanda_pico_entera"] = math.ceil(demanda_pico(lam, w_min))
 
 # --- M2: corpus ------------------------------------------------------------------------------
 TIPOS = ["disponibilidad", "caracteristicas", "precio", "recomendacion", "imagen"]
-# DATOS DE CAMPO: consultas de preventa transcritas de los historiales de N1 a N5, sin duplicados.
-conteo = {"disponibilidad": 262, "caracteristicas": 50, "precio": 71, "recomendacion": 3, "imagen": 15}
-R["corpus_detalle"] = {"conversaciones": 223, "capturas": 462, "registradas": 531, "excluidas": 130,
-                       "no_preventa": 128, "foto_datos_personales": 2, "mensaje_automatico": 185,
-                       "por_negocio": {"N1": 95, "N2": 46, "N3": 93, "N4": 78, "N5": 89}}
+# DATOS DE CAMPO: corpus final (datos_locales/corpus/corpus_particionado.csv y su manifiesto,
+# 4 de diciembre de 2026). Texto: historiales de Marketplace; imagen: esos historiales más los
+# historiales adicionales con fotos que compartieron los mismos negocios.
+conteo = {"disponibilidad": 257, "caracteristicas": 47, "precio": 70, "recomendacion": 4, "imagen": 122}
+R["corpus_detalle"] = {"conversaciones": 223, "capturas": 462, "texto_transcritas": 396, "texto": 378,
+                       "duplicadas": 14, "imagen_no_adjunta": 2, "no_preventa": 1, "incompleta": 1,
+                       "imagen_marketplace": 15, "conversaciones_imagen": 106,
+                       "sin_producto_nombrado": 365, "mensaje_automatico": 192,
+                       "fuera_catalogo": 30, "fuera_catalogo_n2": 21,
+                       "muestra_confirmacion": 100, "confirmadas": 89, "referencias_corregidas": 20,
+                       "por_negocio": {"N1": 110, "N2": 56, "N3": 110, "N4": 114, "N5": 110}}
 # Mismo redondeo que app/evaluacion/corpus.py (0.5 hacia arriba).
 dev = {t: math.floor(0.2 * n + 0.5) for t, n in conteo.items()}
 ev = {t: conteo[t] - dev[t] for t in TIPOS}
