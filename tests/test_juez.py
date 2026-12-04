@@ -114,3 +114,15 @@ def test_indicadores_usan_la_planilla_del_juez(tmp_path):
     acuerdo, califs = evaluar_carpeta(carpeta)
     assert acuerdo.kappa == 0.8 and acuerdo.elementos == 100
     assert {k: c.correcta for k, c in califs.items()} == {"N1-T001-1": 1, "N1-I001-1": 0}
+
+
+def test_validar_con_un_solo_evaluador_humano():
+    lote = lote_calificado([1, 1, 0, 1, 0, 1, 1, 0])
+    claves = [f["clave"] for f in lote]
+    e1 = humanos([1, 1, 0, 1, 0, 1, 0, 0], claves)  # discrepa del juez en J0007
+    validacion, referencia = juez.validar(lote, e1, None, None, 0.61)
+    assert validacion.humanos is None and validacion.juez.desacuerdos == ["J0007"]
+    assert validacion.cumple and validacion.como_dict()["evaluadores_humanos"] == 1
+    assert referencia["J0007"].correcta == 0  # en la muestra prevalece el humano
+    validacion, _ = juez.validar(lote, e1, None, None, 0.9)
+    assert not validacion.cumple

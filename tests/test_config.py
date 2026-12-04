@@ -1,3 +1,4 @@
+import re
 import shutil
 from pathlib import Path
 
@@ -59,12 +60,9 @@ def test_rechaza_temperatura_fuera_de_rango(copia_config):
 
 def test_falla_si_el_modelo_no_tiene_precio(copia_config):
     ruta = copia_config / "modelos.yaml"
-    ruta.write_text(
-        ruta.read_text(encoding="utf-8").replace(
-            "modelo: gemini-3.5-flash-lite", "modelo: modelo-sin-precio"
-        ),
-        encoding="utf-8",
-    )
+    texto = ruta.read_text(encoding="utf-8")
+    texto = re.sub(r"(?m)^(\s+modelo:) .+$", r"\1 modelo-sin-precio", texto, count=1)
+    ruta.write_text(texto, encoding="utf-8")
     with pytest.raises(ValueError, match="sin-precio"):
         cargar_configuracion(copia_config)
 

@@ -599,3 +599,27 @@ al PMV solo si Miller lo pide.
   declara como limitación. Partición 20/80 estratificada por tipo, hecha una sola vez: 99 de
   desarrollo y 401 de evaluación (`datos_locales/corpus/corpus_particionado.csv` y su manifiesto).
   Falta la confirmación de las respuestas de referencia por cada dueño.
+- **2026-12-04 — Calificación con juez de IA validado contra un evaluador humano (decisión A4).**
+  El protocolo pedía dos evaluadores humanos independientes. Se cambió a: (1) un juez de IA
+  (Claude Opus 5.5) califica todas las respuestas en un lote ciego (sin la variante, barajado con
+  semilla y sin duplicados), con los criterios E1–E5 del Anexo C (`config/prompts/juez_v1.md`);
+  (2) un evaluador humano califica, sin ver al juez, una muestra aleatoria de 100 filas
+  estratificada por tipo de consulta; (3) el juez se acepta si κ de Cohen (1960) entre ambos es
+  ≥ 0.61 (Landis y Koch, 1977); (4) en las filas de la muestra prevalece la calificación humana.
+  No se consiguió un segundo evaluador humano, así que no hay κ entre humanos y el evaluador es el
+  propio investigador: se declara como limitación. Resultado en el lote de selección (479 filas
+  únicas de 495 respuestas): κ = 0.638 (acuerdo observado 91 %, 9 desacuerdos de 100). En los
+  desacuerdos el humano fue más estricto con características que no figuran en el catálogo (por
+  ejemplo, "no necesita forro") y el juez con productos de la foto no identificados.
+- **2026-12-04 — Selección del modelo y de la estrategia de visión.** Subconjunto de desarrollo
+  (99 consultas, 24 con imagen), 1 repetición, calificación del juez validado. Todas las variantes
+  cumplen D1.3 (≤ 10 s). Resueltas (D3.1 / con imagen D3.2), tiempo medio y costo por respuesta
+  (precios verificados el 4 dic): luna-fusion 89.9 % / 91.7 %, 1.79 s, S/ 0.00076; flash-lite-clip
+  88.9 % / 83.3 %, 1.10 s, S/ 0.00247; flash-lite-fusion-baja 82.8 % / 58.3 %; flash-lite-descripcion
+  81.8 % / 58.3 %; flash-lite-fusion 80.8 % / 58.3 %. Con el criterio de la tesis (primero D1.3,
+  luego la mayor proporción de resueltas, el costo desempata) se eligió **GPT-6 Luna con
+  estrategia de visión fusión** (razonamiento desactivado, temperatura 0), que además es la más
+  barata y la mejor con imagen. Se pasó a `config/modelos.yaml`; `config/vision.yaml` ya tenía
+  fusión. La ventaja sobre flash-lite-clip es de 1 consulta: con 99 consultas la selección no
+  distingue diferencias tan pequeñas (limitación). El acierto de recuperación fue 100 % en todas
+  las variantes porque cada catálogo tiene 6 productos y se recuperan 5.

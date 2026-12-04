@@ -6,10 +6,10 @@ Flujo para un conjunto de corridas del arnés (carpetas de `scripts.evaluar`):
    barajado con semilla y sin duplicados (misma consulta y misma respuesta = una sola fila).
 2. El juez llena `correcta` (1/0), `observacion` (E1–E5) y `justificacion` en el lote.
 3. `muestra_humana`: elige al azar, estratificado por tipo de consulta, las filas que califican
-   por separado los dos evaluadores humanos.
-4. `validar`: κ entre humanos y κ entre el juez y el consenso humano (Cohen, 1960); ambos deben
-   ser ≥ κ mínimo (Landis y Koch, 1977). Si cumple, `planillas_finales` reparte la calificación
-   a cada carpeta (en la muestra prevalece el consenso humano).
+   por separado los evaluadores humanos (dos, o uno si no hubo un segundo evaluador).
+4. `validar`: κ entre humanos (si hay dos) y κ entre el juez y la calificación humana (Cohen,
+   1960); ambos deben ser ≥ κ mínimo (Landis y Koch, 1977). Si cumple, `planillas_finales`
+   reparte la calificación a cada carpeta (en la muestra prevalece la calificación humana).
 """
 
 from __future__ import annotations
@@ -116,7 +116,7 @@ def _calificaciones(filas: list[dict], nombre: str) -> dict[str, ind.Calificacio
 
 @dataclass(frozen=True)
 class Validacion:
-    humanos: ind.Acuerdo
+    humanos: ind.Acuerdo | None  # None si la muestra la calificó un solo evaluador humano
     juez: ind.Acuerdo | None  # None mientras haya desacuerdos humanos sin consenso
     kappa_minimo: float
 
@@ -124,7 +124,7 @@ class Validacion:
     def cumple(self) -> bool:
         return (
             self.juez is not None
-            and self.humanos.kappa >= self.kappa_minimo
+            and (self.humanos is None or self.humanos.kappa >= self.kappa_minimo)
             and self.juez.kappa >= self.kappa_minimo
         )
 
@@ -138,6 +138,7 @@ class Validacion:
         return {
             "kappa_minimo": self.kappa_minimo,
             "cumple": self.cumple,
+            "evaluadores_humanos": 1 if self.humanos is None else 2,
             "humanos": acuerdo(self.humanos),
             "juez_vs_consenso": acuerdo(self.juez),
         }
@@ -146,18 +147,24 @@ class Validacion:
 def validar(
     lote: list[dict],
     evaluador1: list[dict],
-    evaluador2: list[dict],
+    evaluador2: list[dict] | None,
     consenso: list[dict] | None,
     kappa_minimo: float,
 ) -> tuple[Validacion, dict[str, ind.Calificacion] | None]:
     """Acuerdo entre humanos y entre el juez y el consenso humano. Devuelve también el
-    consenso humano de la muestra (None si faltan desacuerdos por resolver)."""
-    e1, e2 = _calificaciones(evaluador1, "evaluador 1"), _calificaciones(evaluador2, "evaluador 2")
-    humanos = ind.comparar(e1, e2)
-    cons = _calificaciones(consenso, "consenso") if consenso else {}
-    if any(c not in cons for c in humanos.desacuerdos):
-        return Validacion(humanos, None, kappa_minimo), None
-    consenso_humano = ind.consolidar(e1, e2, cons)
+    consenso humano de la muestra (None si faltan desacuerdos por resolver). Con un solo
+    evaluador (`evaluador2` None), su calificación hace de referencia humana y no hay κ
+    entre humanos."""
+    e1 = _calificaciones(evaluador1, "evaluador 1")
+    if evaluador2 is None:
+        humanos, consenso_humano = None, e1
+    else:
+        e2 = _calificaciones(evaluador2, "evaluador 2")
+        humanos = ind.comparar(e1, e2)
+        cons = _calificaciones(consenso, "consenso") if consenso else {}
+        if any(c not in cons for c in humanos.desacuerdos):
+            return Validacion(humanos, None, kappa_minimo), None
+        consenso_humano = ind.consolidar(e1, e2, cons)
     juez = _calificaciones(lote, "juez")
     faltan = consenso_humano.keys() - juez.keys()
     if faltan:

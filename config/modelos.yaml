@@ -1,12 +1,15 @@
 # Modelo de generación usado por el motor conversacional.
-# Provisional para el sprint 0; la selección final se hace en el sprint 3 con el
-# subconjunto de desarrollo del corpus (criterios D1 y D3).
+# Elegido el 4 de diciembre de 2026 con el subconjunto de desarrollo del corpus (99 consultas):
+# luna-fusion resolvió el 89.9 % (91.7 % con imagen), con 1.79 s y S/ 0.0008 por respuesta.
+# Detalle en docs/contexto/04_historial_decisiones.md. Alternativa evaluada: gemini-3.5-flash-lite.
 generacion:
-  proveedor: gemini
-  # Identificador fijo (no usar alias "-latest", cambian sin aviso).
-  modelo: gemini-3.5-flash-lite
-  # Versión que reporta la API para este modelo (listado de modelos, 3 de octubre de 2026).
-  version: 3.5-flash-lite-07-2026
+  proveedor: openai
+  # Identificador fijo. OpenAI no publica instantáneas con fecha de este modelo: la versión
+  # exacta queda registrada con la que reporta la API en cada respuesta.
+  modelo: gpt-6-luna
+  version: gpt-6-luna
+  # Razonamiento desactivado para que la API acepte temperatura 0.
+  esfuerzo_razonamiento: none
   temperatura: 0
   max_tokens_salida: 1024
   # Tiempo máximo de espera de la API, en segundos.

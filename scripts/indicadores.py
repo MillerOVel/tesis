@@ -8,7 +8,8 @@ discrepan, el script genera `desacuerdos.csv`: se resuelven por consenso, se lle
 `correcta` y se guarda como `consenso.csv` en la misma carpeta. Escribe `indicadores_d3.json`.
 
 Si la carpeta tiene `calificacion_juez_ia.csv` (de `scripts.juez validar`), usa esa calificación
-y el acuerdo registrado en `validacion_juez.json` (κ humanos y κ juez-consenso).
+y el acuerdo registrado en `validacion_juez.json` (κ entre humanos o, si la muestra la calificó
+un solo evaluador, κ entre el juez y ese evaluador).
 """
 
 import argparse
@@ -51,7 +52,7 @@ def evaluar_carpeta(carpeta: Path) -> tuple[ind.Acuerdo, dict[str, ind.Calificac
         validacion = json.loads((carpeta / "validacion_juez.json").read_text("utf-8"))
         if not validacion["cumple"]:
             raise ind.ErrorPlanilla(["La validación del juez no cumple el κ mínimo."])
-        h = validacion["humanos"]
+        h = validacion["humanos"] or validacion["juez_vs_consenso"]
         acuerdo = ind.Acuerdo(h["kappa"], h["acuerdo_observado"], h["elementos"], [])
         return acuerdo, ind.leer_planilla(carpeta / "calificacion_juez_ia.csv")
     e1 = ind.leer_planilla(carpeta / "calificacion_evaluador1.csv")

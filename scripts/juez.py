@@ -1,11 +1,12 @@
-"""Calificación con juez de IA validado contra dos evaluadores humanos (decisión A4).
+"""Calificación con juez de IA validado contra evaluadores humanos (decisión A4).
 
     # 1. Lote ciego con las respuestas de una o varias corridas del arnés:
     python -m scripts.juez preparar seleccion datos_locales/evaluaciones/<carpeta> [...]
     # 2. El juez llena correcta / observacion / justificacion en datos_locales/juez/<lote>/lote.csv
     # 3. Muestra para los evaluadores humanos (cada uno llena su copia sin ver la otra):
     python -m scripts.juez muestra seleccion
-    # 4. Acuerdo y, si cumple, planillas finales en cada carpeta (calificacion_juez_ia.csv):
+    # 4. Acuerdo y, si cumple, planillas finales en cada carpeta (calificacion_juez_ia.csv).
+    #    Si no existe muestra_evaluador2.csv, valida contra un solo evaluador humano.
     python -m scripts.juez validar seleccion
 
 Luego `python -m scripts.indicadores <carpeta>` usa calificacion_juez_ia.csv si existe.
@@ -76,7 +77,8 @@ def validar(args) -> None:
     destino = DIR_LOTES / args.lote
     lote = juez.leer_csv(destino / "lote.csv")
     e1 = juez.leer_csv(destino / "muestra_evaluador1.csv")
-    e2 = juez.leer_csv(destino / "muestra_evaluador2.csv")
+    ruta_e2 = destino / "muestra_evaluador2.csv"
+    e2 = juez.leer_csv(ruta_e2) if ruta_e2.exists() else None
     ruta_consenso = destino / "consenso_muestra.csv"
     consenso = juez.leer_csv(ruta_consenso) if ruta_consenso.exists() else None
     try:
@@ -84,8 +86,11 @@ def validar(args) -> None:
     except ind.ErrorPlanilla as exc:
         raise SystemExit("No se puede validar:\n- " + "\n- ".join(exc.errores)) from exc
     h = validacion.humanos
-    print(f"κ entre evaluadores humanos: {h.kappa:.3f} ({h.elementos} filas, "
-          f"{len(h.desacuerdos)} desacuerdos)")  # fmt: skip
+    if h is None:
+        print("Un solo evaluador humano: no hay κ entre humanos (limitación declarada).")
+    else:
+        print(f"κ entre evaluadores humanos: {h.kappa:.3f} ({h.elementos} filas, "
+              f"{len(h.desacuerdos)} desacuerdos)")  # fmt: skip
     if consenso_humano is None:
         por_clave = {f["clave"]: f for f in e1}
         filas = [{**por_clave[c], "correcta": "", "observacion": ""} for c in h.desacuerdos]
@@ -95,7 +100,8 @@ def validar(args) -> None:
             "desacuerdos_muestra.csv y guárdenlo como consenso_muestra.csv."
         )
     j = validacion.juez
-    print(f"κ entre el juez y el consenso humano: {j.kappa:.3f} ({len(j.desacuerdos)} desacuerdos)")
+    print(f"κ entre el juez y la calificación humana: {j.kappa:.3f} "
+          f"({j.elementos} filas, {len(j.desacuerdos)} desacuerdos)")  # fmt: skip
     resultado = {**validacion.como_dict(), "lote": str(destino),
                  **json.loads((destino / "meta.json").read_text("utf-8"))}  # fmt: skip
     (destino / "validacion.json").write_text(json.dumps(resultado, ensure_ascii=False, indent=2),
