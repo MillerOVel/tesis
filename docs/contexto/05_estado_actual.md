@@ -137,7 +137,7 @@ descargan modelos (proveedores y codificadores falsos); `tests/test_e5.py` usa E
 - **Anexo F (SUS):** falta el texto de los 10 ítems de la versión en español validada
   (Sevilla-Gonzalez et al., 2020, Multimedia Appendix 2 de JMIR Hum Factors 7(4):e21161).
   La metodología ya cita el Anexo F.
-- Punto 13 de las observaciones del EP2 (aclarar la delimitación): pospuesto por Miller.
+- Punto 13 de las observaciones del EP2 (aclarar la delimitación): resuelto el 4 de diciembre (1.1.3, delimitación espacial con los cinco negocios, rubros y canales evaluados).
 - Pasar a pasado los verbos en futuro de los Capítulos I y II que describen actividades aún
   no realizadas al EP2 (entrevistas, comparación final de modelos, evaluación, análisis de
   datos y juicio de expertos), cuando se hayan realizado.
