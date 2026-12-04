@@ -243,13 +243,29 @@ filas.append(["\\textbf{Atendido}"] + [f"\\textbf{{{carga['atendido'][e]}}}" for
 c4.append(tabla("Prueba de carga: tiempo medio y máximo de respuesta por nivel (D1.4)", "tab:carga",
                 f"{C(2.4)} {C(3.2)} {C(3.2)} {C(3.2)}", ["Nivel", "Solo texto (s)", "Con imagen (s)", "Mixto (s)"],
                 filas, "Nivel = conversaciones simultáneas. Cada celda indica el tiempo medio y el máximo de las respuestas del nivel. $^{*}$ = nivel no atendido, porque al menos una respuesta superó los 10 segundos. Atendido = mayor nivel atendido en el escenario."))
+if R.get("calificacion") == "juez":
+    CALIFICACION = (
+        f"Las respuestas de la evaluación final, con y sin visión, se calificaron con el juez de IA "
+        f"descrito en la sección de técnicas e instrumentos, con la ficha y los criterios del Anexo~C. "
+        f"El juez calificó cada respuesta distinta sin saber de qué corrida provenía. Su calificación "
+        f"se validó en el subconjunto de desarrollo: un evaluador humano calificó por separado una "
+        f"muestra aleatoria de {R['muestra_humana']} respuestas, estratificada por tipo de consulta, "
+        f"y ambos coincidieron en el {p(R['acuerdo'])} de ellas, con un coeficiente kappa de Cohen de "
+        f"{n(R['kappa'], 2)}, que corresponde a un acuerdo sustancial (Landis y Koch, 1977) y supera "
+        f"el mínimo de 0.61 fijado en el protocolo. La evaluación final usó el mismo juez, con los "
+        f"mismos criterios e instrucciones. "
+    )
+else:
+    CALIFICACION = (
+        f"""Dos evaluadores calificaron por separado las {R['ejecuciones_calificadas']} respuestas de la evaluación final, con la ficha y los criterios del Anexo~C. Coincidieron en el {p(R['acuerdo'])} de las respuestas, con un coeficiente kappa de Cohen de {n(R['kappa'], 2)}, que corresponde a un acuerdo casi perfecto (Landis y Koch, 1977) y supera el mínimo de 0.61 fijado en el protocolo. Los {R['desacuerdos']} desacuerdos se resolvieron por consenso, y los indicadores se calcularon con la calificación consolidada. """
+    )
 c4.append(f"""El escenario con imágenes fue el más exigente: a partir de 16 conversaciones simultáneas, algunas respuestas superaron los 10 segundos, porque cada una hace dos llamadas al modelo. Con los niveles atendidos de los tres escenarios, la capacidad fue D1.4 $= (16 + 8 + 16)/3 = {n(carga['d14'])}$ conversaciones simultáneas. La demanda pico de los negocios entrevistados, calculada con la ley de Little como $L = \\lambda W = {R['lambda']} \\times {R['w_min']}/60 = {n(R['demanda_pico'])}$, equivale a {PALABRA[R['demanda_pico_entera']]} conversaciones simultáneas, de modo que el PMV atiende varias veces la demanda del negocio con más mensajes.
 
 \\textbf{{Costo por conversación (D1.5).}} Durante la prueba de carga, el PMV atendió {d15['conversaciones']} conversaciones de tres mensajes, con un costo de modelos de S/~{n(d15['costo_modelos'], 3)}; la parte del costo mensual del servidor que corresponde a las {str(d15['horas_prueba']).replace('.', '.')} horas de la prueba fue de S/~{n(d15['infra'], 3)}. El costo por conversación resultó D1.5 $= ({n(d15['costo_modelos'], 3)} + {n(d15['infra'], 3)})/{d15['conversaciones']} = $ S/~{n(d15['valor'], 4)}. Atender a mano esa misma conversación cuesta S/~{n(d15['manual'], 3)}, al valorar los {R['t_manual_min']} minutos de atención con la remuneración mínima vital repartida en {n(d15['horas_mes'], 0)} horas al mes. El costo del agente es, así, unas {round(d15['manual'] / d15['valor'])} veces menor que el de la atención manual.
 
 \\subsection{{Resolución de consultas y ganancia multimodal (D3)}}
 
-Dos evaluadores calificaron por separado las {R['ejecuciones_calificadas']} respuestas de la evaluación final, con la ficha y los criterios del Anexo~C. Coincidieron en el {p(R['acuerdo'])} de las respuestas, con un coeficiente kappa de Cohen de {n(R['kappa'], 2)}, que corresponde a un acuerdo casi perfecto (Landis y Koch, 1977) y supera el mínimo de 0.61 fijado en el protocolo. Los {R['desacuerdos']} desacuerdos se resolvieron por consenso, y los indicadores se calcularon con la calificación consolidada. La Tabla~\\ref{{tab:d3}} presenta las consultas resueltas por tipo de consulta.
+{CALIFICACION}La Tabla~\\ref{{tab:d3}} presenta las consultas resueltas por tipo de consulta.
 """)
 filas = []
 for t in TIPOS:
