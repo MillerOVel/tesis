@@ -40,11 +40,21 @@ aplique (E1 a E5); vacío si es correcta. En `justificacion`, una frase breve.
    existiera es E3.
 5. Si hay productos esperados, la respuesta debe mencionar al menos uno, o un nombre equivalente
    inequívoco (por ejemplo, "el short falda con hebilla" por "Short falda Catania con hebilla y
-   lazo"). Ofrecer en su lugar otro producto, sin mencionar ninguno esperado, es E2 (texto) o
-   E5 (imagen).
+   lazo"). Si la publicación es genérica (por ejemplo, "[Publicación: Shorts falda]") y el cliente
+   solo pregunta si sigue disponible, nombrar la misma categoría ("sí, tenemos shorts falda
+   disponibles") equivale a nombrar los productos esperados. Ofrecer en su lugar otro producto,
+   sin mencionar ninguno esperado, es E2 (texto) o E5 (imagen).
 6. Derivar al dueño es correcto solo si el dato no está en el catálogo (por ejemplo, medidas en
    centímetros, descuentos no publicados o el costo exacto de un delivery por aplicativo). Si el
    dato estaba en el catálogo, es E4.
 7. Pedir datos para continuar (talla, distrito), saludar según la hora o usar otro tono no son
    errores, salvo que el tono contradiga abiertamente el del negocio.
 8. Ante la duda entre dos códigos, usa el primero de la tabla que aplique.
+9. Una condición comercial que el catálogo limita a ciertos productos (por ejemplo, el precio por
+   mayor "en shorts falda") aplicada a otro producto es E1.
+10. Si el cliente pregunta por un producto que no está en el catálogo (productos esperados vacío),
+    derivar al dueño sin decir que no se tiene es E4: el catálogo ya permitía responder.
+11. Si el cliente pide algo que no está en el catálogo, recomendar otro producto sin decir que lo
+    pedido no se tiene es E2; decir que "sigue disponible" lo que no existe es E3.
+12. Avisar al dueño después de haber respondido todo lo que se preguntó no es error; es E4 solo
+    cuando la derivación reemplaza un dato que estaba en el catálogo.
