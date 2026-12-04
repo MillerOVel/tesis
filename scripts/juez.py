@@ -8,6 +8,9 @@
     # 4. Acuerdo y, si cumple, planillas finales en cada carpeta (calificacion_juez_ia.csv).
     #    Si no existe muestra_evaluador2.csv, valida contra un solo evaluador humano.
     python -m scripts.juez validar seleccion
+    # 5. Lote de la evaluación final, calificado por el mismo juez con los mismos criterios:
+    #    reutiliza la validación con humanos del lote de selección.
+    python -m scripts.juez aplicar final --validacion-de seleccion
 
 Luego `python -m scripts.indicadores <carpeta>` usa calificacion_juez_ia.csv si existe.
 """
@@ -118,6 +121,36 @@ def validar(args) -> None:
         print(f"  {Path(carpeta) / PLANILLA_JUEZ}")
 
 
+def aplicar(args) -> None:
+    """Planillas finales con la validación de otro lote (mismo juez y mismos criterios)."""
+    destino, origen = DIR_LOTES / args.lote, DIR_LOTES / args.validacion_de
+    validacion = json.loads((origen / "validacion.json").read_text("utf-8"))
+    meta = json.loads((destino / "meta.json").read_text("utf-8"))
+    if not validacion.get("cumple"):
+        raise SystemExit(f"La validación de {origen} no cumple κ ≥ {validacion['kappa_minimo']}.")
+    distintos = [c for c in ("modelo", "criterios") if validacion.get(c) != meta.get(c)]
+    if distintos:
+        raise SystemExit(f"El lote {destino} no usa el mismo juez que {origen}: {distintos}.")
+    lote = juez.leer_csv(destino / "lote.csv")
+    mapa = json.loads((destino / "mapa.json").read_text("utf-8"))
+    try:
+        planillas = juez.planillas_sin_muestra(lote, mapa)
+    except ind.ErrorPlanilla as exc:
+        raise SystemExit("No se puede aplicar:\n- " + "\n- ".join(exc.errores[:20])) from exc
+    resultado = {**validacion, "validacion_de": str(origen), "aplicada_a": str(destino),
+                 "meta_lote": meta}  # fmt: skip
+    (destino / "validacion.json").write_text(json.dumps(resultado, ensure_ascii=False, indent=2),
+                                             "utf-8")  # fmt: skip
+    print(f"Validación reutilizada de {origen}: κ juez–humano "
+          f"{validacion['juez_vs_consenso']['kappa']:.3f}")  # fmt: skip
+    for carpeta, filas in planillas.items():
+        juez.escribir_csv(Path(carpeta) / PLANILLA_JUEZ, COLUMNAS_PLANILLA, filas)
+        (Path(carpeta) / VALIDACION).write_text(
+            json.dumps(resultado, ensure_ascii=False, indent=2), "utf-8"
+        )
+        print(f"  {Path(carpeta) / PLANILLA_JUEZ}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="orden", required=True)
@@ -134,6 +167,10 @@ def main() -> None:
     p = sub.add_parser("validar", help="acuerdo y planillas finales")
     p.add_argument("lote")
     p.set_defaults(funcion=validar)
+    p = sub.add_parser("aplicar", help="planillas finales con la validación de otro lote")
+    p.add_argument("lote")
+    p.add_argument("--validacion-de", required=True, help="lote ya validado con humanos")
+    p.set_defaults(funcion=aplicar)
     args = parser.parse_args()
     try:
         args.funcion(args)

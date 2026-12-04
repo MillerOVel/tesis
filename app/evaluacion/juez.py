@@ -173,6 +173,16 @@ def validar(
     return Validacion(humanos, acuerdo_juez, kappa_minimo), consenso_humano
 
 
+def planillas_sin_muestra(
+    lote: list[dict], mapa: dict[str, list[list[str]]]
+) -> dict[str, list[dict]]:
+    """Planillas finales de un lote calificado solo por el juez, cuando su validación con
+    humanos se hizo en otro lote con el mismo juez y los mismos criterios. Exige que el juez
+    haya calificado todas las filas."""
+    _calificaciones(lote, "juez")
+    return planillas_finales(lote, mapa, {})
+
+
 def planillas_finales(
     lote: list[dict],
     mapa: dict[str, list[list[str]]],

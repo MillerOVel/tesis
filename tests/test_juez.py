@@ -126,3 +126,22 @@ def test_validar_con_un_solo_evaluador_humano():
     assert referencia["J0007"].correcta == 0  # en la muestra prevalece el humano
     validacion, _ = juez.validar(lote, e1, None, None, 0.9)
     assert not validacion.cumple
+
+
+def test_planillas_sin_muestra_exigen_el_lote_completo(tmp_path):
+    import pytest
+
+    from app.evaluacion import indicadores as ind
+
+    a = corrida(tmp_path / "a", {"N1-T001": "S/ 27", "N1-I001": "No tenemos"})
+    lote, mapa = juez.preparar_lote([a], semilla=1)
+    with pytest.raises(ind.ErrorPlanilla):
+        juez.planillas_sin_muestra(lote, mapa)
+    for f in lote:
+        f["correcta"], f["observacion"] = ("0", "E5") if f["respuesta_pmv"] == "No tenemos" else (
+            "1", "")  # fmt: skip
+    filas = juez.planillas_sin_muestra(lote, mapa)[str(a)]
+    assert {f["ejecucion"]: (f["correcta"], f["observacion"]) for f in filas} == {
+        "N1-T001-1": ("1", ""),
+        "N1-I001-1": ("0", "E5"),
+    }
