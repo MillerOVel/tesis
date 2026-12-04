@@ -9,10 +9,16 @@ Uso (openpyxl y pillow solo se agregan para esta tarea):
 Cada archivo `confirmacion_N1.xlsx` tiene tres hojas: instrucciones, las consultas del negocio
 (con la foto del cliente cuando la hay) y el catálogo con el que se escribieron las respuestas.
 No muestra la partición (desarrollo/evaluación): el dueño confirma todas por igual.
+
+Con `--muestra 20` genera en cambio `muestra_N1.xlsx`, … con 20 consultas por negocio elegidas al
+azar (semilla fija), estratificadas por estrato (con foto o texto; producto en el catálogo o fuera
+de él) en proporción a su tamaño. El investigador las lee al dueño y anota su respuesta; la hoja
+«Conformidad general» registra la aceptación del conjunto y dónde está la evidencia.
 """
 
 import argparse
 import csv
+import random
 import shutil
 from collections import defaultdict
 from pathlib import Path
@@ -51,6 +57,39 @@ INSTRUCCIONES = [
 ]
 
 
+CONFORMIDAD = [
+    ("Negocio", ""),
+    ("Fecha de la conformidad general", ""),
+    ("Medio (llamada, audio, mensaje de WhatsApp, en persona)", ""),
+    ("Qué aceptó el dueño (resumen o texto literal)", ""),
+    ("Archivo de evidencia en datos_locales/firmas/", ""),
+    ("Fecha de la revisión de la muestra", ""),
+    ("Medio de la revisión de la muestra", ""),
+]
+
+
+def _estrato(fila: dict) -> tuple[str, str]:
+    foto = "foto" if fila["tipo_consulta"] == "imagen" else "texto"
+    return foto, "catalogo" if fila["productos_esperados"].strip() else "fuera"
+
+
+def muestra(filas: list[dict], n: int, semilla: str) -> list[dict]:
+    """n filas al azar, con asignación proporcional por estrato (mayor resto) y semilla fija."""
+    if n >= len(filas):
+        return sorted(filas, key=lambda f: f["id"])
+    estratos = defaultdict(list)
+    for fila in sorted(filas, key=lambda f: f["id"]):
+        estratos[_estrato(fila)].append(fila)
+    cuotas = {e: n * len(g) / len(filas) for e, g in estratos.items()}
+    asignado = {e: int(c) for e, c in cuotas.items()}
+    restos = sorted(cuotas, key=lambda e: (cuotas[e] - asignado[e], e), reverse=True)
+    for e in restos[: n - sum(asignado.values())]:
+        asignado[e] += 1
+    azar = random.Random(semilla)
+    elegidas = [f for e in sorted(estratos) for f in azar.sample(estratos[e], asignado[e])]
+    return sorted(elegidas, key=lambda f: f["id"])
+
+
 def _consultas(ruta: Path) -> dict[str, list[dict]]:
     por_negocio = defaultdict(list)
     with open(ruta, encoding="utf-8-sig", newline="") as f:
@@ -81,7 +120,9 @@ def _hoja_catalogo(hoja, catalogo: dict) -> None:
         hoja.column_dimensions[col].width = ancho
 
 
-def generar(filas: list[dict], catalogo: dict, dir_corpus: Path, salida: Path) -> None:
+def generar(
+    filas: list[dict], catalogo: dict, dir_corpus: Path, salida: Path, es_muestra: bool = False
+) -> None:
     from openpyxl import Workbook
     from openpyxl.drawing.image import Image
     from openpyxl.styles import Alignment, Font, PatternFill
@@ -96,7 +137,24 @@ def generar(filas: list[dict], catalogo: dict, dir_corpus: Path, salida: Path) -
     leeme["A1"].font = Font(bold=True, size=13)
     leeme.column_dimensions["A"].width = 100
 
-    hoja = libro.create_sheet("Consultas")
+    if es_muestra:
+        leeme.append([""])
+        leeme.append(
+            ["Muestra: el investigador lee cada fila al dueño y anota su respuesta en las"]
+        )
+        leeme.append(
+            ["columnas amarillas. En «Conformidad general» registre la aceptación del conjunto."]
+        )
+        conformidad = libro.create_sheet("Conformidad general")
+        for etiqueta, valor in CONFORMIDAD:
+            conformidad.append([etiqueta, valor])
+            conformidad.cell(conformidad.max_row, 1).font = Font(bold=True)
+            conformidad.cell(conformidad.max_row, 2).fill = PatternFill("solid", fgColor="FFF2CC")
+        conformidad["B1"] = salida.stem.split("_")[-1]
+        conformidad.column_dimensions["A"].width = 55
+        conformidad.column_dimensions["B"].width = 70
+
+    hoja = libro.create_sheet("Consultas", 1)
     hoja.append([c for c, _ in COLUMNAS])
     for i, (_, ancho) in enumerate(COLUMNAS, start=1):
         hoja.column_dimensions[hoja.cell(1, i).column_letter].width = ancho
@@ -151,13 +209,19 @@ def main() -> None:
     parser.add_argument("corpus", type=Path)
     parser.add_argument("catalogos", type=Path, help="Carpeta con N1/catalogo.yaml, N2/…")
     parser.add_argument("salida", type=Path)
+    parser.add_argument("--muestra", type=int, help="consultas por negocio (muestra estratificada)")
+    parser.add_argument("--semilla", default="20261204", help="semilla de la muestra")
     args = parser.parse_args()
     args.salida.mkdir(parents=True, exist_ok=True)
     for negocio, filas in sorted(_consultas(args.corpus).items()):
         ruta_catalogo = args.catalogos / negocio.upper() / "catalogo.yaml"
         catalogo = yaml.safe_load(ruta_catalogo.read_text(encoding="utf-8"))
-        destino = args.salida / f"confirmacion_{negocio.upper()}.xlsx"
-        generar(filas, catalogo, args.corpus.parent, destino)
+        if args.muestra:
+            filas = muestra(filas, args.muestra, f"{args.semilla}-{negocio}")
+            destino = args.salida / f"muestra_{negocio.upper()}.xlsx"
+        else:
+            destino = args.salida / f"confirmacion_{negocio.upper()}.xlsx"
+        generar(filas, catalogo, args.corpus.parent, destino, es_muestra=bool(args.muestra))
         con_foto = sum(1 for f in filas if f["ruta_imagen"])
         print(f"{destino}: {len(filas)} consultas ({con_foto} con foto)")
 
