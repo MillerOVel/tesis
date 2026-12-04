@@ -374,7 +374,7 @@ filas = [[pp["codigo"], pp["negocio"], pp["dispositivo"], f"{sum(pp['completadas
           n(pp["minutos"], 1) + ("" if sum(pp["completadas"]) == 5 else "$^{a}$"), n(pp["sus"], 1)] for pp in part]
 filas.append(["\\textbf{Media}", "", "", f"\\textbf{{{p(R['d22'])}}}", f"\\textbf{{{n(R['d23'], 1)}}}", f"\\textbf{{{n(R['d24'], 1)}}}", f"\\textbf{{{n(R['d25'], 1)}}}"])
 c4.append(tabla("Resultados de la prueba de usabilidad por participante (D2.2 a D2.5)", "tab:usabilidad",
-                f"{C(2.0)} {C(1.4)} {C(2.3)} {C(1.8)} {C(1.7)} {C(2.0)} {C(1.4)}",
+                f"{C(2.0)} {C(1.4)} {C(2.2)} {C(1.8)} {C(1.7)} {C(2.0)} {C(1.4)}",
                 ["Participante", "Negocio", "Dispositivo", "Tareas (D2.2)", "Errores (D2.3)", "Tiempo, min (D2.4)", "SUS (D2.5)"], filas,
                 f"La fila de medias presenta D2.2 como porcentaje de las {5 * len(part)} tareas intentadas, D2.3 como errores por participante, D2.4 como tiempo medio de la configuración completa de los participantes que completaron las cinco tareas (DE = {n(R['d24_de'], 1)} min) y D2.5 como puntaje SUS medio (DE = {n(R['d25_de'], 1)}). $^{{a}}$~Participante que necesitó ayuda en una tarea; su tiempo no entra en D2.4.",
                 tam="\\footnotesize", fuente=PROPIA))
@@ -393,7 +393,7 @@ Cinco especialistas en arquitectura de software, inteligencia artificial y comer
 """)
 exp = R["expertos"]
 filas = [[c, formacion, area, f"{a} años"] for c, area, a, formacion, _ in exp]
-c4.append(tabla("Panel de expertos (M3)", "tab:panel", f"{C(1.2)} {L(5.2)} {L(3.2)} {C(2.3)}",
+c4.append(tabla("Panel de expertos (M3)", "tab:panel", f"{C(1.4)} {L(5.0)} {L(3.2)} {C(2.3)}",
                 ["Código", "Formación", "Especialidad", "Experiencia"], filas,
                 "Los datos personales de los expertos no se publican; su nombre consta en las fichas originales y su aceptación, en los mensajes de WhatsApp que conserva el investigador.",
                 fuente=PROPIA))
@@ -438,7 +438,7 @@ d42 = escenarios_satisfechos(list(acordado.values()))
 R["d42"] = d42["d42"]
 altos = [rc for rc in sorted(acordado) if acordado[rc]["importancia"] == "A"]
 c4.append(tabla("Evaluación de los escenarios de calidad (D4.2)", "tab:atam",
-                f"{L(3.0)} {C(1.6)} {C(1.9)} {L(4.9)} {C(1.6)}", ["Escenario", "Prioridad inicial", "Prioridad acordada", "Resultado en el PMV", "Satisfecho"], atam,
+                f"{L(3.0)} {C(1.6)} {C(1.9)} {L(4.6)} {C(1.9)}", ["Escenario", "Prioridad inicial", "Prioridad acordada", "Resultado en el PMV", "Satisfecho"], atam,
                 "Prioridad = (importancia, dificultad); A = alta; M = media; B = baja. Prioridad acordada en la sesión ATAM con los cinco expertos.",
                 tam="\\footnotesize", fuente=PROPIA))
 lista_altos = ", ".join(altos[:-1]) + " y " + altos[-1]
@@ -456,7 +456,7 @@ riesgos = [
 ]
 R["d43"] = sum(1 for r in riesgos if r[1] == "Riesgo")
 c4.append(tabla("Riesgos, puntos de sensibilidad y compromisos identificados (D4.3)", "tab:riesgos",
-                f"{C(1.0)} {L(1.9)} {L(3.8)} {C(2.0)} {L(4.7)}", ["Código", "Tipo", "Descripción", "Escenario", "Respuesta de la arquitectura"], riesgos,
+                f"{C(1.3)} {L(2.1)} {L(3.6)} {C(1.9)} {L(4.1)}", ["Código", "Tipo", "Descripción", "Escenario", "Respuesta de la arquitectura"], riesgos,
                 "Registrados en la sesión ATAM con los cinco expertos. R = riesgo; S = punto de sensibilidad; C = compromiso entre atributos de calidad.",
                 tam="\\footnotesize", fuente=PROPIA))
 

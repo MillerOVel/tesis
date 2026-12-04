@@ -6,7 +6,9 @@
 Requiere la aplicación corriendo (docker compose up) y el usuario de demostración
 (VENDE_DEMO_CLAVE en .env). Abre Chrome sin interfaz, inicia sesión con una cookie de sesión
 obtenida por la API del panel y guarda las capturas en docs/tesis/figuras/ (modo claro).
-Una captura envía una consulta real al asistente, que llama al modelo configurado.
+Una captura envía una consulta real al asistente, que llama al modelo configurado, y la de la
+revisión en lote sube tres fotos de datos_demo/consultas_imagen si no hay fotos pendientes.
+La pantalla de Avisos muestra los avisos que haya en el negocio (se generan desde el chat).
 """
 
 import argparse
@@ -83,6 +85,7 @@ async def capturar(url: str, negocio: str) -> None:
         raise SystemExit("No se pudo iniciar sesión con el usuario de demostración.")
     productos = httpx.get(f"{url}/panel/{negocio}/productos", cookies={"vende_sesion": token}).text
     producto = re.search(rf"/panel/{negocio}/productos/(\d+)", productos).group(1)
+    preparar_lote(url, negocio, token)
 
     ejecutable = next(c for c in CHROME if Path(c).exists())
     perfil = tempfile.mkdtemp(prefix="capturas-")
@@ -117,9 +120,14 @@ async def capturar(url: str, negocio: str) -> None:
                 ("panel_inicio", ""), ("panel_productos", "/productos"),
                 ("panel_producto", f"/productos/{producto}"), ("panel_stock", "/stock"),
                 ("panel_negocio", "/negocio"), ("panel_desde_foto", "/productos/desde-foto"),
+                ("panel_avisos", "/avisos"), ("panel_revisar", "/productos/revisar"),
             ]:  # fmt: skip
                 await t.ir(panel + ruta)
                 await t.capturar(nombre)
+
+            # Catálogo web público del negocio (RF10).
+            await t.ir(f"{url}/catalogo/{negocio}")
+            await t.capturar("catalogo_web")
 
             # Pantalla de ingreso (sin sesión: otra ruta que no lleva la cookie).
             await t.ir(f"{url}/panel/registro")
@@ -141,6 +149,25 @@ async def capturar(url: str, negocio: str) -> None:
             await t.capturar("chat_cliente")
     finally:
         chrome.terminate()
+
+
+def preparar_lote(url: str, negocio: str, token: str) -> None:
+    """Deja fotos pendientes de revisión para la captura del alta en lote. Si no hay ninguna, sube
+    tres fotos de consultas de demostración (el componente multimodal las analiza con el modelo)."""
+    cookies = {"vende_sesion": token}
+    revisar = httpx.get(f"{url}/panel/{negocio}/productos/revisar", cookies=cookies).text
+    if "/descartar" in revisar:
+        return
+    pagina = httpx.get(f"{url}/panel/{negocio}/productos/desde-foto", cookies=cookies).text
+    csrf = re.search(r'name="csrf" value="([^"]+)"', pagina).group(1)
+    fotos = [RAIZ / "datos_demo" / "consultas_imagen" / f"{k}.jpg" for k in (1, 2, 3)]
+    archivos = [("archivos", (f.name, f.read_bytes(), "image/jpeg")) for f in fotos]
+    respuesta = httpx.post(
+        f"{url}/panel/{negocio}/productos/desde-fotos", cookies=cookies, files=archivos,
+        headers={"x-csrf-token": csrf}, timeout=120,
+    )  # fmt: skip
+    if respuesta.status_code >= 400:
+        raise SystemExit(f"No se pudieron subir las fotos del lote: {respuesta.status_code}")
 
 
 def recortar_chat() -> None:

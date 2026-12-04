@@ -376,7 +376,6 @@
 %  PAGINAS PRELIMINARES (numeracion romana, desde la pagina ii)
 %==============================================================================
 
-\iffalse
 %------------------------------------------------------------------- Dedicatoria
 \chapter*{DEDICATORIA}
 \addcontentsline{toc}{chapter}{DEDICATORIA}
@@ -384,7 +383,7 @@
 \begin{flushright}
 \begin{minipage}{0.6\textwidth}
 \itshape
-
+A mis padres, por ser el cimiento silencioso sobre el que se apoya cada uno de mis pasos; porque, antes de que yo aprendiera a resolver problemas complejos, ellos ya resolvían el mundo para que yo pudiera estudiar.
 \end{minipage}
 \end{flushright}
 
@@ -392,8 +391,13 @@
 \chapter*{AGRADECIMIENTO}
 \addcontentsline{toc}{chapter}{AGRADECIMIENTO}
 
+A mis padres, Lidia y Gustavo, por su ejemplo diario de constancia, trabajo honesto y entrega, que guía mi vida desde mucho antes de iniciar esta etapa universitaria. Gracias por mantener su confianza en mí incluso en los días en que las dudas pesaban más que las certezas. Cada avance de estas páginas lleva la huella de su esfuerzo, y este logro es tan suyo como mío.
 
-\fi
+A Milagros, por caminar a mi lado durante los meses más exigentes de esta investigación y por ser un espacio de calma cuando el trabajo se volvía cuesta arriba. Sobre todo, gracias por tu compañía constante y por recordarme, en medio de las horas más intensas, el valor de mirar más allá de la pantalla.
+
+A la Universidad Nacional de Ingeniería y a su Facultad de Ingeniería Industrial y de Sistemas, la casa de estudios donde forjé mi criterio, mi disciplina y la capacidad de enfrentar desafíos que al principio parecían inalcanzables.
+
+Finalmente, agradezco a los amigos, compañeros y colegas que, con una conversación a tiempo, una idea compartida o una palabra de aliento, me dieron perspectiva y energía para llevar este trabajo a buen puerto.
 
 %----------------------------------------------------------------------- Resumen
 \chapter*{RESUMEN}
@@ -510,7 +514,7 @@ El PMV se ejecuta en un entorno controlado. El agente atiende por canales de pru
 
 \subsubsection{Delimitación espacial}
 
-El levantamiento de requisitos se apoyó en un grupo reducido e intencional de microemprendimientos ubicados en Lima Metropolitana, pertenecientes a categorías con alto componente visual, como moda, calzado, accesorios y afines, por ser las que más se benefician del procesamiento multimodal de imágenes. La evaluación se realizó mediante pruebas del PMV con el corpus de consultas, pruebas de carga, escenarios de calidad, una prueba de usabilidad del panel de configuración y juicio de expertos. Los resultados se interpretan dentro de este contexto específico y no pretenden generalizarse al universo total de MYPE del país.
+El estudio se realizó con un grupo reducido e intencional de microemprendimientos de Lima Metropolitana, elegidos entre las categorías con alto componente visual, como moda, calzado y accesorios, por ser las que más se benefician del procesamiento multimodal de imágenes. Participaron cinco negocios que venden ropa de mujer, ropa infantil y peluches por Facebook Marketplace y WhatsApp; sus entrevistas sustentaron los requisitos, sus historiales de conversación formaron el corpus de consultas y sus dueños participaron en la prueba de usabilidad. La evaluación se realizó mediante pruebas del PMV con ese corpus, pruebas de carga, escenarios de calidad, la prueba de usabilidad del panel de configuración y el juicio de cinco expertos. Los resultados se interpretan dentro de este contexto específico y no pretenden generalizarse al universo total de MYPE del país ni a otros rubros o canales.
 
 \subsubsection{Delimitación temporal}
 
@@ -1774,25 +1778,25 @@ El nivel de investigación es propositivo, porque el estudio formula y fundament
 
 \subsection{Método de investigación y metodología de desarrollo de la solución}
 
-El desarrollo se organiza en fases sucesivas, cada una alineada con uno o más de los objetivos específicos planteados:
+El desarrollo se organizó en fases sucesivas, cada una alineada con uno o más de los objetivos específicos planteados:
 
 \begin{enumerate}[leftmargin=1.2cm,itemsep=6pt]
-  \item \textbf{Análisis del problema y levantamiento de requisitos.} A partir de entrevistas a microemprendedores y del análisis de historiales de conversación reales, se caracteriza el proceso actual de atención y se definen los requisitos funcionales y de calidad de la plataforma.
-  \item \textbf{Diseño de la arquitectura general (OE1).} Se diseña la arquitectura general, que integra el motor conversacional basado en generación aumentada por recuperación y el componente de visión por computador, con criterios de eficiencia y de despliegue en entornos de recursos limitados.
-  \item \textbf{Diseño detallado del módulo de personalización (OE2).} Se especifica el módulo que permite configurar el catálogo, los precios, las políticas de envío y el tono de comunicación sin requerir conocimientos técnicos. Su interfaz se representa primero en bocetos de baja fidelidad y luego en un prototipo navegable de alta fidelidad, con el que se revisa el flujo de configuración antes de implementarlo (Rudd et al., 1996).
-  \item \textbf{Diseño del componente multimodal (OE3).} Se define el análisis de las imágenes de producto y la estrategia de fusión visual--textual que alimenta las recomendaciones.
-  \item \textbf{Construcción del PMV funcional (OE1 a OE3).} Se definen las interfaces entre los componentes y el modelo de despliegue, y se implementan en iteraciones cortas el motor conversacional con RAG, el componente de visión y el panel de configuración, desplegados en un entorno controlado. La fase termina con la verificación del PMV: casos de prueba trazados a los requisitos, pruebas automatizadas, registro de defectos y verificación de la seguridad y del despliegue.
-  \item \textbf{Evaluación del artefacto (OE4).} Se evalúan la arquitectura y el PMV mediante pruebas con el corpus de consultas, pruebas de carga, escenarios de calidad, la prueba de usabilidad del panel de configuración y el juicio de expertos.
-  \item \textbf{Análisis de resultados y conclusiones.} Se verifica el cumplimiento de los criterios de validación, se interpretan los hallazgos y se formulan las conclusiones y recomendaciones.
+  \item \textbf{Análisis del problema y levantamiento de requisitos.} A partir de entrevistas a microemprendedores y del análisis de historiales de conversación reales, se caracterizó el proceso actual de atención y se definieron los requisitos funcionales y de calidad de la plataforma.
+  \item \textbf{Diseño de la arquitectura general (OE1).} Se diseñó la arquitectura general, que integra el motor conversacional basado en generación aumentada por recuperación y el componente de visión por computador, con criterios de eficiencia y de despliegue en entornos de recursos limitados.
+  \item \textbf{Diseño detallado del módulo de personalización (OE2).} Se especificó el módulo que permite configurar el catálogo, los precios, las políticas de envío y el tono de comunicación sin requerir conocimientos técnicos. Su interfaz se representó primero en bocetos de baja fidelidad y luego en un prototipo navegable de alta fidelidad, con el que se revisó el flujo de configuración antes de implementarlo (Rudd et al., 1996).
+  \item \textbf{Diseño del componente multimodal (OE3).} Se definió el análisis de las imágenes de producto y la estrategia de fusión visual--textual que alimenta las recomendaciones.
+  \item \textbf{Construcción del PMV funcional (OE1 a OE3).} Se definieron las interfaces entre los componentes y el modelo de despliegue, y se implementaron en iteraciones cortas el motor conversacional con RAG, el componente de visión y el panel de configuración, desplegados en un entorno controlado. La fase terminó con la verificación del PMV: casos de prueba trazados a los requisitos, pruebas automatizadas, registro de defectos y verificación de la seguridad y del despliegue.
+  \item \textbf{Evaluación del artefacto (OE4).} Se evaluaron la arquitectura y el PMV mediante pruebas con el corpus de consultas, pruebas de carga, escenarios de calidad, la prueba de usabilidad del panel de configuración y el juicio de expertos.
+  \item \textbf{Análisis de resultados y conclusiones.} Se verificó el cumplimiento de los criterios de validación, se interpretaron los hallazgos y se formularon las conclusiones y recomendaciones.
 \end{enumerate}
 
 Las fases 2 a 5 corresponden a la construcción del artefacto y la fase 6, a su evaluación. Si algún criterio de validación no se cumple, el diseño y el PMV se ajustan y se vuelven a evaluar, siguiendo el ciclo de construcción y evaluación propio de la investigación en ciencias del diseño (Hevner et al., 2004). La Figura~\ref{fig:metodo} representa este flujo, junto con el producto que se obtiene en cada fase.
 
 \subsubsection{Marco de trabajo para la construcción del PMV}
 
-La construcción del PMV (fase 5) se organiza con Scrum Solo, una adaptación de Scrum para proyectos de software que desarrolla una sola persona (Pagotto et al., 2016). Scrum está pensado para equipos en los que el dueño del producto, el Scrum Master y los desarrolladores son personas distintas (Schwaber y Sutherland, 2020), una división que no existe en una investigación individual. Scrum Solo conserva el trabajo en sprints, la pila del producto y la pila del sprint, y reparte las responsabilidades entre el desarrollador, el cliente o dueño del producto, un orientador que acompaña el proceso y un grupo de validación formado por usuarios que evalúan el producto (Pagotto et al., 2016).
+La construcción del PMV (fase 5) se organizó con Scrum Solo, una adaptación de Scrum para proyectos de software que desarrolla una sola persona (Pagotto et al., 2016). Scrum está pensado para equipos en los que el dueño del producto, el Scrum Master y los desarrolladores son personas distintas (Schwaber y Sutherland, 2020), una división que no existe en una investigación individual. Scrum Solo conserva el trabajo en sprints, la pila del producto y la pila del sprint, y reparte las responsabilidades entre el desarrollador, el cliente o dueño del producto, un orientador que acompaña el proceso y un grupo de validación formado por usuarios que evalúan el producto (Pagotto et al., 2016).
 
-En esta investigación, el investigador asume el desarrollo y la gestión del producto, el asesor cumple el papel de orientador y los microemprendimientos de M1 forman el grupo de validación. Los requisitos obtenidos en la fase 1 conforman la pila del producto, que se desarrolla en sprints de hasta dos semanas; al cierre de cada sprint, el incremento se revisa con el asesor y, cuando corresponde, con el grupo de validación. Los sprints ocurren dentro del ciclo de construcción y evaluación de la Figura~\ref{fig:metodo}, de modo que Scrum Solo ordena el trabajo de la fase 5 dentro del método de investigación.
+En esta investigación, el investigador asumió el desarrollo y la gestión del producto, el asesor cumplió el papel de orientador y los microemprendimientos de M1 formaron el grupo de validación. Los requisitos obtenidos en la fase 1 conformaron la pila del producto, que se desarrolló en sprints de hasta dos semanas; al cierre de cada sprint, el incremento se revisó con el asesor y, cuando correspondía, con el grupo de validación. Los sprints ocurrieron dentro del ciclo de construcción y evaluación de la Figura~\ref{fig:metodo}, de modo que Scrum Solo ordenó el trabajo de la fase 5 dentro del método de investigación.
 
 \subsubsection{Modelos considerados para el PMV}
 
@@ -1873,7 +1877,7 @@ La población está constituida por el conjunto de microemprendimientos peruanos
 
 \begin{itemize}[leftmargin=1.2cm,itemsep=6pt]
   \item \textbf{M1. Microemprendimientos:} entre cinco y ocho microemprendimientos de Lima Metropolitana pertenecientes a rubros con alto componente visual, como moda, calzado y accesorios, hasta alcanzar la saturación de la información (Hernández-Sampieri y Mendoza, 2018). Participaron en el levantamiento de requisitos, en noviembre de 2026, y, como grupo de validación, en la prueba de usabilidad del panel de configuración del PMV, en diciembre de 2026.
-  \item \textbf{M2. Corpus de consultas:} consultas de preventa extraídas de los historiales de conversación facilitados por los microemprendimientos de M1, previo consentimiento informado y anonimización de los datos personales, conforme a la Ley N.º~29733 (Congreso de la República del Perú, 2011). Se reunió entre noviembre y diciembre de 2026 y sirvió para construir los escenarios de calidad y para medir, al ejecutarlo en el PMV, los indicadores de resolución de consultas. Su tamaño se calcula con la fórmula para estimar una proporción, n = z\textsuperscript{2}p(1 $-$ p)/e\textsuperscript{2} (Cochran, 1977), con un nivel de confianza de 95\% (z = 1.96) y p = 0.5, que da el tamaño más conservador. Con un error de 5\%, la evaluación de D3.1 requiere al menos 385 consultas; con un error de 10\%, la de D3.2 requiere al menos 97 consultas con imagen. Como el 20\% del corpus se reserva para el desarrollo, el corpus debía reunir al menos 482 consultas, de las cuales al menos 122 incluyeran una imagen.
+  \item \textbf{M2. Corpus de consultas:} consultas de preventa extraídas de los historiales de conversación facilitados por los microemprendimientos de M1, previo consentimiento informado y anonimización de los datos personales, conforme a la Ley N.º~29733 (Congreso de la República del Perú, 2011). Se reunió entre noviembre y diciembre de 2026 y sirvió para construir los escenarios de calidad y para medir, al ejecutarlo en el PMV, los indicadores de resolución de consultas. Su tamaño se calculó con la fórmula para estimar una proporción, n = z\textsuperscript{2}p(1 $-$ p)/e\textsuperscript{2} (Cochran, 1977), con un nivel de confianza de 95\% (z = 1.96) y p = 0.5, que da el tamaño más conservador. Con un error de 5\%, la evaluación de D3.1 requiere al menos 385 consultas; con un error de 10\%, la de D3.2 requiere al menos 97 consultas con imagen. Como el 20\% del corpus se reservó para el desarrollo, el corpus debía reunir al menos 482 consultas, de las cuales al menos 122 incluyeran una imagen.
   \item \textbf{M3. Panel de expertos:} cinco especialistas en arquitectura de software, inteligencia artificial y comercio electrónico, que evaluaron el diseño del artefacto en diciembre de 2026, una vez construido el PMV. El número se ubica dentro del rango de tres a diez expertos recomendado para estimar la validez de contenido (Lynn, 1986).
 \end{itemize}
 
@@ -1881,7 +1885,7 @@ El muestreo intencional se justifica por las condiciones del estudio, que requie
 
 Las unidades de análisis son el microemprendimiento, en M1; la consulta de preventa, en M2; y el experto, en M3. En las pruebas del PMV, la unidad de análisis es cada consulta del subconjunto de evaluación.
 
-Para que la evaluación no use las mismas consultas con las que se ajusta el PMV, el corpus se divide en dos subconjuntos mediante una partición estratificada por tipo de consulta, que conserva en ambos la proporción de consultas con imagen (Raschka, 2018). El subconjunto de desarrollo, con el 20\% de las consultas, se usa para elegir los modelos y ajustar las instrucciones y la recuperación; el de evaluación, con el 80\% restante, se reserva para medir los indicadores de D1 y D3 una sola vez, con la versión final del PMV.
+Para que la evaluación no usara las mismas consultas con las que se ajustó el PMV, el corpus se dividió en dos subconjuntos mediante una partición estratificada por tipo de consulta, que conservó en ambos la proporción de consultas con imagen (Raschka, 2018). El subconjunto de desarrollo, con el 20\% de las consultas, se usó para elegir los modelos y ajustar las instrucciones y la recuperación; el de evaluación, con el 80\% restante, se reservó para medir los indicadores de D1 y D3 una sola vez, con la versión final del PMV.
 
 \subsection{Fuente de datos}
 
@@ -1893,13 +1897,13 @@ Las técnicas e instrumentos se seleccionaron en función de los indicadores def
 
 \begin{itemize}[leftmargin=1.2cm,itemsep=6pt]
   \item \textbf{Entrevista semiestructurada}, aplicada a M1 mediante una guía de entrevista (Anexo~A), para caracterizar el proceso actual de atención y obtener los requisitos de la plataforma.
-  \item \textbf{Pruebas de verificación}, aplicadas al PMV mediante una matriz de trazabilidad entre requisitos y casos de prueba, casos de prueba con su resultado esperado y observado, y un registro de defectos, según la estructura de documentación de pruebas de la norma ISO/IEC/IEEE 29119-3 (ISO, 2021), para comprobar que el PMV cumple su especificación antes de evaluarlo con el corpus y con los participantes; la seguridad se verifica con las categorías de la guía de pruebas de OWASP (OWASP Foundation, 2020).
-  \item \textbf{Análisis documental}, aplicado a M2 mediante una ficha de registro y codificación de consultas (Anexo~B), para clasificar las consultas de preventa por tipo. Esta técnica se aplica también a la especificación de la arquitectura y al panel de configuración del PMV, mediante una matriz de trazabilidad y una lista de verificación, para medir los indicadores D1.1, D1.2 y D2.1.
-  \item \textbf{Prueba funcional con el corpus}, aplicada al subconjunto de evaluación de M2 mediante un protocolo de casos de prueba y una ficha de evaluación de respuestas (Anexo~C), para medir los indicadores D3.1 y D3.2; la prueba se repite con el componente de visión desactivado para obtener D3.3. Antes de la prueba, para cada consulta se registra la respuesta de referencia a partir del catálogo del negocio, y el microemprendedor de M1 la confirma. Cada respuesta del PMV se califica como correcta o incorrecta frente a esa referencia, con los criterios del Anexo~C. Por el volumen de respuestas, que resulta de ejecutar cinco veces cada consulta, la calificación la realiza un modelo de lenguaje empleado como juez, Claude Opus 5.5 (Anthropic, 2026), una técnica cuyo acuerdo con evaluadores humanos se ha documentado en tareas de anotación de textos y de evaluación de respuestas de asistentes conversacionales (Gilardi et al., 2023; Zheng et al., 2023). Como estos jueces pueden favorecer, por ejemplo, las respuestas más extensas (Zheng et al., 2023), el juez califica cada respuesta por separado y con criterios cerrados, sin comparar respuestas entre sí, y recibe las respuestas en un lote ciego, sin saber qué configuración las generó. Un evaluador humano califica por separado, sin ver la calificación del juez, una muestra aleatoria de 100 respuestas estratificada por tipo de consulta. El juez se acepta si el acuerdo entre ambos, medido con el coeficiente kappa de Cohen (1960), es de al menos 0.61, nivel considerado sustancial (Landis y Koch, 1977); en las respuestas de la muestra prevalece la calificación humana.
+  \item \textbf{Pruebas de verificación}, aplicadas al PMV mediante una matriz de trazabilidad entre requisitos y casos de prueba, casos de prueba con su resultado esperado y observado, y un registro de defectos, según la estructura de documentación de pruebas de la norma ISO/IEC/IEEE 29119-3 (ISO, 2021), para comprobar que el PMV cumple su especificación antes de evaluarlo con el corpus y con los participantes; la seguridad se verificó con las categorías de la guía de pruebas de OWASP (OWASP Foundation, 2020).
+  \item \textbf{Análisis documental}, aplicado a M2 mediante una ficha de registro y codificación de consultas (Anexo~B), para clasificar las consultas de preventa por tipo. Esta técnica se aplicó también a la especificación de la arquitectura y al panel de configuración del PMV, mediante una matriz de trazabilidad y una lista de verificación, para medir los indicadores D1.1, D1.2 y D2.1.
+  \item \textbf{Prueba funcional con el corpus}, aplicada al subconjunto de evaluación de M2 mediante un protocolo de casos de prueba y una ficha de evaluación de respuestas (Anexo~C), para medir los indicadores D3.1 y D3.2; la prueba se repitió con el componente de visión desactivado para obtener D3.3. Antes de la prueba, para cada consulta se registró la respuesta de referencia a partir del catálogo del negocio, y el microemprendedor de M1 la confirmó. Cada respuesta del PMV se calificó como correcta o incorrecta frente a esa referencia, con los criterios del Anexo~C. Por el volumen de respuestas, que resulta de ejecutar cinco veces cada consulta, la calificación la realizó un modelo de lenguaje empleado como juez, Claude Opus 5.5 (Anthropic, 2026), una técnica cuyo acuerdo con evaluadores humanos se ha documentado en tareas de anotación de textos y de evaluación de respuestas de asistentes conversacionales (Gilardi et al., 2023; Zheng et al., 2023). Como estos jueces pueden favorecer, por ejemplo, las respuestas más extensas (Zheng et al., 2023), el juez calificó cada respuesta por separado y con criterios cerrados, sin comparar respuestas entre sí, y recibió las respuestas en un lote ciego, sin saber qué configuración las generó. Un evaluador humano calificó por separado, sin ver la calificación del juez, una muestra aleatoria de 100 respuestas estratificada por tipo de consulta. El juez se acepta si el acuerdo entre ambos, medido con el coeficiente kappa de Cohen (1960), es de al menos 0.61, nivel considerado sustancial (Landis y Koch, 1977); en las respuestas de la muestra prevalece la calificación humana.
   \item \textbf{Prueba de carga}, aplicada al PMV mediante scripts que generan conversaciones simultáneas y registran el tiempo, el número de conversaciones atendidas y el consumo de los modelos, para medir los indicadores D1.3 a D1.5.
   \item \textbf{Juicio de expertos}, aplicado a M3 mediante una ficha de validación (Anexo~D), en la que cada experto valora la pertinencia, coherencia, suficiencia y factibilidad del diseño de la arquitectura (indicador D4.1), siguiendo el procedimiento de cuantificación de la validez de contenido por criterio de jueces (Escurra, 1988).
-  \item \textbf{Evaluación basada en escenarios de calidad}, adaptada del método ATAM (Kazman et al., 2000), mediante una plantilla de escenarios y un árbol de utilidad (Anexo~E), para medir los indicadores D4.2 y D4.3; los escenarios de eficiencia se contrastan con los valores de D1.3 a D1.5 medidos en el PMV.
-  \item \textbf{Prueba de usabilidad}, aplicada a M1 sobre el panel de configuración del PMV mediante el cuestionario System Usability Scale, SUS (Brooke, 1996), en la versión en español validada por Sevilla-Gonzalez et al. (2020) (Anexo~F), para medir el indicador D2.5; durante la prueba se registran además las tareas completadas, los errores y el tiempo de cada participante al configurar un agente (indicadores D2.2 a D2.4). En su validación con 88 usuarios, esa versión obtuvo un alfa de Cronbach de 0.812 (Sevilla-Gonzalez et al., 2020). Dado el tamaño reducido de M1, la confiabilidad del cuestionario se sustenta en ese valor publicado, y el alfa calculado con las respuestas de M1 se reporta solo como referencia.
+  \item \textbf{Evaluación basada en escenarios de calidad}, adaptada del método ATAM (Kazman et al., 2000), mediante una plantilla de escenarios y un árbol de utilidad (Anexo~E), para medir los indicadores D4.2 y D4.3; los escenarios de eficiencia se contrastaron con los valores de D1.3 a D1.5 medidos en el PMV.
+  \item \textbf{Prueba de usabilidad}, aplicada a M1 sobre el panel de configuración del PMV mediante el cuestionario System Usability Scale, SUS (Brooke, 1996), en la versión en español validada por Sevilla-Gonzalez et al. (2020) (Anexo~F), para medir el indicador D2.5; durante la prueba se registraron además las tareas completadas, los errores y el tiempo de cada participante al configurar un agente (indicadores D2.2 a D2.4). En su validación con 88 usuarios, esa versión obtuvo un alfa de Cronbach de 0.812 (Sevilla-Gonzalez et al., 2020). Dado el tamaño reducido de M1, la confiabilidad del cuestionario se sustenta en ese valor publicado, y el alfa calculado con las respuestas de M1 se informa solo como referencia.
 \end{itemize}
 
 \subsection{Método de análisis de datos}
@@ -3003,9 +3007,9 @@ El panel de configuración del PMV implementa el flujo del prototipo. El microem
 
 \begin{itemize}[leftmargin=1.2cm,itemsep=4pt]
   \item \textbf{Inicio:} resume el estado del negocio (productos, variantes agotadas, conversaciones de los últimos siete días y tiempo medio de respuesta), grafica las conversaciones por día, lista las últimas consultas de los clientes y presenta los pasos que faltan para que el agente responda correctamente, con un enlace a cada uno (Figura~\ref{fig:panel}b).
-  \item \textbf{Productos:} muestra el catálogo con su fotografía, precio y stock, con búsqueda y filtros por categoría, productos agotados y productos sin foto (Figura~\ref{fig:panel}c). El alta de un producto puede partir de una fotografía (Figura~\ref{fig:panel}e): el componente multimodal propone el nombre, la categoría, los colores y las características, y el microemprendedor los revisa, los corrige y completa el precio y el stock en la ficha del producto (Figura~\ref{fig:panel}d; RF03). Para registrar el catálogo de una vez, el microemprendedor puede subir hasta 20 fotografías, una por producto: el componente las analiza en paralelo y el panel las presenta en una sola página de revisión, en la que basta completar el precio y las unidades de cada producto, con una variante por cada combinación de talla y color; los productos sin precio quedan pendientes para después. La misma sección enlaza con el catálogo web que la plataforma genera con esos productos (RF10).
+  \item \textbf{Productos:} muestra el catálogo con su fotografía, precio y stock, con búsqueda y filtros por categoría, productos agotados y productos sin foto (Figura~\ref{fig:panel}c). El alta de un producto puede partir de una fotografía (Figura~\ref{fig:panel}e): el componente multimodal propone el nombre, la categoría, los colores y las características, y el microemprendedor los revisa, los corrige y completa el precio y el stock en la ficha del producto (Figura~\ref{fig:panel}d; RF03). Para registrar el catálogo de una vez, el microemprendedor puede subir hasta 20 fotografías, una por producto: el componente las analiza en paralelo y el panel las presenta en una sola página de revisión, en la que basta completar el precio y las unidades de cada producto, con una variante por cada combinación de talla y color; los productos sin precio quedan pendientes para después (Figura~\ref{fig:panel_sprint5}b). La misma sección enlaza con el catálogo web que la plataforma genera con esos productos (RF10; Figura~\ref{fig:panel_sprint5}c).
   \item \textbf{Stock:} reúne todas las variantes del catálogo para actualizar sus existencias en una sola operación (Figura~\ref{fig:panel}f).
-  \item \textbf{Avisos:} lista las conversaciones que el agente derivó al dueño, primero las pendientes, con el motivo, el código, el resumen y el enlace a la conversación completa; el dueño marca cada aviso como atendido. En la misma sección registra el WhatsApp del negocio y vincula su Telegram para recibir los avisos (RF09). El menú muestra cuántos avisos están pendientes.
+  \item \textbf{Avisos:} lista las conversaciones que el agente derivó al dueño, primero las pendientes, con el motivo, el código, el resumen y el enlace a la conversación completa; el dueño marca cada aviso como atendido. En la misma sección registra el WhatsApp del negocio y vincula su Telegram para recibir los avisos (RF09). El menú muestra cuántos avisos están pendientes (Figura~\ref{fig:panel_sprint5}a).
   \item \textbf{Mi negocio:} permite editar el nombre del negocio, el tono de comunicación y las políticas de envío, horario, pagos y cambios, con ejemplos de redacción en cada campo (Figura~\ref{fig:panel}g).
   \item \textbf{Probar asistente:} ofrece una vista previa del chat con el catálogo vigente, que muestra además el tiempo y el costo de cada respuesta, y los enlaces del chat y del catálogo web para compartirlos con los clientes; el primero lleva al chat web de la Figura~\ref{fig:panel}h.
 \end{itemize}
@@ -3029,6 +3033,20 @@ La Figura~\ref{fig:panel} muestra las pantallas del panel en funcionamiento, cap
 \captura{panel_negocio.png}{(g) Mi negocio}\hfill
 \captura{chat_cliente_recorte.png}{(h) Chat web del cliente}
 \notafig{Capturas del PMV en ejecución con el catálogo ficticio de demostración, a 1366 × 860 píxeles. En (b), los indicadores y el gráfico se calculan del registro de métricas; en (h), debajo de la respuesta, la vista previa muestra el tiempo, los tokens, el costo y el modelo de esa respuesta.}{Elaboración propia.}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\caption{Pantallas de la derivación al dueño, el alta en lote y el catálogo web}
+\label{fig:panel_sprint5}
+\newcommand{\captura}[2]{%
+  \begin{minipage}[t]{0.62\linewidth}\centering
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\fbox{\includegraphics[width=\dimexpr\linewidth-0.8pt\relax,keepaspectratio]{figuras/#1}}}\\[2pt]{\scriptsize #2}
+  \end{minipage}}
+\captura{panel_avisos.png}{(a) Avisos}\\[8pt]
+\captura{panel_revisar.png}{(b) Revisión de productos cargados en lote}\\[8pt]
+\captura{catalogo_web.png}{(c) Catálogo web del negocio}
+\notafig{Capturas del PMV en ejecución con el catálogo ficticio de demostración, a 1366 × 860 píxeles. En (a), los dos avisos se generaron con consultas de prueba que el agente derivó al dueño; en (b), los datos de cada producto los propuso el componente multimodal a partir de la foto, y el dueño completa el precio y las unidades.}{Elaboración propia.}
 \end{figure}
 
 Las contraseñas se almacenan derivadas con la función scrypt (Percival y Josefsson, 2016), con un costo de $N = 2^{14}$, $r = 8$ y $p = 1$ y una sal aleatoria por cuenta, y se comparan en tiempo constante. Al ingresar, la plataforma genera un testigo de sesión aleatorio de 256 bits, que entrega al navegador en una cookie inaccesible desde JavaScript y restringida al mismo sitio, y guarda en la base solo su resumen SHA-256, de modo que una copia de la base no permite suplantar una sesión. Cada sesión expira a los siete días y tiene además un testigo propio contra la falsificación de peticiones en sitios cruzados (CSRF), que el panel exige en cada operación que modifica datos.
@@ -3367,7 +3385,7 @@ Cada cambio al código se integra mediante una solicitud de cambios que dispara 
 
 El PMV se construyó en seis sprints, numerados del 0 al 5, siguiendo el marco de trabajo descrito en la sección~\ref{sec:metodologia}. La pila del producto se ordenó para contar desde el primer sprint con el registro de métricas, de modo que todas las respuestas del agente, desde la primera, registran los datos que alimentan los indicadores D1.3 y D1.5. La Tabla~\ref{tab:sprints} documenta cada sprint: su objetivo, los elementos de la pila del producto que atendió, el incremento, las pruebas automatizadas al cierre, la evidencia en el repositorio y lo aprendido en la revisión. Los números de la pila corresponden a la pila del producto inicial: (1) estructura y configuración por archivos, (2) registro de métricas, (3) modelo de datos, (4) ingesta del catálogo desde fotos, (5) índice de recuperación de textos e imágenes, (6) motor conversacional con RAG, (7) componente de visión con interruptor, (8) canales de chat web y Telegram, (9) panel sin código, (10) arnés de evaluación y partición del corpus, (11) prueba de carga y (12) cálculo y exportación de resultados. Los elementos (13), derivación al dueño, (14), alta de varios productos a la vez, y (15), fotos de los productos y catálogo web, se agregaron a la pila tras la revisión del PMV desplegado.
 
-El calendario inicial preveía sprints de hasta dos semanas entre octubre y diciembre de 2026. El código avanzó más rápido de lo previsto: los incrementos de los sprints 0 a 4 se integraron en el repositorio el 3 de octubre de 2026, y las semanas siguientes se dedicaron al despliegue en el servidor, a la verificación técnica de la sección~\ref{sec:verificacion} y a la preparación de los instrumentos, mientras se reunían el corpus M2 y las entrevistas a M1. El sprint~5 incorporó la derivación al dueño, surgida de la revisión del PMV desplegado, y comprende además la prueba de usabilidad, el juicio de expertos y la evaluación ATAM, cuyos resultados se presentan en el Capítulo~IV.
+El calendario inicial preveía sprints de hasta dos semanas entre octubre y diciembre de 2026. El código avanzó más rápido de lo previsto: los incrementos de los sprints 0 a 4 se integraron en el repositorio el 3 de octubre de 2026, y las semanas siguientes se dedicaron al despliegue en el servidor, a la verificación técnica de la sección~\ref{sec:verificacion} y a la preparación de los instrumentos, mientras se reunían el corpus M2 y las entrevistas a M1. El sprint~5 incorporó la derivación al dueño, surgida de la revisión del PMV desplegado, y comprendió además la prueba de usabilidad, el juicio de expertos y la evaluación ATAM, realizados entre el 1 y el 3 de diciembre de 2026, y la evaluación final y la prueba de carga, del 4 de diciembre, cuyos resultados se presentan en el Capítulo~IV.
 
 \begingroup
 \setstretch{1.0}\footnotesize
@@ -3498,7 +3516,7 @@ RC07 & Cuentas, canales y recuperación & CP-20 a CP-25, CP-30 & test\_cuentas, 
 \end{longtable}
 \endgroup
 \vspace{-6pt}
-\notatab{Aprobado (instrumento) = se verificó el instrumento que mide el requisito; el cumplimiento del criterio se evalúa en el Capítulo~IV. EV-01 = registro de la ejecución de las pruebas automatizadas (archivo docs/evidencias/EV-01\_pruebas\_automatizadas.txt del repositorio); EV-02 = registros de la integración continua de cada solicitud de cambios; EV-03 = verificación del despliegue (Tabla~\ref{tab:despliegue_verif}); EV-04 = pantallas del PMV (Figura~\ref{fig:panel}); EV-05 = verificación de la independencia de los componentes (Tabla~\ref{tab:acoplamiento}); EV-06 = cambios de código de cada corrección (Tabla~\ref{tab:defectos}); EV-07 = comprobación de la derivación con el modelo real (archivo docs/evidencias/EV-07\_derivacion\_modelo\_real.txt); EV-08 = comprobación de las fotos y del catálogo con el modelo real (archivo docs/evidencias/EV-08\_fotos\_modelo\_real.txt).}{Elaboración propia.}
+\notatab{Aprobado (instrumento) = se verificó el instrumento que mide el requisito; el cumplimiento del criterio se evalúa en el Capítulo~IV. EV-01 = registro de la ejecución de las pruebas automatizadas (archivo docs/evidencias/EV-01\_pruebas\_automatizadas.txt del repositorio); EV-02 = registros de la integración continua de cada solicitud de cambios; EV-03 = verificación del despliegue (Tabla~\ref{tab:despliegue_verif}); EV-04 = pantallas del PMV (Figuras~\ref{fig:panel} y~\ref{fig:panel_sprint5}); EV-05 = verificación de la independencia de los componentes (Tabla~\ref{tab:acoplamiento}); EV-06 = cambios de código de cada corrección (Tabla~\ref{tab:defectos}); EV-07 = comprobación de la derivación con el modelo real (archivo docs/evidencias/EV-07\_derivacion\_modelo\_real.txt); EV-08 = comprobación de las fotos y del catálogo con el modelo real (archivo docs/evidencias/EV-08\_fotos\_modelo\_real.txt).}{Elaboración propia.}
 
 De los diecisiete requisitos, dieciséis tienen al menos un caso de prueba ejecutado. La cobertura de requisitos es $16/17 \times 100 = 94.1$\,\%. La brecha corresponde a RC05, la usabilidad percibida, que no puede verificarse con pruebas técnicas porque depende de la opinión de los usuarios; se valida con la prueba de usabilidad del Capítulo~IV. La matriz sirve, además, para calcular la completitud funcional de la arquitectura (D1.1) en la sección~\ref{subsec:indicadores_diseno}.
 
@@ -3579,7 +3597,7 @@ Los casos de prueba forman parte de una batería de 235 pruebas automatizadas, q
 \centering
 \caption{Pruebas automatizadas del PMV por componente}
 \label{tab:pruebas}
-\footnotesize
+\setstretch{1.0}\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{5.9cm} cccc}
 \hline
@@ -3601,7 +3619,7 @@ Herramientas de evaluación & Corpus y partición, arnés con repeticiones, indi
 \textbf{Total} & & \textbf{235} & \textbf{233} & \textbf{233} & \textbf{0} \\
 \hline
 \end{tabular}
-\notatab{Ejec. = ejecutadas; Aprob. = aprobadas; Fall. = fallidas. Las 2 pruebas de recuperación no ejecutadas comparan representaciones de E5 real y se ejecutan a pedido porque descargan el modelo. Resultados de la ejecución del 30 de noviembre de 2026 sobre el commit dfed42f del repositorio (EV-01); la integración continua obtuvo los mismos resultados sobre SQLite y sobre PostgreSQL con pgvector (EV-02).}{Elaboración propia.}
+\notatab{Ejec. = ejecutadas; Aprob. = aprobadas; Fall. = fallidas. Las 2 pruebas no ejecutadas usan el modelo E5 real y se ejecutan a pedido porque lo descargan. Ejecución del 30 de noviembre de 2026 sobre el commit dfed42f (EV-01); la integración continua obtuvo los mismos resultados sobre SQLite y PostgreSQL con pgvector (EV-02).}{Elaboración propia.}
 \end{table}
 
 Hasta el 25 de octubre de 2026 se incorporaron al repositorio catorce solicitudes de cambio, y cada una superó antes las cuatro etapas de la integración continua descrita en la sección~\ref{subsec:calidad}: verificación del estilo, pruebas sobre SQLite, aplicación y comprobación de las migraciones sobre PostgreSQL con pgvector, y repetición de las pruebas sobre esa base.
@@ -3961,7 +3979,7 @@ T5 & Probar el asistente & 5 de 5 & 0 \\
 \caption{Resultados de la prueba de usabilidad por participante (D2.2 a D2.5)}
 \label{tab:usabilidad}
 \setstretch{1.0}\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{>{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{1.4cm} >{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{1.7cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{1.4cm}}
+\begin{tabular}{>{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{1.4cm} >{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}p{1.7cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}p{1.4cm}}
 \hline
 \textbf{Participante} & \textbf{Negocio} & \textbf{Dispositivo} & \textbf{Tareas (D2.2)} & \textbf{Errores (D2.3)} & \textbf{Tiempo, min (D2.4)} & \textbf{SUS (D2.5)} \\
 \hline
@@ -3992,7 +4010,7 @@ Cinco especialistas en arquitectura de software, inteligencia artificial y comer
 \caption{Panel de expertos (M3)}
 \label{tab:panel}
 \setstretch{1.0}\small\setlength{\tabcolsep}{4pt}
-\begin{tabular}{>{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{2.3cm}}
+\begin{tabular}{>{\centering\arraybackslash}p{1.4cm} >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{2.3cm}}
 \hline
 \textbf{Código} & \textbf{Formación} & \textbf{Especialidad} & \textbf{Experiencia} \\
 \hline
@@ -4041,7 +4059,7 @@ Ese mismo día, los cinco expertos participaron en una sesión virtual, adaptada
 \caption{Evaluación de los escenarios de calidad (D4.2)}
 \label{tab:atam}
 \setstretch{1.0}\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{4.9cm} >{\centering\arraybackslash}p{1.6cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm} >{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{4.6cm} >{\centering\arraybackslash}p{1.9cm}}
 \hline
 \textbf{Escenario} & \textbf{Prioridad inicial} & \textbf{Prioridad acordada} & \textbf{Resultado en el PMV} & \textbf{Satisfecho} \\
 \hline
@@ -4064,7 +4082,7 @@ La sesión elevó a alta la dificultad de RC01 y RC07, bajó a media la de RC02 
 \caption{Riesgos, puntos de sensibilidad y compromisos identificados (D4.3)}
 \label{tab:riesgos}
 \setstretch{1.0}\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{>{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{3.8cm} >{\centering\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{4.7cm}}
+\begin{tabular}{>{\centering\arraybackslash}p{1.3cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{3.6cm} >{\centering\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{4.1cm}}
 \hline
 \textbf{Código} & \textbf{Tipo} & \textbf{Descripción} & \textbf{Escenario} & \textbf{Respuesta de la arquitectura} \\
 \hline

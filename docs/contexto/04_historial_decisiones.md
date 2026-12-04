@@ -694,3 +694,17 @@ al PMV solo si Miller lo pide.
   un segundo evaluador humano. Se precisó que en las sesiones de usabilidad el participante compartió
   su pantalla, y se pasaron a pasado los dos verbos en futuro que quedaban (1.5 y 3.6). La
   dedicatoria y el agradecimiento siguen comentados: los escribe Miller.
+- **2026-12-04 — Cierre de forma y versión v1.0.** Figura nueva del panel (`fig:panel_sprint5`) con
+  Avisos, la revisión del alta en lote y el catálogo web, capturadas en local con
+  `docs/herramientas/capturas.py` (ahora sube tres fotos de `datos_demo/consultas_imagen` si no hay
+  fotos pendientes; los dos avisos salen de consultas de prueba en el chat). La carpeta local de
+  medios del negocio de demostración se había perdido y se restauró desde `datos_demo/fotos`; las
+  ocho capturas anteriores se conservaron. Revisión de forma: 0 errores, 0 cuadros desbordados y 0
+  flotantes demasiado grandes (se ajustaron cuatro tablas del Capítulo IV y la nota de la tabla de
+  pruebas); todas las referencias se citan y todas las tablas y figuras se mencionan en el texto.
+  Tiempos verbales: el método, Scrum Solo, la muestra y las técnicas de la 2.3 pasaron a pasado
+  (los criterios de validación quedan en presente) y la 3.5.4 fecha el sprint 5. Se activaron la
+  dedicatoria y el agradecimiento que escribió Miller, con correcciones menores de redacción. La
+  etiqueta `v1.0` apunta al commit de `main` que integra este cierre. Frente a la etiqueta `evaluacion-final`,
+  el código del agente y `config/` no cambiaron: solo se agregaron herramientas de evaluación
+  (`app/evaluacion/campo.py`, `scripts.juez aplicar`, `--solo-tipo` en `scripts.evaluar`).
