@@ -71,11 +71,21 @@ class ConfigCarga(BaseModel):
     escenarios: list[ConfigEscenarioCarga] = Field(min_length=1)
 
 
+class ConfigJuez(BaseModel):
+    modelo: str
+    nombre_modelo: str
+    criterios: str  # relativo a la carpeta de configuración
+    muestra_humana: int = Field(ge=1)
+    semilla: int
+    kappa_minimo: float = Field(gt=0, le=1)
+
+
 class ConfigEvaluacion(BaseModel):
     particion: ConfigParticion
     repeticiones: int = Field(ge=1)
     costos: ConfigCostos
     prueba_carga: ConfigCarga
+    juez: ConfigJuez | None = None
 
 
 def cargar_config_evaluacion(directorio: str | Path | None = None) -> ConfigEvaluacion:

@@ -6,6 +6,9 @@ Cada CARPETA es la que dejó `scripts.evaluar` (con `calificacion_evaluador1.csv
 `calificacion_evaluador2.csv` ya llenas: 1 = correcta, 0 = incorrecta). Si los evaluadores
 discrepan, el script genera `desacuerdos.csv`: se resuelven por consenso, se llena la columna
 `correcta` y se guarda como `consenso.csv` en la misma carpeta. Escribe `indicadores_d3.json`.
+
+Si la carpeta tiene `calificacion_juez_ia.csv` (de `scripts.juez validar`), usa esa calificación
+y el acuerdo registrado en `validacion_juez.json` (κ humanos y κ juez-consenso).
 """
 
 import argparse
@@ -44,6 +47,13 @@ def escribir_desacuerdos(carpeta: Path, acuerdo: ind.Acuerdo, e1: dict, e2: dict
 
 
 def evaluar_carpeta(carpeta: Path) -> tuple[ind.Acuerdo, dict[str, ind.Calificacion]]:
+    if (carpeta / "calificacion_juez_ia.csv").exists():
+        validacion = json.loads((carpeta / "validacion_juez.json").read_text("utf-8"))
+        if not validacion["cumple"]:
+            raise ind.ErrorPlanilla(["La validación del juez no cumple el κ mínimo."])
+        h = validacion["humanos"]
+        acuerdo = ind.Acuerdo(h["kappa"], h["acuerdo_observado"], h["elementos"], [])
+        return acuerdo, ind.leer_planilla(carpeta / "calificacion_juez_ia.csv")
     e1 = ind.leer_planilla(carpeta / "calificacion_evaluador1.csv")
     e2 = ind.leer_planilla(carpeta / "calificacion_evaluador2.csv")
     acuerdo = ind.comparar(e1, e2)
@@ -69,7 +79,9 @@ def main() -> None:
     args = parser.parse_args()
     try:
         acuerdo, califs = evaluar_carpeta(args.carpeta)
+        validacion_juez = args.carpeta / "validacion_juez.json"
         salida = {
+            "calificacion": "juez de IA validado" if validacion_juez.exists() else "humana",
             "kappa": acuerdo.kappa,
             "acuerdo_observado": acuerdo.acuerdo_observado,
             "elementos": acuerdo.elementos,
@@ -82,6 +94,10 @@ def main() -> None:
             f"Acuerdo entre evaluadores: κ = {acuerdo.kappa:.3f} sobre {acuerdo.elementos} "
             f"respuestas ({veredicto} κ ≥ {ind.UMBRAL_KAPPA})"
         )
+        if validacion_juez.exists():
+            kj = json.loads(validacion_juez.read_text("utf-8"))["juez_vs_consenso"]["kappa"]
+            salida["kappa_juez_vs_consenso"] = kj
+            print(f"Calificación del juez de IA; κ juez vs. consenso humano = {kj:.3f}")
         criterio = f"criterio ≥ {ind.CRITERIO_RESOLUCION_PCT:.0f} %"
         for clave in ("D3.1", "D3.2"):
             print(f"{clave}: {formato(salida[clave])}   {criterio}")
