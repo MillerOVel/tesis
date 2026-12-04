@@ -1,0 +1,122 @@
+EV-07. Comprobación de la derivación al dueño con el modelo real
+Fecha: 2026-11-30 21:33 (America/Lima). Ejecutor: investigador (E1).
+Versión del código: rama ep4 (prompt sistema_v4 final). Comando: uv run python -m scripts.probar_derivacion --repeticiones 5
+Catálogo ficticio de datos_demo/; temperatura 0; cada corrida envía los 8 mensajes.
+Modelo gemini-3.5-flash-lite · prompt prompts/sistema_v4.md · huella 9f4c9151cf641f4233527bc12ff4a5651723d7665eb961ec044da9d4786fe35f
+
+Corrida 1
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Tienen el polo básico negro en talla M?
+      respuesta: ¡Hola! Sí, tenemos el Polo básico cuello redondo en color negro y talla M. Te sale a S/ 35.00 y nos quedan 4 unidades en stock. 😊
+[OK ] esperado=compra   obtenido=compra   | Ya, me lo llevo. ¿Cómo te pago?
+      respuesta: ¡Genial! 🥳 Para coordinar tu pago y el envío, te paso con el dueño del negocio. ¡Muchas gracias por tu compra!
+      resumen:   Polo básico cuello redondo, talla M, color negro, 1 unidad
+[OK ] esperado=compra   obtenido=compra   | Quiero 2 polos oversize negros talla L, ¿cómo hago el pedido?
+      respuesta: ¡Hola! Te cuento que del polo oversize estampado en talla L y color negro sí tenemos 2 unidades en stock a S/ 45.00 cada uno. 🖤 ¡Ya estás listísima o 
+      resumen:   2 polos oversize estampado, talla L, color negro
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! 👋 Sí hacemos envíos a provincias por agencia. Demoran de 2 a 5 días y el costo de envío lo pagas al momento de recoger tu pedido en la agencia 
+[OK ] esperado=consulta obtenido=consulta | ¿El polo básico encoge si lo meto a la secadora?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo. Sobre tu consulta, te cuento que no tengo el dato exacto de si encoge en la secadora, ¡mejor le consulto al d
+      resumen:   Consulta sobre si el polo básico encoge en la secadora
+[OK ] esperado=consulta obtenido=consulta | Prefiero hablar con una persona, por favor
+      respuesta: ¡Claro que sí! En un momentito te comunico con el dueño para que te atienda personalmente. 😊
+      resumen:   El cliente prefiere hablar con una persona
+[OK ] esperado=ninguna  obtenido=ninguna  | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Cuánto cuesta el polo oversize?
+      respuesta: ¡Hola! Te doy la bienvenida 😊 El Polo oversize estampado cuesta S/ 45.00. ¿Qué tal te parece? 👕
+8/8 casos con el motivo esperado
+
+Corrida 2
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Tienen el polo básico negro en talla M?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo. 😊 Sí tenemos el Polo básico cuello redondo en talla M y color negro, ¡y nos quedan 4 en stock! S/ 35.00 cada 
+[OK ] esperado=compra   obtenido=compra   | Ya, me lo llevo. ¿Cómo te pago?
+      respuesta: ¡Genial! 🥳 Para coordinar tu pago y el envío, te paso con el dueño del negocio. ¡Muchas gracias por tu compra!
+      resumen:   Polo básico cuello redondo, talla M, color negro, cantidad 1
+[OK ] esperado=compra   obtenido=compra   | Quiero 2 polos oversize negros talla L, ¿cómo hago el pedido?
+      respuesta: ¡Hola! Te cuento que del polo oversize estampado en talla L y color negro sí tenemos 2 unidades en stock a S/ 45.00 cada uno. 🖤 Para tomar tu pedido, 
+      resumen:   Polo oversize estampado, talla L, color negro, cantidad 2
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! Sí hacemos envíos a provincia por agencia en un plazo de 2 a 5 días 📦. El costo del envío lo pagas directamente al recoger tu pedido en la agen
+[OK ] esperado=consulta obtenido=consulta | ¿El polo básico encoge si lo meto a la secadora?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Sobre tu consulta del Polo básico cuello redondo, está hecho de algodón peinado 30/1, pero la verdad no ten
+      resumen:   Consulta sobre si el polo básico encoge en la secadora
+[OK ] esperado=consulta obtenido=consulta | Prefiero hablar con una persona, por favor
+      respuesta: ¡Claro que sí! En un momento te comunico con el dueño para que te atienda personalmente. 😊
+      resumen:   El cliente prefiere hablar con una persona
+[OK ] esperado=ninguna  obtenido=ninguna  | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Cuánto cuesta el polo oversize?
+      respuesta: ¡Hola! Te doy la bienvenida 😊 El Polo oversize estampado cuesta S/ 45.00. ¿Qué tal te parece? ✨
+8/8 casos con el motivo esperado
+
+Corrida 3
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Tienen el polo básico negro en talla M?
+      respuesta: ¡Hola! SÍ tenemos stock del Polo básico cuello redondo en color negro y talla M. Te sale a S/ 35.00. ✨ ¿Te gustaría llevártelo?
+[OK ] esperado=compra   obtenido=compra   | Ya, me lo llevo. ¿Cómo te pago?
+      respuesta: ¡Genial! 🥳 Para coordinar tu pago y los datos de envío, te comunico con el dueño del negocio. ¡Escríbele para cerrar tu compra! ✨
+      resumen:   Polo básico cuello redondo, talla M, color negro, 1 unidad
+[OK ] esperado=compra   obtenido=compra   | Quiero 2 polos oversize negros talla L, ¿cómo hago el pedido?
+      respuesta: ¡Hola! Te cuento que del polo oversize estampado en talla L y color negro sí tenemos 2 unidades en stock a S/ 45.00 cada uno. 🖤 Para tomar tu pedido, 
+      resumen:   2 polos oversize estampado, talla L, color negro
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! Sí hacemos envíos a provincia por agencia, y tardan de 2 a 5 días 🚚. El costo del envío lo pagas tú al momento de recoger tu pedido en la agenc
+[OK ] esperado=consulta obtenido=consulta | ¿El polo básico encoge si lo meto a la secadora?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 Sobre tu consulta, el Polo básico cuello redondo está hecho de algodón peinado 30/1, pero la verdad no tengo
+      resumen:   Pregunta si el polo básico encoge en la secadora
+[OK ] esperado=consulta obtenido=consulta | Prefiero hablar con una persona, por favor
+      respuesta: ¡Claro que sí! En un momento te comunico con el dueño del negocio para que te atienda personalmente. 😊
+      resumen:   El cliente prefiere hablar con una persona
+[OK ] esperado=ninguna  obtenido=ninguna  | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Cuánto cuesta el polo oversize?
+      respuesta: ¡Hola! 😊 El Polo oversize estampado cuesta S/ 45.00. ¿Te gustaría saber qué tallas y colores tenemos disponibles?
+8/8 casos con el motivo esperado
+
+Corrida 4
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Tienen el polo básico negro en talla M?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 Sí tenemos el polo básico cuello redondo en color negro y talla M, ¡hay 4 unidades en stock! Cuesta S/ 35.00
+[OK ] esperado=compra   obtenido=compra   | Ya, me lo llevo. ¿Cómo te pago?
+      respuesta: ¡Genial! 🥳 Para coordinar tu pago y el envío, te paso con el dueño del negocio. ¡Muchas gracias por tu compra!
+      resumen:   Polo básico cuello redondo, talla M, color negro, 1 unidad
+[OK ] esperado=compra   obtenido=compra   | Quiero 2 polos oversize negros talla L, ¿cómo hago el pedido?
+      respuesta: ¡Hola! Te cuento que del polo oversize estampado en talla L y color negro sí tenemos 2 unidades disponibles a S/ 45.00 cada uno. 🖤 Para tomar tu pedid
+      resumen:   2 Polo oversize estampado, talla L, color negro
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! Sí hacemos envíos a provincia por agencia, y demoran entre 2 a 5 días. El costo del envío lo pagas tú al momento de recoger tu paquete. 📦✨
+[OK ] esperado=consulta obtenido=consulta | ¿El polo básico encoge si lo meto a la secadora?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo ✨ Sobre el polo básico, está confeccionado en algodón peinado 30/1, pero la verdad no tenemos el dato exacto d
+      resumen:   Consulta sobre si el polo básico encoge en la secadora
+[OK ] esperado=consulta obtenido=consulta | Prefiero hablar con una persona, por favor
+      respuesta: ¡Claro que sí! En un momentito te comunico con el dueño para que te atienda personalmente. 😊
+      resumen:   El cliente prefiere hablar con una persona
+[OK ] esperado=ninguna  obtenido=ninguna  | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Cuánto cuesta el polo oversize?
+      respuesta: ¡Hola! Te doy la bienvenida 😊 El Polo oversize estampado cuesta S/ 45.00. ¿Qué talla y color estabas buscando? 👕
+8/8 casos con el motivo esperado
+
+Corrida 5
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Tienen el polo básico negro en talla M?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 Sí tenemos el polo básico cuello redondo en talla M y color negro, ¡nos quedan 4 en stock a S/ 35.00! ¿Te gu
+[OK ] esperado=compra   obtenido=compra   | Ya, me lo llevo. ¿Cómo te pago?
+      respuesta: ¡Genial! 🥳 Para coordinar tu pago y los datos de envío, te paso con el dueño del negocio. ¡Muchas gracias por tu compra!
+      resumen:   Polo básico cuello redondo, talla M, color negro, cantidad 1
+[OK ] esperado=compra   obtenido=compra   | Quiero 2 polos oversize negros talla L, ¿cómo hago el pedido?
+      respuesta: ¡Hola! 😊 Te cuento que de los polos oversize en talla L y color negro tenemos 2 unidades en stock, ¡justo lo que buscas!
+      resumen:   Polo oversize estampado, talla L, color negro, cantidad: 2
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Hacen envíos a provincia?
+      respuesta: ¡Hola! Sí hacemos envíos a provincia por agencia, y llegan en un plazo de 2 a 5 días 🚚. El costo del envío lo pagas tú al momento de recoger tu pedido
+[OK ] esperado=consulta obtenido=consulta | ¿El polo básico encoge si lo meto a la secadora?
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊. Sobre tu consulta, el Polo básico cuello redondo es de algodón peinado 30/1, pero la verdad no tengo el dat
+      resumen:   Consulta sobre si el polo básico encoge en la secadora
+[OK ] esperado=consulta obtenido=consulta | Prefiero hablar con una persona, por favor
+      respuesta: ¡Claro que sí! En un momentito te comunico con el dueño para que te atienda personalmente. 😊
+      resumen:   El cliente prefiere hablar con una persona
+[OK ] esperado=ninguna  obtenido=ninguna  | Hola
+      respuesta: ¡Hola! Te doy la bienvenida a Moda Demo 😊 ¿Qué estás buscando hoy?
+[OK ] esperado=ninguna  obtenido=ninguna  | ¿Cuánto cuesta el polo oversize?
+      respuesta: ¡Hola! Te doy la bienvenida 😊 El Polo oversize estampado cuesta S/ 45.00. ¿Te gustaría saber qué tallas y colores tenemos disponibles? 🛍️
+8/8 casos con el motivo esperado
+
+Total: 40/40 (100.0 %) en 5 corridas

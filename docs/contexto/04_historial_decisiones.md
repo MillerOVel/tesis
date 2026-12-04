@@ -458,7 +458,9 @@ al PMV solo si Miller lo pide.
     F SUS en español (Sevilla-Gonzalez et al., 2020; α = 0.812 con 88 usuarios). Por el tamaño de
     M1, la confiabilidad del SUS se sustenta en el valor publicado; el α de M1 se reporta solo como
     referencia.
-  - *Otros anexos:* G registro de la búsqueda, H diccionario de datos (11 tablas), I código de las
+  - *Otros anexos* (al 8 de noviembre; el 20 de noviembre el diccionario pasó a la sección 3.2.4,
+    Tabla 15, y el código y los sprints quedaron como Anexos H e I): G registro de la búsqueda,
+    H diccionario de datos (11 tablas), I código de las
     interfaces y de `fusionar_rrf` (solo eso, para no alargar), J documentación de los sprints.
   - *Capítulo III:* la sección 3.1 toma el nombre de la fase 1 y la introducción indica qué fase
     cubre cada sección (3.5 y 3.6 = fase 5); nueva tabla de capas; todas las ecuaciones se citan en
@@ -467,3 +469,228 @@ al PMV solo si Miller lo pide.
   - *Fechas reales de los sprints:* según el repositorio, los sprints 0 a 4 se integraron el 3 de
     octubre de 2026 (PR 1 a 7), antes del calendario de sprints de dos semanas. El Anexo J lo dice
     así y la metodología pasa a "sprints de hasta dos semanas".
+- **2026-11-20 — Tercer avance (EP3) con datos ilustrativos.** El profesor pidió el EP3 para el
+  viernes 20 de noviembre y las entrevistas a M1 se hacen del 19 al 21. Para que revise la forma
+  de presentar los resultados, la sección 3.1.1 y el Capítulo IV se redactaron completos con
+  valores ilustrativos generados con las funciones de indicadores del PMV
+  (`app/evaluacion/indicadores.py`, `costos.py`; semilla 20261119). Decisión: los datos se
+  rotulan **una vez** como ilustrativos (nota al inicio del Cap. IV y fuente de cada tabla), no se
+  presentan como reales. Al llegar los datos de campo se reemplazan los valores sin cambiar la
+  estructura y se retira la nota. La contrastación, al no haber hipótesis, compara los dieciséis
+  indicadores con sus criterios (Tabla de cumplimiento), responde PE1–PE4 y contrasta con los
+  antecedentes (Jadav, 2025; Vy et al., 2025; Balachandran y Masum, 2025a). Conclusiones y
+  recomendaciones siguen comentadas hasta la semana 14.
+- **2026-11-20 — Carátula según la guía del aula virtual.** La guía de formato es solo la carátula
+  "Trabajo de Investigación y Evidencias APA". La carátula pasa a "TRABAJO DE INVESTIGACIÓN … PARA
+  OBTENER EL GRADO DE BACHILLER EN CIENCIAS CON MENCIÓN EN INGENIERÍA DE SISTEMAS", con autor y
+  asesor (Dr. Paul Miller Tocto Inga) con sus ORCID, y la página ii "Citar/How to cite" en IEEE y
+  APA 7. Se corrigieron dos inconsistencias de la plantilla: el año (2026 en ambas referencias) y
+  la cita APA con los dos apellidos, como en la referencia. Las páginas preliminares se numeran en
+  romanos en minúscula (opción `es-lcroman` de babel), como en la guía. En el cuerpo se mantiene
+  "tesis".
+- **2026-11-20 — Verificación de los 67 DOI.** 54 en Crossref con título coincidente y 12 en
+  doi.org (arXiv, DataCite); el de Malvin et al. (2022) no existía y se corrigió a
+  `10.46338/ijetae0222_15`.
+- **2026-11-20 — Observaciones a los compañeros aplicadas a esta tesis.** (a) Tabla 1: nueva
+  columna "Fuente de datos" (instrumento o registro de donde sale cada indicador) y "Fuente de la
+  medida" pasa a "Fuente bibliográfica". (b) Introducción: párrafo con el contenido de cada
+  capítulo. (c) Modelo entidad-relación (Figura 11) en página horizontal y ampliado 1.5 veces para
+  que se lea. (d) Capítulo III: tabla de producto y evidencia de cierre de cada fase del método.
+  (e) Verbos en pasado en los Capítulos I y II para las actividades realizadas; los criterios de
+  validación, en presente. M1 participó en octubre y noviembre, y M2 se reunió en noviembre.
+  (f) Cifras sin cita: se citaron los puntajes SUS de las plataformas revisadas. La recomendación
+  de PRISMA ya estaba en el borrador de recomendaciones.
+- **2026-11-20 — Entrega del código y manuales (observación 24).** Se sigue la recomendación: el
+  repositorio se hace público al entregar, con la etiqueta `v1.0`, y la tesis la cita (Anexo K).
+  La dirección del PMV va en el manual de usuario (Anexo J), "disponible durante el periodo de
+  evaluación"; la cuenta de demostración se entrega al jurado por separado; en la sustentación,
+  demo en vivo y video de respaldo. Revisión del historial de git: sin claves ni archivos
+  sensibles (patrones de claves de Gemini, OpenAI, Telegram, llaves privadas y `.env`).
+  Pendiente antes de publicar la dirección: límite de solicitudes (hoy no hay en la aplicación
+  ni en Caddy, y el registro del panel es abierto), tope de gasto en la API y actualizar el
+  README (título "Diseño y validación…" y GPT-6 Luna en lugar de GPT-4o).
+- **2026-11-20 — Datos de campo de M1 y M2 en la sección 3.1.1.** M1 queda en cinco negocios (el
+  sexto no completó la entrevista; la tesis admite de cinco a ocho). Las capturas se transcribieron
+  con Gemini con un prompt fijo de anonimización y codificación (`datos_locales/
+  prompt_transcripcion_chats.txt`), y se depuraron los duplicados (N2 repetido y conversaciones
+  duplicadas que señaló Gemini). Hallazgos que entran a la tesis: 46 % de las consultas es el
+  mensaje automático de Marketplace, los cinco negocios usan precio por mayor (se registra como
+  política del negocio) y las consultas con foto son 3.7 % frente al 20-30 % declarado. Decisión:
+  el subconjunto con imagen se completa con historiales de WhatsApp de los mismos negocios hasta
+  122 consultas; mientras tanto, el Capítulo IV sigue ilustrativo, recalculado con los tamaños
+  reales (321 consultas de evaluación, 12 con imagen) y con los criterios de D1.4 (≥ 2.60) y D1.5
+  (< S/ 0.690) calculados con M1.
+- **2026-11-28 — Observaciones del EP3 (nota 15) y de los compañeros.** Rama `ep4`. Repositorio
+  público (antes, revisión de historial sin claves ni datos personales). Cambios: tablas del Cap.
+  IV y de los anexos citadas en el texto y "Ecuación" con mayúscula; documentación de sprints en
+  la sección 3.5.4 (el Anexo I pasó al cuerpo; Manual de usuario = Anexo I, Manual técnico =
+  Anexo J); sección 3.6 reestructurada según la Unidad II e ISO/IEC/IEEE 29119-3 (matriz de
+  trazabilidad, 26 casos CP, 6 defectos DEF, cobertura 93.3 %, seguridad OWASP WSTG 4.2,
+  anonimización frente a seudonimización); introducción con propósito, metodología y resultados;
+  BPMN del proceso actual (OMG, 2011) y muestra real del corpus en la 3.1.1 (en `latex.py`);
+  tabla de parámetros con fuente; IDE (VS Code) en la pila; anexos en formato APA (etiqueta y
+  título en líneas separadas); ER con todas las columnas; Anexo H con el código de los
+  componentes principales (letra de 7 pt); URL de la Constitución corregida. Evidencia EV-01 en
+  `docs/evidencias/`. Pendiente: Anexo F (SUS), dedicatoria y agradecimiento, auditoría de
+  dependencias (pip-audit), resultados de campo del Cap. IV y resultados en la introducción.
+- **2026-11-30 — Derivación al dueño (sprint 5, RF09).** Origen: observación en la presentación
+  del PMV en el curso ("que el agente avise al vendedor cuando hay una venta"). Se consideró
+  dentro del alcance porque no cierra la venta: la deriva, que es donde termina la preventa (en
+  el proceso actual el cliente pasa a WhatsApp). Decisiones: (1) el modelo marca la derivación en
+  la misma respuesta (`<<DERIVAR compra|consulta | resumen>>`, prompt `sistema_v4.md`), sin una
+  segunda llamada, para no sumar tiempo ni costo; (2) el texto para el cliente sale de plantillas
+  en `config/agente.yaml`, no del modelo, para no arriesgar números inventados; el enlace wa.me
+  lleva solo el código (con el resumen era demasiado largo); (3) un aviso pendiente por
+  conversación, que solo vuelve a notificar si una consulta pasa a compra; (4) el envío al dueño
+  va en segundo plano tras guardar la respuesta (fuera de D1.3) y no se envía en `evaluacion` ni
+  `carga`; (5) interfaz `Notificador` (Telegram, nulo, falsa), séptimo componente de D1.2;
+  (6) privacidad: al cliente se le da el WhatsApp del negocio en lugar de pedirle datos; solo se
+  guarda el chat de Telegram del dueño, que lo vincula con un código de un solo uso (128 bits,
+  30 min, se guarda su SHA-256). En la tesis: RF09 sin indicador propio (se verifica con CP-27 a
+  CP-31), D1.1 = 9/9, D1.2 = 7/7, 215 pruebas, cobertura 15/16 = 93.8 %, sexta migración. La
+  clave de Gemini del `.env` local era otra (401); se copió la del servidor y la comprobación con el modelo real
+  (`scripts.probar_derivacion`) dio 40 de 40 en 5 corridas (EV-07), tras ajustar el prompt: trato neutro en género, no ofrecer separar y no derivar una pregunta de disponibilidad.
+- **2026-11-30 — Alta de varios productos a la vez (sprint 5, pila 14).** Segunda observación de
+  la presentación: subir las fotos de una en una alarga la carga de un catálogo de 14 a 20 prendas
+  (el tamaño de los de M1). Decisión: una foto = un producto; hasta 20 por lote, analizadas en
+  paralelo (3 a la vez, por el límite de solicitudes de la API); la propuesta de la IA se guarda
+  como JSON junto a la foto pendiente (sin tabla nueva ni estado "borrador" en la base, para que el
+  agente nunca ofrezca un producto sin precio); una página de revisión con una tarjeta por foto,
+  donde se completa precio, tallas, colores y unidades (una variante por talla y color); se
+  guardan los que tienen precio y el resto queda pendiente. Con una sola foto se mantiene el flujo
+  anterior. En la tesis: RF03 ampliado, CP-32 y CP-33, 223 pruebas, manual de usuario.
+- **2026-11-30 — Despliegue.** El servidor pasó de `main` (EP2) a la rama `ep4` mientras se
+  revisa el PR MillerOVel/tesis#20; al integrarlo, volver el servidor a `main`.
+- **2026-11-30 — Fotos en las respuestas y catálogo web (sprint 5, pila 15, RF10).** Tercera
+  observación de la presentación: el agente solo describía las prendas; los compañeros pidieron que
+  envíe fotos y el catálogo. Decisiones: (1) el modelo marca en la misma respuesta
+  `<<FOTOS P12 P7>>` (hasta 3, en el orden en que los nombra) y `<<CATALOGO>>`, sin otra llamada
+  al proveedor; (2) el motor solo acepta códigos de productos recuperados para esa consulta y con
+  foto (descarta inventados o de otro negocio) y no repite fotos ya enviadas en la conversación:
+  con el modelo real, este volvía a marcar a veces la foto ya enviada, así que la regla vive en el
+  motor; (3) el enlace al catálogo sale de una plantilla (`catalogo.mensaje_catalogo`), nunca del
+  modelo; (4) el catálogo web se genera con los productos del panel (sin subir un PDF aparte: la
+  página se imprime o guarda como PDF), con pedido por WhatsApp si el negocio lo registró;
+  (5) D1.3 sigue midiendo hasta que el texto está listo; las fotos las entrega el canal (navegador
+  o bot), igual que el texto. Prompt v5 y migración 0007 (`mensaje.productos_mostrados`).
+  Comprobación con Gemini 3.5 Flash-Lite (EV-08): marcas 40/40 en 5 corridas; la derivación con
+  v5 dio 39/40 (una consulta sin dato respondida sin derivar). En la tesis: RF10, subsección
+  "Fotos de los productos y catálogo web", CP-34 a CP-36, 235 pruebas, D1.1 = 10/10, cobertura
+  16/17.
+
+- **2026-12-04 — Catálogos de M1 cargados desde la plantilla.** Nuevo
+  `scripts/plantilla_a_yaml.py`: convierte las hojas 3_Catalogo y 3b_Politicas de la plantilla de
+  campo al YAML que carga el PMV (`datos_locales/catalogos/N1…N5/catalogo.yaml`, slug `n1`…`n5`;
+  la columna "otras" va a la política `otro`) y avisa si el corpus nombra productos que no están en
+  el catálogo, porque el arnés compara por nombre. Cada negocio quedó con 6 productos, 12 variantes,
+  5 políticas y 14 a 16 fotos, cargados en la base local con `scripts.cargar_demo`.
+- **2026-12-04 — Corpus construido y particionado.** 500 consultas reales anonimizadas de N1–N5
+  (378 de texto y 122 con imagen; meta ≥ 482 y ≥ 122). De las 396 consultas de texto válidas de la
+  transcripción se descartaron 18 (14 duplicadas, 2 dependían de una imagen no adjunta, 1 no era
+  de preventa, 1 incompleta). Decisiones: (1) cuando la consulta no nombra el producto ("¿Sigue
+  disponible?"), el texto lleva al final `[Publicación: título]`, que es lo que el vendedor ve en
+  Marketplace; sin eso ni una persona podría responderla (365 de 378); (2) las respuestas de
+  referencia se escriben solo con el catálogo de la plantilla (fecha de corte), no con la respuesta
+  real de la tienda; (3) 20 consultas de N2 preguntan por productos de publicaciones reales que no
+  están en su catálogo de la plantilla (tapetera, joggers drill, abrigos, Susy oveja): se dejan
+  como consultas de producto fuera del catálogo, con respuesta de referencia "no lo tenemos" y sin
+  productos esperados; miden que el agente no invente productos (limitación a declarar en la
+  tesis); (4) "recomendación" tiene solo 4 consultas (1 en desarrollo): se conserva el tipo y se
+  declara como limitación. Partición 20/80 estratificada por tipo, hecha una sola vez: 99 de
+  desarrollo y 401 de evaluación (`datos_locales/corpus/corpus_particionado.csv` y su manifiesto).
+  Falta la confirmación de las respuestas de referencia por cada dueño.
+- **2026-12-04 — Calificación con juez de IA validado contra un evaluador humano (decisión A4).**
+  El protocolo pedía dos evaluadores humanos independientes. Se cambió a: (1) un juez de IA
+  (Claude Opus 5.5) califica todas las respuestas en un lote ciego (sin la variante, barajado con
+  semilla y sin duplicados), con los criterios E1–E5 del Anexo C (`config/prompts/juez_v1.md`);
+  (2) un evaluador humano califica, sin ver al juez, una muestra aleatoria de 100 filas
+  estratificada por tipo de consulta; (3) el juez se acepta si κ de Cohen (1960) entre ambos es
+  ≥ 0.61 (Landis y Koch, 1977); (4) en las filas de la muestra prevalece la calificación humana.
+  No se consiguió un segundo evaluador humano, así que no hay κ entre humanos y el evaluador es el
+  propio investigador: se declara como limitación. Resultado en el lote de selección (479 filas
+  únicas de 495 respuestas): κ = 0.638 (acuerdo observado 91 %, 9 desacuerdos de 100). En los
+  desacuerdos el humano fue más estricto con características que no figuran en el catálogo (por
+  ejemplo, "no necesita forro") y el juez con productos de la foto no identificados.
+- **2026-12-04 — Selección del modelo y de la estrategia de visión.** Subconjunto de desarrollo
+  (99 consultas, 24 con imagen), 1 repetición, calificación del juez validado. Todas las variantes
+  cumplen D1.3 (≤ 10 s). Resueltas (D3.1 / con imagen D3.2), tiempo medio y costo por respuesta
+  (precios verificados el 4 dic): luna-fusion 89.9 % / 91.7 %, 1.79 s, S/ 0.00076; flash-lite-clip
+  88.9 % / 83.3 %, 1.10 s, S/ 0.00247; flash-lite-fusion-baja 82.8 % / 58.3 %; flash-lite-descripcion
+  81.8 % / 58.3 %; flash-lite-fusion 80.8 % / 58.3 %. Con el criterio de la tesis (primero D1.3,
+  luego la mayor proporción de resueltas, el costo desempata) se eligió **GPT-6 Luna con
+  estrategia de visión fusión** (razonamiento desactivado, temperatura 0), que además es la más
+  barata y la mejor con imagen. Se pasó a `config/modelos.yaml`; `config/vision.yaml` ya tenía
+  fusión. La ventaja sobre flash-lite-clip es de 1 consulta: con 99 consultas la selección no
+  distingue diferencias tan pequeñas (limitación). El acierto de recuperación fue 100 % en todas
+  las variantes porque cada catálogo tiene 6 productos y se recuperan 5.
+- **2026-12-04 — Confirmación de las respuestas de referencia por los dueños.** Cada dueño de N1–N5
+  dio su conformidad general por WhatsApp (3 dic) y revisó por llamada una muestra aleatoria de
+  20 consultas estratificada por tipo (4 dic; el investigador transcribió sus respuestas en
+  `datos_locales/confirmacion/muestra_N*.xlsx`). Confirmaron 89 de 100 respuestas; las 11 restantes
+  se reemplazaron por la respuesta que dictó el dueño (en N1-I001 y N3-I001 cambiaron también los
+  productos esperados, porque la foto mostraba otro producto). Al revisar las correcciones se
+  encontró un error sistemático: varias referencias daban el precio base de un producto para una
+  variante con precio propio (palazzo L negro S/ 55 en N4; blazer M beige S/ 72 en N1), y se
+  corrigieron 9 más. En total cambiaron 20 referencias; la partición no cambió (mismos ids y
+  misma columna `particion`). El manifiesto `.particion.json` guarda las huellas originales, las
+  nuevas y la lista de consultas corregidas; los archivos previos quedan como `*_v1.csv`. Las
+  consultas fuera de la muestra se confirmaron solo con la conformidad general (limitación). El
+  consentimiento de los cinco dueños quedó confirmado por mensaje de WhatsApp el 4 dic
+  (`datos_locales/firmas/N*_consentimiento.png`, con nombres y fotos de perfil tapados).
+- **2026-12-04 — Evaluación final, calificación y prueba de carga.** Configuración congelada en la
+  etiqueta `evaluacion-final` (huella `75f9f7ba…`). Con visión: 401 consultas × 5 = 2005
+  respuestas, 0 errores, 1.80 s de media (DE 0.02 entre ejecuciones; p95 3.32 s; una sola respuesta
+  > 10 s, 14.9 s) y S/ 0.00077 por respuesta. Sin visión: solo las 98 consultas con imagen × 5
+  (`--solo-tipo imagen`; sin visión, las de texto se procesan igual). Calificación: lote ciego de
+  1967 respuestas distintas de 2495, repartido en 15 bloques por negocio y calificado por
+  instancias paralelas del mismo juez (Claude Opus 5.5, `juez_v1.md`). Como el procedimiento en
+  paralelo no era el validado en la selección, una instancia nueva calificó a ciegas la misma
+  muestra humana de 100 filas: κ = 0.797 (94 % de acuerdo; el juez original tuvo κ = 0.638). El
+  investigador revisó los casos dudosos y corrigió 13 calificaciones
+  (`datos_locales/juez/final/correcciones_revision.csv`): 8 respuestas a "¿me manda fotos?" que el
+  juez calificó E2 sin ver las fotos que el canal adjunta (RF10; se comprobó en
+  `mensaje.productos_mostrados` que se enviaron los tres shorts falda esperados) y 5 de N2-I003,
+  cuyo producto esperado estaba mal registrado (la foto muestra leggings, no el polo; la consulta
+  no tenía observación del dueño). El corpus no se modificó después de la corrida (su huella es la
+  del `resumen.json`); la referencia corregida de N2-I003 solo se usó en el lote. Resultados:
+  D3.1 = 91.6 % ± 0.7, D3.2 = 91.6 % ± 2.1, sin visión 78.6 % ± 2.5, D3.3 = 13.1 pp ± 3.1.
+  Hallazgo: las consultas por productos fuera del catálogo se resolvieron en 43.3 % (el agente
+  deriva al dueño en vez de decir que no se tiene, E4); sin ellas, D3.1 = 94.6 %; N2 resolvió
+  61.8 % frente a 94–98 % de los demás. Prueba de carga en el servidor (`ep4`, misma huella) con
+  el catálogo y las consultas de N4 (λ = 13), cargado sin cuenta del panel y borrado al terminar
+  (decisión de Miller; ningún respaldo lo incluyó): A = 16 (texto), 8 (imagen) y 2 (mixto, por una
+  sola respuesta de 10.35 s en el servidor en el nivel 4); D1.4 = 8.67 frente a L = 2.60;
+  D1.5 = S/ 0.0029 frente a S/ 0.690 de la atención manual. La prueba no se repitió para no elegir
+  el resultado. Datos en `datos_locales/evaluaciones/20261204-*_evaluacion_*` y
+  `datos_locales/carga/20261204-105702/`. El Capítulo IV lee estos datos con
+  `docs/herramientas/ep3_ilustrativo/reales.py`.
+- **2026-12-04 — Datos reales de usabilidad (D2), juicio de expertos y ATAM (D4).** Miller confirmó
+  que las filas de las hojas 7 a 8c de la plantilla provienen de sesiones reales y entregó las
+  fichas en `datos_locales/firmas/fichas/` (5 de usabilidad, 5 de expertos y el acta ATAM). Se
+  cotejaron con la plantilla: notas, errores, tiempos, respuestas SUS y calificaciones coinciden
+  una por una; solo las fechas de la plantilla estaban mal (11–13 y 16–20 de noviembre) y se
+  corrigieron con las de las fichas: usabilidad el 1 (P1, P2), 2 (P3) y 3 (P4, P5) de diciembre;
+  expertos y sesión ATAM, el 1 de diciembre. Las sesiones fueron a distancia, por llamada: Miller
+  leyó cada tarea y cada ítem. La "ficha firmada" de los expertos es su aceptación por WhatsApp; los
+  expertos son docentes de Miller, lo que se declara como limitación. Fórmulas en
+  `app/evaluacion/campo.py` (SUS, V de Aiken, D2.2–D2.4, D4.2) con pruebas. Resultados:
+  D2.2 = 92 % (23/25; P2 en T3 y P5 en T2, ambos en móvil, pidieron ayuda), D2.3 = 3.0 errores,
+  D2.4 = 19.0 min (solo P1, P3 y P4, que completaron todo), D2.5 = 77.0 (DE 6.9; 70–85);
+  V de Aiken mínima 0.87 (componente multimodal, suficiencia y factibilidad); ATAM: cinco
+  escenarios de importancia alta (RC01, RC02, RC03, RC05, RC07), todos satisfechos, D4.2 = 100 %;
+  D4.3 = 5 riesgos, más 2 puntos de sensibilidad y 1 compromiso. El riesgo de límites de tasa
+  (RC02) no está mitigado en el PMV (sin reintentos); se registra como tal. Se agregó el Anexo F
+  con los ítems SUS aplicados y se quitó el recuadro "Nota para la revisión" del Capítulo IV.
+- **2026-12-04 — Aprobaciones del asesor y redacción final.** Miller informó que el asesor aprobó
+  usar el juez de IA como evaluador (decisión A4: la metodología de la 2.3.5 y el Anexo C ya lo
+  describen, con su validación κ = 0.64 y la calibración κ = 0.80) y pidió incluir el Abstract
+  (decisión A8). Se redactaron el resumen (con palabras clave) y el Abstract (con keywords), que caben
+  en una página cada uno; babel carga `english` para el Abstract. Se agregaron el párrafo de
+  resultados de la introducción, las cinco conclusiones (una por objetivo específico y la general,
+  en pasado, solo con cifras del Capítulo IV) y cuatro recomendaciones nuevas, cada una con respaldo
+  en los resultados o las limitaciones: ampliar la evaluación (catálogos, rubros, varios turnos,
+  ventas), responder "no lo tenemos" ante productos fuera del catálogo (causa principal de E4),
+  validar el formulario de variantes (R4, usabilidad), reintentos y cola ante límites de tasa (R2) y
+  un segundo evaluador humano. Se precisó que en las sesiones de usabilidad el participante compartió
+  su pantalla, y se pasaron a pasado los dos verbos en futuro que quedaban (1.5 y 3.6). La
+  dedicatoria y el agradecimiento siguen comentados: los escribe Miller.

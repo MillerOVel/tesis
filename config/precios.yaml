@@ -3,17 +3,17 @@
 moneda:
   # Soles por dólar. Actualizar antes de cada corrida de evaluación con el tipo de cambio
   # oficial (SBS/BCRP) y registrar la fecha.
-  pen_por_usd: 3.442
-  fecha: 2026-10-03
-  fuente: "SBS, tipo de cambio venta del dólar (compra 3.437, venta 3.442); https://www.sbs.gob.pe"
+  pen_por_usd: 3.477
+  fecha: 2026-12-04
+  fuente: "SBS, tipo de cambio venta del dólar publicado por SUNAT (compra 3.473, venta 3.477); https://www.sunat.gob.pe/a/txt/tipoCambio.txt"
 
 modelos:
   gemini-3.5-flash-lite:
     # Nivel de pago, modo estándar. Los tokens de razonamiento se cobran como salida.
     entrada_usd_por_millon: 0.30
     salida_usd_por_millon: 2.50
-    fecha: 2026-10-03
-    fuente: "Google, precios de la API de Gemini: https://ai.google.dev/gemini-api/docs/pricing"
+    fecha: 2026-12-04
+    fuente: "Google, precios de la API de Gemini (texto, imagen, video y audio al mismo precio de entrada): https://aistudio.google.com/docs/pricing"
     verificado_oficial: true
   gemini-3.5-flash:
     entrada_usd_por_millon: 1.50
@@ -28,7 +28,7 @@ modelos:
   gpt-6-luna:
     entrada_usd_por_millon: 0.10
     salida_usd_por_millon: 0.50
-    fecha: 2026-10-25
+    fecha: 2026-12-04
     fuente: "OpenAI, precios de la API y ficha del modelo: https://developers.openai.com/api/docs/pricing ; https://developers.openai.com/api/docs/models/gpt-6-luna"
     verificado_oficial: true
   # Solo para pruebas automatizadas.

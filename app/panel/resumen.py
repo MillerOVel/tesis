@@ -47,14 +47,14 @@ class Resumen:
         return 100 * (self.conversaciones_7d - previos) / previos
 
 
-def _en_lima(momento: datetime) -> datetime:
+def en_lima(momento: datetime) -> datetime:
     # SQLite devuelve fechas sin zona horaria; se guardaron en UTC.
     return (momento if momento.tzinfo else momento.replace(tzinfo=UTC)).astimezone(HORA_LIMA)
 
 
 def calcular(sesion: Session, negocio: Negocio, ahora: datetime | None = None) -> Resumen:
     ahora = ahora or datetime.now(UTC)
-    hoy = _en_lima(ahora).date()
+    hoy = en_lima(ahora).date()
     desde_grafico = datetime.combine(
         hoy - timedelta(days=DIAS_GRAFICO - 1), datetime.min.time(), HORA_LIMA
     )
@@ -63,7 +63,7 @@ def calcular(sesion: Session, negocio: Negocio, ahora: datetime | None = None) -
     variantes = [v for p in negocio.productos for v in p.variantes]
     de_clientes = (Conversacion.negocio_id == negocio.id) & Conversacion.canal.in_(CANALES_CLIENTES)
     fechas = [
-        _en_lima(f)
+        en_lima(f)
         for f in sesion.scalars(
             select(Conversacion.creada_en).where(
                 de_clientes, Conversacion.creada_en >= min(desde_grafico.astimezone(UTC), hace_14)
@@ -97,10 +97,10 @@ def calcular(sesion: Session, negocio: Negocio, ahora: datetime | None = None) -
         sin_foto=sum(not p.imagenes for p in negocio.productos),
         variantes=len(variantes),
         agotadas=sum(v.stock == 0 for v in variantes),
-        conversaciones_7d=sum(_en_lima(hace_7) <= f for f in fechas),
-        conversaciones_7d_previos=sum(_en_lima(hace_14) <= f < _en_lima(hace_7) for f in fechas),
+        conversaciones_7d=sum(en_lima(hace_7) <= f for f in fechas),
+        conversaciones_7d_previos=sum(en_lima(hace_14) <= f < en_lima(hace_7) for f in fechas),
         tiempo_medio_s=tiempos[0] / 1000 if tiempos[0] is not None else None,
         respuestas_7d=tiempos[1],
         por_dia=sorted(conteo.items()),
-        ultimas=[Consulta(_en_lima(m), c, t, i) for m, c, t, i in ultimas],
+        ultimas=[Consulta(en_lima(m), c, t, i) for m, c, t, i in ultimas],
     )

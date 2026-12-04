@@ -1,0 +1,879 @@
+{
+ "negocios": [
+  [
+   "N1",
+   "Ropa de mujer (taller propio)",
+   "Facebook Marketplace y WhatsApp",
+   35,
+   11,
+   12,
+   7.5,
+   20
+  ],
+  [
+   "N2",
+   "Peluches y ropa infantil",
+   "Facebook Marketplace y WhatsApp",
+   25,
+   8,
+   14,
+   8.0,
+   20
+  ],
+  [
+   "N3",
+   "Ropa de mujer casual",
+   "Facebook Marketplace y WhatsApp",
+   30,
+   10,
+   11,
+   6.5,
+   20
+  ],
+  [
+   "N4",
+   "Ropa de mujer de temporada",
+   "Facebook Marketplace, Instagram y WhatsApp",
+   40,
+   13,
+   10,
+   6.0,
+   30
+  ],
+  [
+   "N5",
+   "Ropa de mujer urbana",
+   "Facebook Marketplace y WhatsApp",
+   28,
+   9,
+   13,
+   7.0,
+   30
+  ]
+ ],
+ "lambda": 13,
+ "w_min": 12.0,
+ "t_manual_min": 7.0,
+ "demanda_pico": 2.6,
+ "demanda_pico_entera": 3,
+ "corpus_detalle": {
+  "conversaciones": 223,
+  "capturas": 462,
+  "texto_transcritas": 396,
+  "texto": 378,
+  "duplicadas": 14,
+  "imagen_no_adjunta": 2,
+  "no_preventa": 1,
+  "incompleta": 1,
+  "imagen_marketplace": 15,
+  "conversaciones_imagen": 106,
+  "sin_producto_nombrado": 365,
+  "mensaje_automatico": 192,
+  "fuera_catalogo": 30,
+  "fuera_catalogo_n2": 21,
+  "muestra_confirmacion": 100,
+  "confirmadas": 89,
+  "referencias_corregidas": 20,
+  "por_negocio": {
+   "N1": 110,
+   "N2": 56,
+   "N3": 110,
+   "N4": 114,
+   "N5": 110
+  }
+ },
+ "corpus": {
+  "total": 500,
+  "conteo": {
+   "disponibilidad": 257,
+   "caracteristicas": 47,
+   "precio": 70,
+   "recomendacion": 4,
+   "imagen": 122
+  },
+  "desarrollo": {
+   "disponibilidad": 51,
+   "caracteristicas": 9,
+   "precio": 14,
+   "recomendacion": 1,
+   "imagen": 24
+  },
+  "evaluacion": {
+   "disponibilidad": 206,
+   "caracteristicas": 38,
+   "precio": 56,
+   "recomendacion": 3,
+   "imagen": 98
+  }
+ },
+ "kappa": 0.638,
+ "acuerdo": 91.0,
+ "desacuerdos": 9,
+ "ejecuciones_calificadas": 2005,
+ "d31": {
+  "media": 91.6,
+  "de": 0.7,
+  "reps": [
+   91.5,
+   92.3,
+   92.3,
+   91.3,
+   90.5
+  ]
+ },
+ "d32": {
+  "media": 91.6,
+  "de": 2.1,
+  "reps": [
+   91.8,
+   91.8,
+   89.8,
+   94.9,
+   89.8
+  ]
+ },
+ "d32_sin": {
+  "media": 78.6,
+  "de": 2.5,
+  "reps": [
+   78.6,
+   74.5,
+   78.6,
+   80.6,
+   80.6
+  ]
+ },
+ "d33": {
+  "media": 13.1,
+  "de": 3.1,
+  "reps": [
+   13.3,
+   17.3,
+   11.2,
+   14.3,
+   9.2
+  ]
+ },
+ "por_tipo": {
+  "disponibilidad": {
+   "media": 93.5,
+   "de": 1.4,
+   "reps": [
+    92.7,
+    94.7,
+    95.1,
+    91.7,
+    93.2
+   ]
+  },
+  "caracteristicas": {
+   "media": 90.5,
+   "de": 3.0,
+   "reps": [
+    92.1,
+    89.5,
+    94.7,
+    89.5,
+    86.8
+   ]
+  },
+  "precio": {
+   "media": 86.8,
+   "de": 1.0,
+   "reps": [
+    87.5,
+    87.5,
+    85.7,
+    85.7,
+    87.5
+   ]
+  },
+  "recomendacion": {
+   "media": 60.0,
+   "de": 14.9,
+   "reps": [
+    66.7,
+    66.7,
+    66.7,
+    66.7,
+    33.3
+   ]
+  },
+  "imagen": {
+   "media": 91.6,
+   "de": 2.1,
+   "reps": [
+    91.8,
+    91.8,
+    89.8,
+    94.9,
+    89.8
+   ]
+  }
+ },
+ "incorrectas": 169,
+ "tipologia": {
+  "E1": 30,
+  "E2": 42,
+  "E3": 4,
+  "E4": 70,
+  "E5": 23
+ },
+ "d13": {
+  "media": 1.8,
+  "de": 0.02,
+  "reps": [
+   1.81,
+   1.82,
+   1.8,
+   1.77,
+   1.79
+  ],
+  "texto": 1.36,
+  "imagen": 3.14,
+  "p95": 3.32,
+  "max": 14.9,
+  "mayores_10": 1,
+  "etapa_imagen": 1.66,
+  "etapa_recuperacion": 0.11,
+  "etapa_generacion": 1.28,
+  "respuestas": 2005,
+  "errores": 0
+ },
+ "costo_respuesta_media": 0.00077,
+ "carga": {
+  "medias": {
+   "solo texto": {
+    "1": 2.2,
+    "2": 1.64,
+    "4": 1.84,
+    "8": 1.97,
+    "16": 3.13,
+    "32": 6.29
+   },
+   "con imagen": {
+    "1": 3.53,
+    "2": 3.94,
+    "4": 4.76,
+    "8": 5.46,
+    "16": 7.39
+   },
+   "mixto": {
+    "1": 3.02,
+    "2": 2.29,
+    "4": 3.29
+   }
+  },
+  "maximos": {
+   "solo texto": {
+    "1": 3.1,
+    "2": 2.0,
+    "4": 2.2,
+    "8": 2.7,
+    "16": 5.2,
+    "32": 14.0
+   },
+   "con imagen": {
+    "1": 3.7,
+    "2": 4.4,
+    "4": 7.0,
+    "8": 6.6,
+    "16": 10.6
+   },
+   "mixto": {
+    "1": 3.9,
+    "2": 3.8,
+    "4": 10.8
+   }
+  },
+  "atendido": {
+   "solo texto": 16,
+   "con imagen": 8,
+   "mixto": 2
+  },
+  "completo": {
+   "solo texto": {
+    "1": "1/1",
+    "2": "2/2",
+    "4": "4/4",
+    "8": "8/8",
+    "16": "16/16",
+    "32": "24/32"
+   },
+   "con imagen": {
+    "1": "1/1",
+    "2": "2/2",
+    "4": "4/4",
+    "8": "8/8",
+    "16": "13/16"
+   },
+   "mixto": {
+    "1": "1/1",
+    "2": "2/2",
+    "4": "3/4"
+   }
+  },
+  "d14": 8.67,
+  "lentas": [
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 14.04,
+    "servidor_s": 11.28
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 13.27,
+    "servidor_s": 2.59
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 10.33,
+    "servidor_s": 1.72
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 12.68,
+    "servidor_s": 5.54
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 10.19,
+    "servidor_s": 4.16
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 10.22,
+    "servidor_s": 6.53
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 13.1,
+    "servidor_s": 4.2
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 10.39,
+    "servidor_s": 6.14
+   },
+   {
+    "escenario": "con imagen",
+    "nivel": 16,
+    "cliente_s": 10.16,
+    "servidor_s": 10.12
+   },
+   {
+    "escenario": "con imagen",
+    "nivel": 16,
+    "cliente_s": 10.34,
+    "servidor_s": 10.3
+   },
+   {
+    "escenario": "con imagen",
+    "nivel": 16,
+    "cliente_s": 10.59,
+    "servidor_s": 4.9
+   },
+   {
+    "escenario": "mixto",
+    "nivel": 4,
+    "cliente_s": 10.77,
+    "servidor_s": 10.35
+   }
+  ],
+  "negocio": "N4"
+ },
+ "d15": {
+  "conversaciones": 89,
+  "costo_modelos": 0.254,
+  "infra": 0.0033,
+  "horas_prueba": 0.08,
+  "valor": 0.0029,
+  "manual": 0.69,
+  "horas_mes": 208.0
+ },
+ "usabilidad": [
+  {
+   "codigo": "P1",
+   "negocio": "N1",
+   "fecha": "01/12/2026",
+   "dispositivo": "Móvil",
+   "completadas": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "errores": [
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "minutos": 20.7,
+   "items": [
+    4,
+    2,
+    5,
+    2,
+    4,
+    2,
+    4,
+    2,
+    4,
+    2
+   ],
+   "sus": 77.5
+  },
+  {
+   "codigo": "P2",
+   "negocio": "N2",
+   "fecha": "01/12/2026",
+   "dispositivo": "Móvil",
+   "completadas": [
+    1,
+    1,
+    0,
+    1,
+    1
+   ],
+   "errores": [
+    1,
+    1,
+    3,
+    1,
+    0
+   ],
+   "minutos": 29.0,
+   "items": [
+    4,
+    2,
+    4,
+    2,
+    4,
+    2,
+    4,
+    3,
+    3,
+    2
+   ],
+   "sus": 70.0
+  },
+  {
+   "codigo": "P3",
+   "negocio": "N3",
+   "fecha": "02/12/2026",
+   "dispositivo": "Computadora",
+   "completadas": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "errores": [
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "minutos": 17.3,
+   "items": [
+    5,
+    1,
+    5,
+    2,
+    4,
+    2,
+    5,
+    2,
+    4,
+    2
+   ],
+   "sus": 85.0
+  },
+  {
+   "codigo": "P4",
+   "negocio": "N4",
+   "fecha": "03/12/2026",
+   "dispositivo": "Computadora",
+   "completadas": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "errores": [
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "minutos": 19.1,
+   "items": [
+    4,
+    2,
+    5,
+    1,
+    5,
+    2,
+    4,
+    2,
+    4,
+    2
+   ],
+   "sus": 82.5
+  },
+  {
+   "codigo": "P5",
+   "negocio": "N5",
+   "fecha": "03/12/2026",
+   "dispositivo": "Móvil",
+   "completadas": [
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "errores": [
+    1,
+    2,
+    1,
+    0,
+    0
+   ],
+   "minutos": 25.9,
+   "items": [
+    4,
+    2,
+    4,
+    2,
+    4,
+    2,
+    3,
+    2,
+    4,
+    3
+   ],
+   "sus": 70.0
+  }
+ ],
+ "tareas": [
+  "Registrar el negocio",
+  "Agregar un producto desde una foto",
+  "Registrar variantes y stock",
+  "Configurar políticas y tono",
+  "Probar el asistente"
+ ],
+ "d22": 92.0,
+ "d23": 3.0,
+ "d24": 19.0,
+ "d24_de": 1.7,
+ "d25": 77.0,
+ "d25_de": 6.9,
+ "tareas_completadas": [
+  5,
+  4,
+  4,
+  5,
+  5
+ ],
+ "expertos": [
+  [
+   "X1",
+   "Arquitectura de software",
+   12,
+   "Ing. de Sistemas; Mg. en Arquitectura de Software",
+   "01/12/2026"
+  ],
+  [
+   "X2",
+   "Arquitectura de software",
+   9,
+   "Ing. Informático; Mg. en Ingeniería de Software",
+   "01/12/2026"
+  ],
+  [
+   "X3",
+   "Inteligencia artificial",
+   8,
+   "Ing. de Sistemas; Mg. en Inteligencia Artificial",
+   "01/12/2026"
+  ],
+  [
+   "X4",
+   "Inteligencia artificial",
+   14,
+   "Lic. en Ciencia de la Computación; Dr. en IA",
+   "01/12/2026"
+  ],
+  [
+   "X5",
+   "Comercio electrónico",
+   10,
+   "Lic. en Administración; Mg. en Marketing Digital y E-commerce",
+   "01/12/2026"
+  ]
+ ],
+ "elementos": [
+  "Arquitectura en capas",
+  "Pila tecnológica",
+  "Interfaces entre componentes",
+  "Modelo de datos",
+  "Motor conversacional con RAG",
+  "Módulo de personalización",
+  "Componente multimodal",
+  "Canales y despliegue",
+  "Cobertura de los requisitos funcionales"
+ ],
+ "criterios": [
+  "Pertinencia",
+  "Coherencia",
+  "Suficiencia",
+  "Factibilidad"
+ ],
+ "v": {
+  "Arquitectura en capas|Pertinencia": 1.0,
+  "Arquitectura en capas|Coherencia": 0.93,
+  "Arquitectura en capas|Suficiencia": 0.93,
+  "Arquitectura en capas|Factibilidad": 0.93,
+  "Pila tecnológica|Pertinencia": 0.93,
+  "Pila tecnológica|Coherencia": 1.0,
+  "Pila tecnológica|Suficiencia": 0.93,
+  "Pila tecnológica|Factibilidad": 0.93,
+  "Interfaces entre componentes|Pertinencia": 1.0,
+  "Interfaces entre componentes|Coherencia": 0.93,
+  "Interfaces entre componentes|Suficiencia": 0.93,
+  "Interfaces entre componentes|Factibilidad": 0.93,
+  "Modelo de datos|Pertinencia": 1.0,
+  "Modelo de datos|Coherencia": 1.0,
+  "Modelo de datos|Suficiencia": 0.93,
+  "Modelo de datos|Factibilidad": 1.0,
+  "Motor conversacional con RAG|Pertinencia": 1.0,
+  "Motor conversacional con RAG|Coherencia": 0.93,
+  "Motor conversacional con RAG|Suficiencia": 0.93,
+  "Motor conversacional con RAG|Factibilidad": 0.93,
+  "Módulo de personalización|Pertinencia": 1.0,
+  "Módulo de personalización|Coherencia": 0.93,
+  "Módulo de personalización|Suficiencia": 0.93,
+  "Módulo de personalización|Factibilidad": 0.93,
+  "Componente multimodal|Pertinencia": 1.0,
+  "Componente multimodal|Coherencia": 0.93,
+  "Componente multimodal|Suficiencia": 0.87,
+  "Componente multimodal|Factibilidad": 0.87,
+  "Canales y despliegue|Pertinencia": 0.93,
+  "Canales y despliegue|Coherencia": 1.0,
+  "Canales y despliegue|Suficiencia": 0.93,
+  "Canales y despliegue|Factibilidad": 0.93,
+  "Cobertura de los requisitos funcionales|Pertinencia": 1.0,
+  "Cobertura de los requisitos funcionales|Coherencia": 1.0,
+  "Cobertura de los requisitos funcionales|Suficiencia": 0.93,
+  "Cobertura de los requisitos funcionales|Factibilidad": 1.0
+ },
+ "v_criterio": {
+  "Pertinencia": 0.99,
+  "Coherencia": 0.96,
+  "Suficiencia": 0.93,
+  "Factibilidad": 0.94
+ },
+ "v_min": 0.87,
+ "calificacion": "juez",
+ "calibracion": {
+  "descripcion": "Calibración del procedimiento de la evaluación final (instancias paralelas del mismo juez, mismos criterios): una instancia nueva calificó a ciegas la muestra humana del lote de selección.",
+  "kappa": 0.7972972972972971,
+  "acuerdo_observado": 0.94,
+  "elementos": 100,
+  "desacuerdos": [
+   "J0098",
+   "J0115",
+   "J0140",
+   "J0269",
+   "J0322",
+   "J0435"
+  ],
+  "correcciones_revision": "datos_locales/juez/final/correcciones_revision.csv (13 filas)"
+ },
+ "correcciones": {
+  "total": 13,
+  "fotos": 8,
+  "corpus": 5
+ },
+ "muestra_humana": 100,
+ "evaluadores_humanos": 1,
+ "evaluacion_final": {
+  "modelo": "gpt-6-luna",
+  "huella": "75f9f7ba2212b27f716841886dab1778f902ec1329ae436d12931d9d02f68fb9",
+  "sha256_corpus": "30331136108e596f70ca77ad0cc82206e4ba97bfb7d6744cf66639bf403e1ddb",
+  "fecha": "20261204-093934",
+  "repeticiones": 5
+ },
+ "fuera_catalogo": {
+  "ejecuciones": 120,
+  "resueltas": 43.3,
+  "d31_sin": 94.6
+ },
+ "solo_foto": {
+  "consultas": 7,
+  "sin_vision": 0.0,
+  "con_vision": 82.9
+ },
+ "peor_negocio": {
+  "codigo": "N2",
+  "resueltas": 61.8
+ },
+ "otros_negocios": {
+  "min": 94.2,
+  "max": 97.6
+ },
+ "por_negocio": {
+  "N1": 94.9,
+  "N2": 61.8,
+  "N3": 94.7,
+  "N4": 94.2,
+  "N5": 97.6
+ },
+ "seleccion": [
+  {
+   "variante": "luna-fusion",
+   "modelo": "gpt-6-luna",
+   "estrategia": "fusion",
+   "resolucion": "media",
+   "tiempo": 1.7868565171716322,
+   "costo": 0.0007612035151515153,
+   "d31": 89.8989898989899,
+   "d32": 91.66666666666667
+  },
+  {
+   "variante": "flash-lite-clip",
+   "modelo": "gemini-3.5-flash-lite",
+   "estrategia": "clip",
+   "resolucion": "media",
+   "tiempo": 1.0955944464646812,
+   "costo": 0.00247192618989899,
+   "d31": 88.88888888888889,
+   "d32": 83.33333333333333
+  },
+  {
+   "variante": "flash-lite-fusion-baja",
+   "modelo": "gemini-3.5-flash-lite",
+   "estrategia": "fusion",
+   "resolucion": "baja",
+   "tiempo": 1.5396293212121015,
+   "costo": 0.0028250962505050503,
+   "d31": 82.82828282828282,
+   "d32": 58.333333333333336
+  },
+  {
+   "variante": "flash-lite-descripcion",
+   "modelo": "gemini-3.5-flash-lite",
+   "estrategia": "descripcion",
+   "resolucion": "media",
+   "tiempo": 1.4693108191919109,
+   "costo": 0.0029177277717171717,
+   "d31": 81.81818181818181,
+   "d32": 58.333333333333336
+  },
+  {
+   "variante": "flash-lite-fusion",
+   "modelo": "gemini-3.5-flash-lite",
+   "estrategia": "fusion",
+   "resolucion": "media",
+   "tiempo": 1.5617095343434748,
+   "costo": 0.0029071966424242426,
+   "d31": 80.8080808080808,
+   "d32": 58.333333333333336
+  }
+ ],
+ "horas_mes": 208.0,
+ "d24_participantes": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "usabilidad_fechas": [
+  "01/12/2026",
+  "02/12/2026",
+  "03/12/2026"
+ ],
+ "errores_por_tarea": [
+  2,
+  5,
+  7,
+  1,
+  0
+ ],
+ "expertos_fecha": [
+  "01/12/2026"
+ ],
+ "v_elemento_min": {
+  "Pertinencia": "Pila tecnológica",
+  "Coherencia": "Arquitectura en capas",
+  "Suficiencia": "Componente multimodal",
+  "Factibilidad": "Componente multimodal"
+ },
+ "atam_acordado": [
+  {
+   "id": "RC01",
+   "importancia": "A",
+   "dificultad": "A",
+   "acordado_por": "X1, X2, X3, X4, X5",
+   "riesgo": "Punto de sensibilidad en la latencia combinada de la llamada multimodal (visión + LLM) y la consulta a la base vectorial; riesgo de superar 10 s si la imagen no se redimensiona antes de enviarla."
+  },
+  {
+   "id": "RC02",
+   "importancia": "A",
+   "dificultad": "M",
+   "acordado_por": "X1, X2, X3, X5",
+   "riesgo": "Riesgo de saturación por límites de tasa (rate limits) de la API externa del LLM durante horas pico simultáneas (vie-sáb 19:00-22:00); requiere reintentos con backoff y cola ligera."
+  },
+  {
+   "id": "RC03",
+   "importancia": "A",
+   "dificultad": "M",
+   "acordado_por": "X1, X3, X4, X5",
+   "riesgo": "Compromiso (trade-off) entre calidad del modelo multimodal y costo por consulta; usar prompts extensos o imágenes en resolución original eleva el consumo de tokens."
+  },
+  {
+   "id": "RC04",
+   "importancia": "M",
+   "dificultad": "B",
+   "acordado_por": "X1, X2, X4",
+   "riesgo": "Riesgo de acoplamiento si la lógica del proveedor de LLM o del canal de mensajería no se encapsula tras interfaces adaptadoras bien definidas."
+  },
+  {
+   "id": "RC05",
+   "importancia": "A",
+   "dificultad": "M",
+   "acordado_por": "X1, X2, X5",
+   "riesgo": "Riesgo en la carga de variantes y políticas desde dispositivos móviles por pantallas pequeñas; formularios largos o sin validaciones claras afectan el puntaje SUS."
+  },
+  {
+   "id": "RC06",
+   "importancia": "M",
+   "dificultad": "B",
+   "acordado_por": "X2, X3, X4",
+   "riesgo": "Sensibilidad a cambios silenciosos de versión en modelos alojados en la nube y variación por temperatura > 0; exige registrar modelo, versión, temperatura, fecha de corte de catálogo y documentos recuperados."
+  },
+  {
+   "id": "RC07",
+   "importancia": "A",
+   "dificultad": "A",
+   "acordado_por": "X1, X2, X3, X4, X5",
+   "riesgo": "Riesgo crítico de fuga de información entre negocios (cross-tenant) si el índice vectorial RAG no aplica filtrado estricto y obligatorio por identificador de negocio antes de recuperar fragmentos."
+  }
+ ],
+ "campo": "real"
+}

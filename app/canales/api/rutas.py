@@ -3,9 +3,12 @@
 Igual que el chat web, es pública: atiende a los clientes del negocio en el entorno controlado.
 """
 
+from dataclasses import asdict
+
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from sqlalchemy import select
 
+from app.avisos.servicio import ServicioAvisos
 from app.datos.modelos import Negocio
 from app.vision.imagenes import ImagenInvalida
 
@@ -21,6 +24,22 @@ def _negocio(request: Request, slug: str) -> Negocio:
     if negocio is None:
         raise HTTPException(404, "Negocio no encontrado")
     return negocio
+
+
+@router.post("/avisos/vincular")
+def vincular_dueno(
+    request: Request,
+    codigo: str = Form("", max_length=80),
+    destino: str = Form("", max_length=32),
+) -> dict:
+    """Registra el chat del dueño (Telegram) con el código de un solo uso del panel. El código
+    es la credencial: 128 bits aleatorios, vence a los 30 minutos y se borra al usarse."""
+    with request.app.state.sesiones() as sesion:
+        negocio = ServicioAvisos.vincular(sesion, codigo, destino)
+        if negocio is None:
+            raise HTTPException(404, "Código inválido o vencido")
+        sesion.commit()
+        return {"negocio": negocio.nombre}
 
 
 @router.get("/{slug}")
@@ -70,4 +89,6 @@ def enviar_mensaje(
         "tokens_entrada": registro.tokens_entrada,
         "tokens_salida": registro.tokens_salida,
         "costo_pen": registro.costo_pen,
+        # Fotos que el canal envía después del texto: nombre, precio, ruta y enlace.
+        "productos": [asdict(p) for p in resultado.productos],
     }

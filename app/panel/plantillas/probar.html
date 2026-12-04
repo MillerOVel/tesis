@@ -30,6 +30,17 @@
       </div>
     </section>
     <section class="tarjeta">
+      <div class="tarjeta-cabecera"><div><h2>Tu catálogo web</h2><p>Se arma solo con tus productos, fotos y stock. Tu asistente lo comparte cuando te piden el catálogo.</p></div></div>
+      <div class="tarjeta-cuerpo">
+        <div class="enlace-copiar">
+          <label class="sr-only" for="enlace-catalogo">Enlace del catálogo</label>
+          <input class="entrada" type="text" id="enlace-catalogo" value="{{ url_catalogo }}" readonly onclick="this.select()">
+          <button type="button" class="btn btn-secundario btn-icono" data-copiar="#enlace-catalogo" aria-label="Copiar enlace del catálogo">{{ icono("copiar") }}</button>
+        </div>
+        <a class="btn btn-fantasma btn-sm mt-1" href="/catalogo/{{ negocio.slug }}" target="_blank" rel="noopener">{{ icono("externo", "icono-sm") }} Ver catálogo</a>
+      </div>
+    </section>
+    <section class="tarjeta">
       <div class="tarjeta-cuerpo">
         <h3>Ideas para probar</h3>
         <ul class="pasos">

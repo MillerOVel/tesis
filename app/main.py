@@ -10,7 +10,11 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import sessionmaker
 
+from app.avisos.base import Notificador
+from app.avisos.servicio import ServicioAvisos
 from app.canales.api.rutas import router as router_api
+from app.canales.telegram.bot import TelegramAPI
+from app.canales.telegram.notificador import NotificadorTelegram
 from app.canales.web.rutas import router as router_web
 from app.catalogo.servicio import ServicioCatalogo
 from app.config import Configuracion, cargar_configuracion
@@ -32,6 +36,12 @@ from app.vision.servicio import ComponenteVision
 log = logging.getLogger(__name__)
 
 
+def crear_notificador() -> Notificador | None:
+    """Avisos al dueño por el bot de Telegram si hay token; si no, solo quedan en el panel."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    return NotificadorTelegram(TelegramAPI(token)) if token else None
+
+
 def crear_app(
     config: Configuracion | None = None,
     proveedor: ProveedorLLM | None = None,
@@ -39,6 +49,7 @@ def crear_app(
     codificador: CodificadorTexto | None = None,
     dir_medios: Path | None = None,
     codificador_imagen: CodificadorImagen | None = None,
+    avisos: ServicioAvisos | None = None,
 ) -> FastAPI:
     config = config or cargar_configuracion()
     sesiones = sesiones or crear_fabrica_sesiones(crear_motor())
@@ -50,6 +61,10 @@ def crear_app(
     dir_medios = Path(dir_medios or os.environ.get("VENDE_MEDIOS_DIR", "datos_locales/medios"))
     dir_medios.mkdir(parents=True, exist_ok=True)
     analizador = AnalizadorLLM(config, proveedor)
+    url_publica = os.environ.get("VENDE_URL_PUBLICA") or None
+    avisos = avisos or ServicioAvisos(
+        config.agente.derivacion, sesiones, crear_notificador(), url_publica
+    )
 
     @asynccontextmanager
     async def ciclo_de_vida(app: FastAPI):
@@ -66,6 +81,8 @@ def crear_app(
     app.state.config = config
     app.state.sesiones = sesiones
     app.state.analizador = analizador
+    app.state.avisos = avisos
+    app.state.url_publica = url_publica
     app.state.catalogo = ServicioCatalogo(Indexador(codificador, codificador_imagen), dir_medios)
     app.state.motor = MotorConversacional(
         config,
@@ -74,6 +91,8 @@ def crear_app(
         RecuperadorVectorial(codificador),
         ComponenteVision(config.vision, analizador, codificador_imagen),
         dir_medios,
+        avisos,
+        url_publica,
     )
     app.include_router(router_web)
     app.include_router(router_api)

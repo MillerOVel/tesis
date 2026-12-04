@@ -14,11 +14,13 @@
   {% if request.state.slug %}
   {%- set base = "/panel/" ~ request.state.slug -%}
   {%- set ruta = request.url.path -%}
-  {%- set seccion = "productos" if "/productos" in ruta else "stock" if ruta.endswith("/stock") else "negocio" if ruta.endswith("/negocio") else "probar" if ruta.endswith("/probar") else "inicio" -%}
+  {%- set seccion = "productos" if "/productos" in ruta else "stock" if ruta.endswith("/stock") else "negocio" if ruta.endswith("/negocio") else "probar" if ruta.endswith("/probar") else "avisos" if "/avisos" in ruta or "/conversaciones/" in ruta else "inicio" -%}
+  {%- set avisos_pendientes = request.state.avisos_pendientes or 0 -%}
   {%- set enlaces = [
       ("inicio", base, "Inicio", "inicio"),
       ("productos", base ~ "/productos", "Productos", "paquete"),
       ("stock", base ~ "/stock", "Stock", "capas"),
+      ("avisos", base ~ "/avisos", "Avisos", "campana"),
       ("negocio", base ~ "/negocio", "Mi negocio", "tienda"),
       ("probar", base ~ "/probar", "Probar asistente", "mensaje"),
   ] -%}
@@ -28,7 +30,7 @@
       <div class="negocio-actual"><small>Tu negocio</small><strong>{{ request.state.negocio_nombre }}</strong></div>
       <nav class="navegacion">
         {% for clave, url, texto, ic in enlaces %}
-        <a href="{{ url }}" {% if seccion == clave %}aria-current="page"{% endif %}>{{ icono(ic) }} {{ texto }}</a>
+        <a href="{{ url }}" {% if seccion == clave %}aria-current="page"{% endif %}>{{ icono(ic) }} {{ texto }}{% if clave == "avisos" and avisos_pendientes %} <span class="contador" aria-label="{{ avisos_pendientes }} pendientes">{{ avisos_pendientes }}</span>{% endif %}</a>
         {% endfor %}
       </nav>
       {{ ramita() }}
@@ -57,7 +59,7 @@
 
     <nav class="barra-movil" aria-label="Secciones">
       {% for clave, url, texto, ic in enlaces %}
-      <a href="{{ url }}" {% if seccion == clave %}aria-current="page"{% endif %}>{{ icono(ic, "icono-lg") }}<span>{{ "Probar" if clave == "probar" else texto }}</span></a>
+      <a href="{{ url }}" {% if seccion == clave %}aria-current="page"{% endif %}>{{ icono(ic, "icono-lg") }}{% if clave == "avisos" and avisos_pendientes %}<span class="contador" aria-label="{{ avisos_pendientes }} pendientes">{{ avisos_pendientes }}</span>{% endif %}<span>{{ "Probar" if clave == "probar" else "Negocio" if clave == "negocio" else texto }}</span></a>
       {% endfor %}
     </nav>
   </div>

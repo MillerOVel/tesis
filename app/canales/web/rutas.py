@@ -1,4 +1,5 @@
-"""Canal de chat web (página con HTMX), uno por negocio: /chat/{slug}.
+"""Canal de chat web (página con HTMX), uno por negocio: /chat/{slug}; y catálogo web público
+generado con los productos del panel: /catalogo/{slug}.
 
 El mensaje del cliente se pinta en el navegador al enviarlo; el servidor devuelve solo la
 respuesta del asistente. Con `metricas=1` (vista previa del panel) la respuesta muestra además
@@ -11,11 +12,14 @@ from pathlib import Path
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, RedirectResponse
-from markupsafe import Markup, escape
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 
-from app.datos.modelos import Negocio
-from app.interfaz import crear_plantillas
+from app.avisos.derivacion import enlace_whatsapp
+from app.catalogo import publico
+from app.datos.modelos import Negocio, Producto
+from app.interfaz import crear_plantillas, formato_chat  # noqa: F401 (lo usan las pruebas)
+from app.recuperacion.indexador import ETIQUETAS_POLITICA
 from app.vision.imagenes import ImagenInvalida
 
 plantillas = crear_plantillas(Path(__file__).parent / "plantillas")
@@ -23,18 +27,6 @@ router = APIRouter()
 
 CANAL = "web"
 HORA_LIMA = timezone(timedelta(hours=-5))
-VINETA = re.compile(r"^\s*[*\-•]\s+")
-NEGRITA = re.compile(r"\*\*(.+?)\*\*")
-
-
-def formato_chat(texto: str) -> Markup:
-    """Texto del modelo como HTML seguro: escapa todo y solo interpreta **negrita** y
-    viñetas al inicio de línea (* o -)."""
-    lineas = []
-    for linea in str(escape(texto)).splitlines():
-        linea = VINETA.sub("• ", linea)
-        lineas.append(NEGRITA.sub(r"<strong>\1</strong>", linea))
-    return Markup("<br>".join(lineas))
 
 
 def iniciales(nombre: str) -> str:
@@ -42,8 +34,8 @@ def iniciales(nombre: str) -> str:
     return "".join(p[0] for p in palabras[:2]).upper() or "?"
 
 
-plantillas.env.filters["formato_chat"] = formato_chat
 plantillas.env.filters["iniciales"] = iniciales
+plantillas.env.globals["publico"] = publico
 
 
 def _negocio(request: Request, slug: str) -> Negocio:
@@ -100,3 +92,52 @@ def enviar_mensaje(
         "_intercambio.html",
         {"resultado": resultado, "metricas": metricas == "1", "hora": hora},
     )
+
+
+@router.get("/catalogo/{slug}", response_class=HTMLResponse)
+def pagina_catalogo(request: Request, slug: str) -> HTMLResponse:
+    """Catálogo web del negocio, generado a partir de sus productos: fotos, precios, tallas y
+    colores con existencias, y políticas. Se puede imprimir o guardar como PDF."""
+    with request.app.state.sesiones() as sesion:
+        negocio = sesion.scalar(
+            select(Negocio)
+            .where(Negocio.slug == slug)
+            .options(
+                selectinload(Negocio.productos).selectinload(Producto.variantes),
+                selectinload(Negocio.productos).selectinload(Producto.imagenes),
+                selectinload(Negocio.politicas),
+            )
+        )
+        if negocio is None:
+            raise HTTPException(404, "Negocio no encontrado")
+        url_publica = request.app.state.url_publica
+        con_foto = [p for p in negocio.productos if p.imagenes]
+
+        def pedir(producto: Producto) -> str | None:
+            if not negocio.whatsapp:
+                return None
+            texto = f"Hola, me interesa «{producto.nombre}» del catálogo de {negocio.nombre}"
+            return enlace_whatsapp(negocio.whatsapp, texto)
+
+        return plantillas.TemplateResponse(
+            request,
+            "catalogo.html",
+            {
+                "negocio": negocio,
+                "grupos": publico.por_categoria(negocio.productos),
+                "politicas": [
+                    (ETIQUETAS_POLITICA.get(p.tipo, p.tipo), p.texto)
+                    for p in negocio.politicas
+                    if p.texto.strip()
+                ],
+                "pedir": pedir,
+                "whatsapp": enlace_whatsapp(
+                    negocio.whatsapp, f"Hola, vi el catálogo de {negocio.nombre}"
+                )
+                if negocio.whatsapp
+                else None,
+                "hoy": datetime.now(UTC).astimezone(HORA_LIMA).strftime("%d/%m/%Y"),
+                "url_publica": url_publica,
+                "imagen_portada": f"/medios/{con_foto[0].imagenes[0].ruta}" if con_foto else None,
+            },
+        )

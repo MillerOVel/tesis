@@ -76,11 +76,33 @@ class ConfigVision(BaseModel):
     guardar_imagenes_clientes: bool
 
 
+class ConfigDerivacion(BaseModel):
+    """Derivación al dueño: plantillas del texto que se agrega a la respuesta del cliente."""
+
+    habilitada: bool = False
+    canales_sin_envio: list[str] = Field(default_factory=list)
+    mensaje_compra: str = ""
+    mensaje_consulta: str = ""
+    mensaje_sin_whatsapp: str = ""
+    texto_whatsapp: str = ""
+
+
+class ConfigCatalogo(BaseModel):
+    """Fotos de los productos en las respuestas y enlace al catálogo web del negocio."""
+
+    fotos_habilitadas: bool = False
+    # Fotos por respuesta (las de los productos que el agente presenta).
+    max_fotos: int = Field(default=3, ge=0, le=10)
+    mensaje_catalogo: str = ""
+
+
 class ConfigAgente(BaseModel):
     prompt_sistema: str
     tono_por_defecto: str
     max_turnos_historial: int = Field(ge=0)
     mensajes_cliente_en_consulta: int = Field(ge=1)
+    derivacion: ConfigDerivacion = Field(default_factory=ConfigDerivacion)
+    catalogo: ConfigCatalogo = Field(default_factory=ConfigCatalogo)
 
 
 class Configuracion(BaseModel):
@@ -101,12 +123,13 @@ def _leer_yaml(ruta: Path) -> dict:
 
 
 def calcular_huella(directorio: Path, rutas_extra: list[Path]) -> str:
-    """SHA-256 del contenido de los archivos de configuración y de los prompts."""
+    """SHA-256 del contenido de los archivos de configuración y de los prompts. Los fines de
+    línea se normalizan a LF para que la huella coincida en Windows (CRLF) y en Linux."""
     h = hashlib.sha256()
     for ruta in [directorio / nombre for nombre in ARCHIVOS] + rutas_extra:
         h.update(ruta.relative_to(directorio).as_posix().encode())
         h.update(b"\0")
-        h.update(ruta.read_bytes())
+        h.update(ruta.read_bytes().replace(b"\r\n", b"\n"))
         h.update(b"\0")
     return h.hexdigest()
 

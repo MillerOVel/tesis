@@ -7,12 +7,17 @@ import logging
 import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
+from string import Template
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload, sessionmaker
 
+from app.avisos import derivacion as marca
+from app.avisos.servicio import ServicioAvisos
+from app.catalogo.publico import ProductoMostrado, enlace_catalogo, mostrado
 from app.config import Configuracion
 from app.datos.modelos import (
+    Aviso,
     Conversacion,
     Mensaje,
     Negocio,
@@ -21,6 +26,7 @@ from app.datos.modelos import (
     RegistroRespuesta,
 )
 from app.metricas import Cronometro, calcular_costo
+from app.motor import marcas
 from app.motor.contexto import construir_instrucciones, texto_foto
 from app.motor.proveedor import ErrorProveedor, ProveedorLLM, RespuestaLLM, Turno
 from app.recuperacion.base import Recuperado, Recuperador
@@ -46,6 +52,10 @@ class Resultado:
     conversacion_id: str
     texto: str
     registro: RegistroRespuesta
+    # Aviso al dueño registrado o actualizado con esta respuesta (None si no se derivó).
+    aviso: Aviso | None = None
+    # Productos cuyas fotos acompañan la respuesta (el canal las envía después del texto).
+    productos: tuple[ProductoMostrado, ...] = ()
 
 
 @dataclass
@@ -54,9 +64,11 @@ class _Estado:
 
     respuesta: RespuestaLLM | None = None
     recuperados: list[Recuperado] = field(default_factory=list)
+    productos: list[Producto] = field(default_factory=list)
     foto: AnalisisFoto | None = None
     rutas: dict[str, list[int]] = field(default_factory=dict)
     error: str | None = None
+    derivacion: marca.Derivacion | None = None
 
 
 class MotorConversacional:
@@ -68,6 +80,8 @@ class MotorConversacional:
         recuperador: Recuperador,
         vision: ComponenteVision | None = None,
         dir_medios: Path | None = None,
+        avisos: ServicioAvisos | None = None,
+        url_publica: str | None = None,
     ) -> None:
         self.config = config
         self.proveedor = proveedor
@@ -75,6 +89,10 @@ class MotorConversacional:
         self.recuperador = recuperador
         self.vision = vision
         self.dir_medios = Path(dir_medios) if dir_medios else None
+        # Sin servicio de avisos (scripts, pruebas): se registran pero no se envían.
+        self.avisos = avisos or ServicioAvisos.en_el_acto(config.agente.derivacion, sesiones)
+        # Base de los enlaces al catálogo web (absolutos para Telegram; relativos sin ella).
+        self.url_publica = url_publica
 
     @property
     def vision_activa(self) -> bool:
@@ -119,6 +137,7 @@ class MotorConversacional:
                     productos, politicas = self._recuperar(
                         sesion, negocio, self._consulta(historial, texto), estado
                     )
+                    estado.productos = productos
                 with crono.etapa("generacion"):
                     g = self.config.generacion
                     descripcion = estado.foto.descripcion if estado.foto else None
@@ -142,10 +161,27 @@ class MotorConversacional:
                 log.exception("Falla al responder")
                 estado.error = f"{type(exc).__name__}: {exc}"
 
-            mensaje_agente = None
+            mensaje_agente, aviso, enviar_aviso, mostrados = None, None, False, ()
             if estado.respuesta is not None:
+                texto_cliente, estado.derivacion = marca.extraer(estado.respuesta.texto)
+                texto_cliente, pedidas = marcas.extraer(texto_cliente)
+                agregados = []
+                if pedidas.catalogo:
+                    agregados.append(self._mensaje_catalogo(negocio))
+                if estado.derivacion and self.config.agente.derivacion.habilitada:
+                    aviso, enviar_aviso = self.avisos.registrar(
+                        sesion, negocio, conversacion.id, estado.derivacion, canal
+                    )
+                    agregados.append(self.avisos.mensaje_cliente(negocio, aviso))
+                texto_cliente = "\n\n".join(x for x in (texto_cliente, *agregados) if x)
+                ids = marcas.nuevas(pedidas.fotos, self._fotos_enviadas(sesion, conversacion.id))
+                con_foto = self._con_foto(ids, estado.productos)
+                mostrados = tuple(mostrado(p, self.url_publica) for p in con_foto)
                 mensaje_agente = Mensaje(
-                    conversacion_id=conversacion.id, rol="agente", texto=estado.respuesta.texto
+                    conversacion_id=conversacion.id,
+                    rol="agente",
+                    texto=texto_cliente,
+                    productos_mostrados=[p.id for p in con_foto] or None,
                 )
                 sesion.add(mensaje_agente)
                 sesion.flush()
@@ -156,11 +192,40 @@ class MotorConversacional:
             )
             sesion.add(registro)
             sesion.commit()
+            if aviso is not None and enviar_aviso:
+                self.avisos.enviar_en_segundo_plano(aviso.id, canal)
             return Resultado(
                 conversacion_id=conversacion.id,
-                texto=estado.respuesta.texto if estado.respuesta else MENSAJE_FALLA,
+                texto=mensaje_agente.texto if mensaje_agente else MENSAJE_FALLA,
                 registro=registro,
+                aviso=aviso,
+                productos=mostrados,
             )
+
+    def _mensaje_catalogo(self, negocio: Negocio) -> str:
+        plantilla = self.config.agente.catalogo.mensaje_catalogo
+        enlace = enlace_catalogo(self.url_publica, negocio.slug)
+        return Template(plantilla).safe_substitute(negocio=negocio.nombre, enlace=enlace)
+
+    def _fotos_enviadas(self, sesion: Session, conversacion_id: str) -> set[int]:
+        filas = sesion.scalars(
+            select(Mensaje.productos_mostrados).where(
+                Mensaje.conversacion_id == conversacion_id,
+                Mensaje.rol == "agente",
+                Mensaje.productos_mostrados.is_not(None),
+            )
+        )
+        return {i for ids in filas for i in ids or []}
+
+    def _con_foto(self, ids: tuple[int, ...], productos: list[Producto]) -> list[Producto]:
+        """Productos marcados por el modelo que tienen foto. Solo se aceptan los recuperados
+        para esta consulta (los únicos cuyos códigos vio el modelo): un código inventado o de
+        otro negocio se descarta."""
+        c = self.config.agente.catalogo
+        if not c.fotos_habilitadas:
+            return []
+        por_id = {p.id: p for p in productos}
+        return [por_id[i] for i in ids if i in por_id and por_id[i].imagenes][: c.max_fotos]
 
     def _guardar_foto(self, negocio_id: int, imagen: bytes | None) -> str | None:
         """Guarda la foto del cliente en la carpeta de medios local si la configuración lo
@@ -291,7 +356,7 @@ class MotorConversacional:
             .order_by(Mensaje.id.desc())
             .limit(limite)
         ).all()
-        return [Turno(m.rol, _texto_turno(m.texto, m.tiene_imagen)) for m in reversed(filas)]
+        return [_turno(m) for m in reversed(filas)]
 
     def _registro(
         self,
@@ -351,9 +416,17 @@ class MotorConversacional:
                 {"tipo": x.tipo, "ref_id": x.ref_id, "puntaje": round(x.puntaje, 6)}
                 for x in estado.recuperados
             ],
+            derivacion=estado.derivacion.motivo if estado.derivacion else None,
             resultado="ok" if respuesta else "error",
             detalle_error=estado.error,
         )
+
+
+def _turno(m: Mensaje) -> Turno:
+    if m.rol == "agente" and m.productos_mostrados:
+        # El modelo ve qué fotos ya envió, para no repetirlas.
+        return Turno(m.rol, f"{m.texto}\n{marcas.marca_fotos(m.productos_mostrados)}")
+    return Turno(m.rol, _texto_turno(m.texto, m.tiene_imagen))
 
 
 def _texto_turno(texto: str, tiene_imagen: bool) -> str:

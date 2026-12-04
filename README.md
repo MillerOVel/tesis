@@ -17,13 +17,23 @@ de ventas personalizados con capacidades multimodales para microemprendimientos 
   productos parecidos con CLIP (foto contra fotos del catálogo) y con la descripción que genera
   el modelo multimodal, fusionadas con RRF. Interruptor `habilitada` en `config/vision.yaml`
   (D3.3). En el panel, "Agregar desde una foto": la IA propone los datos y el dueño corrige.
+- Derivación al dueño: cuando el cliente quiere comprar o necesita a una persona, el agente
+  marca su respuesta (prompt `sistema_v4.md`), el cliente recibe el WhatsApp del negocio con su
+  código del pedido ya escrito, y el dueño recibe un aviso con el resumen (sección "Avisos" del
+  panel y, si lo conecta, su Telegram). Configuración en `derivacion` de `config/agente.yaml`.
+- Fotos y catálogo web: el agente marca los productos que presenta (prompt `sistema_v5.md`) y el
+  cliente recibe sus fotos (tarjetas en el chat web, álbum en Telegram); si pide el catálogo,
+  recibe el enlace a `/catalogo/{slug}`, que se genera con los productos del panel y se puede
+  guardar como PDF. Configuración en `catalogo` de `config/agente.yaml`.
 
 ## Interfaz
 
-- **Panel** (`/panel`): inicio con indicadores, productos, stock, mi negocio y probar asistente;
+- **Panel** (`/panel`): inicio con indicadores, productos, stock, avisos (con la conversación
+  completa de cada uno), mi negocio y probar asistente;
   responsivo, con modo oscuro. Estilos en `app/static/css/vende.css` (tokens de diseño en
   `:root`), comportamiento en `app/static/js/panel.js`.
 - **Chat del cliente** (`/chat/{slug}`): `app/static/css/chat.css` y `app/static/js/chat.js`.
+- **Catálogo web** (`/catalogo/{slug}`, público): `app/static/css/catalogo.css`.
   Con `?metricas=1` (vista previa del panel) muestra tiempo, tokens y costo de cada respuesta.
 
 ## Ejecutar con Docker (recomendado)
@@ -45,6 +55,7 @@ docker compose exec app python -m scripts.cargar_demo
   `.env`; sin esa variable, `cargar_demo` no crea la cuenta). Cada negocio nuevo se registra
   en <http://localhost:8000/panel/registro>.
 - Chat: <http://localhost:8000/chat/moda-demo> (público: es el canal del cliente)
+- Catálogo web: <http://localhost:8000/catalogo/moda-demo> (público)
 
 ### Bot de Telegram
 
@@ -52,6 +63,17 @@ Con `TELEGRAM_BOT_TOKEN` en `.env` (token de @BotFather), `docker compose up` in
 servicio `telegram`, que atiende el negocio `TELEGRAM_NEGOCIO` (por defecto `moda-demo`) y
 responde por la API de la aplicación. Sin token, el servicio termina sin error. `/start`
 empieza una conversación nueva. Registros: `docker compose logs -f telegram`.
+
+Telegram admite un solo lector por token: no levantes el bot en local con el mismo token que usa
+el servidor (los dos se quitan los mensajes). Para trabajar en local sin bot:
+`docker compose up -d app db`.
+
+El mismo bot envía los avisos al dueño. En el panel, "Avisos → Conectar mi Telegram" genera un
+enlace de un solo uso (vence en 30 minutos) que registra el chat del dueño. Los enlaces de los
+avisos apuntan a `VENDE_URL_PUBLICA`. Para comprobar con el modelo real que la derivación se
+marca solo cuando corresponde: `docker compose exec app python -m scripts.probar_derivacion`;
+para las marcas de fotos y de catálogo: `docker compose exec app python -m
+scripts.probar_fotos_respuestas`.
 
 Ver las métricas registradas:
 
@@ -143,7 +165,7 @@ en la base. `particionar` aplica la partición 20/80 estratificada por tipo con 
 ```bash
 # Selección con el subconjunto de desarrollo (variantes de config/variantes_seleccion.yaml):
 docker compose exec app python -m scripts.evaluar datos_demo/corpus_sintetico/consultas_particionado.csv   --variantes config/variantes_seleccion.yaml --solo flash-lite-fusion flash-lite-clip --pausa 8
-# Evaluación final (una sola vez, con la configuración de config/; repetir con --sin-vision para D3.3):
+# Evaluación final (una sola vez, con la configuración de config/; repetir con --sin-vision --solo-tipo imagen para D3.3):
 docker compose exec app python -m scripts.evaluar datos_locales/corpus/consultas_particionado.csv   --particion evaluacion --evaluacion-final
 ```
 
@@ -185,6 +207,7 @@ imagen y el interruptor se cambian en `config/vision.yaml`.
 | `app/catalogo/`, `app/panel/` | Lógica del catálogo y panel sin código (FastAPI + HTMX). |
 | `datos_demo/`, `scripts/` | Catálogo ficticio de demostración y scripts de carga y reindexación. |
 | `app/metricas/` | Cronómetro por etapa y cálculo de costo. |
-| `app/canales/web/` | Chat web (FastAPI + HTMX). |
+| `app/avisos/` | Derivación al dueño: lectura de la marca del modelo, avisos e interfaz `Notificador` (Telegram en `app/canales/telegram/notificador.py`). |
+| `app/canales/web/`, `app/canales/telegram/`, `app/canales/api/` | Chat web (FastAPI + HTMX), bot de Telegram y API de mensajes. |
 | `app/datos/`, `migraciones/` | Modelo de datos (SQLAlchemy) y migraciones (Alembic). |
 | `tests/` | Pruebas automatizadas. |

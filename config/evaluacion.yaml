@@ -19,9 +19,9 @@ costos:
   horas_semanales: 48
   # Costo mensual del servidor donde corre el PMV (VPS); se prorratea por la duración de la
   # prueba. Contabo Cloud VPS 6 (6 vCPU, 12 GB, región UE): US$ 9.00/mes sin impuestos,
-  # pedido del 2026-10-25 (resumen de compra de Contabo), × 3.442 S/ por US$ (SBS, 2026-10-03;
+  # pedido del 2026-10-25 (resumen de compra de Contabo), × 3.477 S/ por US$ (SBS, 2026-12-04;
   # mismo tipo de cambio de config/precios.yaml).
-  infraestructura_pen_mes: 30.98
+  infraestructura_pen_mes: 31.29
 
 # Prueba de carga (D1.4). Un nivel se atiende si todas sus conversaciones reciben todas sus
 # respuestas sin error y cada una en ≤ umbral_respuesta_s (criterio de D1.3; Nielsen, 1993).
@@ -38,3 +38,16 @@ prueba_carga:
       tipos: [imagen]
     # Sin tipos: todo el corpus, en su proporción.
     - nombre: mixto
+
+# Calificación con juez de IA validado contra evaluadores humanos (decisión A4, 4 dic 2026).
+# El juez califica todas las respuestas sin saber qué variante las generó; dos evaluadores
+# humanos califican por separado una muestra al azar. La calificación del juez se usa solo si
+# el kappa entre los humanos y el kappa entre el juez y el consenso humano son ≥ kappa_minimo
+# (Landis y Koch, 1977); en la muestra prevalece el consenso humano.
+juez:
+  modelo: claude-opus-5-5
+  nombre_modelo: Claude Opus 5.5
+  criterios: prompts/juez_v1.md
+  muestra_humana: 100
+  semilla: 20261204
+  kappa_minimo: 0.61

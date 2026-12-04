@@ -1,39 +1,39 @@
 {% extends "base.html" %}
 {% from "_macros.html" import icono %}
-{% block titulo %}Producto desde una foto{% endblock %}
+{% block titulo %}Productos desde fotos{% endblock %}
 {% block contenido %}
 {% set base = "/panel/" ~ negocio.slug %}
 <a class="miga" href="{{ base }}/productos">{{ icono("izquierda", "icono-sm") }} Productos</a>
 <div class="cabecera-pagina">
   <div>
-    <h1>Agregar desde una foto</h1>
-    <p>La inteligencia artificial propone el nombre, la categoría, los colores y las características.</p>
+    <h1>Agregar desde fotos</h1>
+    <p>Sube una foto por producto, una o varias a la vez. La inteligencia artificial propone el nombre, la categoría, los colores y las características.</p>
   </div>
 </div>
 
 <div class="rejilla-2">
   <section class="tarjeta" style="position: relative">
-    <form method="post" enctype="multipart/form-data" action="{{ base }}/productos/desde-foto" data-cargando="#analizando">
+    <form method="post" enctype="multipart/form-data" action="{{ base }}/productos/desde-fotos" data-cargando="#analizando">
       <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
       <div class="tarjeta-cuerpo">
         {% if error %}<div class="alerta alerta-error" role="alert" style="margin-bottom: 16px">{{ icono("alerta") }}<div>{{ error }}</div></div>{% endif %}
         <label class="zona-foto" style="min-height: 320px">
-          <input type="file" id="archivo" name="archivo" accept="image/jpeg,image/png,image/webp" required aria-label="Foto del producto">
+          <input type="file" id="archivo" name="archivos" accept="image/jpeg,image/png,image/webp" multiple required aria-label="Fotos de los productos">
           <img class="vista" alt="" hidden>
           <span class="burbuja-icono">{{ icono("camara", "icono-lg") }}</span>
-          <strong>Arrastra la foto aquí o haz clic para elegirla</strong>
-          <span class="ayuda" data-nombre-archivo>JPG, PNG o WEBP, hasta 5 MB. En el celular puedes tomarla con la cámara.</span>
+          <strong>Arrastra las fotos aquí o haz clic para elegirlas</strong>
+          <span class="ayuda" data-nombre-archivo>Hasta 20 fotos, una por producto. JPG, PNG o WEBP, hasta 5 MB cada una.</span>
         </label>
       </div>
       <div class="tarjeta-pie">
         <a class="btn btn-fantasma" href="{{ base }}/productos/nuevo">Prefiero llenarlo a mano</a>
-        <button type="submit" class="btn btn-primario">{{ icono("cargando", "girando") }}{{ icono("chispas") }} Analizar foto</button>
+        <button type="submit" class="btn btn-primario">{{ icono("cargando", "girando") }}{{ icono("chispas") }} Analizar fotos</button>
       </div>
     </form>
     <div class="cargando-capa" id="analizando" role="status" aria-live="polite">
       <span class="burbuja-icono">{{ icono("chispas", "icono-lg") }}</span>
-      <strong>Analizando la foto…</strong>
-      <span class="ayuda">La IA está reconociendo el producto. Tarda unos segundos.</span>
+      <strong>Analizando las fotos…</strong>
+      <span class="ayuda">La IA está reconociendo los productos. Tarda unos segundos por foto.</span>
     </div>
   </section>
 
@@ -46,7 +46,7 @@
         <li><span class="hecho" style="text-decoration: none; color: var(--texto-2)"><span class="marca-paso">{{ icono("check") }}</span>Fondo liso que contraste</span></li>
         <li><span class="hecho" style="text-decoration: none; color: var(--texto-2)"><span class="marca-paso">{{ icono("check") }}</span>Colores fieles: evita filtros</span></li>
       </ul>
-      <p class="ayuda mt-2">Esta misma foto servirá para que el asistente reconozca el producto cuando un cliente envíe una parecida.</p>
+      <p class="ayuda mt-2">Con varias fotos, revisarás todos los productos en una sola página y solo tendrás que completar el precio y las unidades. Cada foto servirá además para que el asistente reconozca el producto cuando un cliente envíe una parecida.</p>
     </div>
   </aside>
 </div>

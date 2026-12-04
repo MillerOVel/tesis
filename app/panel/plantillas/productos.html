@@ -10,11 +10,15 @@
     <p><span id="contador-productos">{{ negocio.productos|length }}</span> de {{ negocio.productos|length }} productos en tu catálogo</p>
   </div>
   <div class="acciones">
+    <a class="btn btn-fantasma" href="/catalogo/{{ negocio.slug }}" target="_blank" rel="noopener">{{ icono("externo") }} Ver catálogo web</a>
     <a class="btn btn-secundario" href="{{ base }}/productos/nuevo">{{ icono("lapiz") }} Agregar sin foto</a>
-    <a class="btn btn-primario" href="{{ base }}/productos/desde-foto">{{ icono("chispas") }} Agregar desde una foto</a>
+    <a class="btn btn-primario" href="{{ base }}/productos/desde-foto">{{ icono("chispas") }} Agregar desde fotos</a>
   </div>
 </div>
 
+{% if fotos_pendientes %}
+<div class="alerta alerta-info" style="margin-bottom: 16px">{{ icono("imagen") }}<div>Tienes {{ fotos_pendientes }} foto{{ "s" if fotos_pendientes != 1 }} por revisar. <a href="{{ base }}/productos/revisar">Completar ahora</a></div></div>
+{% endif %}
 {% if negocio.productos %}
 <div class="barra-filtros">
   <label class="con-icono">
@@ -68,7 +72,7 @@
     <span class="burbuja-icono">{{ icono("camara", "icono-lg") }}</span>
     <h3>Agrega tu primer producto</h3>
     <p>Sube una foto: la inteligencia artificial propone el nombre, la categoría y los colores. Tú solo revisas y pones el precio y el stock.</p>
-    <a class="btn btn-primario mt-1" href="{{ base }}/productos/desde-foto">{{ icono("chispas") }} Agregar desde una foto</a>
+    <a class="btn btn-primario mt-1" href="{{ base }}/productos/desde-foto">{{ icono("chispas") }} Agregar desde fotos</a>
   </div>
 </section>
 {% endif %}

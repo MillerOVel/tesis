@@ -3,7 +3,64 @@
 Documento de traspaso entre sesiones de trabajo. Actualizarlo al cerrar cada sprint. Las
 razones de cada decisión están en `04_historial_decisiones.md`.
 
-Última actualización: 8 de noviembre de 2026, observaciones del profesor al EP2 aplicadas
+Última actualización: 4 de diciembre de 2026 (tarde), **los 16 indicadores tienen datos reales**
+(rama `ep4`). D1 y D3 salen de la evaluación final y de la prueba de carga; D2 y D4, de las fichas
+de usabilidad, de expertos y del acta ATAM (`datos_locales/firmas/fichas/`, sesiones del 1 al 3 de
+diciembre), copiadas en la plantilla. Resultados: D1.3 = 1.80 s, D1.4 = 8.67, D1.5 = S/ 0.0029,
+D2.2 = 92 %, D2.5 = 77.0, D3.1 = D3.2 = 91.6 %, D3.3 = 13.1 pp, V de Aiken mínima 0.87, D4.2 =
+100 %, D4.3 = 5 riesgos. Capítulo IV sin valores ilustrativos; Anexo F agregado. Después, ese mismo
+día: el asesor aprobó el juez de IA y el Abstract; se redactaron resumen, Abstract, el párrafo de
+resultados de la introducción, conclusiones y recomendaciones, y `ep4` se integró en `main`
+(PR #20). Falta: dedicatoria y agradecimiento (los escribe Miller), figura del panel con Avisos y
+revisión en lote, revisión de forma y la etiqueta `v1.0`. Ver `06_pendientes_cierre.md`.
+
+Antes, el mismo 4 de diciembre, **evaluación final en curso**. Corpus
+M2 final: 500 consultas (122 con imagen), partición 99/401, respuestas de referencia confirmadas
+por los dueños (89/100 en la muestra; 20 corregidas). Juez de IA validado contra un evaluador
+humano (κ = 0.638). Selección: GPT-6 Luna con visión fusión. Configuración congelada en la
+etiqueta local `evaluacion-final` (huella `75f9f7ba…`, tipo de cambio SUNAT 3.477). Corriendo:
+`scripts.evaluar … --particion evaluacion --evaluacion-final` (luego `--sin-vision`), calificación
+con `scripts.juez preparar final …` y `scripts.juez aplicar final --validacion-de seleccion`.
+Pendientes y orden de cierre: `06_pendientes_cierre.md`.
+
+Antes, 30 de noviembre de 2026, **derivación al dueño (RF09, sprint 5)** en la
+rama `ep4` (commit 51059bc y la tesis actualizada): avisos con código y resumen, WhatsApp del
+negocio con mensaje ya escrito, sección Avisos del panel con la conversación completa y Telegram
+del dueño vinculado con un código de un solo uso. Pendiente: desplegar en el servidor (aplica la
+migración 0006 sola al arrancar; la prueba con el modelo real ya dio 40/40 en 5 corridas, EV-07),
+registrar el WhatsApp y vincular el Telegram del dueño en `moda-demo`, y capturar la pantalla de
+Avisos para la Figura del panel. Hecho también: alta de varios productos a la vez (hasta 20 fotos, página de
+revisión). Desplegado en el servidor desde la rama `ep4` (PR MillerOVel/tesis#20 abierto; al
+integrarlo, volver el servidor a `main`). Hecho también (commit d4745d0): fotos de los productos
+en las respuestas (tarjetas en el chat web, álbum en Telegram) y catálogo web público
+`/catalogo/{slug}` imprimible como PDF; prompt v5, migración 0007, RF10, CP-34 a CP-36, 235
+pruebas, EV-08 (fotos 40/40; derivación con v5 39/40). Con esto quedan atendidas las cuatro
+observaciones de la presentación. Pendiente: desplegar d4745d0 y capturar Avisos, revisión en
+lote y catálogo para la Figura del panel.
+
+Antes, 20 de noviembre de 2026 (noche), **EP3 cerrado con datos de campo en la
+sección 3.1.1**: M1 = 5 negocios (N6 descartado; entrevistas del 2 al 6 de noviembre), corpus M2 =
+401 consultas de preventa de 223 conversaciones (sin duplicados; N2 venía repetido en el JSONL
+principal). Datos en `datos_locales/` (plantilla Excel, `chats/` con capturas y JSONL de Gemini,
+`catalogos/`, `entrevistas/`). `generar.py` ya usa los datos reales de M1 y los conteos del
+corpus; el Capítulo IV sigue ilustrativo. Pendientes de datos: (1) solo 15 consultas con imagen
+(3.7 %, frente a 122 requeridas): Miller pedirá historiales de WhatsApp con fotos a los mismos
+negocios; (2) 389 de 401 consultas no nombran el producto (185 son "¿Sigue estando
+disponible?" de Marketplace): correr `datos_locales/prompt_publicaciones.txt` en Gemini;
+(3) respuestas de referencia y confirmación de los dueños; (4) catálogo de 6 productos por
+negocio (los dueños tienen 14 a 20): ver si alcanza cuando lleguen las publicaciones; (5) en
+pausa: límite de solicitudes y cierre del registro antes de publicar la dirección del PMV.
+
+Antes, 20 de noviembre de 2026, **tercer avance (EP3) con datos ilustrativos**
+(rama `ep3`): sección 3.1.1 y Capítulo IV completos (resultados, discusión, contrastación con
+los criterios y los antecedentes, limitaciones), marcados con una nota visible de "valores
+ilustrativos" al inicio del Cap. IV y la fuente "Elaboración propia con datos ilustrativos." en
+cada tabla. Informe en `docs/avances/ep3_informe.pdf`. Los generadores están en
+`docs/herramientas/ep3_ilustrativo/` (`generar.py` → `resultados.json` → `latex.py` → `reinsertar.py`); al llegar los datos de campo
+se reemplazan los valores, se quitan la nota y la palabra "ilustrativos" y se redactan
+conclusiones y recomendaciones (comentadas con `\iffalse`).
+
+Antes: 8 de noviembre de 2026, observaciones del profesor al EP2 aplicadas
 (rama `feedback-ep2`: artefacto = plataforma, PRISMA 2020, anexos A–J). Antes: 25 de
 octubre de 2026, segundo avance (EP2). PMV desplegado en el VPS
 (<https://vende.158-220-101-204.sslip.io>; guía en `docs/despliegue.md`). Tesis: título y
@@ -20,12 +77,13 @@ de la evaluación esperan el corpus real, las entrevistas a M1 y el nivel de pag
 | 2 | Componente de visión: foto del cliente → CLIP (imagen contra fotos del catálogo) y descripción con Gemini (buscada con E5), fusionadas con RRF; estrategias `clip`, `descripcion`, `fusion`; interruptor `habilitada` (D3.3); producto desde foto en el panel; precarga de modelos; 38 fotos de catálogo y 9 consultas con imagen de prueba | MillerOVel/tesis#3 |
 | 3 | Inicio de sesión y registro abierto en el panel (scrypt, sesiones en la base, CSRF); bot de Telegram (servicio aparte) y API JSON de mensajes; panel en secciones (Productos, Stock, Mi negocio, Probar) con stock rápido, búsqueda, ayudas y diseño para celular; cargador y validación del corpus, partición 20/80 estratificada y corpus sintético; adaptador GPT-4o; arnés de evaluación y selección con variantes | MillerOVel/tesis#5 |
 
-Pruebas automatizadas: 187 (SQLite y Postgres con pgvector). No llaman a ninguna API ni
+Pruebas automatizadas: 215 al 30 de noviembre de 2026; 187 al cierre del sprint 4 (SQLite y Postgres con pgvector). No llaman a ninguna API ni
 descargan modelos (proveedores y codificadores falsos); `tests/test_e5.py` usa E5 real con
 `VENDE_PROBAR_E5=1`.
 
 | Front | Sistema de diseño propio, panel con inicio e indicadores (modo oscuro, celular), chat estilo mensajería, microinteracciones y toques acogedores (mascota, fondo cálido, marcas de agua) | MillerOVel/tesis#6 |
 | 4 | Indicadores D3 desde las planillas (κ de Cohen, consenso, D3.1–D3.3 por repetición); prueba de carga D1.4 con tiempos bajo carga y costo por conversación D1.5; demanda pico L = λ·W; costo de atención manual | rama `sprint-4` |
+| 5 | Derivación al dueño (RF09): prompt `sistema_v4`, avisos con código, WhatsApp del negocio, sección Avisos del panel, vínculo del Telegram del dueño, interfaz `Notificador`, migración 0006 | rama `ep4` |
 
 ## Configuración vigente
 
@@ -81,8 +139,10 @@ descargan modelos (proveedores y codificadores falsos); `tests/test_e5.py` usa E
 - Pasar a pasado los verbos en futuro de los Capítulos I y II que describen actividades aún
   no realizadas al EP2 (entrevistas, comparación final de modelos, evaluación, análisis de
   datos y juicio de expertos), cuando se hayan realizado.
-- Restaurar la sección 3.1.1 (comentada) con la codificación de las entrevistas a M1 y el
-  corpus M2, y el encabezado de la subsección de requisitos.
+- Sección 3.1.1 y Capítulo IV: estructura final hecha en el EP3; reemplazar los valores
+  ilustrativos por los de campo (entrevistas a M1 del 19 al 21 de noviembre, corpus M2,
+  evaluación, usabilidad, expertos) y retirar la nota del Cap. IV.
+- Conclusiones y recomendaciones (semana 14), con los resultados de campo.
 - Prioridad de los escenarios de calidad (Tabla de escenarios, sección 3.1): es propuesta del
   autor; ajustarla al construir el árbol de utilidad en la evaluación (D4.2).
 

@@ -1,7 +1,7 @@
 # Instrucciones del agente. El archivo de prompt se versiona; cambiarlo cambia la huella
 # de configuración registrada en cada respuesta.
 # Plantilla con variables: $negocio, $tono, $imagen, $productos, $politicas.
-prompt_sistema: prompts/sistema_v3.md
+prompt_sistema: prompts/sistema_v5.md
 # Tono por defecto si el dueño no configuró uno.
 tono_por_defecto: amable, cercano y respetuoso
 # Mensajes previos de la conversación que se envían al modelo.
@@ -9,3 +9,27 @@ max_turnos_historial: 10
 # Mensajes del cliente (el actual y los anteriores) que forman la consulta de recuperación;
 # permite resolver preguntas de seguimiento como "¿y en talla L?".
 mensajes_cliente_en_consulta: 2
+
+# Derivación al dueño. El modelo marca la respuesta con «<<DERIVAR motivo | resumen>>»
+# (motivo: compra o consulta); el motor quita la marca, registra un aviso para el dueño y agrega
+# al texto del cliente cómo seguir con el negocio. Plantillas con variables: $negocio, $codigo,
+# $enlace (WhatsApp del negocio con el mensaje ya escrito) y $resumen.
+derivacion:
+  habilitada: true
+  # Canales que registran el aviso pero no lo envían al dueño (evaluación y prueba de carga).
+  canales_sin_envio: [evaluacion, carga]
+  mensaje_compra: "Para concretar tu compra, escríbele a $negocio por WhatsApp: $enlace (ya le pasé tu pedido con el código $codigo)."
+  mensaje_consulta: "Esto lo ve directamente $negocio. Escríbele por WhatsApp: $enlace (ya le pasé tu consulta con el código $codigo)."
+  mensaje_sin_whatsapp: "Ya le avisé a $negocio (código $codigo). Si quieres que te contacte, déjame tu número de WhatsApp."
+  # Mensaje ya escrito al abrir el WhatsApp del negocio; corto para que el enlace lo sea (el
+  # dueño ya tiene el resumen en el aviso).
+  texto_whatsapp: "Hola, vengo del asistente de $negocio. Mi código es $codigo"
+
+# Fotos y catálogo web. El modelo marca «<<FOTOS P12 P7>>» con los productos que presenta y
+# «<<CATALOGO>>» cuando el cliente pide el catálogo; el motor quita las marcas, adjunta las fotos
+# (solo de productos recuperados para esa consulta que tienen foto) y agrega el enlace al
+# catálogo web (/catalogo/{negocio}). Plantilla con variables: $negocio y $enlace.
+catalogo:
+  fotos_habilitadas: true
+  max_fotos: 3
+  mensaje_catalogo: "Aquí puedes ver todo el catálogo de $negocio, con fotos y precios: $enlace"
