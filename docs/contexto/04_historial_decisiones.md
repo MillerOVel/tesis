@@ -623,3 +623,17 @@ al PMV solo si Miller lo pide.
   fusión. La ventaja sobre flash-lite-clip es de 1 consulta: con 99 consultas la selección no
   distingue diferencias tan pequeñas (limitación). El acierto de recuperación fue 100 % en todas
   las variantes porque cada catálogo tiene 6 productos y se recuperan 5.
+- **2026-12-04 — Confirmación de las respuestas de referencia por los dueños.** Cada dueño de N1–N5
+  dio su conformidad general por WhatsApp (3 dic) y revisó por llamada una muestra aleatoria de
+  20 consultas estratificada por tipo (4 dic; el investigador transcribió sus respuestas en
+  `datos_locales/confirmacion/muestra_N*.xlsx`). Confirmaron 89 de 100 respuestas; las 11 restantes
+  se reemplazaron por la respuesta que dictó el dueño (en N1-I001 y N3-I001 cambiaron también los
+  productos esperados, porque la foto mostraba otro producto). Al revisar las correcciones se
+  encontró un error sistemático: varias referencias daban el precio base de un producto para una
+  variante con precio propio (palazzo L negro S/ 55 en N4; blazer M beige S/ 72 en N1), y se
+  corrigieron 9 más. En total cambiaron 20 referencias; la partición no cambió (mismos ids y
+  misma columna `particion`). El manifiesto `.particion.json` guarda las huellas originales, las
+  nuevas y la lista de consultas corregidas; los archivos previos quedan como `*_v1.csv`. Las
+  consultas fuera de la muestra se confirmaron solo con la conformidad general (limitación). El
+  consentimiento de los cinco dueños quedó confirmado por mensaje de WhatsApp el 4 dic
+  (`datos_locales/firmas/N*_consentimiento.png`, con nombres y fotos de perfil tapados).
