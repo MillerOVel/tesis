@@ -3,7 +3,16 @@
 Documento de traspaso entre sesiones de trabajo. Actualizarlo al cerrar cada sprint. Las
 razones de cada decisión están en `04_historial_decisiones.md`.
 
-Última actualización: 30 de noviembre de 2026, **derivación al dueño (RF09, sprint 5)** en la
+Última actualización: 4 de diciembre de 2026, **evaluación final en curso** (rama `ep4`). Corpus
+M2 final: 500 consultas (122 con imagen), partición 99/401, respuestas de referencia confirmadas
+por los dueños (89/100 en la muestra; 20 corregidas). Juez de IA validado contra un evaluador
+humano (κ = 0.638). Selección: GPT-6 Luna con visión fusión. Configuración congelada en la
+etiqueta local `evaluacion-final` (huella `75f9f7ba…`, tipo de cambio SUNAT 3.477). Corriendo:
+`scripts.evaluar … --particion evaluacion --evaluacion-final` (luego `--sin-vision`), calificación
+con `scripts.juez preparar final …` y `scripts.juez aplicar final --validacion-de seleccion`.
+Pendientes y orden de cierre: `06_pendientes_cierre.md`.
+
+Antes, 30 de noviembre de 2026, **derivación al dueño (RF09, sprint 5)** en la
 rama `ep4` (commit 51059bc y la tesis actualizada): avisos con código y resumen, WhatsApp del
 negocio con mensaje ya escrito, sección Avisos del panel con la conversación completa y Telegram
 del dueño vinculado con un código de un solo uso. Pendiente: desplegar en el servidor (aplica la
