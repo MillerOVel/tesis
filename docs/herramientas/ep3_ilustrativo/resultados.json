@@ -106,206 +106,295 @@
    "imagen": 98
   }
  },
- "kappa": 0.846,
- "acuerdo": 95.4,
- "desacuerdos": 93,
+ "kappa": 0.638,
+ "acuerdo": 91.0,
+ "desacuerdos": 9,
  "ejecuciones_calificadas": 2005,
  "d31": {
-  "media": 81.4,
-  "de": 1.6,
+  "media": 91.6,
+  "de": 0.7,
   "reps": [
-   83.8,
-   81.5,
-   81.8,
-   79.8,
-   80.3
+   91.5,
+   92.3,
+   92.3,
+   91.3,
+   90.5
   ]
  },
  "d32": {
-  "media": 70.8,
-  "de": 3.7,
+  "media": 91.6,
+  "de": 2.1,
   "reps": [
-   75.5,
-   73.5,
-   70.4,
-   67.3,
-   67.3
+   91.8,
+   91.8,
+   89.8,
+   94.9,
+   89.8
   ]
  },
  "d32_sin": {
-  "media": 34.5,
-  "de": 3.4,
+  "media": 78.6,
+  "de": 2.5,
   "reps": [
-   31.6,
-   38.8,
-   34.7,
-   36.7,
-   30.6
+   78.6,
+   74.5,
+   78.6,
+   80.6,
+   80.6
   ]
  },
  "d33": {
-  "media": 36.3,
-  "de": 4.8,
+  "media": 13.1,
+  "de": 3.1,
   "reps": [
-   43.9,
-   34.7,
-   35.7,
-   30.6,
-   36.7
+   13.3,
+   17.3,
+   11.2,
+   14.3,
+   9.2
   ]
  },
  "por_tipo": {
   "disponibilidad": {
-   "media": 84.5,
-   "de": 1.6,
+   "media": 93.5,
+   "de": 1.4,
    "reps": [
-    86.4,
-    83.0,
-    85.9,
-    83.0,
-    84.0
+    92.7,
+    94.7,
+    95.1,
+    91.7,
+    93.2
    ]
   },
   "caracteristicas": {
-   "media": 81.6,
-   "de": 3.2,
+   "media": 90.5,
+   "de": 3.0,
    "reps": [
-    86.8,
-    81.6,
-    78.9,
-    78.9,
-    81.6
+    92.1,
+    89.5,
+    94.7,
+    89.5,
+    86.8
    ]
   },
   "precio": {
-   "media": 90.0,
-   "de": 2.0,
+   "media": 86.8,
+   "de": 1.0,
    "reps": [
     87.5,
-    91.1,
-    92.9,
-    89.3,
-    89.3
+    87.5,
+    85.7,
+    85.7,
+    87.5
    ]
   },
   "recomendacion": {
    "media": 60.0,
-   "de": 36.5,
+   "de": 14.9,
    "reps": [
     66.7,
     66.7,
-    0.0,
-    100.0,
-    66.7
+    66.7,
+    66.7,
+    33.3
    ]
   },
   "imagen": {
-   "media": 70.8,
-   "de": 3.7,
+   "media": 91.6,
+   "de": 2.1,
    "reps": [
-    75.5,
-    73.5,
-    70.4,
-    67.3,
-    67.3
+    91.8,
+    91.8,
+    89.8,
+    94.9,
+    89.8
    ]
   }
  },
- "incorrectas": 372,
+ "incorrectas": 169,
  "tipologia": {
-  "E1": 92,
-  "E2": 118,
-  "E3": 27,
-  "E4": 61,
-  "E5": 74
+  "E1": 30,
+  "E2": 42,
+  "E3": 4,
+  "E4": 70,
+  "E5": 23
  },
  "d13": {
-  "media": 1.7,
+  "media": 1.8,
   "de": 0.02,
   "reps": [
-   1.71,
-   1.7,
-   1.69,
-   1.66,
-   1.73
+   1.81,
+   1.82,
+   1.8,
+   1.77,
+   1.79
   ],
-  "texto": 1.31,
-  "imagen": 2.88,
-  "p95": 3.28,
-  "max": 4.61,
-  "etapa_imagen": 1.32,
-  "etapa_recuperacion": 0.07,
-  "etapa_generacion": 1.29,
-  "respuestas": 2005
+  "texto": 1.36,
+  "imagen": 3.14,
+  "p95": 3.32,
+  "max": 14.9,
+  "etapa_imagen": 1.66,
+  "etapa_recuperacion": 0.11,
+  "etapa_generacion": 1.28,
+  "respuestas": 2005,
+  "errores": 0
  },
- "costo_respuesta_media": 0.00258,
+ "costo_respuesta_media": 0.00077,
  "carga": {
   "medias": {
    "solo texto": {
-    "1": 1.21,
-    "2": 1.26,
-    "4": 1.38,
-    "8": 1.71,
-    "16": 2.94,
-    "32": 11.8
+    "1": 2.2,
+    "2": 1.64,
+    "4": 1.84,
+    "8": 1.97,
+    "16": 3.13,
+    "32": 6.29
    },
    "con imagen": {
-    "1": 2.71,
-    "2": 2.83,
-    "4": 3.35,
-    "8": 5.12,
-    "16": 10.9,
-    "32": 21.4
+    "1": 3.53,
+    "2": 3.94,
+    "4": 4.76,
+    "8": 5.46,
+    "16": 7.39
    },
    "mixto": {
-    "1": 1.62,
-    "2": 1.7,
-    "4": 1.95,
-    "8": 2.66,
-    "16": 4.87,
-    "32": 14.2
+    "1": 3.02,
+    "2": 2.29,
+    "4": 3.29
    }
   },
   "maximos": {
    "solo texto": {
-    "1": 1.6,
-    "2": 1.8,
-    "4": 2.1,
-    "8": 2.9,
-    "16": 6.4,
-    "32": 23.5
+    "1": 3.1,
+    "2": 2.0,
+    "4": 2.2,
+    "8": 2.7,
+    "16": 5.2,
+    "32": 14.0
    },
    "con imagen": {
-    "1": 3.4,
-    "2": 3.7,
-    "4": 4.6,
-    "8": 8.3,
-    "16": 19.2,
-    "32": 38.0
+    "1": 3.7,
+    "2": 4.4,
+    "4": 7.0,
+    "8": 6.6,
+    "16": 10.6
    },
    "mixto": {
-    "1": 2.9,
-    "2": 3.1,
-    "4": 3.8,
-    "8": 5.6,
-    "16": 9.4,
-    "32": 27.1
+    "1": 3.9,
+    "2": 3.8,
+    "4": 10.8
    }
   },
   "atendido": {
    "solo texto": 16,
    "con imagen": 8,
-   "mixto": 16
+   "mixto": 2
   },
-  "d14": 13.33
+  "completo": {
+   "solo texto": {
+    "1": "1/1",
+    "2": "2/2",
+    "4": "4/4",
+    "8": "8/8",
+    "16": "16/16",
+    "32": "24/32"
+   },
+   "con imagen": {
+    "1": "1/1",
+    "2": "2/2",
+    "4": "4/4",
+    "8": "8/8",
+    "16": "13/16"
+   },
+   "mixto": {
+    "1": "1/1",
+    "2": "2/2",
+    "4": "3/4"
+   }
+  },
+  "d14": 8.67,
+  "lentas": [
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 14.04,
+    "servidor_s": 11.28
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 13.27,
+    "servidor_s": 2.59
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 10.33,
+    "servidor_s": 1.72
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 12.68,
+    "servidor_s": 5.54
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 10.19,
+    "servidor_s": 4.16
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 10.22,
+    "servidor_s": 6.53
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 13.1,
+    "servidor_s": 4.2
+   },
+   {
+    "escenario": "solo texto",
+    "nivel": 32,
+    "cliente_s": 10.39,
+    "servidor_s": 6.14
+   },
+   {
+    "escenario": "con imagen",
+    "nivel": 16,
+    "cliente_s": 10.16,
+    "servidor_s": 10.12
+   },
+   {
+    "escenario": "con imagen",
+    "nivel": 16,
+    "cliente_s": 10.34,
+    "servidor_s": 10.3
+   },
+   {
+    "escenario": "con imagen",
+    "nivel": 16,
+    "cliente_s": 10.59,
+    "servidor_s": 4.9
+   },
+   {
+    "escenario": "mixto",
+    "nivel": 4,
+    "cliente_s": 10.77,
+    "servidor_s": 10.35
+   }
+  ],
+  "negocio": "N4"
  },
  "d15": {
-  "conversaciones": 189,
-  "mensajes": 567,
-  "costo_modelos": 1.641,
-  "infra": 0.053,
-  "horas_prueba": 1.25,
-  "valor": 0.009,
+  "conversaciones": 89,
+  "costo_modelos": 0.254,
+  "infra": 0.0033,
+  "horas_prueba": 0.08,
+  "valor": 0.0029,
   "manual": 0.69,
   "horas_mes": 208.0
  },
@@ -580,5 +669,112 @@
   "Factibilidad": 0.92
  },
  "v_min": 0.8,
- "calificacion": "ilustrativa"
+ "calificacion": "juez",
+ "calibracion": {
+  "descripcion": "Calibración del procedimiento de la evaluación final (instancias paralelas del mismo juez, mismos criterios): una instancia nueva calificó a ciegas la muestra humana del lote de selección.",
+  "kappa": 0.7972972972972971,
+  "acuerdo_observado": 0.94,
+  "elementos": 100,
+  "desacuerdos": [
+   "J0098",
+   "J0115",
+   "J0140",
+   "J0269",
+   "J0322",
+   "J0435"
+  ],
+  "correcciones_revision": "datos_locales/juez/final/correcciones_revision.csv (13 filas)"
+ },
+ "correcciones": {
+  "total": 13,
+  "fotos": 8,
+  "corpus": 5
+ },
+ "muestra_humana": 100,
+ "evaluadores_humanos": 1,
+ "evaluacion_final": {
+  "modelo": "gpt-6-luna",
+  "huella": "75f9f7ba2212b27f716841886dab1778f902ec1329ae436d12931d9d02f68fb9",
+  "sha256_corpus": "30331136108e596f70ca77ad0cc82206e4ba97bfb7d6744cf66639bf403e1ddb",
+  "fecha": "20261204-093934",
+  "repeticiones": 5
+ },
+ "fuera_catalogo": {
+  "ejecuciones": 120,
+  "resueltas": 43.3,
+  "d31_sin": 94.6
+ },
+ "solo_foto": {
+  "consultas": 7,
+  "sin_vision": 0.0,
+  "con_vision": 82.9
+ },
+ "peor_negocio": {
+  "codigo": "N2",
+  "resueltas": 61.8
+ },
+ "otros_negocios": {
+  "min": 94.2,
+  "max": 97.6
+ },
+ "por_negocio": {
+  "N1": 94.9,
+  "N2": 61.8,
+  "N3": 94.7,
+  "N4": 94.2,
+  "N5": 97.6
+ },
+ "seleccion": [
+  {
+   "variante": "luna-fusion",
+   "modelo": "gpt-6-luna",
+   "estrategia": "fusion",
+   "resolucion": "media",
+   "tiempo": 1.7868565171716322,
+   "costo": 0.0007612035151515153,
+   "d31": 89.8989898989899,
+   "d32": 91.66666666666667
+  },
+  {
+   "variante": "flash-lite-clip",
+   "modelo": "gemini-3.5-flash-lite",
+   "estrategia": "clip",
+   "resolucion": "media",
+   "tiempo": 1.0955944464646812,
+   "costo": 0.00247192618989899,
+   "d31": 88.88888888888889,
+   "d32": 83.33333333333333
+  },
+  {
+   "variante": "flash-lite-fusion-baja",
+   "modelo": "gemini-3.5-flash-lite",
+   "estrategia": "fusion",
+   "resolucion": "baja",
+   "tiempo": 1.5396293212121015,
+   "costo": 0.0028250962505050503,
+   "d31": 82.82828282828282,
+   "d32": 58.333333333333336
+  },
+  {
+   "variante": "flash-lite-descripcion",
+   "modelo": "gemini-3.5-flash-lite",
+   "estrategia": "descripcion",
+   "resolucion": "media",
+   "tiempo": 1.4693108191919109,
+   "costo": 0.0029177277717171717,
+   "d31": 81.81818181818181,
+   "d32": 58.333333333333336
+  },
+  {
+   "variante": "flash-lite-fusion",
+   "modelo": "gemini-3.5-flash-lite",
+   "estrategia": "fusion",
+   "resolucion": "media",
+   "tiempo": 1.5617095343434748,
+   "costo": 0.0029071966424242426,
+   "d31": 80.8080808080808,
+   "d32": 58.333333333333336
+  }
+ ],
+ "horas_mes": 208.0
 }

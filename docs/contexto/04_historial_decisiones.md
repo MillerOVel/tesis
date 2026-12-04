@@ -637,3 +637,30 @@ al PMV solo si Miller lo pide.
   consultas fuera de la muestra se confirmaron solo con la conformidad general (limitación). El
   consentimiento de los cinco dueños quedó confirmado por mensaje de WhatsApp el 4 dic
   (`datos_locales/firmas/N*_consentimiento.png`, con nombres y fotos de perfil tapados).
+- **2026-12-04 — Evaluación final, calificación y prueba de carga.** Configuración congelada en la
+  etiqueta `evaluacion-final` (huella `75f9f7ba…`). Con visión: 401 consultas × 5 = 2005
+  respuestas, 0 errores, 1.80 s de media (DE 0.02 entre ejecuciones; p95 3.32 s; una sola respuesta
+  > 10 s, 14.9 s) y S/ 0.00077 por respuesta. Sin visión: solo las 98 consultas con imagen × 5
+  (`--solo-tipo imagen`; sin visión, las de texto se procesan igual). Calificación: lote ciego de
+  1967 respuestas distintas de 2495, repartido en 15 bloques por negocio y calificado por
+  instancias paralelas del mismo juez (Claude Opus 5.5, `juez_v1.md`). Como el procedimiento en
+  paralelo no era el validado en la selección, una instancia nueva calificó a ciegas la misma
+  muestra humana de 100 filas: κ = 0.797 (94 % de acuerdo; el juez original tuvo κ = 0.638). El
+  investigador revisó los casos dudosos y corrigió 13 calificaciones
+  (`datos_locales/juez/final/correcciones_revision.csv`): 8 respuestas a "¿me manda fotos?" que el
+  juez calificó E2 sin ver las fotos que el canal adjunta (RF10; se comprobó en
+  `mensaje.productos_mostrados` que se enviaron los tres shorts falda esperados) y 5 de N2-I003,
+  cuyo producto esperado estaba mal registrado (la foto muestra leggings, no el polo; la consulta
+  no tenía observación del dueño). El corpus no se modificó después de la corrida (su huella es la
+  del `resumen.json`); la referencia corregida de N2-I003 solo se usó en el lote. Resultados:
+  D3.1 = 91.6 % ± 0.7, D3.2 = 91.6 % ± 2.1, sin visión 78.6 % ± 2.5, D3.3 = 13.1 pp ± 3.1.
+  Hallazgo: las consultas por productos fuera del catálogo se resolvieron en 43.3 % (el agente
+  deriva al dueño en vez de decir que no se tiene, E4); sin ellas, D3.1 = 94.6 %; N2 resolvió
+  61.8 % frente a 94–98 % de los demás. Prueba de carga en el servidor (`ep4`, misma huella) con
+  el catálogo y las consultas de N4 (λ = 13), cargado sin cuenta del panel y borrado al terminar
+  (decisión de Miller; ningún respaldo lo incluyó): A = 16 (texto), 8 (imagen) y 2 (mixto, por una
+  sola respuesta de 10.35 s en el servidor en el nivel 4); D1.4 = 8.67 frente a L = 2.60;
+  D1.5 = S/ 0.0029 frente a S/ 0.690 de la atención manual. La prueba no se repitió para no elegir
+  el resultado. Datos en `datos_locales/evaluaciones/20261204-*_evaluacion_*` y
+  `datos_locales/carga/20261204-105702/`. El Capítulo IV lee estos datos con
+  `docs/herramientas/ep3_ilustrativo/reales.py`.

@@ -194,7 +194,7 @@ En este capítulo se presentan los resultados de la evaluación del artefacto y 
 
 \begin{center}
 \fbox{\begin{minipage}{0.92\textwidth}\setstretch{1.0}\small
-\textbf{Nota para la revisión del tercer avance.} Los resultados de este capítulo son ilustrativos: se generaron con los datos de campo de M1 y con el tamaño real del corpus M2 (sección~\ref{subsec:caracterizacion}) para revisar la forma de presentar y analizar los resultados, y se reemplazan por los de la evaluación (calificación de las respuestas, prueba de carga, prueba de usabilidad y juicio de expertos) en la versión que se entrega al cierre de la evaluación.
+\textbf{Nota para la revisión.} Los resultados de las pruebas del PMV (D1 y D3) provienen de la evaluación final, ejecutada el 4 de diciembre de 2026. Los de la prueba de usabilidad (D2) y los de la evaluación de la arquitectura por los expertos y con escenarios de calidad (D4) todavía son ilustrativos y se reemplazan por los medidos al concluir esas evaluaciones.
 \end{minipage}}
 \end{center}
 
@@ -205,44 +205,67 @@ En este capítulo se presentan los resultados de la evaluación del artefacto y 
 
 Antes de la evaluación se eligió el modelo de generación y la estrategia de visión con el subconjunto de desarrollo, como se previó en la sección~\ref{sec:metodologia}. Cada combinación respondió las consultas de desarrollo una vez, y sus respuestas se calificaron con los mismos criterios de la evaluación (Tabla~\ref{tab:seleccion}).
 """)
-sel = [["Gemini 3.5 Flash-Lite", "Fusión (RRF)", "1.69", "0.0026", p(81.4)],
-       ["Gemini 3.5 Flash-Lite", "Solo visual (CLIP)", "1.31", "0.0021", p(76.3)],
-       ["Gemini 3.5 Flash-Lite", "Solo descripción", "1.74", "0.0026", p(79.4)],
-       ["GPT-6 Luna", "Fusión (RRF)", "2.41", "0.0007", p(78.4)]]
+MODELO = {"gpt-6-luna": "GPT-6 Luna", "gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite"}
+ESTRATEGIA = {"fusion": "Fusión (RRF)", "clip": "Solo visual (CLIP)", "descripcion": "Solo descripción"}
+sel = R["seleccion"]
+filas = []
+for f in sel:
+    est = ESTRATEGIA[f["estrategia"]] + (", resolución baja" if f["resolucion"] == "baja" else "")
+    filas.append([MODELO[f["modelo"]], est, n(f["tiempo"]), n(f["costo"], 5), p(f["d31"]), p(f["d32"])])
 c4.append(tabla("Comparación de modelos y estrategias con el subconjunto de desarrollo", "tab:seleccion",
-                f"{L(3.4)} {L(2.8)} {C(1.7)} {C(1.8)} {C(1.9)}",
-                ["Modelo", "Estrategia de visión", "Tiempo (s)", "Costo (S/)", "Resueltas"], sel,
-                f"{tot_dev} consultas de desarrollo, una ejecución por combinación. Tiempo = tiempo medio de respuesta; Costo = costo medio de modelo por respuesta; Resueltas = consultas resueltas sin intervención humana."))
-c4.append("""Todas las combinaciones respondieron muy por debajo del límite de 10 segundos y con un costo menor a un céntimo de sol por respuesta, por lo que la decisión se tomó por la proporción de consultas resueltas. Se eligió Gemini 3.5 Flash-Lite con la estrategia de fusión, que resolvió más consultas; GPT-6 Luna resultó cuatro veces más barato, pero resolvió tres puntos menos y tardó 0.7 segundos más. Esta configuración, con su huella, se fijó para toda la evaluación.
+                f"{L(3.2)} {L(3.4)} {C(1.4)} {C(1.6)} {C(1.6)} {C(1.6)}",
+                ["Modelo", "Estrategia de visión", "Tiempo (s)", "Costo (S/)", "D3.1", "D3.2"], filas,
+                f"{tot_dev} consultas de desarrollo ({R['corpus']['desarrollo']['imagen']} con imagen), una ejecución por combinación, calificadas por el juez de IA. Tiempo = tiempo medio de respuesta; Costo = costo medio de modelo por respuesta.",
+                fuente=PROPIA))
+g, f2 = sel[0], next(f for f in sel if f["modelo"] != sel[0]["modelo"])
+otras = [f for f in sel if f["modelo"] == f2["modelo"] and f is not f2]
+c4.append(f"""Todas las combinaciones respondieron muy por debajo del límite de 10 segundos y con un costo menor a un céntimo de sol por respuesta, de modo que la decisión se tomó por la proporción de consultas resueltas y, como desempate, por el costo. {MODELO[g['modelo']]} con la estrategia de fusión resolvió el {p(g['d31'])} de las consultas y el {p(g['d32'])} de las consultas con imagen, con el menor costo por respuesta (S/~{n(g['costo'], 5)}). {MODELO[f2['modelo']]} con búsqueda solo visual resolvió una proporción parecida de las consultas ({p(f2['d31'])}) y fue la combinación más rápida ({n(f2['tiempo'])} s), pero resolvió menos consultas con imagen ({p(f2['d32'])}) y costó unas {round(f2['costo'] / g['costo'])} veces más. Con la descripción de la foto, sola o en fusión, ese modelo resolvió solo el {p(max(f['d32'] for f in otras))} de las consultas con imagen, lo que indica que, con él, la descripción textual de la foto aportó menos que la comparación visual directa. Se eligió {MODELO[g['modelo']]} con fusión, y esta configuración, con su huella, se fijó para toda la evaluación final.
 
-\\subsection{Arquitectura y eficiencia (D1)}
+\\subsection{{Arquitectura y eficiencia (D1)}}
 
-Los indicadores de diseño se calcularon sobre la especificación y el PMV en la sección~\\ref{sec:verificacion}: la completitud funcional de la arquitectura (D1.1) fue de 100\\,\\%, porque los diez requisitos funcionales tienen un componente asignado, y el acoplamiento (D1.2) fue de 100\\,\\%, porque los siete componentes especificados como independientes se reemplazan sin modificar los demás.
+Los indicadores de diseño se calcularon sobre la especificación y el PMV en la sección~\\ref{{sec:verificacion}}: la completitud funcional de la arquitectura (D1.1) fue de 100\\,\\%, porque los diez requisitos funcionales tienen un componente asignado, y el acoplamiento (D1.2) fue de 100\\,\\%, porque los siete componentes especificados como independientes se reemplazan sin modificar los demás.
 """)
-c4.append(f"""\\textbf{{Tiempo medio de respuesta (D1.3).}} En la evaluación final, el PMV generó {d13['respuestas']} respuestas: las {tot_ev} consultas del subconjunto de evaluación, cinco veces cada una. El tiempo medio de respuesta fue de {n(d13['media'])} segundos, con una desviación estándar de {n(d13['de'])} segundos entre las cinco ejecuciones (Tabla~\\ref{{tab:d13}}). Las consultas con fotografía tardaron más, {n(d13['imagen'])} segundos en promedio, porque suman el análisis de la imagen; aun así, la respuesta más lenta tardó {n(d13['max'])} segundos, menos de la mitad del límite de 10 segundos.
+c4.append(f"""\\textbf{{Tiempo medio de respuesta (D1.3).}} En la evaluación final, el PMV generó {d13['respuestas']} respuestas, sin errores: las {tot_ev} consultas del subconjunto de evaluación, cinco veces cada una. El tiempo medio de respuesta fue de {n(d13['media'])} segundos, con una desviación estándar de {n(d13['de'])} segundos entre las cinco ejecuciones (Tabla~\\ref{{tab:d13}}). Las consultas con fotografía tardaron más, {n(d13['imagen'])} segundos en promedio, porque suman el análisis de la imagen. El 95\\,\\% de las respuestas llegó en {n(d13['p95'])} segundos o menos, y solo una superó el límite de 10 segundos ({n(d13['max'], 1)} s).
 """)
-filas = [["Todas las consultas", n(d13["media"]), n(d13["de"]), n(d13["p95"]), n(d13["max"])],
+filas = [["Todas las consultas", n(d13["media"]), n(d13["de"]), n(d13["p95"]), n(d13["max"], 1)],
          ["Consultas de texto", n(d13["texto"]), "---", "---", "---"],
          ["Consultas con imagen", n(d13["imagen"]), "---", "---", "---"]]
 c4.append(tabla("Tiempo de respuesta del PMV en la evaluación final (D1.3)", "tab:d13",
                 f"{L(3.8)} {C(1.7)} {C(2.3)} {C(2.0)} {C(1.7)}", ["Consultas", "Media (s)", "DE entre ejec. (s)", "Percentil 95 (s)", "Máximo (s)"],
-                filas, f"DE = desviación estándar de la media de cada una de las cinco ejecuciones. Tiempo medio por etapa: análisis de la imagen {n(d13['etapa_imagen'])} s (solo consultas con foto), recuperación {n(d13['etapa_recuperacion'])} s y generación {n(d13['etapa_generacion'])} s."))
+                filas, f"DE = desviación estándar de la media de cada una de las cinco ejecuciones. Tiempo medio por etapa: análisis de la imagen {n(d13['etapa_imagen'])} s (solo consultas con foto), recuperación {n(d13['etapa_recuperacion'])} s y generación {n(d13['etapa_generacion'])} s.",
+                fuente=PROPIA))
+NIVELES = ["1", "2", "4", "8", "16", "32"]
+ESC = ["solo texto", "con imagen", "mixto"]
 c4.append(f"""La generación concentra la mayor parte del tiempo: {n(d13['etapa_generacion'])} segundos frente a {n(d13['etapa_recuperacion'])} segundos de la recuperación, que se ejecuta en el propio servidor. El tiempo depende, por tanto, sobre todo del proveedor del modelo y no de la búsqueda sobre el catálogo.
 
-\\textbf{{Capacidad de acceso simultáneo (D1.4).}} La prueba de carga lanzó conversaciones simultáneas de tres mensajes en niveles de 1 a 32, en tres escenarios. Un nivel se consideró atendido cuando todas sus conversaciones recibieron todas sus respuestas sin error y cada una en 10 segundos o menos. La Tabla~\\ref{{tab:carga}} muestra el tiempo medio y el máximo de cada nivel.
+\\textbf{{Capacidad de acceso simultáneo (D1.4).}} La prueba de carga se ejecutó en el servidor del PMV con el catálogo y las consultas de {carga['negocio']}, el negocio con más conversaciones en la hora pico. Lanzó conversaciones simultáneas de tres mensajes en niveles de 1 a 32, en tres escenarios, y pasó al nivel siguiente solo si el anterior se atendía. Un nivel se consideró atendido cuando todas sus conversaciones recibieron todas sus respuestas sin error y cada una en 10 segundos o menos. La Tabla~\\ref{{tab:carga}} muestra el tiempo medio y el máximo de cada nivel ejecutado.
 """)
 filas = []
-for niv in ["1", "2", "4", "8", "16", "32"]:
+for niv in NIVELES:
     fila = [niv]
-    for e in ["solo texto", "con imagen", "mixto"]:
+    for e in ESC:
+        if niv not in carga["medias"][e]:
+            fila.append("---")
+            continue
         med, mx = carga["medias"][e][niv], carga["maximos"][e][niv]
-        marca = "" if mx <= 10 else "$^{*}$"
-        fila.append(f"{n(med)} / {n(mx, 1)}{marca}")
+        fila.append(f"{n(med)} / {n(mx, 1)}" + ("" if mx <= 10 else "$^{*}$"))
     filas.append(fila)
-filas.append(["\\textbf{Atendido}"] + [f"\\textbf{{{carga['atendido'][e]}}}" for e in ["solo texto", "con imagen", "mixto"]])
+filas.append(["\\textbf{Atendido}"] + [f"\\textbf{{{carga['atendido'][e]}}}" for e in ESC])
 c4.append(tabla("Prueba de carga: tiempo medio y máximo de respuesta por nivel (D1.4)", "tab:carga",
                 f"{C(2.4)} {C(3.2)} {C(3.2)} {C(3.2)}", ["Nivel", "Solo texto (s)", "Con imagen (s)", "Mixto (s)"],
-                filas, "Nivel = conversaciones simultáneas. Cada celda indica el tiempo medio y el máximo de las respuestas del nivel. $^{*}$ = nivel no atendido, porque al menos una respuesta superó los 10 segundos. Atendido = mayor nivel atendido en el escenario."))
+                filas, "Nivel = conversaciones simultáneas. Cada celda indica el tiempo medio y el máximo de las respuestas del nivel, medidos por el cliente de la prueba. $^{*}$ = nivel no atendido, porque al menos una respuesta superó los 10 segundos; --- = nivel no ejecutado. Atendido = mayor nivel atendido en el escenario.",
+                fuente=PROPIA))
+lentas = carga["lentas"]
+mix = [x for x in lentas if x["escenario"] == "mixto"]
+txt32 = [x for x in lentas if x["escenario"] == "solo texto" and x["nivel"] == 32]
+a = carga["atendido"]
+c4.append(f"""El escenario de solo texto atendió {a['solo texto']} conversaciones simultáneas, y el de consultas con imagen, {a['con imagen']}, porque cada respuesta con foto hace dos llamadas al modelo. El escenario mixto solo atendió {a['mixto']} conversaciones simultáneas: en el nivel siguiente, una sola respuesta con imagen tardó {n(mix[0]['servidor_s'], 2)} segundos en el servidor, aunque el mismo tipo de respuesta, sin mezclarse con otras, se atendió con {a['con imagen']} conversaciones simultáneas. Ese resultado refleja la variabilidad de la latencia del proveedor del modelo más que un límite del PMV, y muestra lo exigente que es el criterio de que ninguna respuesta supere los 10 segundos. En el nivel 32 de solo texto, en cambio, {len(txt32)} respuestas tardaron más de 10 segundos para el cliente, aunque en {sum(x['servidor_s'] < 10 for x in txt32)} de ellas el servidor registró menos de 10 segundos de procesamiento; la diferencia corresponde a la espera en cola antes del procesamiento, que marca el límite del servidor del PMV con esa carga.
+
+Con los niveles atendidos de los tres escenarios, la capacidad fue D1.4 $= ({a['solo texto']} + {a['con imagen']} + {a['mixto']})/3 = {n(carga['d14'])}$ conversaciones simultáneas. La demanda pico de los negocios entrevistados, calculada con la ley de Little como $L = \\lambda W = {R['lambda']} \\times {R['w_min']}/60 = {n(R['demanda_pico'])}$, equivale a {PALABRA[R['demanda_pico_entera']]} conversaciones simultáneas, de modo que el PMV atiende unas {round(carga['d14'] / R['demanda_pico'])} veces la demanda del negocio con más mensajes.
+
+\\textbf{{Costo por conversación (D1.5).}} Durante la prueba de carga, el PMV atendió {d15['conversaciones']} conversaciones de tres mensajes, con un costo de modelos de S/~{n(d15['costo_modelos'], 3)}; la parte del costo mensual del servidor que corresponde a los {round(d15['horas_prueba'] * 60)} minutos de la prueba fue de S/~{n(d15['infra'], 4)}. El costo por conversación resultó D1.5 $= ({n(d15['costo_modelos'], 3)} + {n(d15['infra'], 4)})/{d15['conversaciones']} = $ S/~{n(d15['valor'], 4)}. Atender a mano esa misma conversación cuesta S/~{n(d15['manual'], 3)}, al valorar los {R['t_manual_min']} minutos de atención con la remuneración mínima vital repartida en {n(d15['horas_mes'], 0)} horas al mes. El costo del agente es, así, unas {round(d15['manual'] / d15['valor'])} veces menor que el de la atención manual.
+
+""")
 if R.get("calificacion") == "juez":
     CALIFICACION = (
         f"Las respuestas de la evaluación final, con y sin visión, se calificaron con el juez de IA "
@@ -253,17 +276,21 @@ if R.get("calificacion") == "juez":
         f"y ambos coincidieron en el {p(R['acuerdo'])} de ellas, con un coeficiente kappa de Cohen de "
         f"{n(R['kappa'], 2)}, que corresponde a un acuerdo sustancial (Landis y Koch, 1977) y supera "
         f"el mínimo de 0.61 fijado en el protocolo. La evaluación final usó el mismo juez, con los "
-        f"mismos criterios e instrucciones. "
+        f"mismos criterios e instrucciones, en varias instancias que calificaron en paralelo partes "
+        f"del lote; para comprobar que este procedimiento conserva la validez, una instancia nueva "
+        f"calificó a ciegas la misma muestra humana y coincidió con el evaluador en el "
+        f"{p(100 * R['calibracion']['acuerdo_observado'], 0)} de las respuestas, con un kappa de "
+        f"{n(R['calibracion']['kappa'], 2)}. El investigador revisó además los casos que el juez "
+        f"señaló como dudosos y corrigió {R['correcciones']['total']} calificaciones: "
+        f"{R['correcciones']['fotos']} respuestas a clientes que pedían fotos, que el juez calificó "
+        f"sin ver las fotos que el canal envía junto al texto, y {R['correcciones']['corpus']} de una "
+        f"consulta con imagen cuyo producto esperado estaba mal registrado en el corpus. "
     )
 else:
     CALIFICACION = (
         f"""Dos evaluadores calificaron por separado las {R['ejecuciones_calificadas']} respuestas de la evaluación final, con la ficha y los criterios del Anexo~C. Coincidieron en el {p(R['acuerdo'])} de las respuestas, con un coeficiente kappa de Cohen de {n(R['kappa'], 2)}, que corresponde a un acuerdo casi perfecto (Landis y Koch, 1977) y supera el mínimo de 0.61 fijado en el protocolo. Los {R['desacuerdos']} desacuerdos se resolvieron por consenso, y los indicadores se calcularon con la calificación consolidada. """
     )
-c4.append(f"""El escenario con imágenes fue el más exigente: a partir de 16 conversaciones simultáneas, algunas respuestas superaron los 10 segundos, porque cada una hace dos llamadas al modelo. Con los niveles atendidos de los tres escenarios, la capacidad fue D1.4 $= (16 + 8 + 16)/3 = {n(carga['d14'])}$ conversaciones simultáneas. La demanda pico de los negocios entrevistados, calculada con la ley de Little como $L = \\lambda W = {R['lambda']} \\times {R['w_min']}/60 = {n(R['demanda_pico'])}$, equivale a {PALABRA[R['demanda_pico_entera']]} conversaciones simultáneas, de modo que el PMV atiende varias veces la demanda del negocio con más mensajes.
-
-\\textbf{{Costo por conversación (D1.5).}} Durante la prueba de carga, el PMV atendió {d15['conversaciones']} conversaciones de tres mensajes, con un costo de modelos de S/~{n(d15['costo_modelos'], 3)}; la parte del costo mensual del servidor que corresponde a las {str(d15['horas_prueba']).replace('.', '.')} horas de la prueba fue de S/~{n(d15['infra'], 3)}. El costo por conversación resultó D1.5 $= ({n(d15['costo_modelos'], 3)} + {n(d15['infra'], 3)})/{d15['conversaciones']} = $ S/~{n(d15['valor'], 4)}. Atender a mano esa misma conversación cuesta S/~{n(d15['manual'], 3)}, al valorar los {R['t_manual_min']} minutos de atención con la remuneración mínima vital repartida en {n(d15['horas_mes'], 0)} horas al mes. El costo del agente es, así, unas {round(d15['manual'] / d15['valor'])} veces menor que el de la atención manual.
-
-\\subsection{{Resolución de consultas y ganancia multimodal (D3)}}
+c4.append(f"""\\subsection{{Resolución de consultas y ganancia multimodal (D3)}}
 
 {CALIFICACION}La Tabla~\\ref{{tab:d3}} presenta las consultas resueltas por tipo de consulta.
 """)
@@ -274,11 +301,13 @@ for t in TIPOS:
 filas.append(["\\textbf{Todas (D3.1)}", f"\\textbf{{{tot_ev}}}", f"\\textbf{{{p(R['d31']['media'])}}}", f"\\textbf{{{n(R['d31']['de'], 1)}}}"])
 c4.append(tabla("Consultas resueltas sin intervención humana por tipo de consulta (D3.1 y D3.2)", "tab:d3",
                 f"{L(4.6)} {C(2.2)} {C(2.6)} {C(3.2)}", ["Tipo de consulta", "Consultas", "Resueltas (media)", "DE entre ejec. (pp)"],
-                filas, "Media de las cinco ejecuciones; DE = desviación estándar entre ejecuciones, en puntos porcentuales; pp = puntos porcentuales. La fila de consultas con imagen corresponde a D3.2."))
+                filas, "Media de las cinco ejecuciones; DE = desviación estándar entre ejecuciones, en puntos porcentuales; pp = puntos porcentuales. La fila de consultas con imagen corresponde a D3.2.",
+                fuente=PROPIA))
 d31, d32, d32s, d33 = R["d31"], R["d32"], R["d32_sin"], R["d33"]
-c4.append(f"""El PMV resolvió sin intervención humana el {p(d31['media'])} de las consultas (D3.1), con una variación de {n(d31['de'], 1)} puntos entre ejecuciones. Las consultas de precio fueron las mejor resueltas ({p(R['por_tipo']['precio']['media'])}), porque su respuesta está escrita en la ficha del producto. Las de recomendación son solo {R['corpus']['evaluacion']['recomendacion']} en el subconjunto de evaluación, por lo que su resultado ({p(R['por_tipo']['recomendacion']['media'])}) varía mucho de una ejecución a otra. Las consultas con imagen se resolvieron en el {p(d32['media'])} de los casos (D3.2); con {R['corpus']['evaluacion']['imagen']} consultas, este valor tiene un margen de error amplio, que se reduce al completar el subconjunto de consultas con imagen (sección~\\ref{{subsec:caracterizacion}}).
+pt = {t: R["por_tipo"][t]["media"] for t in TIPOS}
+c4.append(f"""El PMV resolvió sin intervención humana el {p(d31['media'])} de las consultas (D3.1), con una variación de {n(d31['de'], 1)} puntos entre ejecuciones. Las consultas de disponibilidad fueron las mejor resueltas ({p(pt['disponibilidad'])}), seguidas de las de características ({p(pt['caracteristicas'])}) y de precio ({p(pt['precio'])}); en estas últimas, la mayoría de los errores corresponde a preguntas por el precio de productos que el negocio no vende. Las de recomendación son solo {R['corpus']['evaluacion']['recomendacion']} en el subconjunto de evaluación, por lo que su resultado ({p(pt['recomendacion'])}) no permite conclusiones. Las consultas con imagen se resolvieron en el {p(d32['media'])} de los casos (D3.2), con una variación de {n(d32['de'], 1)} puntos entre ejecuciones.
 
-Para medir la ganancia multimodal, las {R['corpus']['evaluacion']['imagen']} consultas con imagen se repitieron cinco veces con el componente de visión desactivado. Sin visión, el agente solo conoce el texto que acompaña la foto, que suele ser una pregunta genérica como «¿tienen algo así?», y resolvió el {p(d32s['media'])} de esas consultas. La ganancia fue D3.3 $= {n(d32['media'], 1)} - {n(d32s['media'], 1)} = {n(d33['media'], 1)}$ puntos porcentuales, con una desviación estándar de {n(d33['de'], 1)} puntos entre ejecuciones (Figura~\\ref{{fig:d3}}). La Tabla~\\ref{{tab:errores}} clasifica las respuestas incorrectas según el criterio que incumplieron.
+Para medir la ganancia multimodal, las {R['corpus']['evaluacion']['imagen']} consultas con imagen se ejecutaron cinco veces más con el componente de visión desactivado. Sin visión, el agente solo conoce el texto que acompaña la foto y resolvió el {p(d32s['media'])} de esas consultas: muchas nombran el producto o el color en el texto, y en ellas la búsqueda sobre el catálogo basta. La ganancia fue D3.3 $= {n(d32['media'], 1)} - {n(d32s['media'], 1)} = {n(d33['media'], 1)}$ puntos porcentuales, con una desviación estándar de {n(d33['de'], 1)} puntos entre ejecuciones (Figura~\\ref{{fig:d3}}). La diferencia es mayor en las {R['solo_foto']['consultas']} consultas en las que el cliente solo envió la foto: sin visión no se resolvió ninguna, y con visión se resolvió el {p(R['solo_foto']['con_vision'])}. La Tabla~\\ref{{tab:errores}} clasifica las respuestas incorrectas según el criterio que incumplieron.
 """)
 # Figura de barras
 barras = []
@@ -303,7 +332,7 @@ fig = f"""\\begin{{figure}}[!htbp]
 \\draw[guinda, dashed, line width=0.8pt] ({umbral:.2f},{fondo - 0.25}) -- ({umbral:.2f},0.75) node[above, font=\\sffamily\\scriptsize, text=guinda] {{Criterio: 65\\,\\%}};
 \\foreach \\x/\\t in {{0/0, 2.25/25, 4.5/50, 6.75/75, 9/100}} \\node[font=\\sffamily\\tiny, text=black!60] at (\\x,{fondo - 0.45}) {{\\t}};
 \\end{{tikzpicture}}
-\\notafig{{Media de las cinco ejecuciones del subconjunto de evaluación. La distancia entre las dos últimas barras es la ganancia multimodal (D3.3).}}{{{FUENTE}}}
+\\notafig{{Media de las cinco ejecuciones del subconjunto de evaluación. La distancia entre las dos últimas barras es la ganancia multimodal (D3.3).}}{{{PROPIA}}}
 \\end{{figure}}
 """
 c4.append(fig)
@@ -318,8 +347,10 @@ filas = [[k, desc[k], str(tip[k]), n(100 * tip[k] / total_inc, 1)] for k in ["E1
 filas.append(["", "\\textbf{Total de respuestas incorrectas}", f"\\textbf{{{total_inc}}}", "\\textbf{100.0}"])
 c4.append(tabla("Tipología de las respuestas incorrectas", "tab:errores",
                 f"{C(1.4)} {L(7.5)} {C(2.2)} {C(1.4)}", ["Código", "Criterio incumplido", "Respuestas", "\\%"],
-                filas, "Criterios de la Tabla~\\ref{tab:criterios_respuesta}. Cada respuesta incorrecta se asignó al primer criterio que incumplía."))
-c4.append(f"""El error más frecuente fue no responder lo que el cliente preguntó (E2), sobre todo en consultas de disponibilidad que preguntaban por varias tallas o colores a la vez. Los errores de dato (E1) se concentraron en variantes con precio propio. Las respuestas con productos inexistentes (E3) fueron las menos frecuentes ({n(100 * tip['E3'] / total_inc, 1)}\\,\\% de los errores), lo que indica que la restricción de responder solo con las fichas recuperadas limita las alucinaciones.
+                filas, "Criterios de la Tabla~\\ref{tab:criterios_respuesta}. Cada respuesta incorrecta se asignó al primer criterio que incumplía.",
+                fuente=PROPIA))
+fc = R["fuera_catalogo"]
+c4.append(f"""El error más frecuente fue derivar al dueño una consulta que el catálogo permitía responder (E4, {n(100 * tip['E4'] / total_inc, 1)}\\,\\% de los errores). Se concentró en las consultas por productos que el negocio no vende: en ellas, el agente prefirió avisar al dueño antes que decir que el producto no está en el catálogo, y solo resolvió el {p(fc['resueltas'])} de esas {fc['ejecuciones']} respuestas. Por ese motivo, {R['peor_negocio']['codigo']}, cuyo corpus reúne la mayoría de esas consultas, resolvió el {p(R['peor_negocio']['resueltas'])} de sus consultas, frente al {p(R['otros_negocios']['min'])} a {p(R['otros_negocios']['max'])} de los demás negocios; sin las consultas de productos fuera del catálogo, D3.1 sería de {p(fc['d31_sin'])}. Le siguen las respuestas que no contestaron todo lo que se preguntó (E2) y los datos que no coinciden con el catálogo (E1), en buena parte precios por mayor aplicados a productos que no los tienen. En las consultas con imagen, la mayoría de los errores E5 correspondió a dos fotos de un mismo negocio que el agente no relacionó con el producto esperado. Las respuestas con productos o variantes inexistentes (E3) fueron las menos frecuentes ({tip['E3']} de {d13['respuestas']} respuestas), lo que indica que la restricción de responder solo con las fichas recuperadas limita las alucinaciones.
 
 %------------------------------------------------------------------------------
 \\section{{Resultados de la prueba de usabilidad (D2)}}
@@ -427,11 +458,11 @@ c4.append(f"""Con estos resultados se responden los problemas específicos de la
 
 \\subsection{{Contraste con los antecedentes revisados}}
 
-El tiempo medio de {n(d13['media'])} segundos es comparable a la latencia de 1.9 segundos del sistema de búsqueda multimodal con RAG de Jadav (2025), aunque aquí incluye el análisis de la foto del cliente. La proporción de consultas con imagen resueltas, {p(d32['media'])}, supera la tasa de éxito de 65\\,\\% que alcanzó el sistema de búsqueda conversacional de moda de Vy et al. (2025), si bien ese estudio medía el éxito en conversaciones de varios turnos y este, en una sola respuesta. La ganancia de la fusión frente a la sola modalidad textual coincide con lo reportado por Balachandran y Masum (2025a), y en este caso es mayor porque las consultas reales con foto suelen acompañarse de un texto que no describe el producto. Por último, el puntaje SUS de {n(R['d25'], 1)} se ubica en el mismo rango que el de las plataformas de creación de chatbots revisadas, que superaron los 68 puntos, aunque con muestras igualmente pequeñas.
+El tiempo medio de {n(d13['media'])} segundos es comparable a la latencia de 1.9 segundos del sistema de búsqueda multimodal con RAG de Jadav (2025), aunque aquí incluye el análisis de la foto del cliente. La proporción de consultas con imagen resueltas, {p(d32['media'])}, supera la tasa de éxito de 65\\,\\% que alcanzó el sistema de búsqueda conversacional de moda de Vy et al. (2025), si bien ese estudio medía el éxito en conversaciones de varios turnos y este, en una sola respuesta. La ganancia de la fusión frente a la sola modalidad textual coincide con lo reportado por Balachandran y Masum (2025a); en este corpus es moderada porque muchas consultas reales con foto nombran el producto o el color en el texto, y es máxima en las que solo traen la foto. Por último, el puntaje SUS de {n(R['d25'], 1)} se ubica en el mismo rango que el de las plataformas de creación de chatbots revisadas, que superaron los 68 puntos, aunque con muestras igualmente pequeñas.
 
 \\subsection{{Limitaciones del estudio}}
 
-Los resultados provienen de cinco microemprendimientos de Lima que venden prendas y peluches por Facebook Marketplace y WhatsApp, con un catálogo de seis productos principales por negocio; otros rubros, canales o catálogos más grandes podrían obtener resultados distintos. Las consultas con fotografía fueron escasas en los historiales de Marketplace, por lo que el subconjunto de consultas con imagen depende de los historiales de WhatsApp de los mismos negocios. La evaluación se realizó en un entorno controlado, con consultas reales pero respondidas por el PMV fuera de la conversación original, de modo que no mide el efecto sobre las ventas. El tiempo y el costo dependen de la API del proveedor del modelo, cuya latencia y cuyos precios pueden cambiar. La prueba de usabilidad, con cinco participantes, describe a los dueños de M1 y no permite generalizar a la población. Las respuestas del PMV las calificó un juez de IA validado contra un solo evaluador humano, que fue el propio investigador, en una muestra aleatoria de 100 respuestas; al no contar con un segundo evaluador humano independiente, no se midió el acuerdo entre personas y la calificación de referencia puede reflejar el criterio del autor. En el corpus, 20 consultas de N2 preguntan por productos que no están en su catálogo y solo 4 consultas son de recomendación, por lo que ese tipo de consulta no tiene un resultado propio confiable. Con seis productos por negocio, la recuperación encontró siempre el producto esperado, de modo que la prueba no exige al componente de recuperación tanto como un catálogo más grande.
+Los resultados provienen de cinco microemprendimientos de Lima que venden prendas y peluches por Facebook Marketplace y WhatsApp, con un catálogo de seis productos principales por negocio; otros rubros, canales o catálogos más grandes podrían obtener resultados distintos. Las consultas con fotografía fueron escasas en los historiales de Marketplace, por lo que el subconjunto de consultas con imagen depende de los historiales de WhatsApp de los mismos negocios. La evaluación se realizó en un entorno controlado, con consultas reales pero respondidas por el PMV fuera de la conversación original, de modo que no mide el efecto sobre las ventas. El tiempo y el costo dependen de la API del proveedor del modelo, cuya latencia y cuyos precios pueden cambiar. La prueba de usabilidad, con cinco participantes, describe a los dueños de M1 y no permite generalizar a la población. Las respuestas del PMV las calificó un juez de IA validado contra un solo evaluador humano, que fue el propio investigador, en una muestra aleatoria de 100 respuestas; al no contar con un segundo evaluador humano independiente, no se midió el acuerdo entre personas y la calificación de referencia puede reflejar el criterio del autor. En el corpus, {R['corpus_detalle']['fuera_catalogo']} consultas, {R['corpus_detalle']['fuera_catalogo_n2']} de ellas de N2, preguntan por productos que no están en el catálogo del negocio, y su peso explica buena parte de las respuestas no resueltas; solo {R['corpus_detalle'].get('recomendacion', R['corpus']['conteo']['recomendacion'])} consultas son de recomendación, por lo que ese tipo de consulta no tiene un resultado propio confiable. Con seis productos por negocio, la recuperación encontró el producto esperado en todas las consultas con visión, de modo que la prueba no exige al componente de recuperación tanto como un catálogo más grande. La evaluación final se calificó con varias instancias del juez en paralelo; su validez se comprobó con la misma muestra humana, pero no con una muestra propia de la evaluación final. Por último, la prueba de carga se ejecutó una sola vez, y su resultado en el escenario mixto dependió de una sola respuesta lenta del proveedor del modelo.
 
 """)
 C4 = "\n".join(c4)
