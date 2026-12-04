@@ -11,8 +11,10 @@ D2.2 = 92 %, D2.5 = 77.0, D3.1 = D3.2 = 91.6 %, D3.3 = 13.1 pp, V de Aiken míni
 100 %, D4.3 = 5 riesgos. Capítulo IV sin valores ilustrativos; Anexo F agregado. Después, ese mismo
 día: el asesor aprobó el juez de IA y el Abstract; se redactaron resumen, Abstract, el párrafo de
 resultados de la introducción, conclusiones y recomendaciones, y `ep4` se integró en `main`
-(PR #20). Falta: dedicatoria y agradecimiento (los escribe Miller), figura del panel con Avisos y
-revisión en lote, revisión de forma y la etiqueta `v1.0`. Ver `06_pendientes_cierre.md`.
+(PR #20). Luego se cerró la tesis: dedicatoria y agradecimiento, figura del panel con Avisos,
+revisión en lote y catálogo web, revisión de forma y de tiempos verbales, y etiqueta `v1.0` en
+`main`. Queda la sustentación (diapositivas y video de respaldo) y mantener el servidor encendido
+mientras evalúe el jurado. Ver `06_pendientes_cierre.md`.
 
 Antes, el mismo 4 de diciembre, **evaluación final en curso**. Corpus
 M2 final: 500 consultas (122 con imagen), partición 99/401, respuestas de referencia confirmadas
