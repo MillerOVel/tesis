@@ -72,3 +72,11 @@ def test_huella_incluye_los_prompts_de_vision(copia_config):
     prompt = copia_config / cargar_configuracion(copia_config).vision.prompt_descripcion
     prompt.write_text(prompt.read_text(encoding="utf-8") + "\nSé breve.", encoding="utf-8")
     assert cargar_configuracion(copia_config).huella != antes
+
+
+def test_huella_no_depende_del_fin_de_linea(copia_config):
+    antes = cargar_configuracion(copia_config).huella
+    for ruta in copia_config.rglob("*"):
+        if ruta.is_file() and ruta.suffix in {".yaml", ".md"}:
+            ruta.write_bytes(ruta.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    assert cargar_configuracion(copia_config).huella == antes

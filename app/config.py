@@ -123,12 +123,13 @@ def _leer_yaml(ruta: Path) -> dict:
 
 
 def calcular_huella(directorio: Path, rutas_extra: list[Path]) -> str:
-    """SHA-256 del contenido de los archivos de configuración y de los prompts."""
+    """SHA-256 del contenido de los archivos de configuración y de los prompts. Los fines de
+    línea se normalizan a LF para que la huella coincida en Windows (CRLF) y en Linux."""
     h = hashlib.sha256()
     for ruta in [directorio / nombre for nombre in ARCHIVOS] + rutas_extra:
         h.update(ruta.relative_to(directorio).as_posix().encode())
         h.update(b"\0")
-        h.update(ruta.read_bytes())
+        h.update(ruta.read_bytes().replace(b"\r\n", b"\n"))
         h.update(b"\0")
     return h.hexdigest()
 

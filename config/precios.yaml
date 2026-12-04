@@ -3,9 +3,9 @@
 moneda:
   # Soles por dólar. Actualizar antes de cada corrida de evaluación con el tipo de cambio
   # oficial (SBS/BCRP) y registrar la fecha.
-  pen_por_usd: 3.442
-  fecha: 2026-10-03
-  fuente: "SBS, tipo de cambio venta del dólar (compra 3.437, venta 3.442); https://www.sbs.gob.pe"
+  pen_por_usd: 3.477
+  fecha: 2026-12-04
+  fuente: "SBS, tipo de cambio venta del dólar publicado por SUNAT (compra 3.473, venta 3.477); https://www.sunat.gob.pe/a/txt/tipoCambio.txt"
 
 modelos:
   gemini-3.5-flash-lite:

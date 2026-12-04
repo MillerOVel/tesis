@@ -19,9 +19,9 @@ costos:
   horas_semanales: 48
   # Costo mensual del servidor donde corre el PMV (VPS); se prorratea por la duración de la
   # prueba. Contabo Cloud VPS 6 (6 vCPU, 12 GB, región UE): US$ 9.00/mes sin impuestos,
-  # pedido del 2026-10-25 (resumen de compra de Contabo), × 3.442 S/ por US$ (SBS, 2026-10-03;
+  # pedido del 2026-10-25 (resumen de compra de Contabo), × 3.477 S/ por US$ (SBS, 2026-12-04;
   # mismo tipo de cambio de config/precios.yaml).
-  infraestructura_pen_mes: 30.98
+  infraestructura_pen_mes: 31.29
 
 # Prueba de carga (D1.4). Un nivel se atiende si todas sus conversaciones reciben todas sus
 # respuestas sin error y cada una en ≤ umbral_respuesta_s (criterio de D1.3; Nielsen, 1993).
