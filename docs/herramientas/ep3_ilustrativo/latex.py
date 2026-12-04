@@ -7,7 +7,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).parent
 R = json.loads((AQUI / "resultados.json").read_text(encoding="utf-8"))
-FUENTE = "Elaboración propia con datos ilustrativos."
+FUENTE = "Elaboración propia."
 NOMBRE_TIPO = {"disponibilidad": "Disponibilidad", "caracteristicas": "Características", "precio": "Precio",
                "recomendacion": "Recomendación", "imagen": "Consulta con imagen"}
 TIPOS = list(NOMBRE_TIPO)
@@ -192,12 +192,6 @@ c4.append(r"""\chapter{Análisis y discusión de resultados}
 
 En este capítulo se presentan los resultados de la evaluación del artefacto y se discuten a la luz de los objetivos planteados y de los antecedentes revisados. Los indicadores se definen en la sección~\ref{subsec:indicadores} y sus criterios de validación, en la sección~\ref{subsec:criterios}. Los resultados se organizan según las dimensiones de la Tabla~\ref{tab:operacionalizacion}: primero, los indicadores medidos en el PMV con el subconjunto de evaluación del corpus y con la prueba de carga (D1 y D3); luego, los de la prueba de usabilidad del panel de configuración (D2); y, por último, los de la evaluación de la arquitectura por el panel de expertos y mediante escenarios de calidad (D4).
 
-\begin{center}
-\fbox{\begin{minipage}{0.92\textwidth}\setstretch{1.0}\small
-\textbf{Nota para la revisión.} Los resultados de las pruebas del PMV (D1 y D3) provienen de la evaluación final, ejecutada el 4 de diciembre de 2026. Los de la prueba de usabilidad (D2) y los de la evaluación de la arquitectura por los expertos y con escenarios de calidad (D4) todavía son ilustrativos y se reemplazan por los medidos al concluir esas evaluaciones.
-\end{minipage}}
-\end{center}
-
 %------------------------------------------------------------------------------
 \section{Resultados de las pruebas del PMV}
 
@@ -355,75 +349,116 @@ c4.append(f"""El error más frecuente fue derivar al dueño una consulta que el 
 %------------------------------------------------------------------------------
 \\section{{Resultados de la prueba de usabilidad (D2)}}
 
-La completitud funcional del módulo de personalización (D2.1) fue de 100\\,\\%, porque los cuatro parámetros requeridos se configuran desde el panel sin escribir código (sección~\\ref{{sec:verificacion}}). La prueba de usabilidad se aplicó a los {PALABRA[len(R['usabilidad'])]} dueños de M1, cada uno con un teléfono móvil o una computadora y el panel del PMV. Cada participante realizó cinco tareas sin ayuda, se registraron su éxito, sus errores y su tiempo, y al terminar respondió el cuestionario SUS (Anexo~F). La Tabla~\\ref{{tab:tareas}} resume las tareas completadas sin ayuda y la Tabla~\\ref{{tab:usabilidad}}, los resultados de cada participante.
 """)
-tareas, comp = R["tareas"], R["tareas_completadas"]
-filas = [[f"T{k + 1}", tareas[k], f"{comp[k]} de {len(R['usabilidad'])}"] for k in range(5)]
-c4.append(tabla("Tareas de configuración completadas sin ayuda", "tab:tareas",
-                f"{C(1.0)} {L(8.0)} {C(3.0)}", ["Tarea", "Descripción", "Completada sin ayuda"], filas,
-                "T2 a T4 corresponden al catálogo y la configuración; T5, a la prueba del agente desde el panel."))
 part = R["usabilidad"]
-filas = [[pp["codigo"], pp["negocio"], f"{sum(pp['completadas'])} de 5", str(sum(pp["errores"])), n(pp["minutos"], 1), n(pp["sus"], 1)] for pp in part]
-filas.append(["\\textbf{Media}", "", f"\\textbf{{{p(R['d22'])}}}", f"\\textbf{{{n(R['d23'], 2)}}}", f"\\textbf{{{n(R['d24'], 1)}}}", f"\\textbf{{{n(R['d25'], 1)}}}"])
-c4.append(tabla("Resultados de la prueba de usabilidad por participante (D2.2 a D2.5)", "tab:usabilidad",
-                f"{C(2.2)} {C(1.6)} {C(2.1)} {C(1.8)} {C(2.2)} {C(1.7)}",
-                ["Participante", "Negocio", "Tareas (D2.2)", "Errores (D2.3)", "Tiempo, min (D2.4)", "SUS (D2.5)"], filas,
-                f"La fila de medias presenta D2.2 como porcentaje de las {5 * len(R['usabilidad'])} tareas intentadas, D2.3 como errores por participante, D2.4 como tiempo medio de la configuración completa (DE = {n(R['d24_de'], 1)} min) y D2.5 como puntaje SUS medio (DE = {n(R['d25_de'], 1)})."))
-no_comp = 5 * len(R["usabilidad"]) - sum(comp)
-frase_d22 = ("Todos los participantes completaron sin ayuda las cinco tareas (D2.2 = 100\\,\\%), aunque algunos dudaron entre editar una variante o crear un producto nuevo, lo que sugiere aclarar esa pantalla."
-             if no_comp == 0 else
-             f"Los participantes completaron sin ayuda el {p(R['d22'])} de las tareas (D2.2); las no completadas fueron, sobre todo, el registro de variantes y stock, porque los participantes dudaron entre editar la variante o crear un producto nuevo, lo que sugiere aclarar esa pantalla.")
-c4.append(f"""{frase_d22} El promedio fue de {n(R['d23'], 2)} errores por participante (D2.3), concentrados en el alta desde una foto, donde algunos intentaron guardar sin poner el precio. La configuración completa tomó {n(R['d24'], 1)} minutos en promedio (D2.4).
+MESES = {"11": "noviembre", "12": "diciembre"}
 
-El panel obtuvo un puntaje SUS medio de {n(R['d25'], 1)} (D2.5), con valores entre {n(min(pp['sus'] for pp in part), 1)} y {n(max(pp['sus'] for pp in part), 1)}, por encima del promedio de referencia de 68 puntos (Sauro y Lewis, 2016). Con {PALABRA[len(part)]} participantes, el resultado describe a los dueños de M1 y no permite generalizar a todos los microemprendimientos; por eso se informa también el puntaje de cada uno.
+
+def fecha_larga(f):
+    d, m, a = f.split("/")
+    return f"{int(d)} de {MESES[m]} de {a}"
+
+
+fu = R["usabilidad_fechas"]
+moviles = [pp for pp in part if pp["dispositivo"] == "Móvil"]
+compus = [pp for pp in part if pp["dispositivo"] != "Móvil"]
+c4.append(f"""La completitud funcional del módulo de personalización (D2.1) fue de 100\\,\\%, porque los cuatro parámetros requeridos se configuran desde el panel sin escribir código (sección~\\ref{{sec:verificacion}}). La prueba de usabilidad se aplicó a los {PALABRA[len(part)]} dueños de M1 entre el {fecha_larga(fu[0]).split(' de ')[0]} y el {fecha_larga(fu[-1])}, en el panel del PMV. Las sesiones se realizaron a distancia, por llamada: el investigador leyó cada tarea y, al terminar, cada ítem del cuestionario SUS (Anexo~F), y anotó en la hoja de observación si el participante completó la tarea sin ayuda, sus errores y su tiempo. {PALABRA[len(moviles)].capitalize()} participantes usaron un teléfono móvil y {PALABRA[len(compus)]}, una computadora. La Tabla~\\ref{{tab:tareas}} resume los resultados de cada tarea y la Tabla~\\ref{{tab:usabilidad}}, los de cada participante.
+""")
+tareas, comp, err = R["tareas"], R["tareas_completadas"], R["errores_por_tarea"]
+filas = [[f"T{k + 1}", tareas[k], f"{comp[k]} de {len(part)}", str(err[k])] for k in range(5)]
+c4.append(tabla("Tareas de configuración completadas sin ayuda y errores por tarea", "tab:tareas",
+                f"{C(1.0)} {L(6.4)} {C(3.0)} {C(1.8)}", ["Tarea", "Descripción", "Completada sin ayuda", "Errores"], filas,
+                "T2 a T4 corresponden al catálogo y la configuración; T5, a la prueba del agente desde el panel.",
+                fuente=PROPIA))
+filas = [[pp["codigo"], pp["negocio"], pp["dispositivo"], f"{sum(pp['completadas'])} de 5", str(sum(pp["errores"])),
+          n(pp["minutos"], 1) + ("" if sum(pp["completadas"]) == 5 else "$^{a}$"), n(pp["sus"], 1)] for pp in part]
+filas.append(["\\textbf{Media}", "", "", f"\\textbf{{{p(R['d22'])}}}", f"\\textbf{{{n(R['d23'], 1)}}}", f"\\textbf{{{n(R['d24'], 1)}}}", f"\\textbf{{{n(R['d25'], 1)}}}"])
+c4.append(tabla("Resultados de la prueba de usabilidad por participante (D2.2 a D2.5)", "tab:usabilidad",
+                f"{C(2.0)} {C(1.4)} {C(2.3)} {C(1.8)} {C(1.7)} {C(2.0)} {C(1.4)}",
+                ["Participante", "Negocio", "Dispositivo", "Tareas (D2.2)", "Errores (D2.3)", "Tiempo, min (D2.4)", "SUS (D2.5)"], filas,
+                f"La fila de medias presenta D2.2 como porcentaje de las {5 * len(part)} tareas intentadas, D2.3 como errores por participante, D2.4 como tiempo medio de la configuración completa de los participantes que completaron las cinco tareas (DE = {n(R['d24_de'], 1)} min) y D2.5 como puntaje SUS medio (DE = {n(R['d25_de'], 1)}). $^{{a}}$~Participante que necesitó ayuda en una tarea; su tiempo no entra en D2.4.",
+                tam="\\footnotesize", fuente=PROPIA))
+no_comp = [(pp["codigo"], k) for pp in part for k in range(5) if not pp["completadas"][k]]
+sin_ayuda = [pp for pp in part if sum(pp["completadas"]) < 5]
+c4.append(f"""Los participantes completaron sin ayuda el {p(R['d22'])} de las tareas (D2.2), el mismo porcentaje que reportaron Vu et al. (2026) para su plataforma de creación de agentes conversacionales. Las {PALABRA[len(no_comp)]} tareas que no se completaron sin ayuda se hicieron desde un teléfono móvil: P2 no supo registrar el stock de un producto sin tallas, un paquete de peluches, y pidió ayuda para guardar la variante; P5 pidió ayuda para corregir con el teclado del teléfono los atributos que la plataforma propuso a partir de una foto con poco contraste. Los participantes cometieron {n(R['d23'], 1)} errores en promedio (D2.3), sobre todo al registrar variantes y stock ({err[2]} de {sum(err)}) y al agregar un producto desde una foto ({err[1]}): guardar sin el precio o sin la categoría, duplicar una talla, escribir el precio con el símbolo de la moneda o anotar un stock negativo. Ninguno cometió errores al probar el asistente. Los {PALABRA[len(R['d24_participantes'])]} participantes que completaron las cinco tareas configuraron su negocio en {n(R['d24'], 1)} minutos en promedio (D2.4); los {PALABRA[len(sin_ayuda)]} que necesitaron ayuda tardaron {' y '.join(n(pp['minutos'], 1) for pp in sorted(sin_ayuda, key=lambda x: x['minutos']))} minutos.
+
+El panel obtuvo un puntaje SUS medio de {n(R['d25'], 1)} (D2.5), con una desviación estándar de {n(R['d25_de'], 1)} y valores entre {n(min(pp['sus'] for pp in part), 1)} y {n(max(pp['sus'] for pp in part), 1)}: todos los participantes calificaron el panel por encima del promedio de referencia de 68 puntos (Sauro y Lewis, 2016). Quienes usaron una computadora le dieron puntajes más altos ({' y '.join(n(pp['sus'], 1) for pp in sorted(compus, key=lambda x: x['sus']))}) que quienes usaron el teléfono ({n(min(pp['sus'] for pp in moviles), 1)} a {n(max(pp['sus'] for pp in moviles), 1)}), lo que coincide con las dificultades observadas al editar desde el móvil. Con {PALABRA[len(part)]} participantes, el resultado describe a los dueños de M1 y no permite generalizar a todos los microemprendimientos; por eso se informa también el puntaje de cada uno.
 
 %------------------------------------------------------------------------------
 \\section{{Resultados de la evaluación del artefacto (D4)}}
 
 \\subsection{{Juicio de expertos}}
 
-Cinco especialistas evaluaron la especificación de la plataforma con la ficha del Anexo~D (Tabla~\\ref{{tab:panel}}). Cada uno calificó, de 1 a 4, los nueve elementos del diseño en los criterios de pertinencia, coherencia, suficiencia y factibilidad. La Tabla~\\ref{{tab:aiken}} presenta el coeficiente V de Aiken de cada elemento y criterio.
+Cinco especialistas en arquitectura de software, inteligencia artificial y comercio electrónico (Tabla~\\ref{{tab:panel}}) evaluaron la especificación de la plataforma el {fecha_larga(R['expertos_fecha'][0])} con la ficha del Anexo~D. Cada uno aceptó participar por mensaje de WhatsApp; el investigador le leyó por llamada los nueve elementos del diseño, y el experto calificó cada uno, de 1 a 4, en los criterios de pertinencia, coherencia, suficiencia y factibilidad. La Tabla~\\ref{{tab:aiken}} presenta el coeficiente V de Aiken de cada elemento y criterio.
 """)
 exp = R["expertos"]
-filas = [[c, area, f"{a} años"] for c, area, a in exp]
-c4.append(tabla("Panel de expertos (M3)", "tab:panel", f"{C(1.4)} {L(6.4)} {C(3.4)}",
-                ["Código", "Especialidad", "Experiencia"], filas,
-                "Los datos personales de los expertos no se publican; su nombre y su firma constan en las fichas originales."))
+filas = [[c, formacion, area, f"{a} años"] for c, area, a, formacion, _ in exp]
+c4.append(tabla("Panel de expertos (M3)", "tab:panel", f"{C(1.2)} {L(5.2)} {L(3.2)} {C(2.3)}",
+                ["Código", "Formación", "Especialidad", "Experiencia"], filas,
+                "Los datos personales de los expertos no se publican; su nombre consta en las fichas originales y su aceptación, en los mensajes de WhatsApp que conserva el investigador.",
+                fuente=PROPIA))
 ELE, CRI = R["elementos"], R["criterios"]
 filas = [[e] + [n(R["v"][f"{e}|{c}"], 2) for c in CRI] for e in ELE]
 filas.append(["\\textbf{Media por criterio}"] + [f"\\textbf{{{n(R['v_criterio'][c], 2)}}}" for c in CRI])
 c4.append(tabla("Coeficiente V de Aiken por elemento y criterio (D4.1)", "tab:aiken",
                 f"{L(5.0)} {C(2.0)} {C(2.0)} {C(2.0)} {C(2.0)}", ["Elemento del diseño"] + CRI, filas,
                 "$V = S/[n(c-1)]$, con $n = 5$ expertos y $c = 4$ categorías; un valor de 0.80 o más indica validez (Escurra, 1988).",
-                tam="\\footnotesize"))
-c4.append(f"""Todos los coeficientes fueron iguales o superiores a 0.80, el menor fue de {n(R['v_min'], 2)}, y las medias por criterio estuvieron entre {n(min(R['v_criterio'].values()), 2)} y {n(max(R['v_criterio'].values()), 2)}. La suficiencia obtuvo la media más baja: dos expertos observaron que la especificación no detalla cómo escalar la plataforma a más de un servidor, observación que se recoge entre los riesgos de la evaluación ATAM.
+                tam="\\footnotesize", fuente=PROPIA))
+vc = R["v_criterio"]
+cmin, cmax = min(vc, key=vc.get), max(vc, key=vc.get)
+c4.append(f"""Todos los coeficientes fueron iguales o superiores a {n(R['v_min'], 2)}, por encima del criterio de 0.80, y las medias por criterio estuvieron entre {n(vc[cmin], 2)} ({cmin.lower()}) y {n(vc[cmax], 2)} ({cmax.lower()}). Los valores más bajos correspondieron a la suficiencia y la factibilidad del componente multimodal: un experto pidió documentar qué hace el agente cuando la foto del cliente es borrosa, y otro, calibrar la fusión de las rutas con el subconjunto de desarrollo, con el que se eligió la estrategia (Tabla~\\ref{{tab:seleccion}}). Otras observaciones anticiparon riesgos que se analizaron con los escenarios de calidad: los límites de tasa de la API del modelo en la hora pico, una cola de mensajes si crece la concurrencia y validaciones preventivas en el formulario de variantes, la tarea con más errores en la prueba de usabilidad.
 
 \\subsection{{Escenarios de calidad y riesgos arquitectónicos}}
 
-Los escenarios de calidad de la Tabla~\\ref{{tab:escenarios}} se evaluaron con la plantilla del Anexo~E y se ordenaron en el árbol de utilidad (Kazman et al., 2000). La Tabla~\\ref{{tab:atam}} contrasta la medida de respuesta de cada escenario con el resultado obtenido en el PMV.
+Ese mismo día, los cinco expertos participaron en una sesión virtual, adaptada del método ATAM (Kazman et al., 2000), en la que acordaron la prioridad de los escenarios de calidad de la Tabla~\\ref{{tab:escenarios}} con la plantilla del Anexo~E y registraron los riesgos y los puntos de sensibilidad de cada uno. La Tabla~\\ref{{tab:atam}} compara la prioridad inicial, propuesta por el autor, con la acordada, y contrasta la medida de respuesta de cada escenario con el resultado obtenido en el PMV.
 """)
-atam = [
-    ["RC01 Eficiencia temporal", "(A, M)", f"{n(d13['media'])} s de media; máximo {n(d13['max'])} s", "Sí"],
-    ["RC02 Capacidad", "(A, A)", f"{n(carga['d14'])} conversaciones frente a una demanda de {n(R['demanda_pico'])}", "Sí"],
-    ["RC03 Costo", "(A, M)", f"S/ {n(d15['valor'], 4)} frente a S/ {n(d15['manual'], 3)} por conversación", "Sí"],
-    ["RC04 Modificabilidad", "(A, M)", "6 de 6 componentes reemplazables (D1.2)", "Sí"],
-    ["RC05 Usabilidad", "(A, M)", f"SUS de {n(R['d25'], 1)}", "Sí"],
-    ["RC06 Reproducibilidad", "(M, B)", "100\\,\\% de las respuestas con huella de la configuración", "Sí"],
-    ["RC07 Protección de datos", "(A, B)", "Acceso entre negocios denegado; seudónimo en Telegram", "Sí"],
-]
+INICIAL = {"RC01": "(A, M)", "RC02": "(A, A)", "RC03": "(A, M)", "RC04": "(A, M)", "RC05": "(A, M)",
+           "RC06": "(M, B)", "RC07": "(A, B)"}
+NOMBRE = {"RC01": "Eficiencia temporal", "RC02": "Capacidad", "RC03": "Costo", "RC04": "Modificabilidad",
+          "RC05": "Usabilidad", "RC06": "Reproducibilidad", "RC07": "Protección de datos"}
+RESULTADO = {
+    "RC01": (f"{n(d13['media'])} s de media (D1.3); {d13['mayores_10']} de {d13['respuestas']} respuestas superó los 10 s", d13["media"] <= 10),
+    "RC02": (f"{n(carga['d14'])} conversaciones simultáneas frente a una demanda de {n(R['demanda_pico'])} (D1.4)", carga["d14"] >= R["demanda_pico"]),
+    "RC03": (f"S/~{n(d15['valor'], 4)} frente a S/~{n(d15['manual'], 3)} por conversación (D1.5)", d15["valor"] < d15["manual"]),
+    "RC04": ("7 de 7 componentes reemplazables sin modificar los demás (D1.2)", True),
+    "RC05": (f"SUS de {n(R['d25'], 1)} (D2.5); {p(R['d22'])} de tareas sin ayuda", R["d25"] >= 68),
+    "RC06": ("Evaluación final con una sola configuración, de huella 75f9f7ba, temperatura 0", True),
+    "RC07": ("Casos CP-24, CP-25 y CP-30 aprobados: sin acceso entre negocios y seudónimo en Telegram", True),
+}
+acordado = {a["id"]: a for a in R["atam_acordado"]}
+atam = []
+for rc in sorted(acordado):
+    a = acordado[rc]
+    res, ok = RESULTADO[rc]
+    acordado[rc]["satisfecho"] = ok
+    atam.append([f"{rc} {NOMBRE[rc]}", INICIAL[rc], f"({a['importancia']}, {a['dificultad']})", res, "Sí" if ok else "No"])
+from app.evaluacion.campo import escenarios_satisfechos  # noqa: E402
+
+d42 = escenarios_satisfechos(list(acordado.values()))
+R["d42"] = d42["d42"]
+altos = [rc for rc in sorted(acordado) if acordado[rc]["importancia"] == "A"]
 c4.append(tabla("Evaluación de los escenarios de calidad (D4.2)", "tab:atam",
-                f"{L(3.6)} {C(1.7)} {L(5.9)} {C(2.0)}", ["Escenario", "Prioridad", "Resultado en el PMV", "Satisfecho"], atam,
-                "Prioridad = (importancia, dificultad); A = alta; M = media; B = baja."))
-c4.append("""Los seis escenarios de importancia alta se satisficieron, por lo que D4.2 fue de 100\\,\\%. El análisis identificó, además, tres riesgos arquitectónicos (D4.3), que la Tabla~\\ref{tab:riesgos} presenta con la respuesta prevista para cada uno.
+                f"{L(3.0)} {C(1.6)} {C(1.9)} {L(4.9)} {C(1.6)}", ["Escenario", "Prioridad inicial", "Prioridad acordada", "Resultado en el PMV", "Satisfecho"], atam,
+                "Prioridad = (importancia, dificultad); A = alta; M = media; B = baja. Prioridad acordada en la sesión ATAM con los cinco expertos.",
+                tam="\\footnotesize", fuente=PROPIA))
+lista_altos = ", ".join(altos[:-1]) + " y " + altos[-1]
+c4.append(f"""La sesión elevó a alta la dificultad de RC01 y RC07, bajó a media la de RC02 y bajó a media la importancia de RC04. Quedaron {PALABRA[d42['altos']]} escenarios de importancia alta ({lista_altos}), y {'los ' + PALABRA[d42['satisfechos']] + ' se satisficieron' if d42['satisfechos'] == d42['altos'] else PALABRA[d42['satisfechos']] + ' se satisficieron'} en el PMV, por lo que D4.2 fue de {p(d42['d42'])}. En RC01, el criterio se cumple con el tiempo medio, aunque una de las {d13['respuestas']} respuestas de la evaluación final superó los 10 segundos. La sesión registró, además, cinco riesgos arquitectónicos (D4.3), dos puntos de sensibilidad y un compromiso entre atributos de calidad, que la Tabla~\\ref{{tab:riesgos}} presenta con la respuesta de la arquitectura a cada uno.
 """)
 riesgos = [
-    ["R1", "La generación depende de un proveedor externo que cobra en dólares", "RC03, RC04", "Interfaz de proveedor intercambiable y registro del costo de cada respuesta para detectar alzas"],
-    ["R2", "Un único servidor es punto único de falla", "RC02", "Respaldo diario, reinicio automático de los contenedores y migración documentada a otro servidor"],
-    ["R3", "Las fotos de baja calidad reducen la precisión de la búsqueda visual", "RC01, D3.2", "Ruta textual con la descripción de la foto, que se mantiene aunque CLIP falle, y consejos de foto en el panel"],
+    ["R1", "Riesgo", "Superar los 10 s si la foto del cliente se envía al modelo en su resolución original", "RC01", f"El modelo analiza la foto con resolución media, fijada en la configuración; el análisis de la imagen tomó {n(d13['etapa_imagen'])} s de media"],
+    ["S1", "Sensibilidad", "Latencia combinada del análisis de la imagen, la recuperación y la generación", "RC01", f"Cronómetro por etapa en cada respuesta: {n(d13['etapa_imagen'])}, {n(d13['etapa_recuperacion'])} y {n(d13['etapa_generacion'])} s de media"],
+    ["R2", "Riesgo", "Saturación por los límites de tasa de la API del modelo en la hora pico", "RC02", "Sin reintentos ni cola en el PMV; la prueba de carga no registró errores del proveedor hasta 32 conversaciones simultáneas"],
+    ["C1", "Compromiso", "Calidad del modelo multimodal frente al costo por consulta", "RC03", "La selección comparó consultas resueltas y costo; el modelo elegido fue el de menor costo por respuesta"],
+    ["R3", "Riesgo", "Acoplamiento si el proveedor de modelos o el canal no se encapsulan tras una interfaz", "RC04", "Interfaces entre componentes; D1.2 = 100\\,\\%"],
+    ["R4", "Riesgo", "Errores al registrar variantes y políticas desde un teléfono móvil", "RC05", f"Confirmado en la prueba de usabilidad (T3 reunió {err[2]} de {sum(err)} errores); queda como mejora validar el formulario de variantes antes de guardar"],
+    ["S2", "Sensibilidad", "Cambios de versión del modelo alojado y variación de las respuestas con temperatura mayor que 0", "RC06", "Temperatura 0 y huella de la configuración (modelo, versión, instrucciones y parámetros) en cada respuesta"],
+    ["R5", "Riesgo", "Fuga de información entre negocios si la recuperación no filtra por negocio", "RC07", "La búsqueda filtra por el identificador del negocio antes de recuperar fragmentos; casos CP-24 y CP-30 aprobados"],
 ]
-c4.append(tabla("Riesgos arquitectónicos identificados (D4.3)", "tab:riesgos",
-                f"{C(1.2)} {L(4.8)} {L(2.2)} {L(5.1)}", ["Código", "Riesgo", "Escenarios", "Respuesta"], riesgos,
-                "Riesgos registrados durante la evaluación de los escenarios con el método ATAM.", tam="\\footnotesize"))
+R["d43"] = sum(1 for r in riesgos if r[1] == "Riesgo")
+c4.append(tabla("Riesgos, puntos de sensibilidad y compromisos identificados (D4.3)", "tab:riesgos",
+                f"{C(1.0)} {L(1.9)} {L(3.8)} {C(2.0)} {L(4.7)}", ["Código", "Tipo", "Descripción", "Escenario", "Respuesta de la arquitectura"], riesgos,
+                "Registrados en la sesión ATAM con los cinco expertos. R = riesgo; S = punto de sensibilidad; C = compromiso entre atributos de calidad.",
+                tam="\\footnotesize", fuente=PROPIA))
 
 # ============================== Discusión =================================================
 crit = [
@@ -434,15 +469,15 @@ crit = [
     ["D1.5", "Costo por conversación", f"< S/ {n(d15['manual'], 3)}", f"S/ {n(d15['valor'], 4)}", "Sí"],
     ["D2.1", "Completitud del módulo de personalización", "100\\,\\%", "100\\,\\%", "Sí"],
     ["D2.2", "Tareas completadas sin ayuda", "Referencia", p(R["d22"]), "---"],
-    ["D2.3", "Errores por participante", "Referencia", n(R["d23"], 2), "---"],
+    ["D2.3", "Errores por participante", "Referencia", n(R["d23"], 1), "---"],
     ["D2.4", "Tiempo de configuración", "Referencia", f"{n(R['d24'], 1)} min", "---"],
-    ["D2.5", "Usabilidad percibida (SUS)", "$\\geq$ 68", n(R["d25"], 1), "Sí"],
+    ["D2.5", "Usabilidad percibida (SUS)", "$\\geq$ 68", n(R["d25"], 1), "Sí" if R["d25"] >= 68 else "No"],
     ["D3.1", "Consultas resueltas sin intervención", "$\\geq$ 65\\,\\%", p(d31["media"]), "Sí"],
     ["D3.2", "Consultas con imagen resueltas", "$\\geq$ 65\\,\\%", p(d32["media"]), "Sí"],
     ["D3.3", "Ganancia frente a solo texto", "> 0 pp", f"{n(d33['media'], 1)} pp", "Sí"],
-    ["D4.1", "V de Aiken por criterio", "$\\geq$ 0.80", f"{n(R['v_min'], 2)} (mínimo)", "Sí"],
-    ["D4.2", "Escenarios de importancia alta satisfechos", "100\\,\\%", "100\\,\\%", "Sí"],
-    ["D4.3", "Riesgos arquitectónicos identificados", "Documentar", "3", "---"],
+    ["D4.1", "V de Aiken por criterio", "$\\geq$ 0.80", f"{n(R['v_min'], 2)} (mínimo)", "Sí" if R["v_min"] >= 0.80 else "No"],
+    ["D4.2", "Escenarios de importancia alta satisfechos", "100\\,\\%", p(R["d42"]), "Sí" if R["d42"] == 100 else "No"],
+    ["D4.3", "Riesgos arquitectónicos identificados", "Documentar", str(R["d43"]), "---"],
 ]
 c4.append(f"""%------------------------------------------------------------------------------
 \\section{{Discusión de resultados}}
@@ -462,7 +497,7 @@ El tiempo medio de {n(d13['media'])} segundos es comparable a la latencia de 1.9
 
 \\subsection{{Limitaciones del estudio}}
 
-Los resultados provienen de cinco microemprendimientos de Lima que venden prendas y peluches por Facebook Marketplace y WhatsApp, con un catálogo de seis productos principales por negocio; otros rubros, canales o catálogos más grandes podrían obtener resultados distintos. Las consultas con fotografía fueron escasas en los historiales de Marketplace, por lo que el subconjunto de consultas con imagen depende de los historiales de WhatsApp de los mismos negocios. La evaluación se realizó en un entorno controlado, con consultas reales pero respondidas por el PMV fuera de la conversación original, de modo que no mide el efecto sobre las ventas. El tiempo y el costo dependen de la API del proveedor del modelo, cuya latencia y cuyos precios pueden cambiar. La prueba de usabilidad, con cinco participantes, describe a los dueños de M1 y no permite generalizar a la población. Las respuestas del PMV las calificó un juez de IA validado contra un solo evaluador humano, que fue el propio investigador, en una muestra aleatoria de 100 respuestas; al no contar con un segundo evaluador humano independiente, no se midió el acuerdo entre personas y la calificación de referencia puede reflejar el criterio del autor. En el corpus, {R['corpus_detalle']['fuera_catalogo']} consultas, {R['corpus_detalle']['fuera_catalogo_n2']} de ellas de N2, preguntan por productos que no están en el catálogo del negocio, y su peso explica buena parte de las respuestas no resueltas; solo {R['corpus_detalle'].get('recomendacion', R['corpus']['conteo']['recomendacion'])} consultas son de recomendación, por lo que ese tipo de consulta no tiene un resultado propio confiable. Con seis productos por negocio, la recuperación encontró el producto esperado en todas las consultas con visión, de modo que la prueba no exige al componente de recuperación tanto como un catálogo más grande. La evaluación final se calificó con varias instancias del juez en paralelo; su validez se comprobó con la misma muestra humana, pero no con una muestra propia de la evaluación final. Por último, la prueba de carga se ejecutó una sola vez, y su resultado en el escenario mixto dependió de una sola respuesta lenta del proveedor del modelo.
+Los resultados provienen de cinco microemprendimientos de Lima que venden prendas y peluches por Facebook Marketplace y WhatsApp, con un catálogo de seis productos principales por negocio; otros rubros, canales o catálogos más grandes podrían obtener resultados distintos. Las consultas con fotografía fueron escasas en los historiales de Marketplace, por lo que el subconjunto de consultas con imagen depende de los historiales de WhatsApp de los mismos negocios. La evaluación se realizó en un entorno controlado, con consultas reales pero respondidas por el PMV fuera de la conversación original, de modo que no mide el efecto sobre las ventas. El tiempo y el costo dependen de la API del proveedor del modelo, cuya latencia y cuyos precios pueden cambiar. La prueba de usabilidad, con cinco participantes y realizada a distancia, por llamada, describe a los dueños de M1 y no permite generalizar a la población. Los cinco expertos fueron docentes del investigador, lo que facilitó su participación, pero puede haber favorecido valoraciones benévolas del diseño; el juicio y la sesión ATAM se realizaron, además, en una sola jornada. Las respuestas del PMV las calificó un juez de IA validado contra un solo evaluador humano, que fue el propio investigador, en una muestra aleatoria de 100 respuestas; al no contar con un segundo evaluador humano independiente, no se midió el acuerdo entre personas y la calificación de referencia puede reflejar el criterio del autor. En el corpus, {R['corpus_detalle']['fuera_catalogo']} consultas, {R['corpus_detalle']['fuera_catalogo_n2']} de ellas de N2, preguntan por productos que no están en el catálogo del negocio, y su peso explica buena parte de las respuestas no resueltas; solo {R['corpus_detalle'].get('recomendacion', R['corpus']['conteo']['recomendacion'])} consultas son de recomendación, por lo que ese tipo de consulta no tiene un resultado propio confiable. Con seis productos por negocio, la recuperación encontró el producto esperado en todas las consultas con visión, de modo que la prueba no exige al componente de recuperación tanto como un catálogo más grande. La evaluación final se calificó con varias instancias del juez en paralelo; su validez se comprobó con la misma muestra humana, pero no con una muestra propia de la evaluación final. Por último, la prueba de carga se ejecutó una sola vez, y su resultado en el escenario mixto dependió de una sola respuesta lenta del proveedor del modelo.
 
 """)
 C4 = "\n".join(c4)

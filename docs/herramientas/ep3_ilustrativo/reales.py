@@ -61,6 +61,7 @@ def _tiempos(carpeta: Path) -> tuple[dict, float]:
         "texto": round(statistics.fmean(s(e, "t_total_ms") for e in ok if e["tipo_consulta"] != "imagen"), 2),
         "imagen": round(statistics.fmean(s(e, "t_total_ms") for e in imagen), 2),
         "p95": round(todos[int(0.95 * len(todos))], 2), "max": round(todos[-1], 2),
+        "mayores_10": sum(1 for t in todos if t > 10),
         "etapa_imagen": round(statistics.fmean(s(e, "t_imagen_ms") for e in imagen), 2),
         "etapa_recuperacion": round(statistics.fmean(s(e, "t_recuperacion_ms") for e in ok), 2),
         "etapa_generacion": round(statistics.fmean(s(e, "t_generacion_ms") for e in ok), 2),
@@ -176,4 +177,80 @@ def detalle_d3(con_vision: Path, sin_vision: Path, corpus: Path) -> dict:
         "peor_negocio": {"codigo": peor, "resueltas": round(tasas[peor], 1)},
         "otros_negocios": {"min": round(min(otros), 1), "max": round(max(otros), 1)},
         "por_negocio": {n: round(v, 1) for n, v in sorted(tasas.items())},
+    }  # fmt: skip
+
+
+# --- D2 y D4: plantilla de datos de campo (copiada de las fichas de usabilidad y de expertos) -------
+def cargar_campo(plantilla: Path) -> dict:
+    """D2.2–D2.5 (hojas 7_Usabilidad y 7b_SUS) y D4.1 (8_Expertos y 8b_Juicio); ATAM de 8c_ATAM."""
+    import openpyxl
+
+    from app.evaluacion.campo import Tarea, usabilidad, v_aiken
+
+    wb = openpyxl.load_workbook(plantilla, data_only=False)
+    ws = wb["7_Usabilidad"]
+    tareas, info = [], {}
+    for fila in ws.iter_rows(min_row=5, values_only=True):
+        p = fila[0]
+        if not (isinstance(p, str) and re.fullmatch(r"P[1-9]", p)) or fila[7] is None:
+            continue
+        tareas.append(Tarea(p, fila[5], int(fila[7]), int(fila[8]), float(fila[9])))
+        info[p] = {"negocio": fila[1], "fecha": fila[2], "dispositivo": fila[3]}
+    sus = {}
+    for fila in wb["7b_SUS"].iter_rows(min_row=4, values_only=True):
+        if fila[0] in info and all(isinstance(x, int) for x in fila[1:11]):
+            sus[fila[0]] = list(fila[1:11])
+    u = usabilidad(tareas, sus)
+    nombres = ["Registrar el negocio", "Agregar un producto desde una foto", "Registrar variantes y stock",
+               "Configurar políticas y tono", "Probar el asistente"]
+    part = [{"codigo": p, "negocio": info[p]["negocio"], "fecha": info[p]["fecha"],
+             "dispositivo": info[p]["dispositivo"], "completadas": [t.completada for t in tareas if t.participante == p],
+             "errores": [t.errores for t in tareas if t.participante == p], "minutos": u["minutos"][p],
+             "items": sus[p], "sus": u["sus"][p]} for p in u["participantes"]]  # fmt: skip
+    por_tarea = {f"T{k + 1}": [t for t in tareas if t.tarea == f"T{k + 1}"] for k in range(5)}
+    fechas = sorted({info[p]["fecha"] for p in info}, key=lambda f: f.split("/")[::-1])
+
+    expertos = []
+    for fila in wb["8_Expertos"].iter_rows(min_row=4, values_only=True):
+        if isinstance(fila[0], str) and re.fullmatch(r"X[1-9]", fila[0]):
+            expertos.append((fila[0], fila[2], int(fila[3]), fila[1], fila[5]))
+    codigos = [e[0] for e in expertos]
+    notas = defaultdict(lambda: defaultdict(list))
+    elementos = []
+    for fila in wb["8b_Juicio"].iter_rows(min_row=5, values_only=True):
+        if fila[0] and fila[1] in codigos and fila[2] is not None:
+            if fila[0] not in elementos:
+                elementos.append(fila[0])
+            for k, cr in enumerate(["Pertinencia", "Coherencia", "Suficiencia", "Factibilidad"]):
+                notas[fila[0]][cr].append(int(fila[2 + k]))
+    criterios = ["Pertinencia", "Coherencia", "Suficiencia", "Factibilidad"]
+    # Nombres cortos para la tabla, en el orden de la ficha del Anexo D (elementos 1 a 9).
+    cortos = ["Arquitectura en capas", "Pila tecnológica", "Interfaces entre componentes", "Modelo de datos",
+              "Motor conversacional con RAG", "Módulo de personalización", "Componente multimodal",
+              "Canales y despliegue", "Cobertura de los requisitos funcionales"]
+    assert len(elementos) == len(cortos), elementos
+    notas = {cortos[k]: notas[el] for k, el in enumerate(elementos)}
+    elementos = cortos
+    v = {f"{el}|{cr}": round(v_aiken(notas[el][cr]), 2) for el in elementos for cr in criterios}
+    atam = []
+    for fila in wb["8c_ATAM"].iter_rows(min_row=4, values_only=True):
+        if isinstance(fila[0], str) and re.fullmatch(r"RC0[1-9]", fila[0]):
+            atam.append({"id": fila[0], "importancia": fila[3], "dificultad": fila[4],
+                         "acordado_por": fila[5], "riesgo": fila[6]})  # fmt: skip
+    return {
+        "usabilidad": part,
+        "tareas_completadas": [sum(t.completada for t in por_tarea[f"T{k + 1}"]) for k in range(5)],
+        "tareas": nombres,
+        "d22": round(u["d22"], 1), "d23": round(u["d23"], 2), "d24": round(u["d24"], 1),
+        "d24_de": round(u["d24_de"], 1), "d24_participantes": u["d24_participantes"],
+        "d25": round(u["d25"], 1), "d25_de": round(u["d25_de"], 1),
+        "usabilidad_fechas": fechas,
+        "errores_por_tarea": [sum(t.errores for t in por_tarea[f"T{k + 1}"]) for k in range(5)],
+        "expertos": expertos, "expertos_fecha": sorted({e[4] for e in expertos}),
+        "elementos": elementos, "criterios": criterios, "v": v,
+        "v_criterio": {cr: round(statistics.fmean(v_aiken(notas[el][cr]) for el in elementos), 2) for cr in criterios},
+        "v_min": min(v.values()),
+        "v_elemento_min": {cr: min(elementos, key=lambda el: v_aiken(notas[el][cr])) for cr in criterios},
+        "atam_acordado": atam,
+        "campo": "real",
     }  # fmt: skip

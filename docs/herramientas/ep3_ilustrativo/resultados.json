@@ -233,6 +233,7 @@
   "imagen": 3.14,
   "p95": 3.32,
   "max": 14.9,
+  "mayores_10": 1,
   "etapa_imagen": 1.66,
   "etapa_recuperacion": 0.11,
   "etapa_generacion": 1.28,
@@ -402,6 +403,8 @@
   {
    "codigo": "P1",
    "negocio": "N1",
+   "fecha": "01/12/2026",
+   "dispositivo": "Móvil",
    "completadas": [
     1,
     1,
@@ -411,61 +414,65 @@
    ],
    "errores": [
     0,
-    0,
-    2,
+    1,
+    1,
     0,
     0
    ],
-   "minutos": 12.7,
+   "minutos": 20.7,
    "items": [
     4,
     2,
-    4,
-    2,
-    5,
-    2,
     5,
     2,
     4,
-    1
+    2,
+    4,
+    2,
+    4,
+    2
    ],
-   "sus": 82.5
+   "sus": 77.5
   },
   {
    "codigo": "P2",
    "negocio": "N2",
+   "fecha": "01/12/2026",
+   "dispositivo": "Móvil",
    "completadas": [
     1,
     1,
-    1,
+    0,
     1,
     1
    ],
    "errores": [
     1,
-    0,
     1,
-    0,
+    3,
+    1,
     0
    ],
-   "minutos": 13.6,
+   "minutos": 29.0,
    "items": [
     4,
     2,
     4,
-    1,
-    5,
     2,
     4,
-    1,
+    2,
     4,
+    3,
+    3,
     2
    ],
-   "sus": 82.5
+   "sus": 70.0
   },
   {
    "codigo": "P3",
    "negocio": "N3",
+   "fecha": "02/12/2026",
+   "dispositivo": "Computadora",
    "completadas": [
     1,
     1,
@@ -476,60 +483,64 @@
    "errores": [
     0,
     0,
-    0,
     1,
-    1
+    0,
+    0
    ],
-   "minutos": 12.7,
+   "minutos": 17.3,
    "items": [
     5,
-    2,
+    1,
     5,
     2,
-    3,
-    1,
     4,
     2,
     5,
+    2,
+    4,
+    2
+   ],
+   "sus": 85.0
+  },
+  {
+   "codigo": "P4",
+   "negocio": "N4",
+   "fecha": "03/12/2026",
+   "dispositivo": "Computadora",
+   "completadas": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "errores": [
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "minutos": 19.1,
+   "items": [
+    4,
+    2,
+    5,
+    1,
+    5,
+    2,
+    4,
+    2,
+    4,
     2
    ],
    "sus": 82.5
   },
   {
-   "codigo": "P4",
-   "negocio": "N4",
-   "completadas": [
-    1,
-    1,
-    1,
-    1,
-    1
-   ],
-   "errores": [
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "minutos": 17.8,
-   "items": [
-    4,
-    3,
-    4,
-    1,
-    5,
-    2,
-    4,
-    2,
-    4,
-    2
-   ],
-   "sus": 77.5
-  },
-  {
    "codigo": "P5",
    "negocio": "N5",
+   "fecha": "03/12/2026",
+   "dispositivo": "Móvil",
    "completadas": [
     1,
     0,
@@ -538,26 +549,26 @@
     1
    ],
    "errores": [
-    0,
-    0,
-    0,
+    1,
+    2,
+    1,
     0,
     0
    ],
-   "minutos": 16.3,
+   "minutos": 25.9,
    "items": [
     4,
     2,
     4,
-    1,
-    4,
-    3,
-    5,
     2,
     4,
-    2
+    2,
+    3,
+    2,
+    4,
+    3
    ],
-   "sus": 77.5
+   "sus": 70.0
   }
  ],
  "tareas": [
@@ -567,16 +578,16 @@
   "Configurar políticas y tono",
   "Probar el asistente"
  ],
- "d22": 96.0,
- "d23": 1.2,
- "d24": 14.6,
- "d24_de": 2.3,
- "d25": 80.5,
- "d25_de": 2.7,
+ "d22": 92.0,
+ "d23": 3.0,
+ "d24": 19.0,
+ "d24_de": 1.7,
+ "d25": 77.0,
+ "d25_de": 6.9,
  "tareas_completadas": [
   5,
   4,
-  5,
+  4,
   5,
   5
  ],
@@ -584,27 +595,37 @@
   [
    "X1",
    "Arquitectura de software",
-   12
+   12,
+   "Ing. de Sistemas; Mg. en Arquitectura de Software",
+   "01/12/2026"
   ],
   [
    "X2",
-   "Inteligencia artificial",
-   8
+   "Arquitectura de software",
+   9,
+   "Ing. Informático; Mg. en Ingeniería de Software",
+   "01/12/2026"
   ],
   [
    "X3",
-   "Comercio electrónico",
-   10
+   "Inteligencia artificial",
+   8,
+   "Ing. de Sistemas; Mg. en Inteligencia Artificial",
+   "01/12/2026"
   ],
   [
    "X4",
-   "Ingeniería de software",
-   15
+   "Inteligencia artificial",
+   14,
+   "Lic. en Ciencia de la Computación; Dr. en IA",
+   "01/12/2026"
   ],
   [
    "X5",
-   "Ciencia de datos",
-   7
+   "Comercio electrónico",
+   10,
+   "Lic. en Administración; Mg. en Marketing Digital y E-commerce",
+   "01/12/2026"
   ]
  ],
  "elementos": [
@@ -625,50 +646,50 @@
   "Factibilidad"
  ],
  "v": {
-  "Arquitectura en capas|Pertinencia": 0.8,
-  "Arquitectura en capas|Coherencia": 1.0,
-  "Arquitectura en capas|Suficiencia": 0.87,
-  "Arquitectura en capas|Factibilidad": 0.8,
+  "Arquitectura en capas|Pertinencia": 1.0,
+  "Arquitectura en capas|Coherencia": 0.93,
+  "Arquitectura en capas|Suficiencia": 0.93,
+  "Arquitectura en capas|Factibilidad": 0.93,
   "Pila tecnológica|Pertinencia": 0.93,
   "Pila tecnológica|Coherencia": 1.0,
   "Pila tecnológica|Suficiencia": 0.93,
   "Pila tecnológica|Factibilidad": 0.93,
-  "Interfaces entre componentes|Pertinencia": 0.93,
+  "Interfaces entre componentes|Pertinencia": 1.0,
   "Interfaces entre componentes|Coherencia": 0.93,
-  "Interfaces entre componentes|Suficiencia": 0.8,
+  "Interfaces entre componentes|Suficiencia": 0.93,
   "Interfaces entre componentes|Factibilidad": 0.93,
-  "Modelo de datos|Pertinencia": 0.8,
-  "Modelo de datos|Coherencia": 0.93,
+  "Modelo de datos|Pertinencia": 1.0,
+  "Modelo de datos|Coherencia": 1.0,
   "Modelo de datos|Suficiencia": 0.93,
-  "Modelo de datos|Factibilidad": 0.93,
-  "Motor conversacional con RAG|Pertinencia": 0.93,
+  "Modelo de datos|Factibilidad": 1.0,
+  "Motor conversacional con RAG|Pertinencia": 1.0,
   "Motor conversacional con RAG|Coherencia": 0.93,
-  "Motor conversacional con RAG|Suficiencia": 0.87,
-  "Motor conversacional con RAG|Factibilidad": 0.87,
-  "Módulo de personalización|Pertinencia": 0.93,
-  "Módulo de personalización|Coherencia": 0.8,
-  "Módulo de personalización|Suficiencia": 1.0,
-  "Módulo de personalización|Factibilidad": 0.87,
+  "Motor conversacional con RAG|Suficiencia": 0.93,
+  "Motor conversacional con RAG|Factibilidad": 0.93,
+  "Módulo de personalización|Pertinencia": 1.0,
+  "Módulo de personalización|Coherencia": 0.93,
+  "Módulo de personalización|Suficiencia": 0.93,
+  "Módulo de personalización|Factibilidad": 0.93,
   "Componente multimodal|Pertinencia": 1.0,
   "Componente multimodal|Coherencia": 0.93,
-  "Componente multimodal|Suficiencia": 0.93,
-  "Componente multimodal|Factibilidad": 0.93,
+  "Componente multimodal|Suficiencia": 0.87,
+  "Componente multimodal|Factibilidad": 0.87,
   "Canales y despliegue|Pertinencia": 0.93,
   "Canales y despliegue|Coherencia": 1.0,
-  "Canales y despliegue|Suficiencia": 0.87,
-  "Canales y despliegue|Factibilidad": 1.0,
-  "Cobertura de los requisitos funcionales|Pertinencia": 0.93,
-  "Cobertura de los requisitos funcionales|Coherencia": 0.93,
-  "Cobertura de los requisitos funcionales|Suficiencia": 0.87,
+  "Canales y despliegue|Suficiencia": 0.93,
+  "Canales y despliegue|Factibilidad": 0.93,
+  "Cobertura de los requisitos funcionales|Pertinencia": 1.0,
+  "Cobertura de los requisitos funcionales|Coherencia": 1.0,
+  "Cobertura de los requisitos funcionales|Suficiencia": 0.93,
   "Cobertura de los requisitos funcionales|Factibilidad": 1.0
  },
  "v_criterio": {
-  "Pertinencia": 0.91,
-  "Coherencia": 0.94,
-  "Suficiencia": 0.9,
-  "Factibilidad": 0.92
+  "Pertinencia": 0.99,
+  "Coherencia": 0.96,
+  "Suficiencia": 0.93,
+  "Factibilidad": 0.94
  },
- "v_min": 0.8,
+ "v_min": 0.87,
  "calificacion": "juez",
  "calibracion": {
   "descripcion": "Calibración del procedimiento de la evaluación final (instancias paralelas del mismo juez, mismos criterios): una instancia nueva calificó a ciegas la muestra humana del lote de selección.",
@@ -776,5 +797,83 @@
    "d32": 58.333333333333336
   }
  ],
- "horas_mes": 208.0
+ "horas_mes": 208.0,
+ "d24_participantes": [
+  "P1",
+  "P3",
+  "P4"
+ ],
+ "usabilidad_fechas": [
+  "01/12/2026",
+  "02/12/2026",
+  "03/12/2026"
+ ],
+ "errores_por_tarea": [
+  2,
+  5,
+  7,
+  1,
+  0
+ ],
+ "expertos_fecha": [
+  "01/12/2026"
+ ],
+ "v_elemento_min": {
+  "Pertinencia": "Pila tecnológica",
+  "Coherencia": "Arquitectura en capas",
+  "Suficiencia": "Componente multimodal",
+  "Factibilidad": "Componente multimodal"
+ },
+ "atam_acordado": [
+  {
+   "id": "RC01",
+   "importancia": "A",
+   "dificultad": "A",
+   "acordado_por": "X1, X2, X3, X4, X5",
+   "riesgo": "Punto de sensibilidad en la latencia combinada de la llamada multimodal (visión + LLM) y la consulta a la base vectorial; riesgo de superar 10 s si la imagen no se redimensiona antes de enviarla."
+  },
+  {
+   "id": "RC02",
+   "importancia": "A",
+   "dificultad": "M",
+   "acordado_por": "X1, X2, X3, X5",
+   "riesgo": "Riesgo de saturación por límites de tasa (rate limits) de la API externa del LLM durante horas pico simultáneas (vie-sáb 19:00-22:00); requiere reintentos con backoff y cola ligera."
+  },
+  {
+   "id": "RC03",
+   "importancia": "A",
+   "dificultad": "M",
+   "acordado_por": "X1, X3, X4, X5",
+   "riesgo": "Compromiso (trade-off) entre calidad del modelo multimodal y costo por consulta; usar prompts extensos o imágenes en resolución original eleva el consumo de tokens."
+  },
+  {
+   "id": "RC04",
+   "importancia": "M",
+   "dificultad": "B",
+   "acordado_por": "X1, X2, X4",
+   "riesgo": "Riesgo de acoplamiento si la lógica del proveedor de LLM o del canal de mensajería no se encapsula tras interfaces adaptadoras bien definidas."
+  },
+  {
+   "id": "RC05",
+   "importancia": "A",
+   "dificultad": "M",
+   "acordado_por": "X1, X2, X5",
+   "riesgo": "Riesgo en la carga de variantes y políticas desde dispositivos móviles por pantallas pequeñas; formularios largos o sin validaciones claras afectan el puntaje SUS."
+  },
+  {
+   "id": "RC06",
+   "importancia": "M",
+   "dificultad": "B",
+   "acordado_por": "X2, X3, X4",
+   "riesgo": "Sensibilidad a cambios silenciosos de versión en modelos alojados en la nube y variación por temperatura > 0; exige registrar modelo, versión, temperatura, fecha de corte de catálogo y documentos recuperados."
+  },
+  {
+   "id": "RC07",
+   "importancia": "A",
+   "dificultad": "A",
+   "acordado_por": "X1, X2, X3, X4, X5",
+   "riesgo": "Riesgo crítico de fuga de información entre negocios (cross-tenant) si el índice vectorial RAG no aplica filtrado estricto y obligatorio por identificador de negocio antes de recuperar fragmentos."
+  }
+ ],
+ "campo": "real"
 }

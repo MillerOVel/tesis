@@ -253,7 +253,7 @@ if len(sys.argv) == 4:
     from pathlib import Path
 
     sys.path.insert(0, str(Path(__file__).parent))
-    from reales import cargar, cargar_carga, cargar_seleccion, detalle_d3
+    from reales import cargar, cargar_campo, cargar_carga, cargar_seleccion, detalle_d3
 
     R.update(cargar(Path(sys.argv[2]), Path(sys.argv[3])))
     R.update(detalle_d3(Path(sys.argv[2]), Path(sys.argv[3]),
@@ -262,6 +262,7 @@ if len(sys.argv) == 4:
     R["seleccion"] = cargar_seleccion(sorted(Path("datos_locales/evaluaciones").glob("*_desarrollo_*")))
     R["horas_mes"] = R["d15"].get("horas_mes", round(horas_laborables_mes(48), 1))
     R["d15"]["horas_mes"] = R["horas_mes"]
+    R.update(cargar_campo(Path("datos_locales/plantilla_datos_campo.xlsx")))
 else:
     R["calificacion"] = "ilustrativa"
 
@@ -270,4 +271,4 @@ print(json.dumps({k: R[k] for k in ("kappa", "acuerdo", "d31", "d32", "d32_sin",
                                      "d22", "d23", "d24", "d25", "d25_de", "v_criterio", "v_min", "tipologia",
                                      "incorrectas", "demanda_pico", "costo_respuesta_media")},
                  ensure_ascii=False, indent=1))
-print({t: R["por_tipo"][t]["media"] for t in TIPOS}, R["tareas_completadas"], [p["sus"] for p in part])
+print({t: R["por_tipo"][t]["media"] for t in TIPOS}, R["tareas_completadas"], [p["sus"] for p in R["usabilidad"]])

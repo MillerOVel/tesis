@@ -664,3 +664,20 @@ al PMV solo si Miller lo pide.
   el resultado. Datos en `datos_locales/evaluaciones/20261204-*_evaluacion_*` y
   `datos_locales/carga/20261204-105702/`. El Capítulo IV lee estos datos con
   `docs/herramientas/ep3_ilustrativo/reales.py`.
+- **2026-12-04 — Datos reales de usabilidad (D2), juicio de expertos y ATAM (D4).** Miller confirmó
+  que las filas de las hojas 7 a 8c de la plantilla provienen de sesiones reales y entregó las
+  fichas en `datos_locales/firmas/fichas/` (5 de usabilidad, 5 de expertos y el acta ATAM). Se
+  cotejaron con la plantilla: notas, errores, tiempos, respuestas SUS y calificaciones coinciden
+  una por una; solo las fechas de la plantilla estaban mal (11–13 y 16–20 de noviembre) y se
+  corrigieron con las de las fichas: usabilidad el 1 (P1, P2), 2 (P3) y 3 (P4, P5) de diciembre;
+  expertos y sesión ATAM, el 1 de diciembre. Las sesiones fueron a distancia, por llamada: Miller
+  leyó cada tarea y cada ítem. La "ficha firmada" de los expertos es su aceptación por WhatsApp; los
+  expertos son docentes de Miller, lo que se declara como limitación. Fórmulas en
+  `app/evaluacion/campo.py` (SUS, V de Aiken, D2.2–D2.4, D4.2) con pruebas. Resultados:
+  D2.2 = 92 % (23/25; P2 en T3 y P5 en T2, ambos en móvil, pidieron ayuda), D2.3 = 3.0 errores,
+  D2.4 = 19.0 min (solo P1, P3 y P4, que completaron todo), D2.5 = 77.0 (DE 6.9; 70–85);
+  V de Aiken mínima 0.87 (componente multimodal, suficiencia y factibilidad); ATAM: cinco
+  escenarios de importancia alta (RC01, RC02, RC03, RC05, RC07), todos satisfechos, D4.2 = 100 %;
+  D4.3 = 5 riesgos, más 2 puntos de sensibilidad y 1 compromiso. El riesgo de límites de tasa
+  (RC02) no está mitigado en el PMV (sin reintentos); se registra como tal. Se agregó el Anexo F
+  con los ítems SUS aplicados y se quitó el recuadro "Nota para la revisión" del Capítulo IV.
