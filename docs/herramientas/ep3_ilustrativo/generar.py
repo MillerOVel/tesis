@@ -1,7 +1,9 @@
 """Datos ILUSTRATIVOS del EP3 y cálculo de los indicadores con las funciones del PMV.
 
 Se ejecuta desde la raíz del repositorio de la tesis:
-    uv run python <ruta>/generar.py <salida.json>
+    uv run python <ruta>/generar.py <salida.json> [<corrida con visión> <corrida sin visión>]
+Con las dos carpetas de la evaluación final (calificadas por el juez), D3.1-D3.3, la tipología de
+errores, D1.3 y el costo por respuesta salen de los datos medidos (reales.py).
 Los valores se reemplazan por los de campo cuando se tengan (entrevistas M1, corpus M2,
 calificación, usabilidad y expertos).
 """
@@ -245,6 +247,17 @@ R["elementos"], R["criterios"] = ELEMENTOS, CRITERIOS
 R["v"] = {f"{el}|{cr}": x for (el, cr), x in v.items()}
 R["v_criterio"] = {cr: round(statistics.fmean(v[(el, cr)] for el in ELEMENTOS), 2) for cr in CRITERIOS}
 R["v_min"] = min(v.values())
+
+# --- Datos medidos de la evaluación final (reemplazan a los ilustrativos de D3 y D1.3) -------------
+if len(sys.argv) == 4:
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).parent))
+    from reales import cargar
+
+    R.update(cargar(Path(sys.argv[2]), Path(sys.argv[3])))
+else:
+    R["calificacion"] = "ilustrativa"
 
 json.dump(R, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(json.dumps({k: R[k] for k in ("kappa", "acuerdo", "d31", "d32", "d32_sin", "d33", "d13", "carga", "d15",
