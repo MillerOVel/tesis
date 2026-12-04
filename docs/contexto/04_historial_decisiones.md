@@ -708,3 +708,9 @@ al PMV solo si Miller lo pide.
   etiqueta `v1.0` apunta al commit de `main` que integra este cierre. Frente a la etiqueta `evaluacion-final`,
   el código del agente y `config/` no cambiaron: solo se agregaron herramientas de evaluación
   (`app/evaluacion/campo.py`, `scripts.juez aplicar`, `--solo-tipo` en `scripts.evaluar`).
+- **2026-12-04 — Pasada de estilo.** Con las reglas del humanizador para español, el cuerpo de la
+  tesis (unas 55 000 palabras) casi no tiene muletillas típicas de texto generado ("cabe destacar",
+  "en este sentido", "en definitiva", etc.: cero). El tic repetido era el conector "de modo que"
+  (35 veces): se variaron 16 sin tocar la formulación del problema aprobada. Las conclusiones 1 a 4
+  ya no cierran todas con "Se concluye que". No se cambiaron cifras, citas ni términos técnicos; el
+  Capítulo IV se editó en `latex.py` y se comprobó que el generador reproduce el texto de la tesis.
