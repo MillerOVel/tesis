@@ -8,10 +8,11 @@ razones de cada decisión están en `04_historial_decisiones.md`.
 de usabilidad, de expertos y del acta ATAM (`datos_locales/firmas/fichas/`, sesiones del 1 al 3 de
 diciembre), copiadas en la plantilla. Resultados: D1.3 = 1.80 s, D1.4 = 8.67, D1.5 = S/ 0.0029,
 D2.2 = 92 %, D2.5 = 77.0, D3.1 = D3.2 = 91.6 %, D3.3 = 13.1 pp, V de Aiken mínima 0.87, D4.2 =
-100 %, D4.3 = 5 riesgos. Capítulo IV sin valores ilustrativos; Anexo F agregado. Falta: conclusiones,
-recomendaciones, resumen, introducción con resultados, tiempos verbales y fechas (2.3, 3.5.4),
-figura del panel, revisión de forma, dedicatoria, decisiones del asesor (juez de IA, Abstract) y
-cierre (`v1.0`). Ver `06_pendientes_cierre.md`.
+100 %, D4.3 = 5 riesgos. Capítulo IV sin valores ilustrativos; Anexo F agregado. Después, ese mismo
+día: el asesor aprobó el juez de IA y el Abstract; se redactaron resumen, Abstract, el párrafo de
+resultados de la introducción, conclusiones y recomendaciones, y `ep4` se integró en `main`
+(PR #20). Falta: dedicatoria y agradecimiento (los escribe Miller), figura del panel con Avisos y
+revisión en lote, revisión de forma y la etiqueta `v1.0`. Ver `06_pendientes_cierre.md`.
 
 Antes, el mismo 4 de diciembre, **evaluación final en curso**. Corpus
 M2 final: 500 consultas (122 con imagen), partición 99/401, respuestas de referencia confirmadas

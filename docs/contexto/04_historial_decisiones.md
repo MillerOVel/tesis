@@ -681,3 +681,16 @@ al PMV solo si Miller lo pide.
   D4.3 = 5 riesgos, más 2 puntos de sensibilidad y 1 compromiso. El riesgo de límites de tasa
   (RC02) no está mitigado en el PMV (sin reintentos); se registra como tal. Se agregó el Anexo F
   con los ítems SUS aplicados y se quitó el recuadro "Nota para la revisión" del Capítulo IV.
+- **2026-12-04 — Aprobaciones del asesor y redacción final.** Miller informó que el asesor aprobó
+  usar el juez de IA como evaluador (decisión A4: la metodología de la 2.3.5 y el Anexo C ya lo
+  describen, con su validación κ = 0.64 y la calibración κ = 0.80) y pidió incluir el Abstract
+  (decisión A8). Se redactaron el resumen (con palabras clave) y el Abstract (con keywords), que caben
+  en una página cada uno; babel carga `english` para el Abstract. Se agregaron el párrafo de
+  resultados de la introducción, las cinco conclusiones (una por objetivo específico y la general,
+  en pasado, solo con cifras del Capítulo IV) y cuatro recomendaciones nuevas, cada una con respaldo
+  en los resultados o las limitaciones: ampliar la evaluación (catálogos, rubros, varios turnos,
+  ventas), responder "no lo tenemos" ante productos fuera del catálogo (causa principal de E4),
+  validar el formulario de variantes (R4, usabilidad), reintentos y cola ante límites de tasa (R2) y
+  un segundo evaluador humano. Se precisó que en las sesiones de usabilidad el participante compartió
+  su pantalla, y se pasaron a pasado los dos verbos en futuro que quedaban (1.5 y 3.6). La
+  dedicatoria y el agradecimiento siguen comentados: los escribe Miller.
