@@ -1884,7 +1884,7 @@ Las técnicas e instrumentos se seleccionaron en función de los indicadores def
   \item \textbf{Entrevista semiestructurada}, aplicada a M1 mediante una guía de entrevista (Anexo~A), para caracterizar el proceso actual de atención y obtener los requisitos de la plataforma.
   \item \textbf{Pruebas de verificación}, aplicadas al PMV mediante una matriz de trazabilidad entre requisitos y casos de prueba, casos de prueba con su resultado esperado y observado, y un registro de defectos, según la estructura de documentación de pruebas de la norma ISO/IEC/IEEE 29119-3 (ISO, 2021), para comprobar que el PMV cumple su especificación antes de evaluarlo con el corpus y con los participantes; la seguridad se verifica con las categorías de la guía de pruebas de OWASP (OWASP Foundation, 2020).
   \item \textbf{Análisis documental}, aplicado a M2 mediante una ficha de registro y codificación de consultas (Anexo~B), para clasificar las consultas de preventa por tipo. Esta técnica se aplica también a la especificación de la arquitectura y al panel de configuración del PMV, mediante una matriz de trazabilidad y una lista de verificación, para medir los indicadores D1.1, D1.2 y D2.1.
-  \item \textbf{Prueba funcional con el corpus}, aplicada al subconjunto de evaluación de M2 mediante un protocolo de casos de prueba y una ficha de evaluación de respuestas (Anexo~C), para medir los indicadores D3.1 y D3.2; la prueba se repite con el componente de visión desactivado para obtener D3.3. Antes de la prueba, para cada consulta se registra la respuesta de referencia a partir del catálogo del negocio, y el microemprendedor de M1 la confirma. Dos evaluadores califican por separado cada respuesta del PMV como correcta o incorrecta frente a esa referencia, y su acuerdo se mide con el coeficiente kappa de Cohen (1960), que debía ser de al menos 0.61, nivel considerado sustancial (Landis y Koch, 1977).
+  \item \textbf{Prueba funcional con el corpus}, aplicada al subconjunto de evaluación de M2 mediante un protocolo de casos de prueba y una ficha de evaluación de respuestas (Anexo~C), para medir los indicadores D3.1 y D3.2; la prueba se repite con el componente de visión desactivado para obtener D3.3. Antes de la prueba, para cada consulta se registra la respuesta de referencia a partir del catálogo del negocio, y el microemprendedor de M1 la confirma. Cada respuesta del PMV se califica como correcta o incorrecta frente a esa referencia, con los criterios del Anexo~C. Por el volumen de respuestas, que resulta de ejecutar cinco veces cada consulta, la calificación la realiza un modelo de lenguaje empleado como juez, Claude Opus 5.5 (Anthropic, 2026), una técnica cuyo acuerdo con evaluadores humanos se ha documentado en tareas de anotación de textos y de evaluación de respuestas de asistentes conversacionales (Gilardi et al., 2023; Zheng et al., 2023). Como estos jueces pueden favorecer, por ejemplo, las respuestas más extensas (Zheng et al., 2023), el juez califica cada respuesta por separado y con criterios cerrados, sin comparar respuestas entre sí, y recibe las respuestas en un lote ciego, sin saber qué configuración las generó. Un evaluador humano califica por separado, sin ver la calificación del juez, una muestra aleatoria de 100 respuestas estratificada por tipo de consulta. El juez se acepta si el acuerdo entre ambos, medido con el coeficiente kappa de Cohen (1960), es de al menos 0.61, nivel considerado sustancial (Landis y Koch, 1977); en las respuestas de la muestra prevalece la calificación humana.
   \item \textbf{Prueba de carga}, aplicada al PMV mediante scripts que generan conversaciones simultáneas y registran el tiempo, el número de conversaciones atendidas y el consumo de los modelos, para medir los indicadores D1.3 a D1.5.
   \item \textbf{Juicio de expertos}, aplicado a M3 mediante una ficha de validación (Anexo~D), en la que cada experto valora la pertinencia, coherencia, suficiencia y factibilidad del diseño de la arquitectura (indicador D4.1), siguiendo el procedimiento de cuantificación de la validez de contenido por criterio de jueces (Escurra, 1988).
   \item \textbf{Evaluación basada en escenarios de calidad}, adaptada del método ATAM (Kazman et al., 2000), mediante una plantilla de escenarios y un árbol de utilidad (Anexo~E), para medir los indicadores D4.2 y D4.3; los escenarios de eficiencia se contrastan con los valores de D1.3 a D1.5 medidos en el PMV.
@@ -4159,6 +4159,8 @@ Adamopoulou, E., y Moussiades, L. (2020). Chatbots: History, technology, and app
 
 Aiken, L. R. (1985). Three coefficients for analyzing the reliability and validity of ratings. \textit{Educational and Psychological Measurement, 45}(1), 131--142. \url{https://doi.org/10.1177/0013164485451012}
 
+Anthropic. (2026). \textit{Models overview} [Documentación de los modelos Claude]. Recuperado el 4 de diciembre de 2026, de \url{https://platform.claude.com/docs/en/about-claude/models/overview}
+
 Balachandran, A., y Masum, M. (2025a). A multimodal framework for enhancing e-commerce information management using vision transformers and large language models. \textit{International Journal of Information Management Data Insights, 5}(1), 100355. \url{https://doi.org/10.1016/j.jjimei.2025.100355}
 
 Balachandran, A., y Masum, M. (2025b). VisioRAG: A multimodal framework for enhancing recommendation system using vision transformers and RAG. En \textit{2025 IEEE Conference on Artificial Intelligence (CAI)}. IEEE. \url{https://doi.org/10.1109/CAI64502.2025.00025}
@@ -4210,6 +4212,8 @@ Gao, C., Lei, W., He, X., de Rijke, M., y Chua, T.-S. (2021). Advances and chall
 Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., Dai, Y., Sun, J., Wang, M., y Wang, H. (2023). \textit{Retrieval-augmented generation for large language models: A survey} (arXiv:2312.10997). arXiv. \url{https://doi.org/10.48550/arXiv.2312.10997}
 
 Gemini Team. (2023). \textit{Gemini: A family of highly capable multimodal models} (arXiv:2312.11805). arXiv. \url{https://doi.org/10.48550/arXiv.2312.11805}
+
+Gilardi, F., Alizadeh, M., y Kubli, M. (2023). ChatGPT outperforms crowd workers for text-annotation tasks. \textit{Proceedings of the National Academy of Sciences, 120}(30), e2305016120. \url{https://doi.org/10.1073/pnas.2305016120}
 
 Google. (2026). \textit{Gemini Developer API pricing} [Documentación]. Recuperado el 25 de octubre de 2026, de \url{https://ai.google.dev/gemini-api/docs/pricing}
 
@@ -4359,6 +4363,8 @@ Yang, R., Fu, M., Tantithamthavorn, C., Arora, C., Vandenhurk, L., y Chua, J. (2
 
 Yin, S., Fu, C., Zhao, S., Li, K., Sun, X., Xu, T., y Chen, E. (2024). A survey on multimodal large language models. \textit{National Science Review, 11}(12), nwae403. \url{https://doi.org/10.1093/nsr/nwae403}
 
+Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., y Stoica, I. (2023). \textit{Judging LLM-as-a-judge with MT-Bench and Chatbot Arena} [Preimpresión]. arXiv. \url{https://doi.org/10.48550/arXiv.2306.05685}
+
 \end{referenciasapa}
 
 %==============================================================================
@@ -4469,7 +4475,9 @@ Imagen & Envía una foto como referencia, con o sin texto & [foto de una blusa] 
 \anexo{C}{Casos de prueba y ficha de evaluación de respuestas}
 \label{anx:casos_prueba}
 
-\textbf{Protocolo de casos de prueba.} Cada consulta del subconjunto de evaluación del corpus M2 es un caso de prueba. El caso se ejecuta cinco veces, cada una en una conversación nueva, con la configuración fijada y la visión activada, y luego otras cinco con la visión desactivada para las consultas con imagen (D3.3). Antes de ejecutar, se verifica que el catálogo del negocio esté cargado en el PMV y que la huella de la configuración sea la registrada para la evaluación final. El arnés de evaluación exporta una planilla por evaluador con los campos de la Tabla~\ref{tab:ficha_evaluacion}.
+\textbf{Protocolo de casos de prueba.} Cada consulta del subconjunto de evaluación del corpus M2 es un caso de prueba. El caso se ejecuta cinco veces, cada una en una conversación nueva, con la configuración fijada y la visión activada, y luego otras cinco con la visión desactivada para las consultas con imagen (D3.3). Antes de ejecutar, se verifica que el catálogo del negocio esté cargado en el PMV y que la huella de la configuración sea la registrada para la evaluación final. El arnés de evaluación exporta las respuestas con los campos de la Tabla~\ref{tab:ficha_evaluacion}.
+
+\textbf{Calificación con juez de IA.} Las respuestas de todas las corridas se reúnen en un lote ciego: se omite la configuración que generó cada respuesta, se ordenan al azar con una semilla fija y las respuestas idénticas a una misma consulta se califican una sola vez. El juez recibe, por cada fila, el catálogo del negocio, la consulta (con la foto, si la hay), los productos esperados y la respuesta de referencia, y llena los campos \textit{correcta} y \textit{observacion} con los criterios de la Tabla~\ref{tab:criterios_respuesta}. Sus instrucciones precisan cómo aplicar esos criterios: cada dato se compara con el catálogo y no solo con la referencia; omitir un dato que el cliente no pidió no es un error; derivar al dueño es correcto cuando el dato no está en el catálogo; y una condición comercial que el catálogo limita a ciertos productos, como el precio por mayor, aplicada a otro producto es un error E1. Esas instrucciones se guardan versionadas junto con la configuración del PMV. Luego, un evaluador humano califica con la misma ficha una muestra aleatoria de 100 filas del lote, estratificada por tipo de consulta, sin ver la calificación del juez.
 
 \begin{table}[!htbp]
 \centering
@@ -4489,7 +4497,7 @@ correcta & 1 si la respuesta es correcta y 0 si no lo es, según los criterios d
 observacion & Motivo de la calificación cuando es 0 (código de la Tabla~\ref{tab:criterios_respuesta}) \\
 \hline
 \end{tabular}
-\notatab{Cada evaluador califica su propia copia sin ver la del otro. El acuerdo se mide con el coeficiente kappa de Cohen (1960) y los desacuerdos se resuelven por consenso.}{Elaboración propia.}
+\notatab{El evaluador humano califica la muestra sin ver la calificación del juez. El acuerdo entre ambos se mide con el coeficiente kappa de Cohen (1960); en las filas de la muestra prevalece la calificación humana.}{Elaboración propia.}
 \end{table}
 
 \begin{table}[!htbp]
