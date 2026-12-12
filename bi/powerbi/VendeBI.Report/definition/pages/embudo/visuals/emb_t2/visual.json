@@ -23,11 +23,11 @@
                       "Entity": "Avisos"
                     }
                   },
-                  "Property": "Minutos de atención (mediana)"
+                  "Property": "Atención (min)"
                 }
               },
-              "queryRef": "Avisos.Minutos de atención (mediana)",
-              "nativeQueryRef": "Minutos de atención (mediana)"
+              "queryRef": "Avisos.Atención (min)",
+              "nativeQueryRef": "Atención (min)"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Minutos de atención (mediana)'"
+                  "Value": "'Atención (min)'"
                 }
               }
             }

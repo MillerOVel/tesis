@@ -5,7 +5,7 @@ table Producto
 		formatString: #,0
 		lineageTag: 92eb5196-d169-5ead-add1-e4dc2ea46e60
 
-	column producto_id
+	column 'Id de Producto'
 		dataType: int64
 		formatString: 0
 		isHidden
@@ -15,7 +15,7 @@ table Producto
 
 		annotation SummarizationSetBy = Automatic
 
-	column negocio_id
+	column 'Id de Negocio'
 		dataType: int64
 		formatString: 0
 		isHidden
@@ -25,7 +25,7 @@ table Producto
 
 		annotation SummarizationSetBy = Automatic
 
-	column producto
+	column Producto
 		dataType: string
 		lineageTag: f23ee0df-7352-535e-ae4d-9980a462c2fa
 		summarizeBy: none
@@ -33,7 +33,7 @@ table Producto
 
 		annotation SummarizationSetBy = Automatic
 
-	column categoria
+	column 'Categoría'
 		dataType: string
 		lineageTag: 91fe4d9c-201c-5c4a-9630-53b4886f8550
 		summarizeBy: none
@@ -41,7 +41,7 @@ table Producto
 
 		annotation SummarizationSetBy = Automatic
 
-	column precio
+	column 'Precio (S/)'
 		dataType: double
 		formatString: #,0.00
 		lineageTag: 6bab12b0-8c80-51ba-9b2c-5236b5a91ac4
@@ -50,7 +50,7 @@ table Producto
 
 		annotation SummarizationSetBy = Automatic
 
-	column tiene_foto
+	column 'Tiene Foto'
 		dataType: boolean
 		lineageTag: aa832498-31ec-5df1-acfe-b6a0ca2d0cd2
 		summarizeBy: none
@@ -58,7 +58,7 @@ table Producto
 
 		annotation SummarizationSetBy = Automatic
 
-	column variantes
+	column Variantes
 		dataType: int64
 		formatString: 0
 		lineageTag: 3c46634f-e3ab-5e3d-8280-45402f98643e
@@ -67,7 +67,7 @@ table Producto
 
 		annotation SummarizationSetBy = Automatic
 
-	column stock_total
+	column 'Stock Total'
 		dataType: int64
 		formatString: 0
 		lineageTag: 1a210b88-2da7-5dcd-81e0-c72055bd091e
@@ -76,7 +76,7 @@ table Producto
 
 		annotation SummarizationSetBy = Automatic
 
-	column variantes_agotadas
+	column 'Variantes Agotadas'
 		dataType: int64
 		formatString: 0
 		lineageTag: 378164cd-7b59-5e03-8c58-daa30ed6ca3d
@@ -85,7 +85,7 @@ table Producto
 
 		annotation SummarizationSetBy = Automatic
 
-	column tiene_descripcion
+	column 'Tiene Descripción'
 		dataType: boolean
 		lineageTag: c5e2fab1-bd51-5aa6-b507-7d2d26f20f62
 		summarizeBy: none

@@ -23,11 +23,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "Tokens por respuesta"
+                  "Property": "Tokens por Respuesta"
                 }
               },
-              "queryRef": "Respuestas.Tokens por respuesta",
-              "nativeQueryRef": "Tokens por respuesta"
+              "queryRef": "Respuestas.Tokens por Respuesta",
+              "nativeQueryRef": "Tokens por Respuesta"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tokens por respuesta'"
+                  "Value": "'Tokens por Respuesta'"
                 }
               }
             }

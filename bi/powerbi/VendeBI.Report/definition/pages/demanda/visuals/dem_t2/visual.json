@@ -23,11 +23,11 @@
                       "Entity": "Avisos"
                     }
                   },
-                  "Property": "Consultas derivadas"
+                  "Property": "Consultas Derivadas"
                 }
               },
-              "queryRef": "Avisos.Consultas derivadas",
-              "nativeQueryRef": "Consultas derivadas"
+              "queryRef": "Avisos.Consultas Derivadas",
+              "nativeQueryRef": "Consultas Derivadas"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Consultas derivadas'"
+                  "Value": "'Consultas Derivadas'"
                 }
               }
             }

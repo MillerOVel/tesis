@@ -72,6 +72,65 @@ TABLAS = {
         ("fecha", "date", False), ("evento", "text", False)]),
 }  # fmt: skip
 
+# Nombre visible de cada columna (el origen sigue siendo la columna de la vista).
+NOMBRES = {
+    "fecha": "Fecha", "anio": "Año", "mes": "Número de Mes", "nombre_mes": "Mes",
+    "dia_semana": "Número de Día", "nombre_dia": "Día de la Semana", "semana": "Semana",
+    "negocio_id": "Id de Negocio", "slug": "Identificador", "negocio": "Negocio",
+    "producto_id": "Id de Producto", "producto": "Producto", "categoria": "Categoría",
+    "precio": "Precio (S/)", "tiene_foto": "Tiene Foto", "variantes": "Variantes",
+    "stock_total": "Stock Total", "variantes_agotadas": "Variantes Agotadas",
+    "tiene_descripcion": "Tiene Descripción", "respuesta_id": "Id de Respuesta",
+    "conversacion_id": "Id de Conversación", "hora": "Hora", "canal": "Canal",
+    "trafico": "Tráfico", "simulada": "Simulada", "t_total_s": "Tiempo Total (s)",
+    "t_imagen_s": "Tiempo de Imagen (s)", "t_recuperacion_s": "Tiempo de Recuperación (s)",
+    "t_generacion_s": "Tiempo de Generación (s)", "tokens_entrada": "Tokens de Entrada",
+    "tokens_salida": "Tokens de Salida", "costo_pen": "Costo (S/)", "modelo": "Modelo",
+    "tiene_imagen": "Con Imagen", "estrategia_vision": "Estrategia de Visión",
+    "tipo_mensaje": "Tipo de Mensaje", "derivacion": "Derivación", "resultado": "Resultado",
+    "dentro_10s": "Dentro de 10 s", "fotos_mostradas": "Fotos Mostradas",
+    "productos_recuperados": "Productos Recuperados", "mensajes_cliente": "Mensajes del Cliente",
+    "respuestas": "N.º de Respuestas", "envio_foto": "Envió Foto",
+    "vio_productos": "Vio Productos", "derivada": "Derivada",
+    "intencion_compra": "Con Intención de Compra", "vendida": "Vendida",
+    "aviso_id": "Id de Aviso", "motivo": "Motivo", "resumen": "Resumen", "estado": "Estado",
+    "resultado_venta": "Resultado de la Venta", "minutos_atencion": "Minutos de Atención",
+    "productos_vistos": "Productos Vistos", "abrio_whatsapp": "Abrió WhatsApp",
+    "clic_id": "Id de Clic", "origen": "Origen", "evento": "Evento",
+}  # fmt: skip
+CONECTORES = {"de", "del", "la", "el", "los", "las", "por", "y", "e", "o", "a", "al", "en",
+              "con", "sin", "para", "según", "antes"}  # fmt: skip
+SIN_CAMBIO = {"(s)", "(min)", "s", "p95", "(S/)", "%", "vs."}
+
+
+def titulo(texto_: str) -> str:
+    """Mayúscula inicial en las palabras principales («Costo por Conversación (S/)»)."""
+    palabras = texto_.split(" ")
+    salida = []
+    for k, w in enumerate(palabras):
+        limpia = w.strip("():").lower()
+        if w in SIN_CAMBIO or limpia in {"s", "p95"} or (k > 0 and limpia in CONECTORES) or not w:
+            salida.append(w)
+            continue
+        i = next((n for n, c in enumerate(w) if c.isalpha()), None)
+        salida.append(w if i is None else w[:i] + w[i].upper() + w[i + 1 :])
+    return " ".join(salida)
+
+
+def nombre_columna(col: str) -> str:
+    return NOMBRES.get(col, col)
+
+
+def traducir_dax(expr: str) -> str:
+    """Pasa las referencias de la expresión a los nombres visibles del modelo."""
+    import re
+
+    expr = re.sub(
+        r"(\w+)\[([a-z_0-9]+)\]", lambda g: f"{g.group(1)}[{nombre_columna(g.group(2))}]", expr
+    )
+    return re.sub(r"(?<![\w\]])\[([^\]]+)\]", lambda g: f"[{titulo(g.group(1))}]", expr)
+
+
 ORDEN_COLUMNA = {("Fecha", "nombre_dia"): "dia_semana", ("Fecha", "nombre_mes"): "mes"}
 FORMATO_COLUMNA = {"date": "dd/mm/yyyy", "double": "#,0.00", "integer": "0", "bigint": "0"}
 
@@ -93,7 +152,7 @@ MEDIDAS = {
         ("Tasa de cierre", "DIVIDE([Ventas concretadas], [Intención de compra])", PORCENTAJE),
         ("Horas ahorradas", "[Conversaciones] * 7.0 / 60", DECIMAL),
         ("Costo por conversación (S/)", "DIVIDE([Costo clientes (S/)], [Conversaciones])", SOLES),
-        ("Costo manual por conversación (S/)", "5.91 * 7.0 / 60", SOLES),
+        ("Costo manual (S/)", "5.91 * 7.0 / 60", SOLES),
         ("Ahorro estimado (S/)", "[Horas ahorradas] * 5.91 - [Costo clientes (S/)]", DECIMAL),
     ],
     "Respuestas": [
@@ -107,9 +166,9 @@ MEDIDAS = {
          'DIVIDE(CALCULATE(COUNTROWS(Respuestas), Respuestas[resultado] <> "ok"), '
          "[Respuestas]) + 0",
          PORCENTAJE),
-        ("Tiempo de imagen (s)", "AVERAGE(Respuestas[t_imagen_s])", DECIMAL),
-        ("Tiempo de recuperación (s)", "AVERAGE(Respuestas[t_recuperacion_s])", DECIMAL),
-        ("Tiempo de generación (s)", "AVERAGE(Respuestas[t_generacion_s])", DECIMAL),
+        ("Tiempo medio de imagen (s)", "AVERAGE(Respuestas[t_imagen_s])", DECIMAL),
+        ("Tiempo medio de recuperación (s)", "AVERAGE(Respuestas[t_recuperacion_s])", DECIMAL),
+        ("Tiempo medio de generación (s)", "AVERAGE(Respuestas[t_generacion_s])", DECIMAL),
         ("Tokens por respuesta",
          "DIVIDE(SUM(Respuestas[tokens_entrada]) + SUM(Respuestas[tokens_salida]), "
          "[Respuestas])", ENTERO),
@@ -126,14 +185,14 @@ MEDIDAS = {
         ("Avisos pendientes", 'CALCULATE([Avisos], Avisos[estado] = "Pendiente")', ENTERO),
         ("Consultas derivadas", 'CALCULATE([Avisos], Avisos[motivo] = "Consulta")', ENTERO),
         ("Avisos de compra", 'CALCULATE([Avisos], Avisos[motivo] = "Compra")', ENTERO),
-        ("Minutos de atención (mediana)", "MEDIAN(Avisos[minutos_atencion])", DECIMAL),
+        ("Atención (min)", "MEDIAN(Avisos[minutos_atencion])", DECIMAL),
         ("% abrió WhatsApp",
          'DIVIDE(CALCULATE([Avisos], Avisos[abrio_whatsapp] = TRUE(), Avisos[motivo] = "Compra"),'
          ' CALCULATE([Avisos], Avisos[motivo] = "Compra"))', PORCENTAJE),
     ],
     "Clics": [("Clics a WhatsApp", "COUNTROWS(Clics)", ENTERO)],
     "Eventos": [
-        ("Veces recuperado", 'CALCULATE(COUNTROWS(Eventos), Eventos[evento] = "Recuperado")',
+        ("Veces consultado", 'CALCULATE(COUNTROWS(Eventos), Eventos[evento] = "Recuperado")',
          ENTERO),
         ("Veces mostrado con foto",
          'CALCULATE(COUNTROWS(Eventos), Eventos[evento] = "Mostrado con foto")', ENTERO),
@@ -142,9 +201,8 @@ MEDIDAS = {
         ("Pedidos por WhatsApp",
          'CALCULATE(COUNTROWS(Eventos), Eventos[evento] = "Pedido por WhatsApp")', ENTERO),
         ("Consultas de agotados",
-         "CALCULATE([Veces recuperado], Producto[variantes] > 0, Producto[stock_total] = 0)",
-         ENTERO),
-        ("Agotados consultados", "[Consultas de agotados] + 0", ENTERO),
+         "CALCULATE([Veces consultado], Producto[variantes_agotadas] > 0)", ENTERO),
+        ("Consultas con agotados", "[Consultas de agotados] + 0", ENTERO),
     ],
     "Producto": [("Productos", "COUNTROWS(Producto)", ENTERO)],
 }  # fmt: skip
@@ -173,13 +231,14 @@ def tabla_tmdl(tabla: str, vista: str, columnas: list) -> str:
     t = [f"table {nombre_tmdl(tabla)}", f"\tlineageTag: {guid('tabla', tabla)}", ""]
     for nombre, expr, formato in MEDIDAS.get(tabla, []):
         t += [
-            f"\tmeasure {nombre_tmdl(nombre)} = {expr}",
+            f"\tmeasure {nombre_tmdl(titulo(nombre))} = {traducir_dax(expr)}",
             f"\t\tformatString: {formato}",
             f"\t\tlineageTag: {guid('medida', tabla, nombre)}",
             "",
         ]
     for col, tipo, oculta in columnas:
-        t += [f"\tcolumn {col}", f"\t\tdataType: {TIPOS[tipo]}"]
+        oculta = oculta or (col == "fecha" and tabla != "Fecha")  # se usa Fecha[Fecha]
+        t += [f"\tcolumn {nombre_tmdl(nombre_columna(col))}", f"\t\tdataType: {TIPOS[tipo]}"]
         if tipo in FORMATO_COLUMNA:
             t.append(f"\t\tformatString: {FORMATO_COLUMNA[tipo]}")
         if oculta:
@@ -190,7 +249,8 @@ def tabla_tmdl(tabla: str, vista: str, columnas: list) -> str:
             f"\t\tsourceColumn: {col}",
         ]
         if (tabla, col) in ORDEN_COLUMNA:
-            t.append(f"\t\tsortByColumn: {ORDEN_COLUMNA[(tabla, col)]}")
+            orden_ = nombre_tmdl(nombre_columna(ORDEN_COLUMNA[(tabla, col)]))
+            t.append(f"\t\tsortByColumn: {orden_}")
         t += ["", "\t\tannotation SummarizationSetBy = Automatic", ""]
     t += [
         f"\tpartition {nombre_tmdl(tabla)} = m", "\t\tmode: import", "\t\tsource =",
@@ -231,8 +291,8 @@ def modelo(raiz: Path) -> None:
         t2, c2 = hacia.split(".")
         rel += [
             f"relationship {guid('relacion', desde, hacia)}",
-            f"\tfromColumn: {nombre_tmdl(t1)}.{c1}",
-            f"\ttoColumn: {nombre_tmdl(t2)}.{c2}",
+            f"\tfromColumn: {nombre_tmdl(t1)}.{nombre_tmdl(nombre_columna(c1))}",
+            f"\ttoColumn: {nombre_tmdl(t2)}.{nombre_tmdl(nombre_columna(c2))}",
             "",
         ]
     texto(d / "definition" / "relationships.tmdl", "\n".join(rel))
@@ -255,9 +315,10 @@ def lit(valor) -> dict:
 def campo(ref: str) -> dict:
     """«Tabla[columna]» o «Tabla.[medida]»: columna o medida del modelo."""
     if ".[" in ref:
-        tabla, nombre, clave = ref.split(".[")[0], ref.split(".[")[1][:-1], "Measure"
+        tabla, nombre, clave = ref.split(".[")[0], titulo(ref.split(".[")[1][:-1]), "Measure"
     else:
-        tabla, nombre, clave = ref.split("[")[0], ref.split("[")[1][:-1], "Column"
+        tabla, nombre = ref.split("[")[0], nombre_columna(ref.split("[")[1][:-1])
+        clave = "Column"
     return {clave: {"Expression": {"SourceRef": {"Entity": tabla}}, "Property": nombre}}
 
 
@@ -294,14 +355,14 @@ def contenedor(nombre: str, caja: tuple, z: int, visual_: dict) -> dict:
             "visual": visual_}  # fmt: skip
 
 
-def visual(nombre, tipo, caja, roles: dict, titulo, z, orden=None) -> dict:
+def visual(nombre, tipo, caja, roles: dict, titulo_, z, orden=None) -> dict:
     v = {
         "visualType": tipo,
         "query": {"queryState": {rol: {"projections": [proyeccion(r) for r in refs]}
                                  for rol, refs in roles.items()}},
         "drillFilterOtherVisuals": True,
         "visualContainerObjects": {"title": [{"properties": {"show": lit(True),
-                                                             "text": lit(titulo)}}]},
+                                                             "text": lit(titulo(titulo_))}}]},
     }  # fmt: skip
     if orden:
         ref, direccion = orden
@@ -391,7 +452,7 @@ def marco(i: int, total: int, destacada: tuple[str, str]) -> list:
         texto_visual("marco_numero", (8, 72, 88, 60), 4, f"{i}/{total}", 22, ROJO),
         selector("marco_negocio", (96, 72, 260, 60), 5, "Negocio[negocio]", "Negocio"),
         selector("marco_mes", (370, 72, 200, 60), 5, "Fecha[nombre_mes]", "Mes"),
-        selector("marco_dia", (584, 72, 200, 60), 5, "Fecha[nombre_dia]", "Día de la semana"),
+        selector("marco_dia", (584, 72, 200, 60), 5, "Fecha[nombre_dia]", "Día de la Semana"),
     ]
 
 
@@ -433,7 +494,7 @@ PAGINAS = [
                "Por canal", 33),
     ]),
     ("embudo", "Embudo de venta", (m(C, "Tasa de cierre"), "Tasa de cierre"), tarjetas("emb", [
-        m(C, "Tasa de intención"), m(C, "Tasa de cierre"), m(A, "Minutos de atención (mediana)"),
+        m(C, "Tasa de intención"), m(C, "Tasa de cierre"), m(A, "Atención (min)"),
         m(A, "% abrió WhatsApp"), m(A, "Avisos pendientes"), m(K, "Clics a WhatsApp")]) + [
         visual("emb_barras", "clusteredBarChart", cajas(FILA2, 616, 616)[0],
                {"Y": [m(C, "Conversaciones"), m(C, "Con productos mostrados"),
@@ -448,23 +509,24 @@ PAGINAS = [
                            "Avisos[productos_vistos]"]},
                "Avisos al dueño", 32, ("Fecha[fecha]", "Descending")),
     ]),
-    ("demanda", "Demanda", (m(E, "Veces recuperado"), "Consultas por productos"), tarjetas("dem", [
-        m(E, "Veces recuperado"), m(E, "Pedidos por WhatsApp"), m(A, "Consultas derivadas"),
-        m(E, "Agotados consultados")]) + [
+    ("demanda", "Demanda", (m(E, "Veces consultado"), "Consultas por productos"), tarjetas("dem", [
+        m(E, "Veces consultado"), m(E, "Pedidos por WhatsApp"), m(A, "Consultas derivadas"),
+        m(E, "Consultas con agotados")]) + [
         visual("dem_prod", "clusteredBarChart", cajas(FILA2, 616, 616)[0],
-               {"Category": ["Producto[producto]"], "Y": [m(E, "Veces recuperado")]},
-               "Productos más consultados", 30, (m(E, "Veces recuperado"), "Descending")),
+               {"Category": ["Producto[producto]"], "Y": [m(E, "Veces consultado")]},
+               "Productos más consultados", 30, (m(E, "Veces consultado"), "Descending")),
         visual("dem_cat", "clusteredColumnChart", cajas(FILA2, 616, 616)[1],
                {"Category": ["Producto[categoria]"],
-                "Y": [m(E, "Veces recuperado"), m(E, "Pedidos por WhatsApp")]},
-               "Demanda por categoría", 31, (m(E, "Veces recuperado"), "Descending")),
-        visual("dem_agot", "tableEx", cajas(FILA3, 420, 812)[0],
-               {"Values": ["Producto[producto]", "Producto[stock_total]",
-                           m(E, "Consultas de agotados")]},
-               "Demanda perdida: agotados consultados", 32),
-        visual("dem_cons", "tableEx", cajas(FILA3, 420, 812)[1],
+                "Y": [m(E, "Veces consultado"), m(E, "Pedidos por WhatsApp")]},
+               "Demanda por categoría", 31, (m(E, "Veces consultado"), "Descending")),
+        visual("dem_agot", "tableEx", cajas(FILA3, 560, 672)[0],
+               {"Values": ["Producto[producto]", "Producto[variantes_agotadas]",
+                           "Producto[stock_total]", m(E, "Consultas de agotados")]},
+               "Demanda perdida: variantes agotadas", 32,
+               (m(E, "Consultas de agotados"), "Descending")),
+        visual("dem_cons", "tableEx", cajas(FILA3, 560, 672)[1],
                {"Values": ["Avisos[resumen]", m(A, "Consultas derivadas")]},
-               "Demanda perdida: lo que el agente no supo responder", 33),
+               "Demanda perdida: consultas sin respuesta del agente", 33),
     ]),
     ("desempeno", "Desempeño técnico", (m(R, "Tiempo medio (s)"), "Tiempo medio (s)"),
      tarjetas("des", [
@@ -472,8 +534,8 @@ PAGINAS = [
         m(R, "Tasa de error"), m(R, "Respuestas"), m(R, "Tokens por respuesta")]) + [
         visual("des_etapas", "clusteredColumnChart", cajas(FILA2, 616, 616)[0],
                {"Category": ["Respuestas[tipo_mensaje]"],
-                "Y": [m(R, "Tiempo de imagen (s)"), m(R, "Tiempo de recuperación (s)"),
-                      m(R, "Tiempo de generación (s)")]},
+                "Y": [m(R, "Tiempo medio de imagen (s)"), m(R, "Tiempo medio de recuperación (s)"),
+                      m(R, "Tiempo medio de generación (s)")]},
                "Tiempo por etapa (s)", 30),
         visual("des_canal", "clusteredColumnChart", cajas(FILA2, 616, 616)[1],
                {"Category": ["Respuestas[canal]"], "Y": [m(R, "Tiempo medio (s)")]},
@@ -489,7 +551,7 @@ PAGINAS = [
     ("costo", "Costo", (m(C, "Costo por conversación (S/)"), "Costo por conversación (S/)"),
      tarjetas("cos", [
         m(R, "Costo total (S/)"), m(R, "Costo por respuesta (S/)"),
-        m(C, "Costo por conversación (S/)"), m(C, "Costo manual por conversación (S/)"),
+        m(C, "Costo por conversación (S/)"), m(C, "Costo manual (S/)"),
         m(C, "Ahorro estimado (S/)")]) + [
         visual("cos_dia", "lineChart", cajas(FILA2, 816, 416)[0],
                {"Category": ["Fecha[fecha]"], "Y": [m(R, "Costo total (S/)")]},

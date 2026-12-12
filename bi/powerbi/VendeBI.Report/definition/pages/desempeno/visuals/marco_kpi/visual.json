@@ -23,11 +23,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "Tiempo medio (s)"
+                  "Property": "Tiempo Medio (s)"
                 }
               },
-              "queryRef": "Respuestas.Tiempo medio (s)",
-              "nativeQueryRef": "Tiempo medio (s)"
+              "queryRef": "Respuestas.Tiempo Medio (s)",
+              "nativeQueryRef": "Tiempo Medio (s)"
             }
           ]
         }

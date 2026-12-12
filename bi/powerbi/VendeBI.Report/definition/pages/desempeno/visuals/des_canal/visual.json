@@ -23,11 +23,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "canal"
+                  "Property": "Canal"
                 }
               },
-              "queryRef": "Respuestas.canal",
-              "nativeQueryRef": "canal"
+              "queryRef": "Respuestas.Canal",
+              "nativeQueryRef": "Canal"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "Tiempo medio (s)"
+                  "Property": "Tiempo Medio (s)"
                 }
               },
-              "queryRef": "Respuestas.Tiempo medio (s)",
-              "nativeQueryRef": "Tiempo medio (s)"
+              "queryRef": "Respuestas.Tiempo Medio (s)",
+              "nativeQueryRef": "Tiempo Medio (s)"
             }
           ]
         }
@@ -66,7 +66,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tiempo medio por canal (s)'"
+                  "Value": "'Tiempo Medio por Canal (s)'"
                 }
               }
             }

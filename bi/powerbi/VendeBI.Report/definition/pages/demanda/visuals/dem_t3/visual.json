@@ -23,11 +23,11 @@
                       "Entity": "Eventos"
                     }
                   },
-                  "Property": "Agotados consultados"
+                  "Property": "Consultas con Agotados"
                 }
               },
-              "queryRef": "Eventos.Agotados consultados",
-              "nativeQueryRef": "Agotados consultados"
+              "queryRef": "Eventos.Consultas con Agotados",
+              "nativeQueryRef": "Consultas con Agotados"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Agotados consultados'"
+                  "Value": "'Consultas con Agotados'"
                 }
               }
             }

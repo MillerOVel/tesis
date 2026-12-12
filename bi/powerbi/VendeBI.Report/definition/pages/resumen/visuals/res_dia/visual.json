@@ -23,11 +23,11 @@
                       "Entity": "Fecha"
                     }
                   },
-                  "Property": "fecha"
+                  "Property": "Fecha"
                 }
               },
-              "queryRef": "Fecha.fecha",
-              "nativeQueryRef": "fecha"
+              "queryRef": "Fecha.Fecha",
+              "nativeQueryRef": "Fecha"
             }
           ]
         },
@@ -55,11 +55,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Intención de compra"
+                  "Property": "Intención de Compra"
                 }
               },
-              "queryRef": "Conversaciones.Intención de compra",
-              "nativeQueryRef": "Intención de compra"
+              "queryRef": "Conversaciones.Intención de Compra",
+              "nativeQueryRef": "Intención de Compra"
             }
           ]
         }
@@ -80,7 +80,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Conversaciones por día'"
+                  "Value": "'Conversaciones por Día'"
                 }
               }
             }

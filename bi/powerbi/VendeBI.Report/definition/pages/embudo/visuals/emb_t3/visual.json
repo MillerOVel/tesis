@@ -23,11 +23,11 @@
                       "Entity": "Avisos"
                     }
                   },
-                  "Property": "% abrió WhatsApp"
+                  "Property": "% Abrió WhatsApp"
                 }
               },
-              "queryRef": "Avisos.% abrió WhatsApp",
-              "nativeQueryRef": "% abrió WhatsApp"
+              "queryRef": "Avisos.% Abrió WhatsApp",
+              "nativeQueryRef": "% Abrió WhatsApp"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% abrió WhatsApp'"
+                  "Value": "'% Abrió WhatsApp'"
                 }
               }
             }

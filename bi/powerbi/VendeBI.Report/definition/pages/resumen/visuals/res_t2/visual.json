@@ -23,11 +23,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Ventas concretadas"
+                  "Property": "Ventas Concretadas"
                 }
               },
-              "queryRef": "Conversaciones.Ventas concretadas",
-              "nativeQueryRef": "Ventas concretadas"
+              "queryRef": "Conversaciones.Ventas Concretadas",
+              "nativeQueryRef": "Ventas Concretadas"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ventas concretadas'"
+                  "Value": "'Ventas Concretadas'"
                 }
               }
             }

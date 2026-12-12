@@ -23,11 +23,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "modelo"
+                  "Property": "Modelo"
                 }
               },
-              "queryRef": "Respuestas.modelo",
-              "nativeQueryRef": "modelo"
+              "queryRef": "Respuestas.Modelo",
+              "nativeQueryRef": "Modelo"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "Costo por respuesta (S/)"
+                  "Property": "Costo por Respuesta (S/)"
                 }
               },
-              "queryRef": "Respuestas.Costo por respuesta (S/)",
-              "nativeQueryRef": "Costo por respuesta (S/)"
+              "queryRef": "Respuestas.Costo por Respuesta (S/)",
+              "nativeQueryRef": "Costo por Respuesta (S/)"
             }
           ]
         }
@@ -66,7 +66,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costo por respuesta según modelo (S/)'"
+                  "Value": "'Costo por Respuesta según Modelo (S/)'"
                 }
               }
             }

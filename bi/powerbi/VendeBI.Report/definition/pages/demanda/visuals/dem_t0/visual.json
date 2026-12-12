@@ -23,11 +23,11 @@
                       "Entity": "Eventos"
                     }
                   },
-                  "Property": "Veces recuperado"
+                  "Property": "Veces Consultado"
                 }
               },
-              "queryRef": "Eventos.Veces recuperado",
-              "nativeQueryRef": "Veces recuperado"
+              "queryRef": "Eventos.Veces Consultado",
+              "nativeQueryRef": "Veces Consultado"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Veces recuperado'"
+                  "Value": "'Veces Consultado'"
                 }
               }
             }

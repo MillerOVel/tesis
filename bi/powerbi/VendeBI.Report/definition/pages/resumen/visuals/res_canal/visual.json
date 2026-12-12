@@ -23,11 +23,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "canal"
+                  "Property": "Canal"
                 }
               },
-              "queryRef": "Conversaciones.canal",
-              "nativeQueryRef": "canal"
+              "queryRef": "Conversaciones.Canal",
+              "nativeQueryRef": "Canal"
             }
           ]
         },
@@ -66,7 +66,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Por canal'"
+                  "Value": "'Por Canal'"
                 }
               }
             }

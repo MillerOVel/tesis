@@ -1,7 +1,7 @@
 table Fecha
 	lineageTag: dcc32893-7cc2-5705-a5f8-fe90914bb774
 
-	column fecha
+	column Fecha
 		dataType: dateTime
 		formatString: dd/mm/yyyy
 		lineageTag: f4394f4d-8b9b-5e1e-9e2d-898a020de24a
@@ -10,7 +10,7 @@ table Fecha
 
 		annotation SummarizationSetBy = Automatic
 
-	column anio
+	column 'Año'
 		dataType: int64
 		formatString: 0
 		lineageTag: 0966a493-6ca2-5060-af61-96ce3adc5c95
@@ -19,7 +19,7 @@ table Fecha
 
 		annotation SummarizationSetBy = Automatic
 
-	column mes
+	column 'Número de Mes'
 		dataType: int64
 		formatString: 0
 		isHidden
@@ -29,16 +29,16 @@ table Fecha
 
 		annotation SummarizationSetBy = Automatic
 
-	column nombre_mes
+	column Mes
 		dataType: string
 		lineageTag: 72dd0c15-1547-5f31-8688-e4c0eb0fb2e5
 		summarizeBy: none
 		sourceColumn: nombre_mes
-		sortByColumn: mes
+		sortByColumn: 'Número de Mes'
 
 		annotation SummarizationSetBy = Automatic
 
-	column dia_semana
+	column 'Número de Día'
 		dataType: int64
 		formatString: 0
 		isHidden
@@ -48,16 +48,16 @@ table Fecha
 
 		annotation SummarizationSetBy = Automatic
 
-	column nombre_dia
+	column 'Día de la Semana'
 		dataType: string
 		lineageTag: 3971e64b-56df-562f-95da-468c6ab83aa5
 		summarizeBy: none
 		sourceColumn: nombre_dia
-		sortByColumn: dia_semana
+		sortByColumn: 'Número de Día'
 
 		annotation SummarizationSetBy = Automatic
 
-	column semana
+	column Semana
 		dataType: dateTime
 		formatString: dd/mm/yyyy
 		lineageTag: 6819d8f7-1bd3-59c4-9c2a-0422ef90d58c

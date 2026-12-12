@@ -23,11 +23,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Horas ahorradas"
+                  "Property": "Horas Ahorradas"
                 }
               },
-              "queryRef": "Conversaciones.Horas ahorradas",
-              "nativeQueryRef": "Horas ahorradas"
+              "queryRef": "Conversaciones.Horas Ahorradas",
+              "nativeQueryRef": "Horas Ahorradas"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Horas ahorradas'"
+                  "Value": "'Horas Ahorradas'"
                 }
               }
             }

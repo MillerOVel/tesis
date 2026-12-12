@@ -1,31 +1,31 @@
 table Eventos
 	lineageTag: aa96d0c7-1283-5252-a931-d081c52209e1
 
-	measure 'Veces recuperado' = CALCULATE(COUNTROWS(Eventos), Eventos[evento] = "Recuperado")
+	measure 'Veces Consultado' = CALCULATE(COUNTROWS(Eventos), Eventos[Evento] = "Recuperado")
 		formatString: #,0
-		lineageTag: 340d17e6-28fc-5ada-b7ec-dea9d388aa9d
+		lineageTag: 51ade031-3791-5bee-8377-c0d9a39421d7
 
-	measure 'Veces mostrado con foto' = CALCULATE(COUNTROWS(Eventos), Eventos[evento] = "Mostrado con foto")
+	measure 'Veces Mostrado con Foto' = CALCULATE(COUNTROWS(Eventos), Eventos[Evento] = "Mostrado con foto")
 		formatString: #,0
 		lineageTag: 915d5270-0f65-5e78-94e1-e9bb2c439856
 
-	measure 'Vistos antes de comprar' = CALCULATE(COUNTROWS(Eventos), Eventos[evento] = "Visto antes de comprar")
+	measure 'Vistos antes de Comprar' = CALCULATE(COUNTROWS(Eventos), Eventos[Evento] = "Visto antes de comprar")
 		formatString: #,0
 		lineageTag: d748ecb1-2ab4-5bfd-89de-936b627f9026
 
-	measure 'Pedidos por WhatsApp' = CALCULATE(COUNTROWS(Eventos), Eventos[evento] = "Pedido por WhatsApp")
+	measure 'Pedidos por WhatsApp' = CALCULATE(COUNTROWS(Eventos), Eventos[Evento] = "Pedido por WhatsApp")
 		formatString: #,0
 		lineageTag: 76f58833-3a6c-5b79-b985-0663bc76a67f
 
-	measure 'Consultas de agotados' = CALCULATE([Veces recuperado], Producto[variantes] > 0, Producto[stock_total] = 0)
+	measure 'Consultas de Agotados' = CALCULATE([Veces Consultado], Producto[Variantes Agotadas] > 0)
 		formatString: #,0
 		lineageTag: 540893d6-deb7-5135-b2ae-9d2800037308
 
-	measure 'Agotados consultados' = [Consultas de agotados] + 0
+	measure 'Consultas con Agotados' = [Consultas de Agotados] + 0
 		formatString: #,0
-		lineageTag: fd40cb39-0240-5ced-8d74-c042d5bd0db9
+		lineageTag: 25c1a7dc-29cb-5a73-94f1-80301ea70266
 
-	column negocio_id
+	column 'Id de Negocio'
 		dataType: int64
 		formatString: 0
 		isHidden
@@ -35,7 +35,7 @@ table Eventos
 
 		annotation SummarizationSetBy = Automatic
 
-	column producto_id
+	column 'Id de Producto'
 		dataType: int64
 		formatString: 0
 		isHidden
@@ -45,16 +45,17 @@ table Eventos
 
 		annotation SummarizationSetBy = Automatic
 
-	column fecha
+	column Fecha
 		dataType: dateTime
 		formatString: dd/mm/yyyy
+		isHidden
 		lineageTag: 25cfee8f-3409-557e-9b83-f1617d49e73f
 		summarizeBy: none
 		sourceColumn: fecha
 
 		annotation SummarizationSetBy = Automatic
 
-	column evento
+	column Evento
 		dataType: string
 		lineageTag: 36a9215e-3457-530e-9f1a-627644a0365a
 		summarizeBy: none

@@ -23,11 +23,11 @@
                       "Entity": "Fecha"
                     }
                   },
-                  "Property": "fecha"
+                  "Property": "Fecha"
                 }
               },
-              "queryRef": "Fecha.fecha",
-              "nativeQueryRef": "fecha"
+              "queryRef": "Fecha.Fecha",
+              "nativeQueryRef": "Fecha"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "Tiempo medio (s)"
+                  "Property": "Tiempo Medio (s)"
                 }
               },
-              "queryRef": "Respuestas.Tiempo medio (s)",
-              "nativeQueryRef": "Tiempo medio (s)"
+              "queryRef": "Respuestas.Tiempo Medio (s)",
+              "nativeQueryRef": "Tiempo Medio (s)"
             },
             {
               "field": {
@@ -80,7 +80,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tiempo de respuesta por día (límite: 10 s)'"
+                  "Value": "'Tiempo de Respuesta por Día (Límite: 10 s)'"
                 }
               }
             }

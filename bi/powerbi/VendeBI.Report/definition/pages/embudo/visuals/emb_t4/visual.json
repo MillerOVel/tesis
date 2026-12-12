@@ -23,11 +23,11 @@
                       "Entity": "Avisos"
                     }
                   },
-                  "Property": "Avisos pendientes"
+                  "Property": "Avisos Pendientes"
                 }
               },
-              "queryRef": "Avisos.Avisos pendientes",
-              "nativeQueryRef": "Avisos pendientes"
+              "queryRef": "Avisos.Avisos Pendientes",
+              "nativeQueryRef": "Avisos Pendientes"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Avisos pendientes'"
+                  "Value": "'Avisos Pendientes'"
                 }
               }
             }

@@ -23,11 +23,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Tasa de intención"
+                  "Property": "Tasa de Intención"
                 }
               },
-              "queryRef": "Conversaciones.Tasa de intención",
-              "nativeQueryRef": "Tasa de intención"
+              "queryRef": "Conversaciones.Tasa de Intención",
+              "nativeQueryRef": "Tasa de Intención"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tasa de intención'"
+                  "Value": "'Tasa de Intención'"
                 }
               }
             }

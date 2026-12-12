@@ -5,7 +5,7 @@ table Clics
 		formatString: #,0
 		lineageTag: 1c198f4e-ecc4-5dda-a19f-5dbf929b582e
 
-	column clic_id
+	column 'Id de Clic'
 		dataType: int64
 		formatString: 0
 		isHidden
@@ -15,7 +15,7 @@ table Clics
 
 		annotation SummarizationSetBy = Automatic
 
-	column negocio_id
+	column 'Id de Negocio'
 		dataType: int64
 		formatString: 0
 		isHidden
@@ -25,7 +25,7 @@ table Clics
 
 		annotation SummarizationSetBy = Automatic
 
-	column producto_id
+	column 'Id de Producto'
 		dataType: int64
 		formatString: 0
 		isHidden
@@ -35,7 +35,7 @@ table Clics
 
 		annotation SummarizationSetBy = Automatic
 
-	column aviso_id
+	column 'Id de Aviso'
 		dataType: int64
 		formatString: 0
 		isHidden
@@ -45,16 +45,17 @@ table Clics
 
 		annotation SummarizationSetBy = Automatic
 
-	column fecha
+	column Fecha
 		dataType: dateTime
 		formatString: dd/mm/yyyy
+		isHidden
 		lineageTag: 2c6f73e0-4835-5c97-a9b5-56d401b78652
 		summarizeBy: none
 		sourceColumn: fecha
 
 		annotation SummarizationSetBy = Automatic
 
-	column hora
+	column Hora
 		dataType: int64
 		formatString: 0
 		lineageTag: 1d0ae382-b43e-5093-8a11-8d62c2883ac5
@@ -63,7 +64,7 @@ table Clics
 
 		annotation SummarizationSetBy = Automatic
 
-	column origen
+	column Origen
 		dataType: string
 		lineageTag: 726e30b4-71ff-5062-9b62-65b51b2c4272
 		summarizeBy: none

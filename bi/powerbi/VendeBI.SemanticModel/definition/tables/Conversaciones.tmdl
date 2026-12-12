@@ -1,47 +1,47 @@
 table Conversaciones
 	lineageTag: 36e9403b-3081-5aef-b396-7764ec209f52
 
-	measure Conversaciones = CALCULATE(COUNTROWS(Conversaciones), Conversaciones[trafico] = "Clientes")
+	measure Conversaciones = CALCULATE(COUNTROWS(Conversaciones), Conversaciones[Tráfico] = "Clientes")
 		formatString: #,0
 		lineageTag: 5b1296e6-7990-5331-8b70-db6511640d23
 
-	measure 'Con productos mostrados' = CALCULATE([Conversaciones], Conversaciones[vio_productos] = TRUE())
+	measure 'Con Productos Mostrados' = CALCULATE([Conversaciones], Conversaciones[Vio Productos] = TRUE())
 		formatString: #,0
 		lineageTag: 1f30e8f6-d6c1-55e4-aa77-3f02fdc985fb
 
-	measure 'Intención de compra' = CALCULATE([Conversaciones], Conversaciones[intencion_compra] = TRUE())
+	measure 'Intención de Compra' = CALCULATE([Conversaciones], Conversaciones[Con Intención de Compra] = TRUE())
 		formatString: #,0
 		lineageTag: 8bda55d6-0b03-5b7e-913b-5422ce3f7273
 
-	measure 'Ventas concretadas' = CALCULATE([Conversaciones], Conversaciones[vendida] = TRUE()) + 0
+	measure 'Ventas Concretadas' = CALCULATE([Conversaciones], Conversaciones[Vendida] = TRUE()) + 0
 		formatString: #,0
 		lineageTag: 0d635dc7-8a60-513a-ace4-6e41c5917764
 
-	measure 'Tasa de intención' = DIVIDE([Intención de compra], [Conversaciones])
+	measure 'Tasa de Intención' = DIVIDE([Intención de Compra], [Conversaciones])
 		formatString: 0.0%
 		lineageTag: b92a7f12-fd7f-5ba2-81a5-abff8fb72532
 
-	measure 'Tasa de cierre' = DIVIDE([Ventas concretadas], [Intención de compra])
+	measure 'Tasa de Cierre' = DIVIDE([Ventas Concretadas], [Intención de Compra])
 		formatString: 0.0%
 		lineageTag: b8663f72-4d1e-5f35-bdcb-7403cd10199d
 
-	measure 'Horas ahorradas' = [Conversaciones] * 7.0 / 60
+	measure 'Horas Ahorradas' = [Conversaciones] * 7.0 / 60
 		formatString: #,0.00
 		lineageTag: 14e1e910-e63a-5207-bc73-99ba7dfd9183
 
-	measure 'Costo por conversación (S/)' = DIVIDE([Costo clientes (S/)], [Conversaciones])
+	measure 'Costo por Conversación (S/)' = DIVIDE([Costo Clientes (S/)], [Conversaciones])
 		formatString: #,0.0000
 		lineageTag: 5948c7aa-b091-5c6a-8335-67e00b79248c
 
-	measure 'Costo manual por conversación (S/)' = 5.91 * 7.0 / 60
+	measure 'Costo Manual (S/)' = 5.91 * 7.0 / 60
 		formatString: #,0.0000
-		lineageTag: ee4ec5ed-b74e-5b2c-aaad-c1c3c3bf6592
+		lineageTag: 70586ed3-4901-5ff7-bc6b-6719ba086229
 
-	measure 'Ahorro estimado (S/)' = [Horas ahorradas] * 5.91 - [Costo clientes (S/)]
+	measure 'Ahorro Estimado (S/)' = [Horas Ahorradas] * 5.91 - [Costo Clientes (S/)]
 		formatString: #,0.00
 		lineageTag: a4036db9-b9e9-5e1e-a058-24b9777ef1af
 
-	column conversacion_id
+	column 'Id de Conversación'
 		dataType: string
 		isHidden
 		lineageTag: 7cb8357e-2613-5d13-b6e0-3e1226fc9c2c
@@ -50,7 +50,7 @@ table Conversaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column negocio_id
+	column 'Id de Negocio'
 		dataType: int64
 		formatString: 0
 		isHidden
@@ -60,16 +60,17 @@ table Conversaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column fecha
+	column Fecha
 		dataType: dateTime
 		formatString: dd/mm/yyyy
+		isHidden
 		lineageTag: e93895a6-951b-5be0-b89c-3bf6b36bb6be
 		summarizeBy: none
 		sourceColumn: fecha
 
 		annotation SummarizationSetBy = Automatic
 
-	column hora
+	column Hora
 		dataType: int64
 		formatString: 0
 		lineageTag: 5b27ed55-82bc-5516-9a78-4cd40d0e768c
@@ -78,7 +79,7 @@ table Conversaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column canal
+	column Canal
 		dataType: string
 		lineageTag: 0cce767a-56a6-5fb4-a0cc-3aae251a3d45
 		summarizeBy: none
@@ -86,7 +87,7 @@ table Conversaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column trafico
+	column 'Tráfico'
 		dataType: string
 		lineageTag: 847e45b1-0e4b-5b82-863e-96f8ae0306ce
 		summarizeBy: none
@@ -94,7 +95,7 @@ table Conversaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column simulada
+	column Simulada
 		dataType: boolean
 		lineageTag: fdd596eb-41bc-5d6d-bad9-9bc46c85891a
 		summarizeBy: none
@@ -102,7 +103,7 @@ table Conversaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column mensajes_cliente
+	column 'Mensajes del Cliente'
 		dataType: int64
 		formatString: 0
 		lineageTag: 85f1147d-0b8b-5a1b-864c-ef698efcadcd
@@ -111,7 +112,7 @@ table Conversaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column respuestas
+	column 'N.º de Respuestas'
 		dataType: int64
 		formatString: 0
 		lineageTag: 96c4c93b-be26-5fe9-bbf7-7fd56ebc6336
@@ -120,7 +121,7 @@ table Conversaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column envio_foto
+	column 'Envió Foto'
 		dataType: boolean
 		lineageTag: 7cd5e9d2-0d81-5f10-a98e-9047086f061f
 		summarizeBy: none
@@ -128,7 +129,7 @@ table Conversaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column vio_productos
+	column 'Vio Productos'
 		dataType: boolean
 		lineageTag: 9b473b51-66c0-56a3-876d-b08f8059dd7f
 		summarizeBy: none
@@ -136,7 +137,7 @@ table Conversaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column derivada
+	column Derivada
 		dataType: boolean
 		lineageTag: 21a9b7f5-3edd-5b30-b354-3c3dea7d2ba8
 		summarizeBy: none
@@ -144,7 +145,7 @@ table Conversaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column intencion_compra
+	column 'Con Intención de Compra'
 		dataType: boolean
 		lineageTag: 0bb0aeb2-a761-512c-aa5d-5fbefb6370cf
 		summarizeBy: none
@@ -152,7 +153,7 @@ table Conversaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column vendida
+	column Vendida
 		dataType: boolean
 		lineageTag: d0e32c35-ce68-5868-908c-4d28feee7191
 		summarizeBy: none
@@ -160,7 +161,7 @@ table Conversaciones
 
 		annotation SummarizationSetBy = Automatic
 
-	column costo_pen
+	column 'Costo (S/)'
 		dataType: double
 		formatString: #,0.00
 		lineageTag: 507335d0-8081-529b-8771-c8ef151741a6

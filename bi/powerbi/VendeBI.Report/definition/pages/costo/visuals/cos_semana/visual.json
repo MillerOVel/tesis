@@ -23,11 +23,11 @@
                       "Entity": "Fecha"
                     }
                   },
-                  "Property": "semana"
+                  "Property": "Semana"
                 }
               },
-              "queryRef": "Fecha.semana",
-              "nativeQueryRef": "semana"
+              "queryRef": "Fecha.Semana",
+              "nativeQueryRef": "Semana"
             },
             {
               "field": {
@@ -51,11 +51,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "Costo clientes (S/)"
+                  "Property": "Costo Clientes (S/)"
                 }
               },
-              "queryRef": "Respuestas.Costo clientes (S/)",
-              "nativeQueryRef": "Costo clientes (S/)"
+              "queryRef": "Respuestas.Costo Clientes (S/)",
+              "nativeQueryRef": "Costo Clientes (S/)"
             },
             {
               "field": {
@@ -65,11 +65,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Costo por conversación (S/)"
+                  "Property": "Costo por Conversación (S/)"
                 }
               },
-              "queryRef": "Conversaciones.Costo por conversación (S/)",
-              "nativeQueryRef": "Costo por conversación (S/)"
+              "queryRef": "Conversaciones.Costo por Conversación (S/)",
+              "nativeQueryRef": "Costo por Conversación (S/)"
             },
             {
               "field": {
@@ -79,11 +79,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Horas ahorradas"
+                  "Property": "Horas Ahorradas"
                 }
               },
-              "queryRef": "Conversaciones.Horas ahorradas",
-              "nativeQueryRef": "Horas ahorradas"
+              "queryRef": "Conversaciones.Horas Ahorradas",
+              "nativeQueryRef": "Horas Ahorradas"
             },
             {
               "field": {
@@ -93,11 +93,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Ahorro estimado (S/)"
+                  "Property": "Ahorro Estimado (S/)"
                 }
               },
-              "queryRef": "Conversaciones.Ahorro estimado (S/)",
-              "nativeQueryRef": "Ahorro estimado (S/)"
+              "queryRef": "Conversaciones.Ahorro Estimado (S/)",
+              "nativeQueryRef": "Ahorro Estimado (S/)"
             }
           ]
         }
@@ -112,7 +112,7 @@
                     "Entity": "Fecha"
                   }
                 },
-                "Property": "semana"
+                "Property": "Semana"
               }
             },
             "direction": "Descending"
@@ -136,7 +136,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costo y ahorro por semana'"
+                  "Value": "'Costo y Ahorro por Semana'"
                 }
               }
             }

@@ -23,11 +23,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "hora"
+                  "Property": "Hora"
                 }
               },
-              "queryRef": "Conversaciones.hora",
-              "nativeQueryRef": "hora"
+              "queryRef": "Conversaciones.Hora",
+              "nativeQueryRef": "Hora"
             }
           ]
         },
@@ -66,7 +66,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Conversaciones por hora (Lima)'"
+                  "Value": "'Conversaciones por Hora (Lima)'"
                 }
               }
             }

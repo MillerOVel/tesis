@@ -23,11 +23,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "Costo total (S/)"
+                  "Property": "Costo Total (S/)"
                 }
               },
-              "queryRef": "Respuestas.Costo total (S/)",
-              "nativeQueryRef": "Costo total (S/)"
+              "queryRef": "Respuestas.Costo Total (S/)",
+              "nativeQueryRef": "Costo Total (S/)"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costo total (S/)'"
+                  "Value": "'Costo Total (S/)'"
                 }
               }
             }

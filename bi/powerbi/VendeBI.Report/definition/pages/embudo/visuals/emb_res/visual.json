@@ -23,11 +23,11 @@
                       "Entity": "Avisos"
                     }
                   },
-                  "Property": "resultado_venta"
+                  "Property": "Resultado de la Venta"
                 }
               },
-              "queryRef": "Avisos.resultado_venta",
-              "nativeQueryRef": "resultado_venta"
+              "queryRef": "Avisos.Resultado de la Venta",
+              "nativeQueryRef": "Resultado de la Venta"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Avisos"
                     }
                   },
-                  "Property": "Avisos de compra"
+                  "Property": "Avisos de Compra"
                 }
               },
-              "queryRef": "Avisos.Avisos de compra",
-              "nativeQueryRef": "Avisos de compra"
+              "queryRef": "Avisos.Avisos de Compra",
+              "nativeQueryRef": "Avisos de Compra"
             }
           ]
         }
@@ -66,7 +66,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Resultado de los avisos de compra'"
+                  "Value": "'Resultado de los Avisos de Compra'"
                 }
               }
             }

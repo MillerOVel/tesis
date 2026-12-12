@@ -23,11 +23,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Costo por conversación (S/)"
+                  "Property": "Costo por Conversación (S/)"
                 }
               },
-              "queryRef": "Conversaciones.Costo por conversación (S/)",
-              "nativeQueryRef": "Costo por conversación (S/)"
+              "queryRef": "Conversaciones.Costo por Conversación (S/)",
+              "nativeQueryRef": "Costo por Conversación (S/)"
             }
           ]
         }

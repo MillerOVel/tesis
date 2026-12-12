@@ -23,11 +23,11 @@
                       "Entity": "Negocio"
                     }
                   },
-                  "Property": "negocio"
+                  "Property": "Negocio"
                 }
               },
-              "queryRef": "Negocio.negocio",
-              "nativeQueryRef": "negocio"
+              "queryRef": "Negocio.Negocio",
+              "nativeQueryRef": "Negocio"
             }
           ]
         }

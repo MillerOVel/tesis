@@ -5,27 +5,27 @@ table Avisos
 		formatString: #,0
 		lineageTag: 99509110-3c03-5769-a5a2-7aad7d8a9416
 
-	measure 'Avisos pendientes' = CALCULATE([Avisos], Avisos[estado] = "Pendiente")
+	measure 'Avisos Pendientes' = CALCULATE([Avisos], Avisos[Estado] = "Pendiente")
 		formatString: #,0
 		lineageTag: e2413015-1f13-5193-8f62-a4ddae4b8662
 
-	measure 'Consultas derivadas' = CALCULATE([Avisos], Avisos[motivo] = "Consulta")
+	measure 'Consultas Derivadas' = CALCULATE([Avisos], Avisos[Motivo] = "Consulta")
 		formatString: #,0
 		lineageTag: 7c0f1da0-7a22-5db5-a9b4-88e3dc2fd900
 
-	measure 'Avisos de compra' = CALCULATE([Avisos], Avisos[motivo] = "Compra")
+	measure 'Avisos de Compra' = CALCULATE([Avisos], Avisos[Motivo] = "Compra")
 		formatString: #,0
 		lineageTag: 50eaf3e2-9e91-5a41-8f40-be49f74d387f
 
-	measure 'Minutos de atención (mediana)' = MEDIAN(Avisos[minutos_atencion])
+	measure 'Atención (min)' = MEDIAN(Avisos[Minutos de Atención])
 		formatString: #,0.00
-		lineageTag: 43b46667-bbde-5232-b8e9-1e524250312b
+		lineageTag: 086f85ad-c80e-5a9f-a8eb-9d8812e773a2
 
-	measure '% abrió WhatsApp' = DIVIDE(CALCULATE([Avisos], Avisos[abrio_whatsapp] = TRUE(), Avisos[motivo] = "Compra"), CALCULATE([Avisos], Avisos[motivo] = "Compra"))
+	measure '% Abrió WhatsApp' = DIVIDE(CALCULATE([Avisos], Avisos[Abrió WhatsApp] = TRUE(), Avisos[Motivo] = "Compra"), CALCULATE([Avisos], Avisos[Motivo] = "Compra"))
 		formatString: 0.0%
 		lineageTag: 144bae53-f66f-5996-a7aa-dca5b557e526
 
-	column aviso_id
+	column 'Id de Aviso'
 		dataType: int64
 		formatString: 0
 		isHidden
@@ -35,7 +35,7 @@ table Avisos
 
 		annotation SummarizationSetBy = Automatic
 
-	column negocio_id
+	column 'Id de Negocio'
 		dataType: int64
 		formatString: 0
 		isHidden
@@ -45,7 +45,7 @@ table Avisos
 
 		annotation SummarizationSetBy = Automatic
 
-	column conversacion_id
+	column 'Id de Conversación'
 		dataType: string
 		isHidden
 		lineageTag: 39b8ab52-2bdb-51d6-b253-b9ba054b49d9
@@ -54,16 +54,17 @@ table Avisos
 
 		annotation SummarizationSetBy = Automatic
 
-	column fecha
+	column Fecha
 		dataType: dateTime
 		formatString: dd/mm/yyyy
+		isHidden
 		lineageTag: 282fb1a4-dffe-5b20-a227-703905c0d5dc
 		summarizeBy: none
 		sourceColumn: fecha
 
 		annotation SummarizationSetBy = Automatic
 
-	column hora
+	column Hora
 		dataType: int64
 		formatString: 0
 		lineageTag: 8b37c9c7-08d0-57fd-8a03-20df025ef289
@@ -72,7 +73,7 @@ table Avisos
 
 		annotation SummarizationSetBy = Automatic
 
-	column motivo
+	column Motivo
 		dataType: string
 		lineageTag: 4e8e1291-a3d3-5a4f-ac1f-78aaf4447646
 		summarizeBy: none
@@ -80,7 +81,7 @@ table Avisos
 
 		annotation SummarizationSetBy = Automatic
 
-	column resumen
+	column Resumen
 		dataType: string
 		lineageTag: 71f5564f-db8f-5434-99a4-e1a19b03f78d
 		summarizeBy: none
@@ -88,7 +89,7 @@ table Avisos
 
 		annotation SummarizationSetBy = Automatic
 
-	column estado
+	column Estado
 		dataType: string
 		lineageTag: 9b995f95-1dd5-55e0-8b6f-cd2234c8df24
 		summarizeBy: none
@@ -96,7 +97,7 @@ table Avisos
 
 		annotation SummarizationSetBy = Automatic
 
-	column resultado_venta
+	column 'Resultado de la Venta'
 		dataType: string
 		lineageTag: 1a79bcce-0061-5733-87e5-e041a123aa49
 		summarizeBy: none
@@ -104,7 +105,7 @@ table Avisos
 
 		annotation SummarizationSetBy = Automatic
 
-	column canal
+	column Canal
 		dataType: string
 		lineageTag: e2fe5677-3732-5b70-9dc0-fca9d3edf77a
 		summarizeBy: none
@@ -112,7 +113,7 @@ table Avisos
 
 		annotation SummarizationSetBy = Automatic
 
-	column simulada
+	column Simulada
 		dataType: boolean
 		lineageTag: db58ae87-dd47-557f-b228-bc7d831616dc
 		summarizeBy: none
@@ -120,7 +121,7 @@ table Avisos
 
 		annotation SummarizationSetBy = Automatic
 
-	column minutos_atencion
+	column 'Minutos de Atención'
 		dataType: double
 		formatString: #,0.00
 		lineageTag: 07a6b158-63ff-51fb-91b4-3c03d389acfd
@@ -129,7 +130,7 @@ table Avisos
 
 		annotation SummarizationSetBy = Automatic
 
-	column productos_vistos
+	column 'Productos Vistos'
 		dataType: int64
 		formatString: 0
 		lineageTag: 150091cc-b3f2-5efc-9e38-5f18c693c772
@@ -138,7 +139,7 @@ table Avisos
 
 		annotation SummarizationSetBy = Automatic
 
-	column abrio_whatsapp
+	column 'Abrió WhatsApp'
 		dataType: boolean
 		lineageTag: a3712064-05b8-5e2c-8298-a3b4aec9799b
 		summarizeBy: none

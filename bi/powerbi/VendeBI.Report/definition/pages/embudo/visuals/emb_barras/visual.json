@@ -37,11 +37,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Con productos mostrados"
+                  "Property": "Con Productos Mostrados"
                 }
               },
-              "queryRef": "Conversaciones.Con productos mostrados",
-              "nativeQueryRef": "Con productos mostrados"
+              "queryRef": "Conversaciones.Con Productos Mostrados",
+              "nativeQueryRef": "Con Productos Mostrados"
             },
             {
               "field": {
@@ -51,11 +51,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Intención de compra"
+                  "Property": "Intención de Compra"
                 }
               },
-              "queryRef": "Conversaciones.Intención de compra",
-              "nativeQueryRef": "Intención de compra"
+              "queryRef": "Conversaciones.Intención de Compra",
+              "nativeQueryRef": "Intención de Compra"
             },
             {
               "field": {
@@ -65,11 +65,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Ventas concretadas"
+                  "Property": "Ventas Concretadas"
                 }
               },
-              "queryRef": "Conversaciones.Ventas concretadas",
-              "nativeQueryRef": "Ventas concretadas"
+              "queryRef": "Conversaciones.Ventas Concretadas",
+              "nativeQueryRef": "Ventas Concretadas"
             }
           ]
         }
@@ -90,7 +90,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'De la conversación a la venta'"
+                  "Value": "'De la Conversación a la Venta'"
                 }
               }
             }

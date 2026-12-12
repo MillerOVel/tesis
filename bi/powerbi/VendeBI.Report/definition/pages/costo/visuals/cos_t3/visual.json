@@ -23,11 +23,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Costo manual por conversación (S/)"
+                  "Property": "Costo Manual (S/)"
                 }
               },
-              "queryRef": "Conversaciones.Costo manual por conversación (S/)",
-              "nativeQueryRef": "Costo manual por conversación (S/)"
+              "queryRef": "Conversaciones.Costo Manual (S/)",
+              "nativeQueryRef": "Costo Manual (S/)"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Costo manual por conversación (S/)'"
+                  "Value": "'Costo Manual (S/)'"
                 }
               }
             }

@@ -23,11 +23,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "trafico"
+                  "Property": "Tráfico"
                 }
               },
-              "queryRef": "Respuestas.trafico",
-              "nativeQueryRef": "trafico"
+              "queryRef": "Respuestas.Tráfico",
+              "nativeQueryRef": "Tráfico"
             }
           ]
         },
@@ -66,7 +66,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Respuestas por tipo de tráfico'"
+                  "Value": "'Respuestas por Tipo de Tráfico'"
                 }
               }
             }

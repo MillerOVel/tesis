@@ -23,11 +23,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "tipo_mensaje"
+                  "Property": "Tipo de Mensaje"
                 }
               },
-              "queryRef": "Respuestas.tipo_mensaje",
-              "nativeQueryRef": "tipo_mensaje"
+              "queryRef": "Respuestas.Tipo de Mensaje",
+              "nativeQueryRef": "Tipo de Mensaje"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "Tiempo de imagen (s)"
+                  "Property": "Tiempo Medio de Imagen (s)"
                 }
               },
-              "queryRef": "Respuestas.Tiempo de imagen (s)",
-              "nativeQueryRef": "Tiempo de imagen (s)"
+              "queryRef": "Respuestas.Tiempo Medio de Imagen (s)",
+              "nativeQueryRef": "Tiempo Medio de Imagen (s)"
             },
             {
               "field": {
@@ -55,11 +55,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "Tiempo de recuperación (s)"
+                  "Property": "Tiempo Medio de Recuperación (s)"
                 }
               },
-              "queryRef": "Respuestas.Tiempo de recuperación (s)",
-              "nativeQueryRef": "Tiempo de recuperación (s)"
+              "queryRef": "Respuestas.Tiempo Medio de Recuperación (s)",
+              "nativeQueryRef": "Tiempo Medio de Recuperación (s)"
             },
             {
               "field": {
@@ -69,11 +69,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "Tiempo de generación (s)"
+                  "Property": "Tiempo Medio de Generación (s)"
                 }
               },
-              "queryRef": "Respuestas.Tiempo de generación (s)",
-              "nativeQueryRef": "Tiempo de generación (s)"
+              "queryRef": "Respuestas.Tiempo Medio de Generación (s)",
+              "nativeQueryRef": "Tiempo Medio de Generación (s)"
             }
           ]
         }
@@ -94,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tiempo por etapa (s)'"
+                  "Value": "'Tiempo por Etapa (s)'"
                 }
               }
             }

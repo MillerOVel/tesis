@@ -23,11 +23,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Tasa de cierre"
+                  "Property": "Tasa de Cierre"
                 }
               },
-              "queryRef": "Conversaciones.Tasa de cierre",
-              "nativeQueryRef": "Tasa de cierre"
+              "queryRef": "Conversaciones.Tasa de Cierre",
+              "nativeQueryRef": "Tasa de Cierre"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tasa de cierre'"
+                  "Value": "'Tasa de Cierre'"
                 }
               }
             }

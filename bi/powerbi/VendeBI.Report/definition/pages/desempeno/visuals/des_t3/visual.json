@@ -23,11 +23,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "Tasa de error"
+                  "Property": "Tasa de Error"
                 }
               },
-              "queryRef": "Respuestas.Tasa de error",
-              "nativeQueryRef": "Tasa de error"
+              "queryRef": "Respuestas.Tasa de Error",
+              "nativeQueryRef": "Tasa de Error"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tasa de error'"
+                  "Value": "'Tasa de Error'"
                 }
               }
             }

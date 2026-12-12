@@ -23,11 +23,11 @@
                       "Entity": "Producto"
                     }
                   },
-                  "Property": "producto"
+                  "Property": "Producto"
                 }
               },
-              "queryRef": "Producto.producto",
-              "nativeQueryRef": "producto"
+              "queryRef": "Producto.Producto",
+              "nativeQueryRef": "Producto"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Eventos"
                     }
                   },
-                  "Property": "Veces recuperado"
+                  "Property": "Veces Consultado"
                 }
               },
-              "queryRef": "Eventos.Veces recuperado",
-              "nativeQueryRef": "Veces recuperado"
+              "queryRef": "Eventos.Veces Consultado",
+              "nativeQueryRef": "Veces Consultado"
             }
           ]
         }
@@ -60,7 +60,7 @@
                     "Entity": "Eventos"
                   }
                 },
-                "Property": "Veces recuperado"
+                "Property": "Veces Consultado"
               }
             },
             "direction": "Descending"
@@ -84,7 +84,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Productos más consultados'"
+                  "Value": "'Productos Más Consultados'"
                 }
               }
             }

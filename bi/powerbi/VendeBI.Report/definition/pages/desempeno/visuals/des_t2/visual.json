@@ -23,11 +23,11 @@
                       "Entity": "Respuestas"
                     }
                   },
-                  "Property": "% dentro de 10 s"
+                  "Property": "% Dentro de 10 s"
                 }
               },
-              "queryRef": "Respuestas.% dentro de 10 s",
-              "nativeQueryRef": "% dentro de 10 s"
+              "queryRef": "Respuestas.% Dentro de 10 s",
+              "nativeQueryRef": "% Dentro de 10 s"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% dentro de 10 s'"
+                  "Value": "'% Dentro de 10 s'"
                 }
               }
             }

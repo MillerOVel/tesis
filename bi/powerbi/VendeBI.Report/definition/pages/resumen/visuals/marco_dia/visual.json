@@ -23,11 +23,11 @@
                       "Entity": "Fecha"
                     }
                   },
-                  "Property": "nombre_dia"
+                  "Property": "Día de la Semana"
                 }
               },
-              "queryRef": "Fecha.nombre_dia",
-              "nativeQueryRef": "nombre_dia"
+              "queryRef": "Fecha.Día de la Semana",
+              "nativeQueryRef": "Día de la Semana"
             }
           ]
         }
@@ -115,7 +115,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Día de la semana'"
+                  "Value": "'Día de la Semana'"
                 }
               }
             },
@@ -149,7 +149,7 @@
       ]
     },
     "syncGroup": {
-      "groupName": "Día de la semana",
+      "groupName": "Día de la Semana",
       "fieldChanges": true,
       "filterChanges": true
     }

@@ -23,11 +23,11 @@
                       "Entity": "Conversaciones"
                     }
                   },
-                  "Property": "Ahorro estimado (S/)"
+                  "Property": "Ahorro Estimado (S/)"
                 }
               },
-              "queryRef": "Conversaciones.Ahorro estimado (S/)",
-              "nativeQueryRef": "Ahorro estimado (S/)"
+              "queryRef": "Conversaciones.Ahorro Estimado (S/)",
+              "nativeQueryRef": "Ahorro Estimado (S/)"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ahorro estimado (S/)'"
+                  "Value": "'Ahorro Estimado (S/)'"
                 }
               }
             }
