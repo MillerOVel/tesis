@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "des_trafico",
   "position": {
-    "x": 852,
-    "y": 426,
-    "z": 13,
-    "width": 412,
-    "height": 278,
-    "tabOrder": 13
+    "x": 848,
+    "y": 502,
+    "z": 33,
+    "width": 416,
+    "height": 202,
+    "tabOrder": 33
   },
   "visual": {
     "visualType": "donutChart",
@@ -67,13 +67,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Respuestas por tipo de tráfico'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

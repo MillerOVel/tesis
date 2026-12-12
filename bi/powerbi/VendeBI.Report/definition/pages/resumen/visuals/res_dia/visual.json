@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "res_dia",
   "position": {
-    "x": 272,
-    "y": 130,
-    "z": 11,
-    "width": 600,
-    "height": 270,
-    "tabOrder": 11
+    "x": 16,
+    "y": 292,
+    "z": 30,
+    "width": 800,
+    "height": 200,
+    "tabOrder": 30
   },
   "visual": {
     "visualType": "lineChart",
@@ -46,6 +46,20 @@
               },
               "queryRef": "Conversaciones.Conversaciones",
               "nativeQueryRef": "Conversaciones"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Conversaciones"
+                    }
+                  },
+                  "Property": "Intención de compra"
+                }
+              },
+              "queryRef": "Conversaciones.Intención de compra",
+              "nativeQueryRef": "Intención de compra"
             }
           ]
         }
@@ -67,13 +81,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Conversaciones por día'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

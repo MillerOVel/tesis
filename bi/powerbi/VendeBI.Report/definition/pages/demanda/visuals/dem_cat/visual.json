@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "dem_cat",
   "position": {
-    "x": 652,
-    "y": 130,
-    "z": 11,
-    "width": 612,
-    "height": 300,
-    "tabOrder": 11
+    "x": 648,
+    "y": 292,
+    "z": 31,
+    "width": 616,
+    "height": 200,
+    "tabOrder": 31
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -99,13 +99,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Demanda por categoría'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

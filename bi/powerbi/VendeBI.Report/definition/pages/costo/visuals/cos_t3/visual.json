@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "cos_t3",
   "position": {
-    "x": 770.8,
-    "y": 16,
-    "z": 3,
-    "width": 241.6,
-    "height": 100,
-    "tabOrder": 3
+    "x": 772.0,
+    "y": 196,
+    "z": 23,
+    "width": 240.0,
+    "height": 86,
+    "tabOrder": 23
   },
   "visual": {
     "visualType": "card",
@@ -49,13 +49,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Costo manual por conversación (S/)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

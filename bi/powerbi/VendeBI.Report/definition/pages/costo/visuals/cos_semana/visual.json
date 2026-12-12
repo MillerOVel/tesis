@@ -3,11 +3,11 @@
   "name": "cos_semana",
   "position": {
     "x": 16,
-    "y": 426,
-    "z": 12,
+    "y": 502,
+    "z": 32,
     "width": 1248,
-    "height": 278,
-    "tabOrder": 12
+    "height": 202,
+    "tabOrder": 32
   },
   "visual": {
     "visualType": "tableEx",
@@ -137,13 +137,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Costo y ahorro por semana'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

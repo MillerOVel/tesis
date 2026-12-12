@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "res_sem",
   "position": {
-    "x": 888,
-    "y": 130,
-    "z": 12,
-    "width": 376,
-    "height": 270,
-    "tabOrder": 12
+    "x": 832,
+    "y": 292,
+    "z": 31,
+    "width": 432,
+    "height": 200,
+    "tabOrder": 31
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -67,13 +67,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Por día de la semana'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

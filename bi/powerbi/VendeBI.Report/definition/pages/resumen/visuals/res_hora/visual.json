@@ -3,11 +3,11 @@
   "name": "res_hora",
   "position": {
     "x": 16,
-    "y": 416,
-    "z": 13,
-    "width": 856,
-    "height": 288,
-    "tabOrder": 13
+    "y": 502,
+    "z": 32,
+    "width": 800,
+    "height": 202,
+    "tabOrder": 32
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -67,13 +67,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Conversaciones por hora (Lima)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

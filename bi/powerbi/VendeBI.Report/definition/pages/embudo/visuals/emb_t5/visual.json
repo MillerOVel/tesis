@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "emb_t5",
   "position": {
-    "x": 1064.3333333333333,
-    "y": 16,
-    "z": 5,
-    "width": 199.66666666666666,
-    "height": 100,
-    "tabOrder": 5
+    "x": 1066.0,
+    "y": 196,
+    "z": 25,
+    "width": 198.0,
+    "height": 86,
+    "tabOrder": 25
   },
   "visual": {
     "visualType": "card",
@@ -49,13 +49,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Clics a WhatsApp'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

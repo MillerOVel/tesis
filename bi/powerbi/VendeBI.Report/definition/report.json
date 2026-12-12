@@ -20,6 +20,11 @@
           "name": "VendeTema.json",
           "path": "VendeTema.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "vende-logo.png",
+          "path": "vende-logo.png",
+          "type": "Image"
         }
       ]
     }

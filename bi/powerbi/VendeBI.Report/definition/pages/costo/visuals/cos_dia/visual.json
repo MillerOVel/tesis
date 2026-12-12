@@ -3,11 +3,11 @@
   "name": "cos_dia",
   "position": {
     "x": 16,
-    "y": 130,
-    "z": 10,
-    "width": 820,
-    "height": 280,
-    "tabOrder": 10
+    "y": 292,
+    "z": 30,
+    "width": 816,
+    "height": 200,
+    "tabOrder": 30
   },
   "visual": {
     "visualType": "lineChart",
@@ -67,13 +67,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Costo de modelos por día (S/)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

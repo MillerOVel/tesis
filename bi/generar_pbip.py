@@ -268,15 +268,40 @@ def proyeccion(ref: str) -> dict:
     return {"field": c, "queryRef": f"{tabla}.{nombre}", "nativeQueryRef": nombre}
 
 
-def visual(nombre, tipo, caja, roles: dict, titulo, z, orden=None) -> dict:
+ROJO, TINTA, GRIS, BORDE, FONDO = "#D62828", "#262C35", "#E9E9E9", "#D9D9D9", "#F4F4F4"
+LOGO = "vende-logo.png"
+LOGO_ORIGEN = Path(__file__).parent / "recursos" / LOGO
+# Contenido de cada página: fila de tarjetas y dos filas de gráficos, bajo el marco común.
+FILA1, FILA2, FILA3 = (196, 86), (292, 200), (502, 202)
+
+
+def color(c: str) -> dict:
+    return {"solid": {"color": lit(c)}}
+
+
+SIN_MARCO = {
+    "title": [{"properties": {"show": lit(False)}}],
+    "border": [{"properties": {"show": lit(False)}}],
+    "background": [{"properties": {"show": lit(False)}}],
+    "dropShadow": [{"properties": {"show": lit(False)}}],
+}  # fmt: skip
+
+
+def contenedor(nombre: str, caja: tuple, z: int, visual_: dict) -> dict:
     x, y, w, h = caja
+    return {"$schema": f"{ESQ}/visualContainer/2.0.0/schema.json", "name": nombre,
+            "position": {"x": x, "y": y, "z": z, "width": w, "height": h, "tabOrder": z},
+            "visual": visual_}  # fmt: skip
+
+
+def visual(nombre, tipo, caja, roles: dict, titulo, z, orden=None) -> dict:
     v = {
         "visualType": tipo,
         "query": {"queryState": {rol: {"projections": [proyeccion(r) for r in refs]}
                                  for rol, refs in roles.items()}},
         "drillFilterOtherVisuals": True,
-        "visualContainerObjects": {"title": [{"properties": {
-            "show": lit(True), "text": lit(titulo), "fontSize": lit(12)}}]},
+        "visualContainerObjects": {"title": [{"properties": {"show": lit(True),
+                                                             "text": lit(titulo)}}]},
     }  # fmt: skip
     if orden:
         ref, direccion = orden
@@ -284,16 +309,90 @@ def visual(nombre, tipo, caja, roles: dict, titulo, z, orden=None) -> dict:
             "sort": [{"field": campo(ref), "direction": direccion}],
             "isDefaultSort": False,
         }
-    return {"$schema": f"{ESQ}/visualContainer/2.0.0/schema.json", "name": nombre,
-            "position": {"x": x, "y": y, "z": z, "width": w, "height": h, "tabOrder": z},
-            "visual": v}  # fmt: skip
+    return contenedor(nombre, caja, z, v)
 
 
-def tarjetas(prefijo: str, medidas: list[str], y=16, alto=100) -> list:
-    ancho = (1248 - 10 * (len(medidas) - 1)) / len(medidas)
-    return [visual(f"{prefijo}_t{i}", "card", (16 + i * (ancho + 10), y, ancho, alto),
-                   {"Values": [m]}, m.split(".[")[1][:-1], i)
+def tarjetas(prefijo: str, medidas: list[str]) -> list:
+    y, alto = FILA1
+    ancho = (1248 - 12 * (len(medidas) - 1)) / len(medidas)
+    return [visual(f"{prefijo}_t{i}", "card", (16 + i * (ancho + 12), y, ancho, alto),
+                   {"Values": [m]}, m.split(".[")[1][:-1], 20 + i)
             for i, m in enumerate(medidas)]  # fmt: skip
+
+
+def texto_visual(nombre, caja, z, valor, tamano, color_texto, alinear="left") -> dict:
+    estilo = {"fontWeight": "bold", "fontSize": f"{tamano}pt", "color": color_texto,
+              "fontFamily": "Segoe UI"}  # fmt: skip
+    return contenedor(nombre, caja, z, {
+        "visualType": "textbox",
+        "objects": {"general": [{"properties": {"paragraphs": [
+            {"textRuns": [{"value": valor, "textStyle": estilo}],
+             "horizontalTextAlignment": alinear}]}}]},
+        "visualContainerObjects": SIN_MARCO})  # fmt: skip
+
+
+def selector(nombre, caja, z, ref, titulo) -> dict:
+    s = visual(nombre, "slicer", caja, {"Values": [ref]}, titulo, z)
+    v = s["visual"]
+    v["objects"] = {
+        "data": [{"properties": {"mode": lit("Dropdown")}}],
+        "header": [{"properties": {"show": lit(True), "text": lit(titulo), "bold": lit(True),
+                                   "fontColor": color(TINTA), "textSize": lit(11)}}],
+    }  # fmt: skip
+    v["visualContainerObjects"] = SIN_MARCO
+    v["syncGroup"] = {"groupName": titulo, "fieldChanges": True, "filterChanges": True}
+    return s
+
+
+def marco(i: int, total: int, destacada: tuple[str, str]) -> list:
+    """Banda roja con el logo, número de página, filtros sincronizados, indicador destacado y
+    botones de navegación entre páginas."""
+    banda = contenedor("marco_banda", (0, 0, 1280, 64), 1, {
+        "visualType": "shape",
+        "objects": {"shape": [{"properties": {"tileShape": lit("rectangle")}}],
+                    "fill": [{"properties": {"show": lit(True), "fillColor": color(ROJO)}}],
+                    "outline": [{"properties": {"show": lit(False)}}]},
+        "visualContainerObjects": SIN_MARCO})  # fmt: skip
+    logo = contenedor("marco_logo", (1204, 4, 62, 56), 3, {
+        "visualType": "image",
+        "objects": {"general": [{"properties": {"imageUrl": {"expr": {"ResourcePackageItem": {
+            "PackageName": "RegisteredResources", "PackageType": 1, "ItemName": LOGO}}}}}],
+            "imageScaling": [{"properties": {"imageScalingType": lit("Fit")}}]},
+        "visualContainerObjects": SIN_MARCO})  # fmt: skip
+    ref, etiqueta = destacada
+    indicador = visual("marco_kpi", "card", (1000, 68, 264, 72), {"Values": [ref]}, etiqueta, 6)
+    indicador["visual"]["visualContainerObjects"] = SIN_MARCO
+    indicador["visual"]["objects"] = {
+        "labels": [{"properties": {"color": color(TINTA), "fontSize": lit(20)}}],
+        "categoryLabels": [{"properties": {"show": lit(True), "color": color("#595959")}}],
+    }
+    navegador = contenedor("marco_paginas", (16, 142, 1248, 42), 7, {
+        "visualType": "pageNavigator",
+        "objects": {
+            "fill": [{"properties": {"show": lit(True), "fillColor": color(GRIS)},
+                      "selector": {"id": "default"}},
+                     {"properties": {"fillColor": color(ROJO)}, "selector": {"id": "selected"}},
+                     {"properties": {"fillColor": color("#D4D4D4")}, "selector": {"id": "hover"}}],
+            "text": [{"properties": {"show": lit(True), "fontColor": color(TINTA),
+                                     "fontSize": lit(12)}, "selector": {"id": "default"}},
+                     {"properties": {"fontColor": color("#FFFFFF"), "bold": lit(True)},
+                      "selector": {"id": "selected"}}],
+            "shape": [{"properties": {"tileShape": lit("rectangleRounded"), "roundEdge": lit(8)}}],
+            "outline": [{"properties": {"show": lit(False)}}]},
+        "visualContainerObjects": SIN_MARCO})  # fmt: skip
+    return [
+        banda,
+        logo,
+        navegador,
+        indicador,
+        texto_visual(
+            "marco_titulo", (16, 6, 760, 54), 2, "Panel de ventas del asistente", 18, "#FFFFFF"
+        ),
+        texto_visual("marco_numero", (8, 72, 88, 60), 4, f"{i}/{total}", 22, ROJO),
+        selector("marco_negocio", (96, 72, 260, 60), 5, "Negocio[negocio]", "Negocio"),
+        selector("marco_mes", (370, 72, 200, 60), 5, "Fecha[nombre_mes]", "Mes"),
+        selector("marco_dia", (584, 72, 200, 60), 5, "Fecha[nombre_dia]", "Día de la semana"),
+    ]
 
 
 C, R, A, K, E, P, F = ("Conversaciones", "Respuestas", "Avisos", "Clics", "Eventos", "Producto",
@@ -304,101 +403,154 @@ def m(tabla, nombre):
     return f"{tabla}.[{nombre}]"
 
 
+def cajas(fila, *anchos) -> list[tuple]:
+    """Cajas de una fila de gráficos, de izquierda a derecha, con 16 px entre ellas."""
+    y, alto = fila
+    x, salida = 16, []
+    for w in anchos:
+        salida.append((x, y, w, alto))
+        x += w + 16
+    return salida
+
+
 PAGINAS = [
-    ("resumen", "Resumen del negocio", tarjetas("res", [
+    ("resumen", "Resumen del negocio", (m(C, "Conversaciones"), "Conversaciones"),
+     tarjetas("res", [
         m(C, "Conversaciones"), m(C, "Intención de compra"), m(C, "Ventas concretadas"),
         m(C, "Horas ahorradas"), m(C, "Costo por conversación (S/)")]) + [
-        visual("res_neg", "slicer", (16, 130, 240, 270), {"Values": ["Negocio[negocio]"]},
-               "Negocio", 10),
-        visual("res_dia", "lineChart", (272, 130, 600, 270),
-               {"Category": ["Fecha[fecha]"], "Y": [m(C, "Conversaciones")]},
-               "Conversaciones por día", 11),
-        visual("res_sem", "clusteredColumnChart", (888, 130, 376, 270),
+        visual("res_dia", "lineChart", cajas(FILA2, 800, 432)[0],
+               {"Category": ["Fecha[fecha]"], "Y": [m(C, "Conversaciones"),
+                                                    m(C, "Intención de compra")]},
+               "Conversaciones por día", 30),
+        visual("res_sem", "clusteredColumnChart", cajas(FILA2, 800, 432)[1],
                {"Category": ["Fecha[nombre_dia]"], "Y": [m(C, "Conversaciones")]},
-               "Por día de la semana", 12),
-        visual("res_hora", "clusteredColumnChart", (16, 416, 856, 288),
+               "Por día de la semana", 31),
+        visual("res_hora", "clusteredColumnChart", cajas(FILA3, 800, 432)[0],
                {"Category": ["Conversaciones[hora]"], "Y": [m(C, "Conversaciones")]},
-               "Conversaciones por hora (Lima)", 13),
-        visual("res_canal", "donutChart", (888, 416, 376, 288),
+               "Conversaciones por hora (Lima)", 32),
+        visual("res_canal", "donutChart", cajas(FILA3, 800, 432)[1],
                {"Category": ["Conversaciones[canal]"], "Y": [m(C, "Conversaciones")]},
-               "Por canal", 14),
+               "Por canal", 33),
     ]),
-    ("embudo", "Embudo de venta", tarjetas("emb", [
+    ("embudo", "Embudo de venta", (m(C, "Tasa de cierre"), "Tasa de cierre"), tarjetas("emb", [
         m(C, "Tasa de intención"), m(C, "Tasa de cierre"), m(A, "Minutos de atención (mediana)"),
         m(A, "% abrió WhatsApp"), m(A, "Avisos pendientes"), m(K, "Clics a WhatsApp")]) + [
-        visual("emb_barras", "clusteredBarChart", (16, 130, 620, 270),
+        visual("emb_barras", "clusteredBarChart", cajas(FILA2, 616, 616)[0],
                {"Y": [m(C, "Conversaciones"), m(C, "Con productos mostrados"),
                       m(C, "Intención de compra"), m(C, "Ventas concretadas")]},
-               "De la conversación a la venta", 10),
-        visual("emb_res", "donutChart", (652, 130, 612, 270),
+               "De la conversación a la venta", 30),
+        visual("emb_res", "donutChart", cajas(FILA2, 616, 616)[1],
                {"Category": ["Avisos[resultado_venta]"], "Y": [m(A, "Avisos de compra")]},
-               "Resultado de los avisos de compra", 11),
-        visual("emb_tabla", "tableEx", (16, 416, 1248, 288),
+               "Resultado de los avisos de compra", 31),
+        visual("emb_tabla", "tableEx", cajas(FILA3, 1248)[0],
                {"Values": ["Fecha[fecha]", "Avisos[motivo]", "Avisos[resumen]", "Avisos[estado]",
                            "Avisos[resultado_venta]", "Avisos[minutos_atencion]",
                            "Avisos[productos_vistos]"]},
-               "Avisos al dueño", 12, ("Fecha[fecha]", "Descending")),
+               "Avisos al dueño", 32, ("Fecha[fecha]", "Descending")),
     ]),
-    ("demanda", "Demanda", tarjetas("dem", [
+    ("demanda", "Demanda", (m(E, "Veces recuperado"), "Consultas por productos"), tarjetas("dem", [
         m(E, "Veces recuperado"), m(E, "Pedidos por WhatsApp"), m(A, "Consultas derivadas"),
         m(E, "Agotados consultados")]) + [
-        visual("dem_prod", "clusteredBarChart", (16, 130, 620, 300),
+        visual("dem_prod", "clusteredBarChart", cajas(FILA2, 616, 616)[0],
                {"Category": ["Producto[producto]"], "Y": [m(E, "Veces recuperado")]},
-               "Productos más consultados", 10, (m(E, "Veces recuperado"), "Descending")),
-        visual("dem_cat", "clusteredColumnChart", (652, 130, 612, 300),
+               "Productos más consultados", 30, (m(E, "Veces recuperado"), "Descending")),
+        visual("dem_cat", "clusteredColumnChart", cajas(FILA2, 616, 616)[1],
                {"Category": ["Producto[categoria]"],
                 "Y": [m(E, "Veces recuperado"), m(E, "Pedidos por WhatsApp")]},
-               "Demanda por categoría", 11, (m(E, "Veces recuperado"), "Descending")),
-        visual("dem_agot", "tableEx", (16, 446, 420, 258),
+               "Demanda por categoría", 31, (m(E, "Veces recuperado"), "Descending")),
+        visual("dem_agot", "tableEx", cajas(FILA3, 420, 812)[0],
                {"Values": ["Producto[producto]", "Producto[stock_total]",
                            m(E, "Consultas de agotados")]},
-               "Demanda perdida: agotados consultados", 12),
-        visual("dem_cons", "tableEx", (452, 446, 812, 258),
+               "Demanda perdida: agotados consultados", 32),
+        visual("dem_cons", "tableEx", cajas(FILA3, 420, 812)[1],
                {"Values": ["Avisos[resumen]", m(A, "Consultas derivadas")]},
-               "Demanda perdida: lo que el agente no supo responder", 13),
+               "Demanda perdida: lo que el agente no supo responder", 33),
     ]),
-    ("desempeno", "Desempeño técnico", tarjetas("des", [
+    ("desempeno", "Desempeño técnico", (m(R, "Tiempo medio (s)"), "Tiempo medio (s)"),
+     tarjetas("des", [
         m(R, "Tiempo medio (s)"), m(R, "Tiempo p95 (s)"), m(R, "% dentro de 10 s"),
         m(R, "Tasa de error"), m(R, "Respuestas"), m(R, "Tokens por respuesta")]) + [
-        visual("des_etapas", "clusteredColumnChart", (16, 130, 620, 280),
+        visual("des_etapas", "clusteredColumnChart", cajas(FILA2, 616, 616)[0],
                {"Category": ["Respuestas[tipo_mensaje]"],
                 "Y": [m(R, "Tiempo de imagen (s)"), m(R, "Tiempo de recuperación (s)"),
                       m(R, "Tiempo de generación (s)")]},
-               "Tiempo por etapa (s)", 10),
-        visual("des_canal", "clusteredColumnChart", (652, 130, 612, 280),
+               "Tiempo por etapa (s)", 30),
+        visual("des_canal", "clusteredColumnChart", cajas(FILA2, 616, 616)[1],
                {"Category": ["Respuestas[canal]"], "Y": [m(R, "Tiempo medio (s)")]},
-               "Tiempo medio por canal (s)", 11),
-        visual("des_dia", "lineChart", (16, 426, 820, 278),
+               "Tiempo medio por canal (s)", 31),
+        visual("des_dia", "lineChart", cajas(FILA3, 816, 416)[0],
                {"Category": ["Fecha[fecha]"],
                 "Y": [m(R, "Tiempo medio (s)"), m(R, "Tiempo p95 (s)")]},
-               "Tiempo de respuesta por día (límite: 10 s)", 12),
-        visual("des_trafico", "donutChart", (852, 426, 412, 278),
+               "Tiempo de respuesta por día (límite: 10 s)", 32),
+        visual("des_trafico", "donutChart", cajas(FILA3, 816, 416)[1],
                {"Category": ["Respuestas[trafico]"], "Y": [m(R, "Respuestas")]},
-               "Respuestas por tipo de tráfico", 13),
+               "Respuestas por tipo de tráfico", 33),
     ]),
-    ("costo", "Costo", tarjetas("cos", [
+    ("costo", "Costo", (m(C, "Costo por conversación (S/)"), "Costo por conversación (S/)"),
+     tarjetas("cos", [
         m(R, "Costo total (S/)"), m(R, "Costo por respuesta (S/)"),
         m(C, "Costo por conversación (S/)"), m(C, "Costo manual por conversación (S/)"),
         m(C, "Ahorro estimado (S/)")]) + [
-        visual("cos_dia", "lineChart", (16, 130, 820, 280),
+        visual("cos_dia", "lineChart", cajas(FILA2, 816, 416)[0],
                {"Category": ["Fecha[fecha]"], "Y": [m(R, "Costo total (S/)")]},
-               "Costo de modelos por día (S/)", 10),
-        visual("cos_modelo", "clusteredColumnChart", (852, 130, 412, 280),
+               "Costo de modelos por día (S/)", 30),
+        visual("cos_modelo", "clusteredColumnChart", cajas(FILA2, 816, 416)[1],
                {"Category": ["Respuestas[modelo]"], "Y": [m(R, "Costo por respuesta (S/)")]},
-               "Costo por respuesta según modelo (S/)", 11),
-        visual("cos_semana", "tableEx", (16, 426, 1248, 278),
+               "Costo por respuesta según modelo (S/)", 31),
+        visual("cos_semana", "tableEx", cajas(FILA3, 1248)[0],
                {"Values": ["Fecha[semana]", m(C, "Conversaciones"), m(R, "Costo clientes (S/)"),
                            m(C, "Costo por conversación (S/)"), m(C, "Horas ahorradas"),
                            m(C, "Ahorro estimado (S/)")]},
-               "Costo y ahorro por semana", 12, ("Fecha[semana]", "Descending")),
+               "Costo y ahorro por semana", 32, ("Fecha[semana]", "Descending")),
     ]),
 ]  # fmt: skip
 
+
+def solido(c: str) -> dict:
+    return {"solid": {"color": c}}
+
+
 TEMA = {
     "name": "Vende",
-    "dataColors": ["#9E1B22", "#262C35", "#C9A227", "#4F7CAC", "#6B8E4E", "#8C939D",
-                   "#D96C3B", "#7A4E9E"],
-    "background": "#FFFFFF", "foreground": "#262C35", "tableAccent": "#9E1B22",
+    "dataColors": [ROJO, TINTA, "#F2A541", "#8C939D", "#E76F51", "#5C6B7A", "#F4C7C3",
+                   "#9D0208"],
+    "background": "#FFFFFF", "foreground": TINTA, "tableAccent": ROJO,
+    "textClasses": {
+        "title": {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": TINTA},
+        "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": TINTA},
+        "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 26, "color": TINTA},
+    },
+    "visualStyles": {
+        "*": {"*": {
+            "title": [{"show": True, "bold": True, "fontSize": 12, "fontColor": solido(TINTA)}],
+            "background": [{"show": True, "color": solido("#FFFFFF"), "transparency": 0}],
+            "border": [{"show": True, "color": solido(BORDE), "radius": 10, "width": 1}],
+            "dropShadow": [{"show": False}],
+            "padding": [{"top": 8, "bottom": 8, "left": 12, "right": 12}],
+        }},
+        "page": {"*": {
+            "background": [{"color": solido(FONDO), "transparency": 0}],
+            "outspace": [{"color": solido(FONDO), "transparency": 0}],
+        }},
+        "lineChart": {"*": {
+            "lineStyles": [{"strokeWidth": 1.5, "showMarker": True, "markerSize": 4}],
+            "legend": [{"show": True, "position": "TopLeft"}],
+            "valueAxis": [{"gridlineStyle": "dotted"}],
+        }},
+        "clusteredColumnChart": {"*": {"legend": [{"show": True, "position": "TopLeft"}]}},
+        "clusteredBarChart": {"*": {"legend": [{"show": True, "position": "TopLeft"}]}},
+        "tableEx": {"*": {
+            "columnHeaders": [{"bold": True, "fontColor": solido(TINTA), "outline": "BottomOnly",
+                               "outlineColor": solido(ROJO)}],
+            "total": [{"bold": True}],
+            "grid": [{"gridHorizontal": True, "gridHorizontalColor": solido("#EEEEEE"),
+                      "gridVertical": True, "gridVerticalColor": solido("#EEEEEE")}],
+        }},
+        "card": {"*": {
+            "labels": [{"color": solido(ROJO), "fontSize": 24}],
+            "categoryLabels": [{"show": False}],
+        }},
+    },
 }  # fmt: skip
 
 
@@ -418,18 +570,21 @@ def reporte(raiz: Path) -> None:
             "reportVersionAtImport": {"visual": "2.0.0", "report": "3.0.0", "page": "2.0.0"}}},
         "resourcePackages": [{"name": "RegisteredResources", "type": "RegisteredResources",
                               "items": [{"name": "VendeTema.json", "path": "VendeTema.json",
-                                         "type": "CustomTheme"}]}],
+                                         "type": "CustomTheme"},
+                                        {"name": LOGO, "path": LOGO, "type": "Image"}]}],
     })  # fmt: skip
-    escribir(d / "StaticResources" / "RegisteredResources" / "VendeTema.json", TEMA)
+    recursos = d / "StaticResources" / "RegisteredResources"
+    escribir(recursos / "VendeTema.json", TEMA)
+    shutil.copy(LOGO_ORIGEN, recursos / LOGO)
     escribir(defi / "pages" / "pages.json", {
         "$schema": f"{ESQ}/pagesMetadata/1.0.0/schema.json",
         "pageOrder": [p[0] for p in PAGINAS], "activePageName": PAGINAS[0][0]})  # fmt: skip
-    for nombre, titulo, visuales in PAGINAS:
+    for i, (nombre, titulo, destacada, visuales) in enumerate(PAGINAS, 1):
         pd = defi / "pages" / nombre
         escribir(pd / "page.json", {"$schema": f"{ESQ}/page/2.0.0/schema.json", "name": nombre,
                                     "displayName": titulo, "displayOption": "FitToPage",
                                     "height": 720, "width": 1280})  # fmt: skip
-        for v in visuales:
+        for v in marco(i, len(PAGINAS), destacada) + visuales:
             escribir(pd / "visuals" / v["name"] / "visual.json", v)
 
 

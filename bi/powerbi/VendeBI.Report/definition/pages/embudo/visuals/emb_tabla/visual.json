@@ -3,11 +3,11 @@
   "name": "emb_tabla",
   "position": {
     "x": 16,
-    "y": 416,
-    "z": 12,
+    "y": 502,
+    "z": 32,
     "width": 1248,
-    "height": 288,
-    "tabOrder": 12
+    "height": 202,
+    "tabOrder": 32
   },
   "visual": {
     "visualType": "tableEx",
@@ -151,13 +151,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Avisos al dueño'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

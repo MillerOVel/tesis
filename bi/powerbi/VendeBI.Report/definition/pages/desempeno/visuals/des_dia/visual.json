@@ -3,11 +3,11 @@
   "name": "des_dia",
   "position": {
     "x": 16,
-    "y": 426,
-    "z": 12,
-    "width": 820,
-    "height": 278,
-    "tabOrder": 12
+    "y": 502,
+    "z": 32,
+    "width": 816,
+    "height": 202,
+    "tabOrder": 32
   },
   "visual": {
     "visualType": "lineChart",
@@ -81,13 +81,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Tiempo de respuesta por día (límite: 10 s)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

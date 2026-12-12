@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "emb_t4",
   "position": {
-    "x": 854.6666666666666,
-    "y": 16,
-    "z": 4,
-    "width": 199.66666666666666,
-    "height": 100,
-    "tabOrder": 4
+    "x": 856.0,
+    "y": 196,
+    "z": 24,
+    "width": 198.0,
+    "height": 86,
+    "tabOrder": 24
   },
   "visual": {
     "visualType": "card",
@@ -49,13 +49,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Avisos pendientes'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

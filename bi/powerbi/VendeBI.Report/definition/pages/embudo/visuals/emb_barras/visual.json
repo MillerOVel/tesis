@@ -3,11 +3,11 @@
   "name": "emb_barras",
   "position": {
     "x": 16,
-    "y": 130,
-    "z": 10,
-    "width": 620,
-    "height": 270,
-    "tabOrder": 10
+    "y": 292,
+    "z": 30,
+    "width": 616,
+    "height": 200,
+    "tabOrder": 30
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -91,13 +91,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'De la conversación a la venta'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

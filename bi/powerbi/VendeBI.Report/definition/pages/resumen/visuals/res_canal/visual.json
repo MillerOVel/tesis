@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "res_canal",
   "position": {
-    "x": 888,
-    "y": 416,
-    "z": 14,
-    "width": 376,
-    "height": 288,
-    "tabOrder": 14
+    "x": 832,
+    "y": 502,
+    "z": 33,
+    "width": 432,
+    "height": 202,
+    "tabOrder": 33
   },
   "visual": {
     "visualType": "donutChart",
@@ -67,13 +67,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Por canal'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "dem_t3",
   "position": {
-    "x": 959.5,
-    "y": 16,
-    "z": 3,
-    "width": 304.5,
-    "height": 100,
-    "tabOrder": 3
+    "x": 961.0,
+    "y": 196,
+    "z": 23,
+    "width": 303.0,
+    "height": 86,
+    "tabOrder": 23
   },
   "visual": {
     "visualType": "card",
@@ -49,13 +49,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Agotados consultados'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
                 }
               }
             }
