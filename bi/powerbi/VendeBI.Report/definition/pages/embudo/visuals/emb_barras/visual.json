@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "emb_barras",
+  "position": {
+    "x": 16,
+    "y": 130,
+    "z": 10,
+    "width": 620,
+    "height": 270,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Conversaciones"
+                    }
+                  },
+                  "Property": "Conversaciones"
+                }
+              },
+              "queryRef": "Conversaciones.Conversaciones",
+              "nativeQueryRef": "Conversaciones"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Conversaciones"
+                    }
+                  },
+                  "Property": "Con productos mostrados"
+                }
+              },
+              "queryRef": "Conversaciones.Con productos mostrados",
+              "nativeQueryRef": "Con productos mostrados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Conversaciones"
+                    }
+                  },
+                  "Property": "Intención de compra"
+                }
+              },
+              "queryRef": "Conversaciones.Intención de compra",
+              "nativeQueryRef": "Intención de compra"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Conversaciones"
+                    }
+                  },
+                  "Property": "Ventas concretadas"
+                }
+              },
+              "queryRef": "Conversaciones.Ventas concretadas",
+              "nativeQueryRef": "Ventas concretadas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'De la conversación a la venta'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

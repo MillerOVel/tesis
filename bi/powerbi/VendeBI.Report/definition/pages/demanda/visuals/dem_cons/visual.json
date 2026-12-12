@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "dem_cons",
+  "position": {
+    "x": 452,
+    "y": 446,
+    "z": 13,
+    "width": 812,
+    "height": 258,
+    "tabOrder": 13
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Avisos"
+                    }
+                  },
+                  "Property": "resumen"
+                }
+              },
+              "queryRef": "Avisos.resumen",
+              "nativeQueryRef": "resumen"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Avisos"
+                    }
+                  },
+                  "Property": "Consultas derivadas"
+                }
+              },
+              "queryRef": "Avisos.Consultas derivadas",
+              "nativeQueryRef": "Consultas derivadas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Demanda perdida: lo que el agente no supo responder'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

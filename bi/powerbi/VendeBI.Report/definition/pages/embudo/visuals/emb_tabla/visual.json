@@ -1,0 +1,169 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "emb_tabla",
+  "position": {
+    "x": 16,
+    "y": 416,
+    "z": 12,
+    "width": 1248,
+    "height": 288,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fecha"
+                    }
+                  },
+                  "Property": "fecha"
+                }
+              },
+              "queryRef": "Fecha.fecha",
+              "nativeQueryRef": "fecha"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Avisos"
+                    }
+                  },
+                  "Property": "motivo"
+                }
+              },
+              "queryRef": "Avisos.motivo",
+              "nativeQueryRef": "motivo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Avisos"
+                    }
+                  },
+                  "Property": "resumen"
+                }
+              },
+              "queryRef": "Avisos.resumen",
+              "nativeQueryRef": "resumen"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Avisos"
+                    }
+                  },
+                  "Property": "estado"
+                }
+              },
+              "queryRef": "Avisos.estado",
+              "nativeQueryRef": "estado"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Avisos"
+                    }
+                  },
+                  "Property": "resultado_venta"
+                }
+              },
+              "queryRef": "Avisos.resultado_venta",
+              "nativeQueryRef": "resultado_venta"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Avisos"
+                    }
+                  },
+                  "Property": "minutos_atencion"
+                }
+              },
+              "queryRef": "Avisos.minutos_atencion",
+              "nativeQueryRef": "minutos_atencion"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Avisos"
+                    }
+                  },
+                  "Property": "productos_vistos"
+                }
+              },
+              "queryRef": "Avisos.productos_vistos",
+              "nativeQueryRef": "productos_vistos"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fecha"
+                  }
+                },
+                "Property": "fecha"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Avisos al dueño'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

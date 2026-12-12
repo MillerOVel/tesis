@@ -1,0 +1,43 @@
+relationship 67648776-0bc9-52e0-b561-1027e6fcf675
+	fromColumn: Producto.negocio_id
+	toColumn: Negocio.negocio_id
+
+relationship c727771d-4912-5166-b23b-853cff9189e5
+	fromColumn: Respuestas.negocio_id
+	toColumn: Negocio.negocio_id
+
+relationship 7486720d-e52d-58fc-a38e-0a4c40935bda
+	fromColumn: Respuestas.fecha
+	toColumn: Fecha.fecha
+
+relationship cb883412-70fb-599e-8cda-bc411d88d5e3
+	fromColumn: Conversaciones.negocio_id
+	toColumn: Negocio.negocio_id
+
+relationship 0e5953a5-73e5-5ca9-809d-42ce92780654
+	fromColumn: Conversaciones.fecha
+	toColumn: Fecha.fecha
+
+relationship 760f18e9-5ef4-5ead-b206-29992471ef55
+	fromColumn: Avisos.negocio_id
+	toColumn: Negocio.negocio_id
+
+relationship 5c8625d2-8e47-530f-9363-2bf2ae0773d0
+	fromColumn: Avisos.fecha
+	toColumn: Fecha.fecha
+
+relationship 82c1a31b-6f80-51e8-999a-0af60c2b1255
+	fromColumn: Clics.negocio_id
+	toColumn: Negocio.negocio_id
+
+relationship 3a513b48-08f0-54a1-8ac7-3353c878b319
+	fromColumn: Clics.fecha
+	toColumn: Fecha.fecha
+
+relationship f25a850a-2a61-596f-89d5-8b9d54789621
+	fromColumn: Eventos.producto_id
+	toColumn: Producto.producto_id
+
+relationship bfb01285-1338-5b13-86b5-2e29ccc4d28e
+	fromColumn: Eventos.fecha
+	toColumn: Fecha.fecha

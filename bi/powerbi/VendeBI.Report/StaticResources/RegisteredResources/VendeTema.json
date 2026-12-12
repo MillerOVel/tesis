@@ -1,0 +1,16 @@
+{
+  "name": "Vende",
+  "dataColors": [
+    "#9E1B22",
+    "#262C35",
+    "#C9A227",
+    "#4F7CAC",
+    "#6B8E4E",
+    "#8C939D",
+    "#D96C3B",
+    "#7A4E9E"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#262C35",
+  "tableAccent": "#9E1B22"
+}

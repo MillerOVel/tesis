@@ -1,0 +1,78 @@
+table Fecha
+	lineageTag: dcc32893-7cc2-5705-a5f8-fe90914bb774
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f4394f4d-8b9b-5e1e-9e2d-898a020de24a
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 0966a493-6ca2-5060-af61-96ce3adc5c95
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: ceedc717-377d-598b-8890-eed8d00ba4ac
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_mes
+		dataType: string
+		lineageTag: 72dd0c15-1547-5f31-8688-e4c0eb0fb2e5
+		summarizeBy: none
+		sourceColumn: nombre_mes
+		sortByColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 93514120-2341-5696-ad9d-a69216aa0c5e
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_dia
+		dataType: string
+		lineageTag: 3971e64b-56df-562f-95da-468c6ab83aa5
+		summarizeBy: none
+		sourceColumn: nombre_dia
+		sortByColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column semana
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6819d8f7-1bd3-59c4-9c2a-0422ef90d58c
+		summarizeBy: none
+		sourceColumn: semana
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fecha = m
+		mode: import
+		source =
+				let
+				    Fuente = PostgreSQL.Database(Servidor, BaseDatos),
+				    Datos = Fuente{[Schema = "analitica", Item = "dim_fecha"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table

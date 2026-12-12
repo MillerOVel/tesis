@@ -1,0 +1,105 @@
+table Producto
+	lineageTag: c5398c7a-bd22-5366-990e-1d8f49fca542
+
+	measure Productos = COUNTROWS(Producto)
+		formatString: #,0
+		lineageTag: 92eb5196-d169-5ead-add1-e4dc2ea46e60
+
+	column producto_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 8a5e2915-565b-5279-83da-b6c71c7edb1f
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column negocio_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: f865c626-e719-5229-9216-bd811eebd01d
+		summarizeBy: none
+		sourceColumn: negocio_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column producto
+		dataType: string
+		lineageTag: f23ee0df-7352-535e-ae4d-9980a462c2fa
+		summarizeBy: none
+		sourceColumn: producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: 91fe4d9c-201c-5c4a-9630-53b4886f8550
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column precio
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6bab12b0-8c80-51ba-9b2c-5236b5a91ac4
+		summarizeBy: none
+		sourceColumn: precio
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiene_foto
+		dataType: boolean
+		lineageTag: aa832498-31ec-5df1-acfe-b6a0ca2d0cd2
+		summarizeBy: none
+		sourceColumn: tiene_foto
+
+		annotation SummarizationSetBy = Automatic
+
+	column variantes
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c46634f-e3ab-5e3d-8280-45402f98643e
+		summarizeBy: none
+		sourceColumn: variantes
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_total
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a210b88-2da7-5dcd-81e0-c72055bd091e
+		summarizeBy: none
+		sourceColumn: stock_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column variantes_agotadas
+		dataType: int64
+		formatString: 0
+		lineageTag: 378164cd-7b59-5e03-8c58-daa30ed6ca3d
+		summarizeBy: none
+		sourceColumn: variantes_agotadas
+
+		annotation SummarizationSetBy = Automatic
+
+	column tiene_descripcion
+		dataType: boolean
+		lineageTag: c5e2fab1-bd51-5aa6-b507-7d2d26f20f62
+		summarizeBy: none
+		sourceColumn: tiene_descripcion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Producto = m
+		mode: import
+		source =
+				let
+				    Fuente = PostgreSQL.Database(Servidor, BaseDatos),
+				    Datos = Fuente{[Schema = "analitica", Item = "dim_producto"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table
