@@ -1,0 +1,84 @@
+table Clics
+	lineageTag: 207798ac-d214-5410-8020-5e98ff3f57bf
+
+	measure 'Clics a WhatsApp' = COUNTROWS(Clics)
+		formatString: #,0
+		lineageTag: 1c198f4e-ecc4-5dda-a19f-5dbf929b582e
+
+	column 'Id de Clic'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 2e8cd3fc-c535-5331-a026-60b567e40016
+		summarizeBy: none
+		sourceColumn: clic_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id de Negocio'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 5cee75c6-b8ad-5d72-9c46-8edb3a8cce71
+		summarizeBy: none
+		sourceColumn: negocio_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id de Producto'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: ee6762c4-3580-5ec3-8f84-14799eb641ba
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id de Aviso'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: ee1f6a49-02dd-516c-9518-586bd1cf7d0a
+		summarizeBy: none
+		sourceColumn: aviso_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		lineageTag: 2c6f73e0-4835-5c97-a9b5-56d401b78652
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hora
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d0ae382-b43e-5093-8a11-8d62c2883ac5
+		summarizeBy: none
+		sourceColumn: hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origen
+		dataType: string
+		lineageTag: 726e30b4-71ff-5062-9b62-65b51b2c4272
+		summarizeBy: none
+		sourceColumn: origen
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Clics = m
+		mode: import
+		source =
+				let
+				    Fuente = PostgreSQL.Database(Servidor, BaseDatos),
+				    Datos = Fuente{[Schema = "analitica", Item = "fact_clic"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table

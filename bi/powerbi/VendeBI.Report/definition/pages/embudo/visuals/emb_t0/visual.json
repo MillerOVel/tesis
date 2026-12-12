@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "emb_t0",
+  "position": {
+    "x": 16.0,
+    "y": 196,
+    "z": 20,
+    "width": 198.0,
+    "height": 86,
+    "tabOrder": 20
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Conversaciones"
+                    }
+                  },
+                  "Property": "Tasa de Intención"
+                }
+              },
+              "queryRef": "Conversaciones.Tasa de Intención",
+              "nativeQueryRef": "Tasa de Intención"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tasa de Intención'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

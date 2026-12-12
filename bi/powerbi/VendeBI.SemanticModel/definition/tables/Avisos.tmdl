@@ -1,0 +1,159 @@
+table Avisos
+	lineageTag: 4d4833c9-ab18-594b-bfac-a9861f3d758b
+
+	measure Avisos = COUNTROWS(Avisos)
+		formatString: #,0
+		lineageTag: 99509110-3c03-5769-a5a2-7aad7d8a9416
+
+	measure 'Avisos Pendientes' = CALCULATE([Avisos], Avisos[Estado] = "Pendiente")
+		formatString: #,0
+		lineageTag: e2413015-1f13-5193-8f62-a4ddae4b8662
+
+	measure 'Consultas Derivadas' = CALCULATE([Avisos], Avisos[Motivo] = "Consulta")
+		formatString: #,0
+		lineageTag: 7c0f1da0-7a22-5db5-a9b4-88e3dc2fd900
+
+	measure 'Avisos de Compra' = CALCULATE([Avisos], Avisos[Motivo] = "Compra")
+		formatString: #,0
+		lineageTag: 50eaf3e2-9e91-5a41-8f40-be49f74d387f
+
+	measure 'Atención (min)' = MEDIAN(Avisos[Minutos de Atención])
+		formatString: #,0.00
+		lineageTag: 086f85ad-c80e-5a9f-a8eb-9d8812e773a2
+
+	measure '% Abrió WhatsApp' = DIVIDE(CALCULATE([Avisos], Avisos[Abrió WhatsApp] = TRUE(), Avisos[Motivo] = "Compra"), CALCULATE([Avisos], Avisos[Motivo] = "Compra"))
+		formatString: 0.0%
+		lineageTag: 144bae53-f66f-5996-a7aa-dca5b557e526
+
+	column 'Id de Aviso'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 2ca2110a-cff8-599a-acd9-7312d3969b22
+		summarizeBy: none
+		sourceColumn: aviso_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id de Negocio'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: f5256fd6-4ef2-5f06-983e-2e8710b12ac7
+		summarizeBy: none
+		sourceColumn: negocio_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id de Conversación'
+		dataType: string
+		isHidden
+		lineageTag: 39b8ab52-2bdb-51d6-b253-b9ba054b49d9
+		summarizeBy: none
+		sourceColumn: conversacion_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		lineageTag: 282fb1a4-dffe-5b20-a227-703905c0d5dc
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hora
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b37c9c7-08d0-57fd-8a03-20df025ef289
+		summarizeBy: none
+		sourceColumn: hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motivo
+		dataType: string
+		lineageTag: 4e8e1291-a3d3-5a4f-ac1f-78aaf4447646
+		summarizeBy: none
+		sourceColumn: motivo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resumen
+		dataType: string
+		lineageTag: 71f5564f-db8f-5434-99a4-e1a19b03f78d
+		summarizeBy: none
+		sourceColumn: resumen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 9b995f95-1dd5-55e0-8b6f-cd2234c8df24
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Resultado de la Venta'
+		dataType: string
+		lineageTag: 1a79bcce-0061-5733-87e5-e041a123aa49
+		summarizeBy: none
+		sourceColumn: resultado_venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canal
+		dataType: string
+		lineageTag: e2fe5677-3732-5b70-9dc0-fca9d3edf77a
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Simulada
+		dataType: boolean
+		lineageTag: db58ae87-dd47-557f-b228-bc7d831616dc
+		summarizeBy: none
+		sourceColumn: simulada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Minutos de Atención'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 07a6b158-63ff-51fb-91b4-3c03d389acfd
+		summarizeBy: none
+		sourceColumn: minutos_atencion
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Productos Vistos'
+		dataType: int64
+		formatString: 0
+		lineageTag: 150091cc-b3f2-5efc-9e38-5f18c693c772
+		summarizeBy: none
+		sourceColumn: productos_vistos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Abrió WhatsApp'
+		dataType: boolean
+		lineageTag: a3712064-05b8-5e2c-8298-a3b4aec9799b
+		summarizeBy: none
+		sourceColumn: abrio_whatsapp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Avisos = m
+		mode: import
+		source =
+				let
+				    Fuente = PostgreSQL.Database(Servidor, BaseDatos),
+				    Datos = Fuente{[Schema = "analitica", Item = "fact_aviso"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table

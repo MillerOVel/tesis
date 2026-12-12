@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "des_t5",
+  "position": {
+    "x": 1066.0,
+    "y": 196,
+    "z": 25,
+    "width": 198.0,
+    "height": 86,
+    "tabOrder": 25
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Respuestas"
+                    }
+                  },
+                  "Property": "Tokens por Respuesta"
+                }
+              },
+              "queryRef": "Respuestas.Tokens por Respuesta",
+              "nativeQueryRef": "Tokens por Respuesta"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tokens por Respuesta'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

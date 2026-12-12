@@ -1,0 +1,18 @@
+model Model
+	culture: es-PE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Servidor", "BaseDatos", "Negocio", "Fecha", "Producto", "Respuestas", "Conversaciones", "Avisos", "Clics", "Eventos"]
+
+ref table Negocio
+ref table Fecha
+ref table Producto
+ref table Respuestas
+ref table Conversaciones
+ref table Avisos
+ref table Clics
+ref table Eventos

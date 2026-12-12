@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "cos_modelo",
+  "position": {
+    "x": 848,
+    "y": 292,
+    "z": 31,
+    "width": 416,
+    "height": 200,
+    "tabOrder": 31
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Respuestas"
+                    }
+                  },
+                  "Property": "Modelo"
+                }
+              },
+              "queryRef": "Respuestas.Modelo",
+              "nativeQueryRef": "Modelo"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Respuestas"
+                    }
+                  },
+                  "Property": "Costo por Respuesta (S/)"
+                }
+              },
+              "queryRef": "Respuestas.Costo por Respuesta (S/)",
+              "nativeQueryRef": "Costo por Respuesta (S/)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Costo por Respuesta según Modelo (S/)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

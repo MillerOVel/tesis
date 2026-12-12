@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "dem_t1",
+  "position": {
+    "x": 331.0,
+    "y": 196,
+    "z": 21,
+    "width": 303.0,
+    "height": 86,
+    "tabOrder": 21
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Eventos"
+                    }
+                  },
+                  "Property": "Pedidos por WhatsApp"
+                }
+              },
+              "queryRef": "Eventos.Pedidos por WhatsApp",
+              "nativeQueryRef": "Pedidos por WhatsApp"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pedidos por WhatsApp'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

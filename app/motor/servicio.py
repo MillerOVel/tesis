@@ -165,18 +165,19 @@ class MotorConversacional:
             if estado.respuesta is not None:
                 texto_cliente, estado.derivacion = marca.extraer(estado.respuesta.texto)
                 texto_cliente, pedidas = marcas.extraer(texto_cliente)
+                ids = marcas.nuevas(pedidas.fotos, self._fotos_enviadas(sesion, conversacion.id))
+                con_foto = self._con_foto(ids, estado.productos)
+                mostrados = tuple(mostrado(p, self.url_publica) for p in con_foto)
                 agregados = []
                 if pedidas.catalogo:
                     agregados.append(self._mensaje_catalogo(negocio))
                 if estado.derivacion and self.config.agente.derivacion.habilitada:
                     aviso, enviar_aviso = self.avisos.registrar(
-                        sesion, negocio, conversacion.id, estado.derivacion, canal
-                    )
+                        sesion, negocio, conversacion.id, estado.derivacion, canal,
+                        tuple(p.id for p in con_foto),
+                    )  # fmt: skip
                     agregados.append(self.avisos.mensaje_cliente(negocio, aviso))
                 texto_cliente = "\n\n".join(x for x in (texto_cliente, *agregados) if x)
-                ids = marcas.nuevas(pedidas.fotos, self._fotos_enviadas(sesion, conversacion.id))
-                con_foto = self._con_foto(ids, estado.productos)
-                mostrados = tuple(mostrado(p, self.url_publica) for p in con_foto)
                 mensaje_agente = Mensaje(
                     conversacion_id=conversacion.id,
                     rol="agente",

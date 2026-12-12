@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "dem_cons",
+  "position": {
+    "x": 592,
+    "y": 502,
+    "z": 33,
+    "width": 672,
+    "height": 202,
+    "tabOrder": 33
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Avisos"
+                    }
+                  },
+                  "Property": "Resumen"
+                }
+              },
+              "queryRef": "Avisos.Resumen",
+              "nativeQueryRef": "Resumen"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Avisos"
+                    }
+                  },
+                  "Property": "Consultas Derivadas"
+                }
+              },
+              "queryRef": "Avisos.Consultas Derivadas",
+              "nativeQueryRef": "Consultas Derivadas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Demanda Perdida: Consultas sin Respuesta del Agente'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

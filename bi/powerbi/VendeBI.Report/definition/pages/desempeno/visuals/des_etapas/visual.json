@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "des_etapas",
+  "position": {
+    "x": 16,
+    "y": 292,
+    "z": 30,
+    "width": 616,
+    "height": 200,
+    "tabOrder": 30
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Respuestas"
+                    }
+                  },
+                  "Property": "Tipo de Mensaje"
+                }
+              },
+              "queryRef": "Respuestas.Tipo de Mensaje",
+              "nativeQueryRef": "Tipo de Mensaje"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Respuestas"
+                    }
+                  },
+                  "Property": "Tiempo Medio de Imagen (s)"
+                }
+              },
+              "queryRef": "Respuestas.Tiempo Medio de Imagen (s)",
+              "nativeQueryRef": "Tiempo Medio de Imagen (s)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Respuestas"
+                    }
+                  },
+                  "Property": "Tiempo Medio de Recuperación (s)"
+                }
+              },
+              "queryRef": "Respuestas.Tiempo Medio de Recuperación (s)",
+              "nativeQueryRef": "Tiempo Medio de Recuperación (s)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Respuestas"
+                    }
+                  },
+                  "Property": "Tiempo Medio de Generación (s)"
+                }
+              },
+              "queryRef": "Respuestas.Tiempo Medio de Generación (s)",
+              "nativeQueryRef": "Tiempo Medio de Generación (s)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tiempo por Etapa (s)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

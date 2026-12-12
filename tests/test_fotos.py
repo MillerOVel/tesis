@@ -227,7 +227,7 @@ def test_catalogo_web(app_con, sesiones, ids):
         s.commit()
     html = web.get("/catalogo/tienda-prueba").text
     # Pedir por WhatsApp en el polo y el vestido (el jean está agotado) y en la cabecera.
-    assert html.count("https://wa.me/51987654321") == 3
+    assert html.count('href="/ir/whatsapp/tienda-prueba?origen=') == 3
     assert web.get("/catalogo/no-existe").status_code == 404
 
 

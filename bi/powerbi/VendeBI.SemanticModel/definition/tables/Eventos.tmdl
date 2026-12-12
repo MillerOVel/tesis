@@ -1,0 +1,75 @@
+table Eventos
+	lineageTag: aa96d0c7-1283-5252-a931-d081c52209e1
+
+	measure 'Veces Consultado' = CALCULATE(COUNTROWS(Eventos), Eventos[Evento] = "Recuperado")
+		formatString: #,0
+		lineageTag: 51ade031-3791-5bee-8377-c0d9a39421d7
+
+	measure 'Veces Mostrado con Foto' = CALCULATE(COUNTROWS(Eventos), Eventos[Evento] = "Mostrado con foto")
+		formatString: #,0
+		lineageTag: 915d5270-0f65-5e78-94e1-e9bb2c439856
+
+	measure 'Vistos antes de Comprar' = CALCULATE(COUNTROWS(Eventos), Eventos[Evento] = "Visto antes de comprar")
+		formatString: #,0
+		lineageTag: d748ecb1-2ab4-5bfd-89de-936b627f9026
+
+	measure 'Pedidos por WhatsApp' = CALCULATE(COUNTROWS(Eventos), Eventos[Evento] = "Pedido por WhatsApp")
+		formatString: #,0
+		lineageTag: 76f58833-3a6c-5b79-b985-0663bc76a67f
+
+	measure 'Consultas de Agotados' = CALCULATE([Veces Consultado], Producto[Variantes Agotadas] > 0)
+		formatString: #,0
+		lineageTag: 540893d6-deb7-5135-b2ae-9d2800037308
+
+	measure 'Consultas con Agotados' = [Consultas de Agotados] + 0
+		formatString: #,0
+		lineageTag: 25c1a7dc-29cb-5a73-94f1-80301ea70266
+
+	column 'Id de Negocio'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 69929904-13b6-5030-8de5-ed1160edc074
+		summarizeBy: none
+		sourceColumn: negocio_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id de Producto'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: f18f3c3f-897c-58bb-a3de-4626dcf3b8cd
+		summarizeBy: none
+		sourceColumn: producto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		lineageTag: 25cfee8f-3409-557e-9b83-f1617d49e73f
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Evento
+		dataType: string
+		lineageTag: 36a9215e-3457-530e-9f1a-627644a0365a
+		summarizeBy: none
+		sourceColumn: evento
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Eventos = m
+		mode: import
+		source =
+				let
+				    Fuente = PostgreSQL.Database(Servidor, BaseDatos),
+				    Datos = Fuente{[Schema = "analitica", Item = "fact_evento_producto"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table

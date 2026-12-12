@@ -3,6 +3,13 @@
 Documento de traspaso entre sesiones de trabajo. Actualizarlo al cerrar cada sprint. Las
 razones de cada decisión están en `04_historial_decisiones.md`.
 
+**11 de diciembre de 2026 — solución BI del curso (no es de la tesis).** Rama `datos-bi`
+(PR MillerOVel/tesis#23, CI en verde) desplegada en el servidor: migración 0008 (clics a WhatsApp,
+venta concretada, hora de atención y productos del aviso). En `moda-demo` hay 60 conversaciones
+simuladas (`ref_externa` «simulacion-…», del 14 nov al 11 dic; S/ 0.054 de API); se borran con
+`python -m scripts.simular_actividad --borrar`. Propuesta BI: documento «Propuesta: solución BI de
+Vende» en Claude Docs. Al integrar el PR, volver el servidor a `main`.
+
 Última actualización: 4 de diciembre de 2026 (tarde), **los 16 indicadores tienen datos reales**
 (rama `ep4`). D1 y D3 salen de la evaluación final y de la prueba de carga; D2 y D4, de las fichas
 de usabilidad, de expertos y del acta ATAM (`datos_locales/firmas/fichas/`, sesiones del 1 al 3 de

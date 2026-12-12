@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "emb_res",
+  "position": {
+    "x": 648,
+    "y": 292,
+    "z": 31,
+    "width": 616,
+    "height": 200,
+    "tabOrder": 31
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Avisos"
+                    }
+                  },
+                  "Property": "Resultado de la Venta"
+                }
+              },
+              "queryRef": "Avisos.Resultado de la Venta",
+              "nativeQueryRef": "Resultado de la Venta"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Avisos"
+                    }
+                  },
+                  "Property": "Avisos de Compra"
+                }
+              },
+              "queryRef": "Avisos.Avisos de Compra",
+              "nativeQueryRef": "Avisos de Compra"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Resultado de los Avisos de Compra'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

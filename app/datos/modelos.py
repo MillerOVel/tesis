@@ -264,8 +264,30 @@ class Aviso(Base):
     # Envío al dueño: fecha de envío o motivo por el que no se envió.
     enviado_en: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     detalle_envio: Mapped[str | None] = mapped_column(String(200))
+    # Cuándo lo atendió el dueño y, en una compra, si la venta se concretó ("vendida" o
+    # "no_vendida"; nulo si no lo indicó).
+    atendido_en: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    resultado_venta: Mapped[str | None] = mapped_column(String(12))
+    # Productos cuyas fotos vio el cliente en la conversación (ids, en orden).
+    productos: Mapped[list | None] = mapped_column(JSON(none_as_null=True))
 
     conversacion: Mapped[Conversacion] = relationship()
+
+
+class ClicWhatsapp(Base):
+    """Clic en un enlace al WhatsApp del negocio (catálogo web o aviso). No guarda datos del
+    cliente: solo de dónde vino el clic, para medir el último paso del embudo de venta."""
+
+    __tablename__ = "clic_whatsapp"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    negocio_id: Mapped[int] = mapped_column(ForeignKey("negocio.id"), index=True)
+    # "catalogo" (botón de la cabecera), "producto" (pedir una prenda) o "aviso" (derivación)
+    origen: Mapped[str] = mapped_column(String(20))
+    # Sin clave foránea: el clic se conserva aunque el producto se elimine después.
+    producto_id: Mapped[int | None] = mapped_column(Integer)
+    aviso_id: Mapped[int | None] = mapped_column(ForeignKey("aviso.id"))
+    creado_en: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_ahora)
 
 
 class RegistroRespuesta(Base):

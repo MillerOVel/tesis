@@ -714,3 +714,14 @@ al PMV solo si Miller lo pide.
   (35 veces): se variaron 16 sin tocar la formulación del problema aprobada. Las conclusiones 1 a 4
   ya no cierran todas con "Se concluye que". No se cambiaron cifras, citas ni términos técnicos; el
   Capítulo IV se editó en `latex.py` y se comprobó que el generador reproduce el texto de la tesis.
+- **2026-12-11 — Datos para la analítica (propuesta BI del curso).** Para un tablero de Power BI
+  que se expone en clase (no es parte de la evaluación de la tesis), se agregan cuatro datos que
+  la app no registraba: (1) tabla `clic_whatsapp` y ruta `/ir/whatsapp/{negocio}` que registra el
+  clic y redirige a wa.me; la usan el catálogo web y, con URL pública, el enlace del aviso, que en
+  el chat se muestra como «Abrir WhatsApp»; no guarda IP ni datos del cliente y no cuenta a los
+  robots de vista previa (Telegram, WhatsApp); el texto del mensaje lo arma el servidor, nunca la
+  dirección; (2) `aviso.resultado_venta` («vendida» o «no_vendida») con botones «Se vendió» y
+  «No se vendió» en Avisos; (3) `aviso.atendido_en`; (4) `aviso.productos`, los productos cuyas
+  fotos vio el cliente en la conversación. Migración 0008. Pendiente decidir si se actualiza el
+  diccionario de datos y la figura entidad-relación de la tesis.
+

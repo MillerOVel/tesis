@@ -118,7 +118,9 @@ def test_intencion_de_compra_crea_aviso_y_da_el_whatsapp(sesiones, tienda, motor
 
     assert "<<" not in r.texto and r.aviso is not None
     assert r.texto.startswith("¡Genial! El polo negro talla M está a S/ 39.90.\n\n")
-    assert "https://wa.me/51987654321?text=" in r.texto and r.aviso.codigo in r.texto
+    # Con URL pública, el enlace pasa por /ir/whatsapp para registrar el clic.
+    enlace = f"https://vende.pe/ir/whatsapp/tienda-prueba?origen=aviso&aviso={r.aviso.codigo}"
+    assert enlace in r.texto
     assert re.fullmatch(r"[A-HJ-NP-Z2-9]{5}", r.aviso.codigo)
     with sesiones() as s:
         aviso = s.scalars(select(Aviso)).one()
@@ -300,7 +302,8 @@ def test_panel_guarda_el_whatsapp(panel, sesiones, tienda):
     assert r.status_code == 422 and "Escribe solo el número" in r.text
     # Con el WhatsApp registrado, el cliente recibe el enlace.
     r = panel.post("/chat/tienda-prueba", data={"texto": "lo quiero"})
-    assert "https://wa.me/51987654321?text=" in r.text and 'target="_blank"' in r.text
+    assert 'href="https://vende.pe/ir/whatsapp/tienda-prueba?origen=aviso&amp;aviso=' in r.text
+    assert ">Abrir WhatsApp</a>" in r.text and 'target="_blank"' in r.text
 
 
 def test_panel_conecta_telegram(panel, sesiones, tienda):

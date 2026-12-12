@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "des_t1",
+  "position": {
+    "x": 226.0,
+    "y": 196,
+    "z": 21,
+    "width": 198.0,
+    "height": 86,
+    "tabOrder": 21
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Respuestas"
+                    }
+                  },
+                  "Property": "Tiempo p95 (s)"
+                }
+              },
+              "queryRef": "Respuestas.Tiempo p95 (s)",
+              "nativeQueryRef": "Tiempo p95 (s)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tiempo p95 (s)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

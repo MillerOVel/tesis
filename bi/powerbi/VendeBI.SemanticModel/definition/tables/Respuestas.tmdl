@@ -1,0 +1,274 @@
+table Respuestas
+	lineageTag: e43333bd-ef88-507a-a0fc-96c6ffa56bfb
+
+	measure Respuestas = COUNTROWS(Respuestas)
+		formatString: #,0
+		lineageTag: 176180af-8c6d-5b5d-81a1-a479971863fc
+
+	measure 'Tiempo Medio (s)' = AVERAGE(Respuestas[Tiempo Total (s)])
+		formatString: #,0.00
+		lineageTag: 2f305089-5cf8-5d56-acde-c44e9731c559
+
+	measure 'Tiempo p95 (s)' = PERCENTILE.INC(Respuestas[Tiempo Total (s)], 0.95)
+		formatString: #,0.00
+		lineageTag: 38576bb9-52c5-5f13-a117-339fb9b7e075
+
+	measure '% Dentro de 10 s' = DIVIDE(CALCULATE(COUNTROWS(Respuestas), Respuestas[Dentro de 10 s] = TRUE()), [Respuestas])
+		formatString: 0.0%
+		lineageTag: 6de3db8e-e648-55c0-b9a2-6611724d25e9
+
+	measure 'Tasa de Error' = DIVIDE(CALCULATE(COUNTROWS(Respuestas), Respuestas[Resultado] <> "ok"), [Respuestas]) + 0
+		formatString: 0.0%
+		lineageTag: 48efa277-3107-5a27-9b21-8929b75eb24e
+
+	measure 'Tiempo Medio de Imagen (s)' = AVERAGE(Respuestas[Tiempo de Imagen (s)])
+		formatString: #,0.00
+		lineageTag: 8befbd7a-e529-5c1b-bf1a-f7cdb3e4bf99
+
+	measure 'Tiempo Medio de Recuperación (s)' = AVERAGE(Respuestas[Tiempo de Recuperación (s)])
+		formatString: #,0.00
+		lineageTag: b39d5d36-9d0d-585f-8e9c-3de86051d4e0
+
+	measure 'Tiempo Medio de Generación (s)' = AVERAGE(Respuestas[Tiempo de Generación (s)])
+		formatString: #,0.00
+		lineageTag: 98d9ba96-3a1c-5a0e-94fd-7b1e40f14a74
+
+	measure 'Tokens por Respuesta' = DIVIDE(SUM(Respuestas[Tokens de Entrada]) + SUM(Respuestas[Tokens de Salida]), [Respuestas])
+		formatString: #,0
+		lineageTag: d0bac59b-9081-5992-a238-85c29ccf66f3
+
+	measure 'Costo Total (S/)' = SUM(Respuestas[Costo (S/)])
+		formatString: #,0.0000
+		lineageTag: 8deee2ae-5d3a-5da3-bf83-6f3112f1ddfe
+
+	measure 'Costo Clientes (S/)' = CALCULATE([Costo Total (S/)], Respuestas[Tráfico] = "Clientes")
+		formatString: #,0.0000
+		lineageTag: e226eab3-483f-5a5a-8481-e01ad182312d
+
+	measure 'Costo por Respuesta (S/)' = DIVIDE([Costo Total (S/)], [Respuestas])
+		formatString: #,0.0000
+		lineageTag: 6ab03c3c-9148-54a2-a956-3a48b3d7ff9d
+
+	measure 'Consultas sin Productos' = CALCULATE(COUNTROWS(Respuestas), Respuestas[Productos Recuperados] = 0, Respuestas[Tráfico] = "Clientes")
+		formatString: #,0
+		lineageTag: da669762-85d3-5981-9050-03c3ed4f9e68
+
+	column 'Id de Respuesta'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 99424798-98e9-5ab2-b270-0803b93b846e
+		summarizeBy: none
+		sourceColumn: respuesta_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id de Negocio'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 6ee5f4ec-e6c2-56d7-90af-6a84a2f7243e
+		summarizeBy: none
+		sourceColumn: negocio_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id de Conversación'
+		dataType: string
+		isHidden
+		lineageTag: ff056641-a464-5844-89fe-937d761b0573
+		summarizeBy: none
+		sourceColumn: conversacion_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		isHidden
+		lineageTag: dfc3e081-e48a-59b5-9b86-e3109cd58ffe
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hora
+		dataType: int64
+		formatString: 0
+		lineageTag: d56aa731-bb22-5b08-b2f1-9587bbdd20f7
+		summarizeBy: none
+		sourceColumn: hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canal
+		dataType: string
+		lineageTag: 5dba1494-9797-5a85-b28f-f7ba4108d6f4
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tráfico'
+		dataType: string
+		lineageTag: 175898af-0102-55ec-8d13-d4823ee9839e
+		summarizeBy: none
+		sourceColumn: trafico
+
+		annotation SummarizationSetBy = Automatic
+
+	column Simulada
+		dataType: boolean
+		lineageTag: 8567a760-ab7a-5084-8b4c-1bb59b2c6dd3
+		summarizeBy: none
+		sourceColumn: simulada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tiempo Total (s)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: db66a0d2-da7b-5a00-b652-8a79945adb2b
+		summarizeBy: none
+		sourceColumn: t_total_s
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tiempo de Imagen (s)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3230ce21-d785-591f-a6c4-91da66c38daa
+		summarizeBy: none
+		sourceColumn: t_imagen_s
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tiempo de Recuperación (s)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d994e040-602c-5779-a85e-0d6af7a8b6a1
+		summarizeBy: none
+		sourceColumn: t_recuperacion_s
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tiempo de Generación (s)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 05555f6e-0c43-5113-843a-425d5a7733c4
+		summarizeBy: none
+		sourceColumn: t_generacion_s
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tokens de Entrada'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e3b2340-0fcf-5119-b901-89af1b25b22b
+		summarizeBy: none
+		sourceColumn: tokens_entrada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tokens de Salida'
+		dataType: int64
+		formatString: 0
+		lineageTag: 595abc9b-8d9d-5295-86f5-16e862cac023
+		summarizeBy: none
+		sourceColumn: tokens_salida
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Costo (S/)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 249ff289-d423-5c02-9d1a-6d8a808af60c
+		summarizeBy: none
+		sourceColumn: costo_pen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modelo
+		dataType: string
+		lineageTag: 47ab4431-28fe-5b2a-9add-e95c3cb53abf
+		summarizeBy: none
+		sourceColumn: modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Con Imagen'
+		dataType: boolean
+		lineageTag: 5859c688-0fcd-5a69-a10e-55e9a8828a59
+		summarizeBy: none
+		sourceColumn: tiene_imagen
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estrategia de Visión'
+		dataType: string
+		lineageTag: 3b2baea7-3ed3-504f-872c-58ba8b5f3644
+		summarizeBy: none
+		sourceColumn: estrategia_vision
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Mensaje'
+		dataType: string
+		lineageTag: 37f2a3e2-b0b6-5c51-9dea-0baf0ff3d543
+		summarizeBy: none
+		sourceColumn: tipo_mensaje
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Derivación'
+		dataType: string
+		lineageTag: fb33e43a-2490-58fe-a181-8fb5c6eaf2d3
+		summarizeBy: none
+		sourceColumn: derivacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resultado
+		dataType: string
+		lineageTag: 701f1196-634c-54cf-ba79-0a869c70e1aa
+		summarizeBy: none
+		sourceColumn: resultado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dentro de 10 s'
+		dataType: boolean
+		lineageTag: 9b0ffb00-be02-5b3f-99c3-e148cdf38bad
+		summarizeBy: none
+		sourceColumn: dentro_10s
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fotos Mostradas'
+		dataType: int64
+		formatString: 0
+		lineageTag: c5abf0de-078c-5646-a51e-2a280e2bd322
+		summarizeBy: none
+		sourceColumn: fotos_mostradas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Productos Recuperados'
+		dataType: int64
+		formatString: 0
+		lineageTag: 078a20dd-0061-54e1-81c4-0a299d1cd722
+		summarizeBy: none
+		sourceColumn: productos_recuperados
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Respuestas = m
+		mode: import
+		source =
+				let
+				    Fuente = PostgreSQL.Database(Servidor, BaseDatos),
+				    Datos = Fuente{[Schema = "analitica", Item = "fact_respuesta"]}[Data]
+				in
+				    Datos
+
+	annotation PBI_ResultType = Table
