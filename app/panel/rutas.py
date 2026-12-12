@@ -6,6 +6,7 @@ import logging
 import os
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
@@ -419,12 +420,21 @@ def _pagina_avisos(
         .order_by((Aviso.estado == "pendiente").desc(), Aviso.actualizado_en.desc())
         .limit(50)
     ).all()
+    ids = {i for a in filas for i in (a.productos or [])}
+    nombres = dict(
+        sesion.execute(
+            select(Producto.id, Producto.nombre).where(
+                Producto.negocio_id == negocio.id, Producto.id.in_(ids)
+            )
+        ).all()
+    )
     return plantillas.TemplateResponse(
         request,
         "avisos.html",
         {
             "negocio": negocio,
             "lista_avisos": filas,
+            "nombres_productos": nombres,
             "canales": NOMBRES_CANAL,
             "canal_disponible": avisos.canal_disponible,
             "enlace_telegram": enlace_telegram,
@@ -493,13 +503,17 @@ def quitar_telegram(
 @router.post("/{slug}/avisos/{aviso_id}/atendido")
 def marcar_atendido(
     aviso_id: int,
+    venta: str = Form(""),
     negocio: Negocio = Depends(obtener_negocio),
     sesion: Session = Depends(obtener_sesion),
 ):
+    """Marca el aviso como atendido; en una compra, el dueño indica si la venta se concretó."""
     aviso = sesion.get(Aviso, aviso_id)
     if aviso is None or aviso.negocio_id != negocio.id:
         raise HTTPException(404, "Aviso no encontrado")
     aviso.estado = "atendido"
+    aviso.atendido_en = datetime.now(UTC)
+    aviso.resultado_venta = {"si": "vendida", "no": "no_vendida"}.get(venta)
     sesion.commit()
     return ir(f"/panel/{negocio.slug}/avisos?guardado=atendido")
 

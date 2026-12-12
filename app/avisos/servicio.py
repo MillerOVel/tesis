@@ -16,8 +16,9 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.avisos.base import ErrorNotificacion, Notificador, NotificadorNulo
 from app.avisos.derivacion import Derivacion, enlace_whatsapp
+from app.catalogo.publico import enlace_pedido
 from app.config import ConfigDerivacion
-from app.datos.modelos import Aviso, Negocio
+from app.datos.modelos import Aviso, Mensaje, Negocio
 
 log = logging.getLogger(__name__)
 
@@ -79,12 +80,15 @@ class ServicioAvisos:
         conversacion_id: str,
         derivacion: Derivacion,
         canal: str,
+        productos: tuple[int, ...] = (),
     ) -> tuple[Aviso, bool]:
         """Crea el aviso o actualiza el pendiente de la conversación (uno por conversación).
 
-        Devuelve el aviso y si hay que enviarlo al dueño: cuando es nuevo o cuando una consulta
-        pasa a ser una compra. No hace commit.
+        `productos`: los que se muestran con foto en esta respuesta; el aviso guarda además los
+        mostrados antes en la conversación. Devuelve el aviso y si hay que enviarlo al dueño:
+        cuando es nuevo o cuando una consulta pasa a ser una compra. No hace commit.
         """
+        vistos = self._productos_vistos(sesion, conversacion_id, productos)
         aviso = sesion.scalar(
             select(Aviso)
             .where(Aviso.conversacion_id == conversacion_id, Aviso.estado == "pendiente")
@@ -97,6 +101,7 @@ class ServicioAvisos:
                 aviso.motivo = "compra"
             if derivacion.resumen:
                 aviso.resumen = derivacion.resumen
+            aviso.productos = vistos or None
             aviso.actualizado_en = datetime.now(UTC)
             return aviso, escala
         aviso = Aviso(
@@ -106,10 +111,26 @@ class ServicioAvisos:
             resumen=derivacion.resumen,
             codigo=generar_codigo(),
             canal=canal,
+            productos=vistos or None,
         )
         sesion.add(aviso)
         sesion.flush()
         return aviso, True
+
+    @staticmethod
+    def _productos_vistos(
+        sesion: Session, conversacion_id: str, actuales: tuple[int, ...]
+    ) -> list[int]:
+        filas = sesion.scalars(
+            select(Mensaje.productos_mostrados)
+            .where(Mensaje.conversacion_id == conversacion_id, Mensaje.rol == "agente")
+            .order_by(Mensaje.id)
+        )
+        vistos: list[int] = []
+        for i in [i for ids in filas for i in ids or []] + list(actuales):
+            if i not in vistos:
+                vistos.append(i)
+        return vistos
 
     def mensaje_cliente(self, negocio: Negocio, aviso: Aviso) -> str:
         """Texto que se agrega a la respuesta: cómo seguir con el negocio."""
@@ -118,7 +139,13 @@ class ServicioAvisos:
         if not negocio.whatsapp:
             return Template(c.mensaje_sin_whatsapp).safe_substitute(datos)
         prellenado = Template(c.texto_whatsapp).safe_substitute(datos).strip()
-        enlace = enlace_whatsapp(negocio.whatsapp, prellenado)
+        # Con URL pública, el enlace pasa por /ir/whatsapp para registrar el clic (Telegram y
+        # el chat necesitan un enlace absoluto); sin ella, va directo a WhatsApp.
+        enlace = (
+            enlace_pedido(self.url_publica, negocio.slug, "aviso", aviso=aviso.codigo)
+            if self.url_publica
+            else enlace_whatsapp(negocio.whatsapp, prellenado)
+        )
         plantilla = c.mensaje_compra if aviso.motivo == "compra" else c.mensaje_consulta
         return Template(plantilla).safe_substitute(datos, enlace=enlace)
 

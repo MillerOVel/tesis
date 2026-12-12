@@ -28,6 +28,8 @@ def _enlace_html(m: re.Match) -> str:
     # Texto visible corto: sin el protocolo ni la consulta (p. ej., wa.me/51987654321).
     url = m.group(0)
     visible = url.split("://", 1)[1].split("?", 1)[0].rstrip("/")
+    if "/ir/whatsapp/" in url:
+        visible = "Abrir WhatsApp"
     return f'<a href="{url}" target="_blank" rel="noopener">{visible}</a>'
 
 

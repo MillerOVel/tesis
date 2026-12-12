@@ -33,16 +33,27 @@
           <span class="texto-3 pequeno">{{ a.actualizado_en|en_lima }}</span>
         </div>
         <p class="mt-1">{{ a.resumen or "Sin resumen" }}</p>
+        {% set vistos = (a.productos or [])|select("in", nombres_productos)|list %}
+        {% if vistos %}<p class="ayuda mt-1">Vio: {% for i in vistos %}{{ nombres_productos[i] }}{{ ", " if not loop.last }}{% endfor %}</p>{% endif %}
         <div class="fila entre mt-1">
           <div class="fila">
             <span class="insignia sin-punto">{{ icono("enviar" if a.canal == "telegram" else "mensaje", "icono-sm") }} {{ canales.get(a.canal, a.canal) }}</span>
             <a class="btn btn-fantasma btn-sm" href="{{ base }}/conversaciones/{{ a.conversacion_id }}">{{ icono("ojo", "icono-sm") }} Ver conversación</a>
           </div>
           {% if a.estado == "pendiente" %}
-          <form method="post" action="{{ base }}/avisos/{{ a.id }}/atendido">
+          <form method="post" action="{{ base }}/avisos/{{ a.id }}/atendido" class="fila">
             <input type="hidden" name="csrf" value="{{ request.state.csrf }}">
+            {% if a.motivo == "compra" %}
+            <button type="submit" name="venta" value="si" class="btn btn-secundario btn-sm">{{ icono("check", "icono-sm") }} Se vendió</button>
+            <button type="submit" name="venta" value="no" class="btn btn-fantasma btn-sm">No se vendió</button>
+            {% else %}
             <button type="submit" class="btn btn-secundario btn-sm">{{ icono("check", "icono-sm") }} Atendido</button>
+            {% endif %}
           </form>
+          {% elif a.resultado_venta == "vendida" %}
+          <span class="insignia insignia-exito">Vendida</span>
+          {% elif a.resultado_venta == "no_vendida" %}
+          <span class="insignia sin-punto">No se vendió</span>
           {% else %}
           <span class="insignia sin-punto">{{ icono("check-circulo", "icono-sm") }} Atendido</span>
           {% endif %}

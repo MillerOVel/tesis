@@ -24,6 +24,15 @@ def enlace_catalogo(url_publica: str | None, slug: str, producto_id: int | None 
     return f"{base}/catalogo/{slug}{ancla}"
 
 
+def enlace_pedido(url_publica: str | None, slug: str, origen: str, **ref: int | str) -> str:
+    """Enlace al WhatsApp del negocio que pasa por /ir/whatsapp para registrar el clic.
+
+    `ref`: producto=<id> o aviso=<código>. El texto del mensaje lo arma el servidor."""
+    base = (url_publica or "").rstrip("/")
+    consulta = "&".join(f"{k}={v}" for k, v in (("origen", origen), *ref.items()))
+    return f"{base}/ir/whatsapp/{slug}?{consulta}"
+
+
 def texto_precio(producto: Producto) -> str:
     """Precio para el cliente: «S/ 39.90», o «desde S/ 35.00» si alguna variante con
     existencias cuesta menos que el precio base."""

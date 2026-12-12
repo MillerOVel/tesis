@@ -9,15 +9,16 @@ tiempo, tokens y costo; los clientes no los ven.
 import re
 from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
+from string import Template
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from app.avisos.derivacion import enlace_whatsapp
 from app.catalogo import publico
-from app.datos.modelos import Negocio, Producto
+from app.datos.modelos import Aviso, ClicWhatsapp, Negocio, Producto
 from app.interfaz import crear_plantillas, formato_chat  # noqa: F401 (lo usan las pruebas)
 from app.recuperacion.indexador import ETIQUETAS_POLITICA
 from app.vision.imagenes import ImagenInvalida
@@ -116,8 +117,7 @@ def pagina_catalogo(request: Request, slug: str) -> HTMLResponse:
         def pedir(producto: Producto) -> str | None:
             if not negocio.whatsapp:
                 return None
-            texto = f"Hola, me interesa «{producto.nombre}» del catálogo de {negocio.nombre}"
-            return enlace_whatsapp(negocio.whatsapp, texto)
+            return publico.enlace_pedido(None, negocio.slug, "producto", producto=producto.id)
 
         return plantillas.TemplateResponse(
             request,
@@ -131,9 +131,7 @@ def pagina_catalogo(request: Request, slug: str) -> HTMLResponse:
                     if p.texto.strip()
                 ],
                 "pedir": pedir,
-                "whatsapp": enlace_whatsapp(
-                    negocio.whatsapp, f"Hola, vi el catálogo de {negocio.nombre}"
-                )
+                "whatsapp": publico.enlace_pedido(None, negocio.slug, "catalogo")
                 if negocio.whatsapp
                 else None,
                 "hoy": datetime.now(UTC).astimezone(HORA_LIMA).strftime("%d/%m/%Y"),
@@ -141,3 +139,45 @@ def pagina_catalogo(request: Request, slug: str) -> HTMLResponse:
                 "imagen_portada": f"/medios/{con_foto[0].imagenes[0].ruta}" if con_foto else None,
             },
         )
+
+
+# Agentes que piden un enlace para armar su vista previa (no son clics de personas).
+ROBOTS = re.compile(r"bot|crawler|spider|preview|facebookexternalhit|^whatsapp/", re.IGNORECASE)
+
+
+@router.get("/ir/whatsapp/{slug}")
+def ir_a_whatsapp(
+    request: Request, slug: str, origen: str = "", producto: int | None = None, aviso: str = ""
+) -> Response:
+    """Registra el clic y redirige al WhatsApp del negocio con el mensaje ya escrito. El texto
+    lo arma el servidor a partir del producto o del aviso, nunca de la dirección."""
+    with request.app.state.sesiones() as sesion:
+        negocio = sesion.scalar(select(Negocio).where(Negocio.slug == slug))
+        if negocio is None:
+            raise HTTPException(404, "Negocio no encontrado")
+        if not negocio.whatsapp:
+            return RedirectResponse(f"/catalogo/{slug}", status_code=302)
+        clic = ClicWhatsapp(negocio_id=negocio.id, origen=origen)
+        if origen == "producto":
+            prod = sesion.get(Producto, producto) if producto else None
+            if prod is None or prod.negocio_id != negocio.id:
+                raise HTTPException(404, "Producto no encontrado")
+            clic.producto_id = prod.id
+            texto = f"Hola, me interesa «{prod.nombre}» del catálogo de {negocio.nombre}"
+        elif origen == "aviso":
+            fila = sesion.scalar(
+                select(Aviso).where(Aviso.negocio_id == negocio.id, Aviso.codigo == aviso[:8])
+            )
+            if fila is None:
+                raise HTTPException(404, "Aviso no encontrado")
+            clic.aviso_id = fila.id
+            plantilla = request.app.state.config.agente.derivacion.texto_whatsapp
+            texto = Template(plantilla).safe_substitute(negocio=negocio.nombre, codigo=fila.codigo)
+        elif origen == "catalogo":
+            texto = f"Hola, vi el catálogo de {negocio.nombre}"
+        else:
+            raise HTTPException(404, "Enlace no válido")
+        if not ROBOTS.search(request.headers.get("user-agent", "")):
+            sesion.add(clic)
+            sesion.commit()
+        return RedirectResponse(enlace_whatsapp(negocio.whatsapp, texto.strip()), status_code=302)
