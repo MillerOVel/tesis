@@ -17,7 +17,7 @@ table Respuestas
 		formatString: 0.0%
 		lineageTag: 6de3db8e-e648-55c0-b9a2-6611724d25e9
 
-	measure 'Tasa de error' = DIVIDE(CALCULATE(COUNTROWS(Respuestas), Respuestas[resultado] <> "ok"), [Respuestas])
+	measure 'Tasa de error' = DIVIDE(CALCULATE(COUNTROWS(Respuestas), Respuestas[resultado] <> "ok"), [Respuestas]) + 0
 		formatString: 0.0%
 		lineageTag: 48efa277-3107-5a27-9b21-8929b75eb24e
 

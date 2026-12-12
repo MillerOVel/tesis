@@ -13,6 +13,10 @@ table Avisos
 		formatString: #,0
 		lineageTag: 7c0f1da0-7a22-5db5-a9b4-88e3dc2fd900
 
+	measure 'Avisos de compra' = CALCULATE([Avisos], Avisos[motivo] = "Compra")
+		formatString: #,0
+		lineageTag: 50eaf3e2-9e91-5a41-8f40-be49f74d387f
+
 	measure 'Minutos de atención (mediana)' = MEDIAN(Avisos[minutos_atencion])
 		formatString: #,0.00
 		lineageTag: 43b46667-bbde-5232-b8e9-1e524250312b

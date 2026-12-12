@@ -86,7 +86,8 @@ MEDIDAS = {
          "CALCULATE([Conversaciones], Conversaciones[vio_productos] = TRUE())", ENTERO),
         ("Intención de compra",
          "CALCULATE([Conversaciones], Conversaciones[intencion_compra] = TRUE())", ENTERO),
-        ("Ventas concretadas", "CALCULATE([Conversaciones], Conversaciones[vendida] = TRUE())",
+        ("Ventas concretadas",
+         "CALCULATE([Conversaciones], Conversaciones[vendida] = TRUE()) + 0",
          ENTERO),
         ("Tasa de intención", "DIVIDE([Intención de compra], [Conversaciones])", PORCENTAJE),
         ("Tasa de cierre", "DIVIDE([Ventas concretadas], [Intención de compra])", PORCENTAJE),
@@ -103,7 +104,8 @@ MEDIDAS = {
          "DIVIDE(CALCULATE(COUNTROWS(Respuestas), Respuestas[dentro_10s] = TRUE()), "
          "[Respuestas])", PORCENTAJE),
         ("Tasa de error",
-         'DIVIDE(CALCULATE(COUNTROWS(Respuestas), Respuestas[resultado] <> "ok"), [Respuestas])',
+         'DIVIDE(CALCULATE(COUNTROWS(Respuestas), Respuestas[resultado] <> "ok"), '
+         "[Respuestas]) + 0",
          PORCENTAJE),
         ("Tiempo de imagen (s)", "AVERAGE(Respuestas[t_imagen_s])", DECIMAL),
         ("Tiempo de recuperación (s)", "AVERAGE(Respuestas[t_recuperacion_s])", DECIMAL),
@@ -123,6 +125,7 @@ MEDIDAS = {
         ("Avisos", "COUNTROWS(Avisos)", ENTERO),
         ("Avisos pendientes", 'CALCULATE([Avisos], Avisos[estado] = "Pendiente")', ENTERO),
         ("Consultas derivadas", 'CALCULATE([Avisos], Avisos[motivo] = "Consulta")', ENTERO),
+        ("Avisos de compra", 'CALCULATE([Avisos], Avisos[motivo] = "Compra")', ENTERO),
         ("Minutos de atención (mediana)", "MEDIAN(Avisos[minutos_atencion])", DECIMAL),
         ("% abrió WhatsApp",
          'DIVIDE(CALCULATE([Avisos], Avisos[abrio_whatsapp] = TRUE(), Avisos[motivo] = "Compra"),'
@@ -138,8 +141,10 @@ MEDIDAS = {
          'CALCULATE(COUNTROWS(Eventos), Eventos[evento] = "Visto antes de comprar")', ENTERO),
         ("Pedidos por WhatsApp",
          'CALCULATE(COUNTROWS(Eventos), Eventos[evento] = "Pedido por WhatsApp")', ENTERO),
-        ("Consultas de agotados", "CALCULATE([Veces recuperado], Producto[stock_total] = 0)",
+        ("Consultas de agotados",
+         "CALCULATE([Veces recuperado], Producto[variantes] > 0, Producto[stock_total] = 0)",
          ENTERO),
+        ("Agotados consultados", "[Consultas de agotados] + 0", ENTERO),
     ],
     "Producto": [("Productos", "COUNTROWS(Producto)", ENTERO)],
 }  # fmt: skip
@@ -167,16 +172,23 @@ def nombre_tmdl(nombre: str) -> str:
 def tabla_tmdl(tabla: str, vista: str, columnas: list) -> str:
     t = [f"table {nombre_tmdl(tabla)}", f"\tlineageTag: {guid('tabla', tabla)}", ""]
     for nombre, expr, formato in MEDIDAS.get(tabla, []):
-        t += [f"\tmeasure {nombre_tmdl(nombre)} = {expr}", f"\t\tformatString: {formato}",
-              f"\t\tlineageTag: {guid('medida', tabla, nombre)}", ""]
+        t += [
+            f"\tmeasure {nombre_tmdl(nombre)} = {expr}",
+            f"\t\tformatString: {formato}",
+            f"\t\tlineageTag: {guid('medida', tabla, nombre)}",
+            "",
+        ]
     for col, tipo, oculta in columnas:
         t += [f"\tcolumn {col}", f"\t\tdataType: {TIPOS[tipo]}"]
         if tipo in FORMATO_COLUMNA:
             t.append(f"\t\tformatString: {FORMATO_COLUMNA[tipo]}")
         if oculta:
             t.append("\t\tisHidden")
-        t += [f"\t\tlineageTag: {guid('columna', tabla, col)}", "\t\tsummarizeBy: none",
-              f"\t\tsourceColumn: {col}"]
+        t += [
+            f"\t\tlineageTag: {guid('columna', tabla, col)}",
+            "\t\tsummarizeBy: none",
+            f"\t\tsourceColumn: {col}",
+        ]
         if (tabla, col) in ORDEN_COLUMNA:
             t.append(f"\t\tsortByColumn: {ORDEN_COLUMNA[(tabla, col)]}")
         t += ["", "\t\tannotation SummarizationSetBy = Automatic", ""]
@@ -217,8 +229,12 @@ def modelo(raiz: Path) -> None:
     for desde, hacia in RELACIONES:
         t1, c1 = desde.split(".")
         t2, c2 = hacia.split(".")
-        rel += [f"relationship {guid('relacion', desde, hacia)}",
-                f"\tfromColumn: {nombre_tmdl(t1)}.{c1}", f"\ttoColumn: {nombre_tmdl(t2)}.{c2}", ""]
+        rel += [
+            f"relationship {guid('relacion', desde, hacia)}",
+            f"\tfromColumn: {nombre_tmdl(t1)}.{c1}",
+            f"\ttoColumn: {nombre_tmdl(t2)}.{c2}",
+            "",
+        ]
     texto(d / "definition" / "relationships.tmdl", "\n".join(rel))
 
 
@@ -265,7 +281,9 @@ def visual(nombre, tipo, caja, roles: dict, titulo, z, orden=None) -> dict:
     if orden:
         ref, direccion = orden
         v["query"]["sortDefinition"] = {
-            "sort": [{"field": campo(ref), "direction": direccion}], "isDefaultSort": False}
+            "sort": [{"field": campo(ref), "direction": direccion}],
+            "isDefaultSort": False,
+        }
     return {"$schema": f"{ESQ}/visualContainer/2.0.0/schema.json", "name": nombre,
             "position": {"x": x, "y": y, "z": z, "width": w, "height": h, "tabOrder": z},
             "visual": v}  # fmt: skip
@@ -313,7 +331,7 @@ PAGINAS = [
                       m(C, "Intención de compra"), m(C, "Ventas concretadas")]},
                "De la conversación a la venta", 10),
         visual("emb_res", "donutChart", (652, 130, 612, 270),
-               {"Category": ["Avisos[resultado_venta]"], "Y": [m(A, "Avisos")]},
+               {"Category": ["Avisos[resultado_venta]"], "Y": [m(A, "Avisos de compra")]},
                "Resultado de los avisos de compra", 11),
         visual("emb_tabla", "tableEx", (16, 416, 1248, 288),
                {"Values": ["Fecha[fecha]", "Avisos[motivo]", "Avisos[resumen]", "Avisos[estado]",
@@ -322,8 +340,8 @@ PAGINAS = [
                "Avisos al dueño", 12, ("Fecha[fecha]", "Descending")),
     ]),
     ("demanda", "Demanda", tarjetas("dem", [
-        m(E, "Veces recuperado"), m(E, "Pedidos por WhatsApp"), m(R, "Consultas sin productos"),
-        m(E, "Consultas de agotados")]) + [
+        m(E, "Veces recuperado"), m(E, "Pedidos por WhatsApp"), m(A, "Consultas derivadas"),
+        m(E, "Agotados consultados")]) + [
         visual("dem_prod", "clusteredBarChart", (16, 130, 620, 300),
                {"Category": ["Producto[producto]"], "Y": [m(E, "Veces recuperado")]},
                "Productos más consultados", 10, (m(E, "Veces recuperado"), "Descending")),

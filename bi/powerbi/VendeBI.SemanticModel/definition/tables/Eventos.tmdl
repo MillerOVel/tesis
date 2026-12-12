@@ -17,9 +17,13 @@ table Eventos
 		formatString: #,0
 		lineageTag: 76f58833-3a6c-5b79-b985-0663bc76a67f
 
-	measure 'Consultas de agotados' = CALCULATE([Veces recuperado], Producto[stock_total] = 0)
+	measure 'Consultas de agotados' = CALCULATE([Veces recuperado], Producto[variantes] > 0, Producto[stock_total] = 0)
 		formatString: #,0
 		lineageTag: 540893d6-deb7-5135-b2ae-9d2800037308
+
+	measure 'Agotados consultados' = [Consultas de agotados] + 0
+		formatString: #,0
+		lineageTag: fd40cb39-0240-5ced-8d74-c042d5bd0db9
 
 	column negocio_id
 		dataType: int64

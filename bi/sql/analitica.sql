@@ -149,6 +149,7 @@ FROM public.clic_whatsapp k;
 -- Demanda por producto: un evento por vez que el producto fue recuperado para una consulta,
 -- mostrado con foto, visto antes de una intención de compra o pedido desde el catálogo.
 CREATE OR REPLACE VIEW analitica.fact_evento_producto AS
+SELECT * FROM (
 SELECT r.negocio_id, (f->>'ref_id')::int AS producto_id,
        (r.creado_en AT TIME ZONE 'America/Lima')::date AS fecha, 'Recuperado' AS evento
 FROM public.registro_respuesta r,
@@ -167,7 +168,10 @@ WHERE a.motivo = 'compra'
 UNION ALL
 SELECT k.negocio_id, k.producto_id, (k.creado_en AT TIME ZONE 'America/Lima')::date,
        'Pedido por WhatsApp'
-FROM public.clic_whatsapp k WHERE k.producto_id IS NOT NULL;
+FROM public.clic_whatsapp k WHERE k.producto_id IS NOT NULL
+) e
+-- Solo productos que siguen en el catálogo (los eliminados quedarían como «en blanco»).
+WHERE EXISTS (SELECT 1 FROM public.producto p WHERE p.id = e.producto_id);
 
 -- Rol de solo lectura para Power BI. La contraseña se fija aparte (ver bi/README.md).
 DO $$ BEGIN

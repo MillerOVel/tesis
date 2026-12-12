@@ -41,11 +41,11 @@
                       "Entity": "Avisos"
                     }
                   },
-                  "Property": "Avisos"
+                  "Property": "Avisos de compra"
                 }
               },
-              "queryRef": "Avisos.Avisos",
-              "nativeQueryRef": "Avisos"
+              "queryRef": "Avisos.Avisos de compra",
+              "nativeQueryRef": "Avisos de compra"
             }
           ]
         }

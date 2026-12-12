@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Respuestas"
+                      "Entity": "Avisos"
                     }
                   },
-                  "Property": "Consultas sin productos"
+                  "Property": "Consultas derivadas"
                 }
               },
-              "queryRef": "Respuestas.Consultas sin productos",
-              "nativeQueryRef": "Consultas sin productos"
+              "queryRef": "Avisos.Consultas derivadas",
+              "nativeQueryRef": "Consultas derivadas"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Consultas sin productos'"
+                  "Value": "'Consultas derivadas'"
                 }
               }
             },

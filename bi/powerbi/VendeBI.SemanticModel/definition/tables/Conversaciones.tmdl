@@ -13,7 +13,7 @@ table Conversaciones
 		formatString: #,0
 		lineageTag: 8bda55d6-0b03-5b7e-913b-5422ce3f7273
 
-	measure 'Ventas concretadas' = CALCULATE([Conversaciones], Conversaciones[vendida] = TRUE())
+	measure 'Ventas concretadas' = CALCULATE([Conversaciones], Conversaciones[vendida] = TRUE()) + 0
 		formatString: #,0
 		lineageTag: 0d635dc7-8a60-513a-ace4-6e41c5917764
 
